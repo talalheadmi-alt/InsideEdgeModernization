@@ -1,0 +1,12 @@
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Acuative.InsideEdge.Infrastructure.Persistence.Registration;
+
+/// <summary>
+/// Queries and stores of the Zip Code Assignment screen (legacy menu "Technician Area Assignment"), registered by AddInfrastructure.
+/// Read repositories that derive from DapperReadRepository are registered automatically and need no line here.
+/// </summary>
+internal static class ZipCodeAssignmentPersistenceRegistration
+{
+    public static IServiceCollection AddZipCodeAssignmentPersistence(this IServiceCollection services) => services;
+}

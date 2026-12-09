@@ -20,4 +20,12 @@ export const MENU_SCREENS: Readonly<Record<string, string>> = {
   'role employee association': '/setup/role-employee-association',
   'employee role details': '/setup/employee-role-details',
   vendor: '/setup/vendors',
+  employee: '/setup/employees',
+  empsalescommission: '/setup/employee-sales-quota',
+  'labor codes': '/setup/labor-codes',
+  'product maintain': '/setup/products',
+  sites: '/setup/sites',
+  trucks: '/setup/trucks',
+  'technician area assignment': '/setup/zip-code-assignment',
+  empshifttemplate: '/setup/shift-templates',
 };

@@ -107,6 +107,14 @@ public static class SetupCatalog
         [LegacyMenus.AssignPermission] = "role-permissions",
         [LegacyMenus.RoleEmployeeAssociation] = "role-employee-association",
         [LegacyMenus.EmployeeRoleDetails] = "employee-role-details",
+        [LegacyMenus.Employee] = "employees",
+        [LegacyMenus.EmployeeSalesQuota] = "employee-sales-quota",
+        [LegacyMenus.LaborCode] = "labor-codes",
+        [LegacyMenus.Product] = "products",
+        [LegacyMenus.Site] = "sites",
+        [LegacyMenus.Truck] = "trucks",
+        [LegacyMenus.ZipCodeAssignment] = "zip-code-assignment",
+        [LegacyMenus.EmployeeShiftTemplate] = "shift-templates",
     };
 
     private static readonly Dictionary<string, SetupTableDefinition> ByRoute =

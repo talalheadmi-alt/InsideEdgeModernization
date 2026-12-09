@@ -118,7 +118,8 @@ public sealed class ClientSiteLookupServiceTests
         Assert.Equal("client-site-lookups", SetupCatalog.RouteForMenu("ClientSiteInfo"));
         Assert.Null(SetupCatalog.FindByMenuName("ClientSiteInfo"));
         Assert.Equal("manufacturers", SetupCatalog.RouteForMenu(" manufacturer "));
-        Assert.Null(SetupCatalog.RouteForMenu("Trucks"));
+        Assert.Equal("trucks", SetupCatalog.RouteForMenu("Trucks"));
+        Assert.Null(SetupCatalog.RouteForMenu("BusinessData Maintenance"));
     }
 
     private sealed class FakeSiteQueries : IClientSiteLookupQueries

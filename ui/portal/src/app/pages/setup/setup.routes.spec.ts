@@ -92,6 +92,14 @@ describe('SETUP_ROUTES', () => {
       'role-employee-association',
       'employee-role-details',
       'vendors',
+      'employees',
+      'employee-sales-quota',
+      'labor-codes',
+      'products',
+      'sites',
+      'trucks',
+      'zip-code-assignment',
+      'shift-templates',
     ]);
     const first = (path: string) =>
       SETUP_ROUTES.find((route) => route.matcher!(segments('setup', path), new UrlSegmentGroup(segments('setup', path), {}), route));

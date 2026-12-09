@@ -12,6 +12,7 @@ using Acuative.InsideEdge.Infrastructure.Persistence;
 using Acuative.InsideEdge.Infrastructure.Persistence.Dapper;
 using Acuative.InsideEdge.Infrastructure.Persistence.Interceptors;
 using Acuative.InsideEdge.Infrastructure.Persistence.Metadata;
+using Acuative.InsideEdge.Infrastructure.Persistence.Registration;
 using Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
 using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 using Acuative.InsideEdge.Integrations;
@@ -114,6 +115,16 @@ public static class DependencyInjection
         services.AddScoped<VendorQueries>();
         services.AddScoped<IVendorQueries>(provider => provider.GetRequiredService<VendorQueries>());
         services.AddScoped<IVendorStore>(provider => provider.GetRequiredService<VendorQueries>());
+
+        // Each screen registers its own queries and stores in Persistence/Registration/{Screen}PersistenceRegistration.cs.
+        services.AddEmployeePersistence();
+        services.AddEmployeeSalesQuotaPersistence();
+        services.AddLaborCodePersistence();
+        services.AddProductPersistence();
+        services.AddSitePersistence();
+        services.AddTruckPersistence();
+        services.AddZipCodeAssignmentPersistence();
+        services.AddShiftTemplatePersistence();
     }
 
     private static void AddIdentity(IServiceCollection services)
