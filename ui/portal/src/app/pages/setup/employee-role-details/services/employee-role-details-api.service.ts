@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { CopyEmployeeRolesResult, EmployeeRoles, EmployeeSearchResult, RoleMenuNode } from './employee-role-details.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { CopyEmployeeRolesResult, EmployeeRoles, EmployeeSearchResult, RoleMenuNode } from '../models/employee-role-details.models';
 
 /** HTTP calls of the Employee Role Details screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

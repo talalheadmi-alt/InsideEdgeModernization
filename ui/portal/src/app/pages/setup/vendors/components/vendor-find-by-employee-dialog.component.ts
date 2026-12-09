@@ -2,15 +2,15 @@ import { DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { VendorsApiService } from './vendors-api.service';
-import { VendorEmployeeMatch } from './vendors.models';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { VendorsApiService } from '../services/vendors-api.service';
+import { VendorEmployeeMatch } from '../models/vendors.models';
 
 export type VendorFindByEmployeeResult = { vndrId: number } | undefined;
 

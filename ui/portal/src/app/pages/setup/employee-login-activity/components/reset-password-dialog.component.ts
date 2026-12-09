@@ -2,14 +2,14 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ToastService } from '../../../core/services/toast.service';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { EmployeeLoginActivityApiService } from './employee-login-activity-api.service';
-import { LoginActivityEmployee, ResetPasswordResult } from './employee-login-activity.models';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ToastService } from '../../../../core/services/toast.service';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { EmployeeLoginActivityApiService } from '../services/employee-login-activity-api.service';
+import { LoginActivityEmployee, ResetPasswordResult } from '../models/employee-login-activity.models';
 
 /** Legacy message 1111727. */
 export const CONFIRM_RESET_MESSAGE = 'Are you sure you want to reset the password?';

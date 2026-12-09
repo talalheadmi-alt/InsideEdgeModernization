@@ -1,4 +1,4 @@
-import { toIsoDate } from '../../../shared/utils/format';
+import { toIsoDate } from '../../../../shared/utils/format';
 
 /** Legacy message 844 with "End Date" and "Start Date". */
 export const END_BEFORE_START_MESSAGE = 'End Date should be greater than Start Date.';

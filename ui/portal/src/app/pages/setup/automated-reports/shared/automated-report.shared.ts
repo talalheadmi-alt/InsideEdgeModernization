@@ -1,5 +1,5 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { invalidEmailIn } from '../../../shared/utils/legacy-email';
+import { invalidEmailIn } from '../../../../shared/utils/legacy-email';
 
 /**
  * Helpers the Client Inventory and Client Receiving report screens share (legacy MaintainUnified grid rules).

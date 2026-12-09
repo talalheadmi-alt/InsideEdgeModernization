@@ -1,26 +1,26 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, debounceTime, distinctUntilChanged, filter, finalize, map, of, switchMap } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DataTableCellDirective, DataTableColumn, DataTableComponent } from '../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
-import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { formatPhone } from '../employee-phone-numbers/employee-phone-numbers.rules';
-import { PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DataTableCellDirective, DataTableColumn, DataTableComponent } from '../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { formatPhone } from '../../employee-phone-numbers/rules/employee-phone-numbers.rules';
+import { PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
 import { EmployeeSkillAddDialogComponent, SkillAddDialogData, SkillAddDialogResult } from './employee-skill-add-dialog.component';
 import { EmployeeSkillEditDialogComponent, SkillEditDialogData, SkillEditDialogMode, SkillEditDialogResult } from './employee-skill-edit-dialog.component';
-import { EmployeeSkillAssignmentApiService } from './employee-skill-assignment-api.service';
+import { EmployeeSkillAssignmentApiService } from '../services/employee-skill-assignment-api.service';
 import {
   DispatchZoneLookup,
   EMPLOYEE_SKILL_ASSIGNMENT_MENU,
@@ -33,8 +33,8 @@ import {
   SkillFilter,
   SkillLookup,
   SkillSearchMode,
-} from './employee-skill-assignment.models';
-import { ENTER_EMPLOYEE_ID_MESSAGE, SAVED_MESSAGE, SELECT_ROW_TO_DELETE_MESSAGE, assignmentKey, proficiencyText } from './employee-skill-assignment.rules';
+} from '../models/employee-skill-assignment.models';
+import { ENTER_EMPLOYEE_ID_MESSAGE, SAVED_MESSAGE, SELECT_ROW_TO_DELETE_MESSAGE, assignmentKey, proficiencyText } from '../rules/employee-skill-assignment.rules';
 
 /** The legacy "<ALL>" entries of the Zone, Region and Employee Skill lists. */
 export const ALL_OPTION = '';

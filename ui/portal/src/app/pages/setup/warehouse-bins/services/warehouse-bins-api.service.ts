@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { PagedResult } from '../../../core/setup/setup.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   BinLocationLookup,
   WarehouseLookup,
@@ -12,7 +12,7 @@ import {
   WhseBinKey,
   WhseBinListQuery,
   WhseBinUpdateRequest,
-} from './warehouse-bins.models';
+} from '../models/warehouse-bins.models';
 
 /** HTTP calls of the Warehouse Bin screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

@@ -1,8 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
 import {
   AssignmentQuery,
   DispatchZoneLookup,
@@ -16,7 +16,7 @@ import {
   SkillCandidate,
   SkillFilter,
   SkillLookup,
-} from './employee-skill-assignment.models';
+} from '../models/employee-skill-assignment.models';
 
 function filterParams(filter: SkillFilter, params = new HttpParams()): HttpParams {
   let result = params;

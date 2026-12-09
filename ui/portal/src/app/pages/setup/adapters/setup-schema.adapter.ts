@@ -1,5 +1,5 @@
-import { SetupField, SetupRecord, SetupTableSchema } from '../../core/setup/setup.models';
-import { DataTableCellKind, DataTableColumn } from '../../shared/components/ui/data-table/data-table.component';
+import { SetupField, SetupRecord, SetupTableSchema } from '../../../core/setup/setup.models';
+import { DataTableCellKind, DataTableColumn } from '../../../shared/components/ui/data-table/data-table.component';
 
 /** Maps setup schemas to the generic shared components (which know nothing about setup tables). */
 

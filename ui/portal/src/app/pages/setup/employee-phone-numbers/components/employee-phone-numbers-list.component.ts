@@ -1,25 +1,25 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, debounceTime, distinctUntilChanged, filter, finalize, map, of, switchMap } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DataTableCellDirective, DataTableColumn, DataTableComponent } from '../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
-import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { SwitchComponent } from '../../../shared/components/ui/switch/switch.component';
-import { PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DataTableCellDirective, DataTableColumn, DataTableComponent } from '../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
+import { PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
 import { EmployeePhoneDialogMode, EmployeePhoneFormDialogComponent, EmployeePhoneFormDialogData, EmployeePhoneFormDialogResult } from './employee-phone-form-dialog.component';
-import { EmployeePhoneNumbersApiService } from './employee-phone-numbers-api.service';
+import { EmployeePhoneNumbersApiService } from '../services/employee-phone-numbers-api.service';
 import {
   CarrierLookup,
   EMPLOYEE_PHONE_MENU,
@@ -31,8 +31,8 @@ import {
   PagedEmployees,
   PhoneTypeLookup,
   RegionLookup,
-} from './employee-phone-numbers.models';
-import { CONFIRM_DELETE_MESSAGE, ENTER_EMPLOYEE_ID_MESSAGE, formatPhone } from './employee-phone-numbers.rules';
+} from '../models/employee-phone-numbers.models';
+import { CONFIRM_DELETE_MESSAGE, ENTER_EMPLOYEE_ID_MESSAGE, formatPhone } from '../rules/employee-phone-numbers.rules';
 
 /** The legacy "All" entries of the Emp Type and Zone lists. */
 export const ALL_OPTION = '';

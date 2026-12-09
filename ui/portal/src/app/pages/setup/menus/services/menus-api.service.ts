@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { MenuCreateRequest, MenuMasterDto, MenuOption, MenuUpdateRequest } from './menus.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { MenuCreateRequest, MenuMasterDto, MenuOption, MenuUpdateRequest } from '../models/menus.models';
 
 /** HTTP calls of the Menu Master screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

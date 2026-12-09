@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { RoleCreateRequest, RoleDto, RoleUpdateRequest } from './roles.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { RoleCreateRequest, RoleDto, RoleUpdateRequest } from '../models/roles.models';
 
 /** HTTP calls of the Role Master screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

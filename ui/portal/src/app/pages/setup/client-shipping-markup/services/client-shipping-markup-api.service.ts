@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { PagedResult } from '../../../core/setup/setup.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   ClientShippingMarkupCreateRequest,
   ClientShippingMarkupDto,
@@ -13,7 +13,7 @@ import {
   ShipMarkupClientLookup,
   ShipMarkupContractLookup,
   ShipMarkupMethodLookup,
-} from './client-shipping-markup.models';
+} from '../models/client-shipping-markup.models';
 
 /** HTTP calls of the Client Shipping Markup screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

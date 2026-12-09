@@ -100,7 +100,7 @@
           }
         </div>
       </div>
-      <app-data-table
+      <app-data-table [exportTitle]="title"
         [columns]="columns"
         [rows]="rows()"
         [loading]="loading()"

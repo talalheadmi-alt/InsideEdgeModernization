@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, filter, finalize, of } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService, cleanMenuLabel } from '../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent, SelectFieldOption } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { RolePermissionsApiService } from './role-permissions-api.service';
-import { ASSIGN_PERMISSION_MENU, PERMISSION_CODES, PermissionCode, RoleOption, RolePermissionChange, RolePermissionRow, RolePermissions } from './role-permissions.models';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService, cleanMenuLabel } from '../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent, SelectFieldOption } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { RolePermissionsApiService } from '../services/role-permissions-api.service';
+import { ASSIGN_PERMISSION_MENU, PERMISSION_CODES, PermissionCode, RoleOption, RolePermissionChange, RolePermissionRow, RolePermissions } from '../models/role-permissions.models';
 
 /** Legacy message 197. */
 export const LOSE_CHANGES_MESSAGE = 'Do you want to close this Window and lose changes?';

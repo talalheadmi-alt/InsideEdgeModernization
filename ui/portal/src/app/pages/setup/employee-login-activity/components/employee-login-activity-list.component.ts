@@ -1,20 +1,20 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, debounceTime, distinctUntilChanged, finalize, map, of, switchMap } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DataTableColumn, DataTableComponent } from '../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { PAGE_SIZE_OPTIONS } from '../setup-list-state';
-import { EmployeeLoginActivityApiService } from './employee-login-activity-api.service';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DataTableColumn, DataTableComponent } from '../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
+import { EmployeeLoginActivityApiService } from '../services/employee-login-activity-api.service';
 import {
   ActivityEmployeeMode,
   ActivityScreenMode,
@@ -23,7 +23,7 @@ import {
   EmployeeSearchResult,
   LoginActivityEmployee,
   PagedLoginActivity,
-} from './employee-login-activity.models';
+} from '../models/employee-login-activity.models';
 import { ResetPasswordDialogComponent, ResetPasswordDialogData, ResetPasswordDialogResult } from './reset-password-dialog.component';
 
 /** Legacy message 814. */

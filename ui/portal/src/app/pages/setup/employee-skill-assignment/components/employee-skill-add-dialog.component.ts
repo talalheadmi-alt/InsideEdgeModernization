@@ -2,17 +2,17 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ToastService } from '../../../core/services/toast.service';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { formatPhone } from '../employee-phone-numbers/employee-phone-numbers.rules';
-import { EmployeeSkillAssignmentApiService } from './employee-skill-assignment-api.service';
-import { ProficiencyLookup, SkillCandidate, SkillChange, SkillFilter, SkillLookup } from './employee-skill-assignment.models';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ToastService } from '../../../../core/services/toast.service';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { formatPhone } from '../../employee-phone-numbers/rules/employee-phone-numbers.rules';
+import { EmployeeSkillAssignmentApiService } from '../services/employee-skill-assignment-api.service';
+import { ProficiencyLookup, SkillCandidate, SkillChange, SkillFilter, SkillLookup } from '../models/employee-skill-assignment.models';
 import {
   ALREADY_ADDED_MESSAGE,
   DEFAULT_PROFICIENCY,
@@ -23,7 +23,7 @@ import {
   SELECT_SKILL_MESSAGE,
   dateRangeError,
   toApiDate,
-} from './employee-skill-assignment.rules';
+} from '../rules/employee-skill-assignment.rules';
 
 export interface SkillAddDialogData {
   /** The search of the list (employee, dispatch zone, region, employee type); the skill is chosen here. */

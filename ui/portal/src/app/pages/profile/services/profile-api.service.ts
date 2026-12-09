@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../core/config/api.config';
-import { handledErrors } from '../../core/http/http-context';
-import { Profile, UpdateProfileRequest } from './profile.models';
+import { API_BASE_URL } from '../../../core/config/api.config';
+import { handledErrors } from '../../../core/http/http-context';
+import { Profile, UpdateProfileRequest } from '../models/profile.models';
 
 @Injectable({ providedIn: 'root' })
 export class ProfileApiService {

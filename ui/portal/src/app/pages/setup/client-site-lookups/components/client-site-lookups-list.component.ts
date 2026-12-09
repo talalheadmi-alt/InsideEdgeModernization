@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, filter, finalize, of } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { ClientSiteLookupsApiService } from './client-site-lookups-api.service';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { ClientSiteLookupsApiService } from '../services/client-site-lookups-api.service';
 import {
   CLIENT_SITE_LOOKUPS_MENU,
   CherwellClientOption,
@@ -21,7 +21,7 @@ import {
   SaveClientSiteCodes,
   SiteLookupCode,
   SiteLookupKind,
-} from './client-site-lookups.models';
+} from '../models/client-site-lookups.models';
 import { SiteLookupAddDialogComponent, SiteLookupAddDialogData } from './site-lookup-add-dialog.component';
 
 /** Legacy message 1112200. */

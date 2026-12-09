@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, EventEmitter, Input, Output, QueryList, TemplateRef, inject } from '@angular/core';
+import { ExportMenuComponent } from '../export-menu/export-menu.component';
 import { formatDate, formatDateTime, formatDecimal } from '../../../utils/format';
 
 export type DataTableCellKind = 'text' | 'integer' | 'decimal' | 'flag' | 'boolean' | 'date' | 'dateTime';
@@ -75,10 +76,22 @@ export function truthOf(value: unknown): boolean | null {
  */
 @Component({
   selector: 'app-data-table',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, ExportMenuComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-0 flex-col' },
   template: `
+    @if (exportTitle) {
+      <div class="mb-3 flex shrink-0 items-center justify-between gap-3" data-testid="table-toolbar">
+        <p class="text-theme-sm text-gray-500 dark:text-gray-400">
+          @if (loading && !rows.length) {
+            Loading...
+          } @else {
+            <span class="font-medium text-gray-800 dark:text-white/90">{{ rows.length }}</span> {{ rows.length === 1 ? 'record' : 'records' }} shown
+          }
+        </p>
+        <app-export-menu [title]="exportTitle" [columns]="columns" [rows]="rows" [disabled]="loading && !rows.length" />
+      </div>
+    }
     <div class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
       <div class="custom-scrollbar max-h-[70dvh] min-h-0 flex-1 overflow-auto xl:max-h-none">
         <table class="min-w-full" [attr.aria-busy]="loading">
@@ -198,6 +211,8 @@ export class DataTableComponent {
   @Input() loading = false;
   @Input() sort: DataTableSort | null = null;
   @Input() emptyText = 'No records found.';
+  /** When set, a toolbar with the PDF / Excel export menu shows above the table; the value names the export. */
+  @Input() exportTitle: string | null = null;
   @Input() rowKey: (row: Row) => string = (row) => JSON.stringify(row);
   @Input() rowClass: (row: Row) => string = () => '';
   /** Cell templates handed over by a wrapper component (templates placed directly inside the table are found too). */

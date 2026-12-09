@@ -2,17 +2,17 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, filter, finalize, forkJoin, of, switchMap } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
-import { VendorsApiService } from './vendors-api.service';
-import { SubFormPermission, VendorEmployeeCandidate, VendorEmployeeDto } from './vendors.models';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { formatLegacyDateTime } from '../../warehouses/rules/warehouse-form.rules';
+import { VendorsApiService } from '../services/vendors-api.service';
+import { SubFormPermission, VendorEmployeeCandidate, VendorEmployeeDto } from '../models/vendors.models';
 
 export interface VendorEmployeesDialogData {
   vndrId: number;

@@ -1,4 +1,4 @@
-import { AuthenticationMode } from '../../core/auth/auth.models';
+import { AuthenticationMode } from '../../../core/auth/auth.models';
 
 /** Contracts of GET/PUT /api/me/profile. */
 

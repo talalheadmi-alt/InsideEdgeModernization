@@ -1,21 +1,21 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, finalize, switchMap } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DataTableColumn, DataTableComponent } from '../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DataTableColumn, DataTableComponent } from '../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
 import { OperationDialogMode, OperationFormDialogComponent, OperationFormDialogData, OperationFormDialogResult } from './operation-form-dialog.component';
-import { OperationsApiService } from './operations-api.service';
-import { OPERATIONS_MASTER_MENU, OperationDto } from './operations.models';
+import { OperationsApiService } from '../services/operations-api.service';
+import { OPERATIONS_MASTER_MENU, OperationDto } from '../models/operations.models';
 
 /** The legacy grid: Oper Id, Menu Name, Oper Name, Active. */
 export const OPERATION_COLUMNS: DataTableColumn[] = [

@@ -3,21 +3,21 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable, filter, finalize, forkJoin, of } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { FlagSwitchComponent } from '../../../shared/components/form/flag-switch/flag-switch.component';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent, SelectFieldOption } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { formatDateTime } from '../../../shared/utils/format';
-import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { MenusApiService } from './menus-api.service';
-import { Flag, MENU_DESC_MAX, MENU_NAME_MAX, MenuCreateRequest, MenuMasterDto, MenuOption } from './menus.models';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { FlagSwitchComponent } from '../../../../shared/components/form/flag-switch/flag-switch.component';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent, SelectFieldOption } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { formatDateTime } from '../../../../shared/utils/format';
+import { applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
+import { MenusApiService } from '../services/menus-api.service';
+import { Flag, MENU_DESC_MAX, MENU_NAME_MAX, MenuCreateRequest, MenuMasterDto, MenuOption } from '../models/menus.models';
 
 export type MenuDialogMode = 'create' | 'edit' | 'view';
 

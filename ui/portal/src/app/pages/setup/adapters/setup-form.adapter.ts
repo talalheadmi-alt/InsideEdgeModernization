@@ -1,7 +1,7 @@
 import { Observable, map, of } from 'rxjs';
-import { SetupField, SetupRecord, SetupTableSchema } from '../../core/setup/setup.models';
-import { FormFieldConfig, FormFieldKind } from '../../shared/components/form/dynamic-form/dynamic-form.models';
-import { LookupOption, LookupSource } from '../../shared/components/form/lookup-select/lookup-select.component';
+import { SetupField, SetupRecord, SetupTableSchema } from '../../../core/setup/setup.models';
+import { FormFieldConfig, FormFieldKind } from '../../../shared/components/form/dynamic-form/dynamic-form.models';
+import { LookupOption, LookupSource } from '../../../shared/components/form/lookup-select/lookup-select.component';
 
 export type RecordDialogMode = 'view' | 'create' | 'edit';
 

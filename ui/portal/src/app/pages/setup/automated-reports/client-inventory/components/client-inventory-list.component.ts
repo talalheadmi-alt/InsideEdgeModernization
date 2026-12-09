@@ -1,31 +1,31 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, debounceTime, distinctUntilChanged, filter, map, of, startWith, switchMap } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../../core/services/dialog.service';
-import { ToastService } from '../../../../core/services/toast.service';
-import { PagedResult } from '../../../../core/setup/setup.models';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
-import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
-import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
-import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
-import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../setup-list-state';
-import { ReportCodeOption, labelOf } from '../automated-report.shared';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../../core/services/dialog.service';
+import { ToastService } from '../../../../../core/services/toast.service';
+import { PagedResult } from '../../../../../core/setup/setup.models';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../../shared/components/ui/button/button.component';
+import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../../shared/components/ui/input/input.directive';
+import { PaginationComponent } from '../../../../../shared/components/ui/pagination/pagination.component';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { SwitchComponent } from '../../../../../shared/components/ui/switch/switch.component';
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../../state/setup-list-state';
+import { ReportCodeOption, labelOf } from '../../shared/automated-report.shared';
 import {
   ClientInventoryDialogMode,
   ClientInventoryFormDialogComponent,
   ClientInventoryFormDialogData,
   ClientInventoryFormDialogResult,
 } from './client-inventory-form-dialog.component';
-import { ClientInventoryApiService } from './client-inventory-api.service';
-import { CLIENT_INVENTORY_DISPLAY_FIELDS, CLIENT_INVENTORY_MENU, ClientInventoryReportDto } from './client-inventory.models';
+import { ClientInventoryApiService } from '../services/client-inventory-api.service';
+import { CLIENT_INVENTORY_DISPLAY_FIELDS, CLIENT_INVENTORY_MENU, ClientInventoryReportDto } from '../models/client-inventory.models';
 
 /** Legacy message 736. */
 export const DELETE_ROW_MESSAGE = 'Do you want to delete the selected row?';

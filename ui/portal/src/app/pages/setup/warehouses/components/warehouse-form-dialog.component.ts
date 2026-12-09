@@ -3,19 +3,19 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Observable, filter, finalize, forkJoin, of } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { FlagSwitchComponent } from '../../../shared/components/form/flag-switch/flag-switch.component';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
-import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { FlagSwitchComponent } from '../../../../shared/components/form/flag-switch/flag-switch.component';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { TextareaDirective } from '../../../../shared/components/ui/textarea/textarea.directive';
+import { applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
 import {
   ANGLE_BRACKETS_MESSAGE,
   NONE,
@@ -28,9 +28,9 @@ import {
   isTechnician,
   phoneMatchesMask,
   zipMatchesMask,
-} from './warehouse-form.rules';
-import { WarehousesApiService } from './warehouses-api.service';
-import { CountryLookup, EmployeeLookup, Flag, ParentWarehouseLookup, StateLookup, WarehouseCreateRequest, WarehouseDto } from './warehouses.models';
+} from '../rules/warehouse-form.rules';
+import { WarehousesApiService } from '../services/warehouses-api.service';
+import { CountryLookup, EmployeeLookup, Flag, ParentWarehouseLookup, StateLookup, WarehouseCreateRequest, WarehouseDto } from '../models/warehouses.models';
 
 export type WarehouseDialogMode = 'create' | 'edit' | 'view';
 

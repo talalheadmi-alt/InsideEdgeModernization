@@ -2,26 +2,26 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signa
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
 import { Subject, catchError, combineLatest, debounceTime, distinctUntilChanged, filter, map, of, startWith, switchMap } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { PagedResult } from '../../../core/setup/setup.models';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
-import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
-import { SwitchComponent } from '../../../shared/components/ui/switch/switch.component';
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { PagedResult } from '../../../../core/setup/setup.models';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
 import { VendorContactsDialogComponent, VendorContactsDialogData } from './vendor-contacts-dialog.component';
 import { VendorEmployeesDialogComponent, VendorEmployeesDialogData } from './vendor-employees-dialog.component';
 import { VendorFindByEmployeeDialogComponent, VendorFindByEmployeeResult } from './vendor-find-by-employee-dialog.component';
 import { VendorDialogMode, VendorFormDialogComponent, VendorFormDialogData, VendorFormDialogResult } from './vendor-form-dialog.component';
-import { VendorsApiService } from './vendors-api.service';
-import { PRODUCT_ONLY_TYPE, SubFormPermission, VENDOR_DISPLAY_FIELDS, VENDOR_MENU, VendorDto, VendorOptions } from './vendors.models';
+import { VendorsApiService } from '../services/vendors-api.service';
+import { PRODUCT_ONLY_TYPE, SubFormPermission, VENDOR_DISPLAY_FIELDS, VENDOR_MENU, VendorDto, VendorOptions } from '../models/vendors.models';
 
 /** What the list shows, kept in the page URL (?page=2&size=50&q=acme&sort=-vndrName&all=1). */
 export interface VendorListState {

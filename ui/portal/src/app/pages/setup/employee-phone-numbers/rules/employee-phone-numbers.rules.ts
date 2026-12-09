@@ -1,4 +1,4 @@
-import { formatToMask, matchesMask, maskPlaceholder as sharedMaskPlaceholder } from '../../../shared/utils/input-mask';
+import { formatToMask, matchesMask, maskPlaceholder as sharedMaskPlaceholder } from '../../../../shared/utils/input-mask';
 
 /** Phone rules of the legacy employee screens, mirrored from the API (PhoneNumberRules). */
 

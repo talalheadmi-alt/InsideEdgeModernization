@@ -1,9 +1,9 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { PagedResult } from '../../../core/setup/setup.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   VendorCodeOption,
   VendorContactDto,
@@ -19,7 +19,7 @@ import {
   VendorOptions,
   VendorStateLookup,
   VendorUpdateRequest,
-} from './vendors.models';
+} from '../models/vendors.models';
 
 /** HTTP calls of the Vendor screen and its popups. The only place that builds their URLs. */
 @Injectable({ providedIn: 'root' })

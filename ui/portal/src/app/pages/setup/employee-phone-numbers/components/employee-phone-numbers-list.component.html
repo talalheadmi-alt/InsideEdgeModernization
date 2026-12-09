@@ -79,6 +79,7 @@
   @if (employees(); as result) {
     <section aria-label="Employees" class="space-y-3">
       <app-data-table
+        [exportTitle]="title"
         [columns]="employeeColumns"
         [rows]="employeeRows()"
         [loading]="loading()"

@@ -3,26 +3,26 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signa
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Observable, filter, finalize } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
-import { EmployeePhoneNumbersApiService } from './employee-phone-numbers-api.service';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
+import { formatLegacyDateTime } from '../../warehouses/rules/warehouse-form.rules';
+import { EmployeePhoneNumbersApiService } from '../services/employee-phone-numbers-api.service';
 import {
   CarrierLookup,
   EmployeePhone,
   EmployeePhoneEmployee,
   EmployeePhoneRequest,
   PhoneTypeLookup,
-} from './employee-phone-numbers.models';
+} from '../models/employee-phone-numbers.models';
 import {
   DUPLICATE_PHONE_TYPE_MESSAGE,
   EXTENSION_MAX_LENGTH,
@@ -31,7 +31,7 @@ import {
   isNorthAmerican,
   maskPlaceholder,
   phoneMatchesMask,
-} from './employee-phone-numbers.rules';
+} from '../rules/employee-phone-numbers.rules';
 
 export type EmployeePhoneDialogMode = 'create' | 'edit' | 'view';
 

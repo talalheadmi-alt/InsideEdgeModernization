@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard, passwordChangeGuard } from './core/auth/auth.guards';
-import { ProfileComponent } from './pages/profile/profile.component';
+import { ProfileComponent } from './pages/profile/components/profile.component';
 import { NotFoundComponent } from './pages/other-page/not-found/not-found.component';
 import { AppLayoutComponent } from './layout/shell/app-layout/app-layout.component';
 import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';

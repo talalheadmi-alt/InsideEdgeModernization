@@ -3,22 +3,22 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormArray, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Observable, filter, finalize, forkJoin, of } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { FlagSwitchComponent } from '../../../shared/components/form/flag-switch/flag-switch.component';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatToMask, matchesMask, removeMaskLiterals } from '../../../shared/utils/input-mask';
-import { legacyEmailListValidator } from '../../../shared/utils/legacy-email';
-import { NONE, countryOf, defaultCountry, formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
-import { VendorsApiService } from './vendors-api.service';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { FlagSwitchComponent } from '../../../../shared/components/form/flag-switch/flag-switch.component';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
+import { formatToMask, matchesMask, removeMaskLiterals } from '../../../../shared/utils/input-mask';
+import { legacyEmailListValidator } from '../../../../shared/utils/legacy-email';
+import { NONE, countryOf, defaultCountry, formatLegacyDateTime } from '../../warehouses/rules/warehouse-form.rules';
+import { VendorsApiService } from '../services/vendors-api.service';
 import {
   CONTACT_PHONE_TYPES,
   Flag,
@@ -28,7 +28,7 @@ import {
   VendorContactSaveRequest,
   VendorCountryLookup,
   VendorStateLookup,
-} from './vendors.models';
+} from '../models/vendors.models';
 
 export interface VendorContactFormDialogData {
   mode: 'create' | 'edit' | 'view';

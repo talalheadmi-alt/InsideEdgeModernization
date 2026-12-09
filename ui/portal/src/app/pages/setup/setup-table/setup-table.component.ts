@@ -19,9 +19,9 @@ import { InputDirective } from '../../../shared/components/ui/input/input.direct
 import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
 import { SwitchComponent } from '../../../shared/components/ui/switch/switch.component';
 import { RecordDialogData, RecordDialogResult, SetupRecordDialogComponent } from '../components/setup-record-dialog/setup-record-dialog.component';
-import { RecordDialogMode } from '../setup-form.adapter';
-import { PAGE_SIZE_OPTIONS, SetupListState, readListState, toApiQuery, toQueryParams } from '../setup-list-state';
-import { deleteActionLabel, isInactive, toColumns } from '../setup-schema.adapter';
+import { RecordDialogMode } from '../adapters/setup-form.adapter';
+import { PAGE_SIZE_OPTIONS, SetupListState, readListState, toApiQuery, toQueryParams } from '../state/setup-list-state';
+import { deleteActionLabel, isInactive, toColumns } from '../adapters/setup-schema.adapter';
 
 type ListResult = { ok: true; page: PagedResult<SetupRecord> } | { ok: false; message: string };
 

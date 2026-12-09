@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Output } from '@angular/core';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
 
 /** Password settings. The page opens the change-password dialog when `changePassword` is emitted. */
 @Component({

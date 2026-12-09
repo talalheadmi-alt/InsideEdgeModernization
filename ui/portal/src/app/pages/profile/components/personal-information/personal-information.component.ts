@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { formatDateTime, initialsOf } from '../../../shared/utils/format';
-import { Profile, ProfilePhone, codeAndName } from '../profile.models';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { formatDateTime, initialsOf } from '../../../../shared/utils/format';
+import { Profile, ProfilePhone, codeAndName } from '../../models/profile.models';
 import { InfoFieldComponent } from './info-field.component';
 
 export interface InfoItem {

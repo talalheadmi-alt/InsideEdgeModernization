@@ -1,5 +1,5 @@
 import { ParamMap, Params } from '@angular/router';
-import { SetupListQuery, SetupTableSchema } from '../../core/setup/setup.models';
+import { SetupListQuery, SetupTableSchema } from '../../../core/setup/setup.models';
 
 export const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 export const DEFAULT_PAGE_SIZE = 25;

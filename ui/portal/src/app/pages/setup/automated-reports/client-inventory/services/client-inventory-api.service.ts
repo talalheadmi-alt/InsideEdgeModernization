@@ -1,16 +1,16 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../core/config/api.config';
-import { handledErrors } from '../../../../core/http/http-context';
-import { PagedResult } from '../../../../core/setup/setup.models';
-import { ReportClientOption, ReportCodeOption, ReportContractOption, ReportLookupOption, ReportOptions, SerialAttributeOption } from '../automated-report.shared';
+import { API_BASE_URL } from '../../../../../core/config/api.config';
+import { handledErrors } from '../../../../../core/http/http-context';
+import { PagedResult } from '../../../../../core/setup/setup.models';
+import { ReportClientOption, ReportCodeOption, ReportContractOption, ReportLookupOption, ReportOptions, SerialAttributeOption } from '../../shared/automated-report.shared';
 import {
   ClientInventoryListQuery,
   ClientInventoryReportDto,
   ClientInventoryReportRequest,
   ClientInventoryReportUpdateRequest,
-} from './client-inventory.models';
+} from '../models/client-inventory.models';
 
 /** HTTP calls of the Client Inventory Report screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

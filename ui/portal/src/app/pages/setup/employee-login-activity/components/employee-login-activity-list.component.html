@@ -98,7 +98,7 @@
     @if (retrieved() || loading()) {
       <section aria-label="Login activity" class="space-y-3">
         <p class="text-sm text-gray-600 dark:text-gray-400" data-testid="rows-returned">Rows returned: {{ result()?.totalCount ?? 0 }}</p>
-        <app-data-table [columns]="columns" [rows]="rows()" [loading]="loading()" [rowKey]="rowKey" emptyText="No rows found." />
+        <app-data-table [exportTitle]="title" [columns]="columns" [rows]="rows()" [loading]="loading()" [rowKey]="rowKey" emptyText="No rows found." />
         @if (result(); as page) {
           @if (page.totalCount > page.pageSize || page.page > 1) {
             <app-pagination

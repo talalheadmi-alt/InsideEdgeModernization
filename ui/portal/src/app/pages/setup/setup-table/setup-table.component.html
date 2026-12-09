@@ -57,6 +57,7 @@
     }
 
     <app-data-table
+      [exportTitle]="table.title"
       class="min-h-0 xl:flex-1"
       [columns]="listColumns()"
       [cellTemplates]="cellTemplates()"

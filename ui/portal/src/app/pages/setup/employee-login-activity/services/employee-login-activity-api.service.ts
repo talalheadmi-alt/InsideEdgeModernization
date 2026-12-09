@@ -1,8 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
 import {
   ActivityTypeLookup,
   EmployeeSearchResult,
@@ -10,7 +10,7 @@ import {
   LoginActivityQuery,
   PagedLoginActivity,
   ResetPasswordResult,
-} from './employee-login-activity.models';
+} from '../models/employee-login-activity.models';
 
 /** HTTP calls of the Employee Login Activity screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

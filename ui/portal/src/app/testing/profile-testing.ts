@@ -1,4 +1,4 @@
-import { Profile, ProfilePhone } from '../pages/profile/profile.models';
+import { Profile, ProfilePhone } from '../pages/profile/models/profile.models';
 
 /** Test-only builders for GET /api/me/profile. */
 

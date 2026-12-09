@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { PagedResult } from '../../../core/setup/setup.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   ManufacturerCountryLookup,
   ManufacturerCreateRequest,
@@ -11,7 +11,7 @@ import {
   ManufacturerListQuery,
   ManufacturerStateLookup,
   ManufacturerUpdateRequest,
-} from './manufacturers.models';
+} from '../models/manufacturers.models';
 
 /** HTTP calls of the Manufacturer screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })

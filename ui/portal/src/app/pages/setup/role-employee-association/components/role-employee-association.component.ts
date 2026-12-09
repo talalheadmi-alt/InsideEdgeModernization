@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, filter, finalize, of } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { AuthService } from '../../../core/auth/auth.service';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent, SelectFieldOption } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { RoleEmployeeAssociationApiService } from './role-employee-association-api.service';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { AuthService } from '../../../../core/auth/auth.service';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent, SelectFieldOption } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { RoleEmployeeAssociationApiService } from '../services/role-employee-association-api.service';
 import {
   CodeOption,
   ROLE_EMPLOYEE_ASSOCIATION_MENU,
@@ -22,7 +22,7 @@ import {
   RoleOption,
   SaveRoleEmployeesRequest,
   employeeLabel,
-} from './role-employee-association.models';
+} from '../models/role-employee-association.models';
 
 /** Legacy message 197. */
 export const LOSE_CHANGES_MESSAGE = 'Do you want to close this Window and lose changes?';

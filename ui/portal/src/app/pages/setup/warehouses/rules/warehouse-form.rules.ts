@@ -1,6 +1,6 @@
-import { parseLocalDateTime } from '../../../shared/utils/format';
-import { matchesMask } from '../../../shared/utils/input-mask';
-import { CountryLookup, EmployeeLookup } from './warehouses.models';
+import { parseLocalDateTime } from '../../../../shared/utils/format';
+import { matchesMask } from '../../../../shared/utils/input-mask';
+import { CountryLookup, EmployeeLookup } from '../models/warehouses.models';
 
 /** Value of the "NONE" option of the Employee, Parent Warehouse and State dropdowns. */
 export const NONE = 'NONE';

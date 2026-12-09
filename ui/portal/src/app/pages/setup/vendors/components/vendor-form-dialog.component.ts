@@ -3,26 +3,26 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Observable, catchError, filter, finalize, forkJoin, of } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { FlagSwitchComponent } from '../../../shared/components/form/flag-switch/flag-switch.component';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { parseLocalDateTime } from '../../../shared/utils/format';
-import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatToMask, matchesMask, removeMaskLiterals } from '../../../shared/utils/input-mask';
-import { legacyEmailListValidator } from '../../../shared/utils/legacy-email';
-import { NONE, countryOf, defaultCountry, formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { FlagSwitchComponent } from '../../../../shared/components/form/flag-switch/flag-switch.component';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { parseLocalDateTime } from '../../../../shared/utils/format';
+import { applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
+import { formatToMask, matchesMask, removeMaskLiterals } from '../../../../shared/utils/input-mask';
+import { legacyEmailListValidator } from '../../../../shared/utils/legacy-email';
+import { NONE, countryOf, defaultCountry, formatLegacyDateTime } from '../../warehouses/rules/warehouse-form.rules';
 import { VendorContactsDialogComponent, VendorContactsDialogData } from './vendor-contacts-dialog.component';
 import { VendorEmployeesDialogComponent, VendorEmployeesDialogData } from './vendor-employees-dialog.component';
-import { VendorsApiService } from './vendors-api.service';
+import { VendorsApiService } from '../services/vendors-api.service';
 import {
   Flag,
   PRODUCT_ONLY_TYPE,
@@ -32,7 +32,7 @@ import {
   VendorDto,
   VendorOptions,
   VendorStateLookup,
-} from './vendors.models';
+} from '../models/vendors.models';
 
 export type VendorDialogMode = 'create' | 'edit' | 'view';
 

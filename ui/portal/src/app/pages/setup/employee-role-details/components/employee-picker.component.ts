@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, EventEmitter, Input, Output, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent, SelectFieldOption } from '../../../shared/components/ui/select/select-field.component';
-import { EmployeeRoleDetailsApiService } from './employee-role-details-api.service';
-import { EmployeeSearchResult, INVALID_EMPLOYEE_MESSAGE } from './employee-role-details.models';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent, SelectFieldOption } from '../../../../shared/components/ui/select/select-field.component';
+import { EmployeeRoleDetailsApiService } from '../services/employee-role-details-api.service';
+import { EmployeeSearchResult, INVALID_EMPLOYEE_MESSAGE } from '../models/employee-role-details.models';
 
 export type PickerMode = 'id' | 'name';
 

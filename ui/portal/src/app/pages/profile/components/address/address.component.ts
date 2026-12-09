@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ProfileAddress } from '../profile.models';
+import { ProfileAddress } from '../../models/profile.models';
 import { AddressItemComponent } from './address-item.component';
 
 /** Address from the employee record. Read-only in the portal. */

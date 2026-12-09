@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
 
 /** Actions that end sessions. The page confirms and runs them. */
 @Component({

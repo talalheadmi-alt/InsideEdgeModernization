@@ -2,13 +2,13 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { WarehousesApiService } from './warehouses-api.service';
-import { SubWarehouseDto } from './warehouses.models';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { WarehousesApiService } from '../services/warehouses-api.service';
+import { SubWarehouseDto } from '../models/warehouses.models';
 
 export interface SubWarehousesDialogData {
   whseId: number;

@@ -1,27 +1,27 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, debounceTime, distinctUntilChanged, filter, map, of, startWith, switchMap } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { PagedResult } from '../../../core/setup/setup.models';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
-import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { PagedResult } from '../../../../core/setup/setup.models';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
 import {
   ClientShippingMarkupDialogMode,
   ClientShippingMarkupFormDialogComponent,
   ClientShippingMarkupFormDialogData,
   ClientShippingMarkupFormDialogResult,
 } from './client-shipping-markup-form-dialog.component';
-import { ClientShippingMarkupApiService } from './client-shipping-markup-api.service';
-import { CLIENT_SHIPPING_MARKUP_DISPLAY_FIELDS, CLIENT_SHIPPING_MARKUP_MENU, ClientShippingMarkupDto, ClientShippingMarkupKey } from './client-shipping-markup.models';
+import { ClientShippingMarkupApiService } from '../services/client-shipping-markup-api.service';
+import { CLIENT_SHIPPING_MARKUP_DISPLAY_FIELDS, CLIENT_SHIPPING_MARKUP_MENU, ClientShippingMarkupDto, ClientShippingMarkupKey } from '../models/client-shipping-markup.models';
 
 export const CLIENT_SHIPPING_MARKUP_COLUMNS: DataTableColumn[] = [
   { key: 'clientId', label: 'Client Id', kind: 'integer' },

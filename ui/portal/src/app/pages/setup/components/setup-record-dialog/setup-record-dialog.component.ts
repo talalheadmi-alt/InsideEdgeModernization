@@ -15,8 +15,8 @@ import { DialogShellComponent } from '../../../../shared/components/ui/dialog-sh
 import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
 import { applyProblemToForm } from '../../../../shared/utils/form-errors';
 import { formatDateTime } from '../../../../shared/utils/format';
-import { isInactive } from '../../setup-schema.adapter';
-import { RecordDialogMode, buildPayload, defaultValues, keyValuesFromForm, toFormFields } from '../../setup-form.adapter';
+import { isInactive } from '../../adapters/setup-schema.adapter';
+import { RecordDialogMode, buildPayload, defaultValues, keyValuesFromForm, toFormFields } from '../../adapters/setup-form.adapter';
 
 export interface RecordDialogData {
   schema: SetupTableSchema;

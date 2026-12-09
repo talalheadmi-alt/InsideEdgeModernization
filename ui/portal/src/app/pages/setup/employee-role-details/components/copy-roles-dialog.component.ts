@@ -2,14 +2,14 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
 import { EmployeePickerComponent } from './employee-picker.component';
-import { EmployeeRoleDetailsApiService } from './employee-role-details-api.service';
-import { CopyEmployeeRolesResult, EmployeeRoles } from './employee-role-details.models';
+import { EmployeeRoleDetailsApiService } from '../services/employee-role-details-api.service';
+import { CopyEmployeeRolesResult, EmployeeRoles } from '../models/employee-role-details.models';
 
 export interface CopyRolesDialogData {
   from: EmployeeRoles;

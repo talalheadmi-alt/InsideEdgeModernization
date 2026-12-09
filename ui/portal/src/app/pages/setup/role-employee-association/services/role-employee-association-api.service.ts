@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { CodeOption, RoleEmployeeFilterBy, RoleEmployees, RoleOption, SaveRoleEmployeesRequest, SaveRoleEmployeesResult } from './role-employee-association.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { CodeOption, RoleEmployeeFilterBy, RoleEmployees, RoleOption, SaveRoleEmployeesRequest, SaveRoleEmployeesResult } from '../models/role-employee-association.models';
 
 /** HTTP calls of the Employee Role Association screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })
