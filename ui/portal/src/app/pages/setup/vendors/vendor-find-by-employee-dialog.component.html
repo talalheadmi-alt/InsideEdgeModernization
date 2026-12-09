@@ -1,0 +1,66 @@
+<app-dialog-shell title="Find a Vendor by Employee">
+  <div class="space-y-4">
+    <form class="flex flex-col gap-3 sm:flex-row sm:items-center" novalidate (submit)="$event.preventDefault(); search()">
+      <div class="w-full sm:w-56">
+        <app-select-field [options]="searchByOptions" [value]="searchBy()" ariaLabel="Search by" (valueChange)="setSearchBy($event)" />
+      </div>
+      <input
+        app-input
+        type="search"
+        className="sm:flex-1"
+        [attr.inputmode]="searchBy() === 'empId' ? 'numeric' : null"
+        [placeholder]="searchBy() === 'empId' ? 'Employee ID' : 'First letters of the last name'"
+        aria-label="Employee"
+        maxlength="30"
+        [value]="text()"
+        (input)="onInput($event)"
+        data-testid="vendor-find-text"
+      />
+      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="vendor-find-search">
+        @if (loading()) {
+          <app-spinner size="sm" label="Searching" />
+        }
+        Search
+      </button>
+    </form>
+
+    @if (error()) {
+      <app-alert variant="warning" [message]="error()!" data-testid="vendor-find-error" />
+    }
+
+    @if (rows().length) {
+      <div class="custom-scrollbar max-h-[50dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Employee Last Name</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Employee First Name</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Emp ID</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Vendor ID</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Vendor Name</th>
+              <th scope="col" class="px-5 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"><span class="sr-only">Open</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (row of rows(); track row.vndrId + '-' + row.empId) {
+              <tr>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.empLastName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.empFirstName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.empId }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.vndrId }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.vndrName }}</td>
+                <td class="px-5 py-3 text-end text-sm whitespace-nowrap">
+                  <button app-button variant="outline" size="sm" type="button" (click)="open(row)" data-testid="vendor-find-open">Open</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="vendor-find-close">Close</button>
+  </div>
+</app-dialog-shell>

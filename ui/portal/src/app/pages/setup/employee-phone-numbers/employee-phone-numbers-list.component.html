@@ -1,0 +1,141 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Search by</p>
+        <app-select-field [options]="modeOptions" [value]="mode()" ariaLabel="Search by" (valueChange)="setMode($event)" />
+      </div>
+      @switch (mode()) {
+        @case ('id') {
+          <div>
+            <label for="employee-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee Id</label>
+            <input
+              app-input
+              id="employee-id"
+              type="text"
+              inputmode="numeric"
+              maxlength="9"
+              className="text-end"
+              [value]="employeeIdText()"
+              (input)="onEmployeeIdInput($event)"
+              data-testid="employee-id"
+            />
+          </div>
+        }
+        @case ('lastName') {
+          <div class="sm:col-span-2">
+            <label for="employee-last-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee Last Name</label>
+            <input
+              app-input
+              id="employee-last-name"
+              type="search"
+              autocomplete="off"
+              placeholder="Type the start of a last name"
+              [value]="lastNameText()"
+              (input)="onLastNameInput($event)"
+              data-testid="employee-last-name"
+            />
+            @if (matchOptions().length) {
+              <app-select-field class="mt-2" [options]="matchOptions()" ariaLabel="Matching employees" placeholder="Select an employee" (valueChange)="pickMatch($event)" />
+            } @else if (lastNameText().trim()) {
+              <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400" data-testid="no-matches">No employee matches. Please enter a valid Employee Last Name.</p>
+            }
+          </div>
+        }
+        @case ('all') {
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Emp Type</p>
+            <app-select-field [options]="employeeTypeOptions()" [value]="employeeType()" ariaLabel="Emp Type" (valueChange)="setEmployeeType($event)" />
+          </div>
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Zone</p>
+            <app-select-field [options]="regionOptions()" [value]="region()" ariaLabel="Zone" (valueChange)="setRegion($event)" />
+          </div>
+        }
+      }
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-400">
+        <app-switch size="sm" [checked]="activeOnly()" (checkedChange)="setActiveOnly($event)" ariaLabel="Only Active" />
+        Only Active
+      </label>
+      <div class="flex gap-2">
+        <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+        <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="retrieve">
+          @if (loading()) {
+            <app-spinner size="sm" label="Loading" />
+          }
+          Retrieve
+        </button>
+      </div>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="employees-error" />
+  }
+
+  @if (employees(); as result) {
+    <section aria-label="Employees" class="space-y-3">
+      <app-data-table
+        [columns]="employeeColumns"
+        [rows]="employeeRows()"
+        [loading]="loading()"
+        [rowKey]="employeeKey"
+        [rowClass]="employeeRowClass"
+        emptyText="No records found for selected criteria."
+      >
+        <ng-template #rowActions let-row>
+          <div class="flex items-center justify-end gap-2">
+            <app-row-actions-menu [items]="employeeActions()" (action)="onEmployeeAction($event, row)" />
+          </div>
+        </ng-template>
+      </app-data-table>
+      @if (result.totalCount > result.pageSize || result.page > 1) {
+        <app-pagination
+          [page]="result.page"
+          [pageSize]="result.pageSize"
+          [totalCount]="result.totalCount"
+          [pageSizeOptions]="pageSizeOptions"
+          (pageChange)="onPageChange($event)"
+          (pageSizeChange)="onPageSizeChange($event)"
+        />
+      }
+    </section>
+  }
+
+  @if (selected(); as employee) {
+    <section aria-label="Phone numbers" class="space-y-3 border-t border-gray-200 pt-5 dark:border-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold text-gray-800 dark:text-white/90" data-testid="selected-employee">
+            {{ employee.lastName }}, {{ employee.firstName }} ({{ employee.employeeId }})
+          </h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Phone format of {{ employee.country || 'the country' }}: {{ employee.phoneMask || 'none' }}</p>
+        </div>
+        @if (canUpdate()) {
+          <button app-button size="sm" type="button" (click)="addPhone()" [disabled]="phonesLoading()" data-testid="phone-add">
+            <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            Add Phone
+          </button>
+        }
+      </div>
+      @if (phonesError()) {
+        <app-alert variant="error" [message]="phonesError()!" data-testid="phones-error">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="loadPhones(employee.employeeId)">Try again</button>
+        </app-alert>
+      }
+      <app-data-table [columns]="phoneColumns" [rows]="phoneRows()" [loading]="phonesLoading()" [rowKey]="phoneKey" emptyText="This employee has no phone numbers.">
+        <ng-template appDataTableCell="number" let-value>{{ numberText(value) }}</ng-template>
+        <ng-template #rowActions let-row>
+          <div class="flex items-center justify-end gap-2">
+            <app-row-actions-menu [items]="phoneActions()" (action)="onPhoneAction($event, row)" />
+          </div>
+        </ng-template>
+      </app-data-table>
+    </section>
+  }
+</div>

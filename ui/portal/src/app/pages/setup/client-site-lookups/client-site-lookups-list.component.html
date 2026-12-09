@@ -1,0 +1,110 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div class="w-full lg:max-w-md">
+      <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Cherwell Client</p>
+      <app-select-field [options]="clientOptions()" [value]="selectedUid()" ariaLabel="Cherwell Client" placeholder="Select a client" (valueChange)="selectClient($event)" />
+    </div>
+    @if (client(); as selected) {
+      <dl class="grid grid-cols-2 gap-x-6 text-sm">
+        <dt class="text-gray-500 dark:text-gray-400">Client ID</dt>
+        <dd class="text-gray-800 dark:text-white/90" data-testid="client-id">{{ selected.clientId }}</dd>
+        <dt class="text-gray-500 dark:text-gray-400">Client UID</dt>
+        <dd class="text-gray-800 dark:text-white/90" data-testid="client-uid">{{ selected.clientUid }}</dd>
+      </dl>
+    }
+  </div>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="lookups-error" />
+  }
+
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500">
+      <app-spinner size="lg" label="Loading the site lookups" />
+    </div>
+  } @else if (lists(); as all) {
+    <div role="tablist" class="flex gap-2 border-b border-gray-200 dark:border-gray-800">
+      @for (kind of kinds; track kind) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="tab() === kind"
+          class="-mb-px border-b-2 px-4 py-2 text-sm font-medium"
+          [class]="tab() === kind ? 'border-brand-500 text-brand-600 dark:text-brand-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white/90'"
+          (click)="tab.set(kind)"
+          [attr.data-testid]="'tab-' + kind"
+        >
+          {{ tabLabels[kind] }}{{ all[kind].dirty ? ' *' : '' }}
+        </button>
+      }
+    </div>
+
+    @if (current(); as list) {
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm text-gray-500 dark:text-gray-400">
+            {{ list.assigned.length ? 'Codes this client uses. Mark one as the default.' : 'No codes assigned: the client uses every active ' + labels[tab()] + '.' }}
+          </p>
+          @if (canUpdate()) {
+            <div class="flex gap-2">
+              <button app-button variant="outline" size="sm" type="button" [disabled]="!list.assigned.length" (click)="removeAll()" data-testid="remove-all">Remove all</button>
+              <button app-button size="sm" type="button" [disabled]="!list.available.length" (click)="add()" data-testid="add-codes">Add {{ labels[tab()] }}</button>
+            </div>
+          }
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-start text-gray-600 dark:bg-white/[0.03] dark:text-gray-400">
+              <tr>
+                <th class="px-4 py-2 text-start font-medium">Code</th>
+                <th class="px-4 py-2 text-start font-medium">Description</th>
+                <th class="px-4 py-2 text-start font-medium">Default</th>
+                @if (canUpdate()) {
+                  <th class="px-4 py-2 text-end font-medium">Actions</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of list.assigned; track item.code) {
+                <tr class="border-t border-gray-200 text-gray-800 dark:border-gray-800 dark:text-white/90" [attr.data-testid]="'assigned-' + item.code">
+                  <td class="px-4 py-2 font-medium">{{ item.code }}</td>
+                  <td class="px-4 py-2">{{ item.description }}</td>
+                  <td class="px-4 py-2">
+                    <input type="radio" class="size-4" [name]="'default-' + tab()" [checked]="isDefault(item)" [disabled]="!canUpdate()" [attr.aria-label]="'Default ' + item.code" (change)="setDefault(item.code)" />
+                  </td>
+                  @if (canUpdate()) {
+                    <td class="px-4 py-2 text-end">
+                      <button app-button variant="outline" size="sm" type="button" (click)="remove(item.code)" [attr.data-testid]="'remove-' + item.code">Remove</button>
+                    </td>
+                  }
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="px-4 py-6 text-center text-gray-500 dark:text-gray-400">No {{ labels[tab()] }} codes assigned.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (submitted() && missingDefault(tab())) {
+          <p role="alert" class="text-sm text-error-500 dark:text-error-400">Select a default {{ labels[tab()] }}.</p>
+        }
+      </div>
+    }
+
+    <div class="flex justify-end gap-3 border-t border-gray-200 pt-4 dark:border-gray-800">
+      <button app-button variant="outline" type="button" (click)="reload()" [disabled]="saving()" data-testid="lookups-reset">Reset</button>
+      @if (canUpdate()) {
+        <button app-button type="button" (click)="save()" [disabled]="saving() || !dirty()" data-testid="lookups-save">
+          @if (saving()) {
+            <app-spinner size="sm" label="Saving" />
+          }
+          Save
+        </button>
+      }
+    </div>
+  } @else if (!client()) {
+    <p class="py-8 text-center text-sm text-gray-500 dark:text-gray-400">Select a Cherwell client to see its site statuses and site types.</p>
+  }
+</div>

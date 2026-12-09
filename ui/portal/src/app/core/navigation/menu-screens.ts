@@ -1,0 +1,23 @@
+/**
+ * Hand-built web screens of legacy menu items, keyed by the legacy menu_name (lower case).
+ * Setup tables are linked automatically (the API returns their setupRoute); add other screens here
+ * together with their route in app.routes.ts, for example: 'order entry': '/orders/new'.
+ */
+export const MENU_SCREENS: Readonly<Record<string, string>> = {
+  warehouse: '/setup/warehouses',
+  manufacturer: '/setup/manufacturers',
+  'client inventory report': '/setup/automated-reports/client-inventory',
+  'client receiving report': '/setup/automated-reports/client-receiving',
+  clientsiteinfo: '/setup/client-site-lookups',
+  'client shipping methods': '/setup/client-shipping-markup',
+  empphone: '/setup/employee-phone-numbers',
+  'employee skill assignment': '/setup/employee-skill-assignment',
+  emploginactivity: '/setup/employee-login-activity',
+  'role master': '/setup/roles',
+  'menu master': '/setup/menus',
+  'operations master': '/setup/operations',
+  'assign permission': '/setup/role-permissions',
+  'role employee association': '/setup/role-employee-association',
+  'employee role details': '/setup/employee-role-details',
+  vendor: '/setup/vendors',
+};

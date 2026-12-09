@@ -1,0 +1,128 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="report-loading">
+      <app-spinner size="lg" label="Loading the report" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="report-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="report-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="Client ID" fieldId="report-client" [required]="true" [error]="errorOf('clientId', 'Client ID')">
+              <app-select-field [options]="clientOptions()" [value]="form.controls.clientId.value" [disabled]="readOnly" ariaLabel="Client" placeholder="Select a client" (valueChange)="setClient($event)" />
+            </app-form-field>
+            <app-form-field label="Report Frequency" fieldId="report-freq" [required]="true" [error]="errorOf('rptFreq', 'Report Frequency')">
+              <app-select-field [options]="frequencyOptions()" [value]="form.controls.rptFreq.value" [disabled]="readOnly" ariaLabel="Report Frequency" placeholder="Select a frequency" (valueChange)="setSelect('rptFreq', $event)" />
+            </app-form-field>
+            <app-form-field label="Report Format" fieldId="report-format" [required]="true" [error]="errorOf('rptFormat', 'Report Format')">
+              <app-select-field [options]="formatOptions()" [value]="form.controls.rptFormat.value" [disabled]="readOnly" ariaLabel="Report Format" placeholder="Select a format" (valueChange)="setSelect('rptFormat', $event)" />
+            </app-form-field>
+            <app-form-field label="Report Type" fieldId="report-type">
+              <app-select-field [options]="reportTypeOptions()" [value]="form.controls.reportType.value" [disabled]="readOnly" ariaLabel="Report Type" (valueChange)="setSelect('reportType', $event)" />
+            </app-form-field>
+            <app-form-field label="Only Shortages" fieldId="report-shortages">
+              <app-select-field [options]="shortageOptions()" [value]="form.controls.onlyShortages.value" [disabled]="readOnly" ariaLabel="Only Shortages" (valueChange)="setSelect('onlyShortages', $event)" />
+            </app-form-field>
+            <app-form-field label="To Email" fieldId="report-to" [required]="true" hint="Separate addresses with ;" [error]="errorOf('toEmail', 'To Email')">
+              <input app-input type="text" id="report-to" formControlName="toEmail" maxlength="1500" [error]="!!errorOf('toEmail', 'To Email')" />
+            </app-form-field>
+            <app-form-field label="BCC Email" fieldId="report-bcc" hint="Separate addresses with ;" [error]="errorOf('bccEmail', 'BCC Email')">
+              <input app-input type="text" id="report-bcc" formControlName="bccEmail" maxlength="250" [error]="!!errorOf('bccEmail', 'BCC Email')" />
+            </app-form-field>
+          </div>
+
+          <fieldset class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800" data-testid="report-contracts">
+            <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">
+              Contract Cd{{ allowMultipleContracts() ? '' : ' *' }}
+              <span class="font-normal text-gray-500 dark:text-gray-400">{{ allowMultipleContracts() ? '(any number; none means all contracts)' : '(one contract)' }}</span>
+            </legend>
+            @if (!form.controls.clientId.value) {
+              <p class="text-sm text-gray-500 dark:text-gray-400">Select a client first.</p>
+            } @else {
+              <div class="custom-scrollbar grid max-h-48 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
+                @for (contract of contracts(); track contract.contractCd) {
+                  <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                    <input type="checkbox" class="size-4 rounded border-gray-300 dark:border-gray-700" [checked]="pickedContracts().includes(contract.contractCd)" [disabled]="readOnly" (change)="toggleContract(contract.contractCd, $any($event.target).checked)" />
+                    {{ contract.contractCd }} - {{ contract.contractName }}
+                  </label>
+                }
+                @for (code of otherContracts(); track code) {
+                  <label class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                    <input type="checkbox" class="size-4 rounded border-gray-300 dark:border-gray-700" [checked]="true" [disabled]="readOnly" (change)="toggleContract(code, $any($event.target).checked)" />
+                    {{ code }} (ended)
+                  </label>
+                }
+                @if (!contracts().length && !otherContracts().length) {
+                  <p class="text-sm text-gray-500 dark:text-gray-400">This client has no active contract.</p>
+                }
+              </div>
+            }
+            @if (contractError(); as message) {
+              <p role="alert" class="mt-1.5 text-sm text-error-500 dark:text-error-400" data-testid="contract-error">{{ message }}</p>
+            }
+          </fieldset>
+
+          <fieldset class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800" data-testid="report-attributes">
+            <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">Serial Attributes <span class="font-normal text-gray-500 dark:text-gray-400">(at most {{ maxAttributes }})</span></legend>
+            <div class="custom-scrollbar grid max-h-40 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
+              @for (attribute of attributes(); track attribute.id) {
+                <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                  <input type="checkbox" class="size-4 rounded border-gray-300 dark:border-gray-700" [checked]="pickedAttributes().includes(attribute.id)" [disabled]="attributeDisabled(attribute.id)" (change)="toggleAttribute(attribute.id, $any($event.target).checked)" />
+                  {{ attribute.label }}
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <fieldset class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800">
+            <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">Options</legend>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <app-flag-switch formControlName="includeSubWhse" label="Include Sub Warehouse" />
+              <app-flag-switch formControlName="includeField" label="Include Field" />
+              <app-flag-switch formControlName="includeVendor" label="Include Vendor" />
+              <app-flag-switch formControlName="includeClientPo" label="Include Client PO" />
+              <app-flag-switch formControlName="excelFriendly" label="Excel Friendly" />
+              <app-flag-switch formControlName="activeInd" label="Active?" />
+            </div>
+          </fieldset>
+
+          <app-form-field label="Comments" fieldId="report-comments" [error]="errorOf('comments', 'Comments')">
+            <textarea app-textarea id="report-comments" rows="3" formControlName="comments" maxlength="300"></textarea>
+          </app-form-field>
+
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update Dt</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="report-cancel">{{ readOnly ? 'Close' : 'Cancel' }}</button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="report-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

@@ -1,0 +1,74 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="markup-loading">
+      <app-spinner size="lg" label="Loading the shipping markup" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="markup-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="markup-form-error" />
+      }
+      @if (creating || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+          @if (creating) {
+            <app-form-field label="Client Id" fieldId="markup-client" [required]="true" [error]="errorOf('clientId', 'Client Id')">
+              <app-select-field [options]="clientOptions()" [value]="form.controls.clientId.value" ariaLabel="Client" placeholder="Select a client" (valueChange)="setClient($event)" />
+            </app-form-field>
+            <app-form-field label="Contract Cd" fieldId="markup-contract" [error]="errorOf('contractCd', 'Contract Cd')">
+              <app-select-field [options]="contractOptions()" [value]="form.controls.contractCd.value" [disabled]="!form.controls.clientId.value" ariaLabel="Contract" (valueChange)="setContract($event)" />
+            </app-form-field>
+            <app-form-field label="Shipping Cd" fieldId="markup-ship" [required]="true" [error]="errorOf('shipCd', 'Shipping Cd')">
+              <app-select-field [options]="shipOptions()" [value]="form.controls.shipCd.value" ariaLabel="Shipping Cd" placeholder="Select a shipping code" (valueChange)="setShip($event)" />
+            </app-form-field>
+          } @else if (record(); as row) {
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Client Id</p>
+              <p class="text-sm text-gray-800 dark:text-white/90" data-testid="markup-client-text">{{ row.clientId }} - {{ row.clientName }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Contract Cd</p>
+              <p class="text-sm text-gray-800 dark:text-white/90">{{ row.contractCd ? row.contractCd + ' - ' + (row.contractName ?? '') : '(every contract)' }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Shipping Cd</p>
+              <p class="text-sm text-gray-800 dark:text-white/90">{{ row.shipCd }} - {{ row.shipDesc }}</p>
+            </div>
+          }
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Carrier Cd</p>
+            <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ shipMethod()?.carrierCd ?? record()?.carrierCd ?? '' }}</p>
+          </div>
+          <app-form-field label="Markup Percentage" fieldId="markup-pct" [required]="true" [error]="errorOf('markupPct', 'Markup Percentage')">
+            <input app-input type="text" inputmode="decimal" id="markup-pct" class="text-end" formControlName="markupPct" maxlength="7" [error]="!!errorOf('markupPct', 'Markup Percentage')" />
+          </app-form-field>
+          @if (!creating) {
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update By</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdatedBy() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update Date</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdated() }}</p>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="markup-cancel">{{ readOnly ? 'Close' : 'Cancel' }}</button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && !creating)" data-testid="markup-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

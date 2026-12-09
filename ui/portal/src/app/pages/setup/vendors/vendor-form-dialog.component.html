@@ -1,0 +1,111 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="vendor-loading">
+      <app-spinner size="lg" label="Loading the vendor" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="vendor-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="vendor-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="vendor-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="Vendor ID" fieldId="vendor-id">
+              <input app-input type="text" id="vendor-id" formControlName="vndrId" readonly />
+            </app-form-field>
+            <app-form-field label="Vendor Name" fieldId="vendor-name" [required]="true" [error]="errorOf('vndrName', 'Vendor Name')">
+              <input app-input type="text" id="vendor-name" formControlName="vndrName" class="uppercase" maxlength="30" [error]="!!errorOf('vndrName', 'Vendor Name')" (input)="toUpper($event, 'vndrName')" />
+            </app-form-field>
+            <app-form-field label="Vendor Type" fieldId="vendor-type" [required]="true" [error]="errorOf('vndrTypeCd', 'Vendor Type')">
+              <app-select-field [options]="typeOptions()" [value]="form.controls.vndrTypeCd.value" [disabled]="readOnly" ariaLabel="Vendor Type" placeholder="Select a vendor type" (valueChange)="setSelect('vndrTypeCd', $event)" />
+            </app-form-field>
+            <app-form-field label="Terms" fieldId="vendor-terms" [required]="true" [error]="errorOf('termsCd', 'Terms')">
+              <app-select-field [options]="termsOptions()" [value]="form.controls.termsCd.value" [disabled]="readOnly" ariaLabel="Terms" placeholder="Select terms" (valueChange)="setSelect('termsCd', $event)" />
+            </app-form-field>
+            <app-form-field label="Address 1" fieldId="vendor-addr1" [error]="errorOf('vndrAddr1', 'Address 1')">
+              <input app-input type="text" id="vendor-addr1" formControlName="vndrAddr1" class="uppercase" maxlength="100" (input)="toUpper($event, 'vndrAddr1')" />
+            </app-form-field>
+            <app-form-field label="Address 2" fieldId="vendor-addr2" [error]="errorOf('vndrAddr2', 'Address 2')">
+              <input app-input type="text" id="vendor-addr2" formControlName="vndrAddr2" class="uppercase" maxlength="100" (input)="toUpper($event, 'vndrAddr2')" />
+            </app-form-field>
+            <app-form-field label="Country" fieldId="vendor-country" [required]="true" [error]="errorOf('vndrCountry', 'Country')">
+              <app-select-field [options]="countryOptions()" [value]="form.controls.vndrCountry.value" [disabled]="readOnly" ariaLabel="Country" placeholder="Select a country" (valueChange)="setCountryValue($event)" />
+            </app-form-field>
+            <app-form-field label="State" fieldId="vendor-state">
+              <app-select-field [options]="stateOptions()" [value]="form.controls.vndrState.value" [disabled]="readOnly" ariaLabel="State" placeholder="Select a state" (valueChange)="setSelect('vndrState', $event)" />
+            </app-form-field>
+            <app-form-field label="City" fieldId="vendor-city" [error]="errorOf('vndrCity', 'City')">
+              <input app-input type="text" id="vendor-city" formControlName="vndrCity" class="uppercase" maxlength="35" (input)="toUpper($event, 'vndrCity')" />
+            </app-form-field>
+            <app-form-field label="Zip" fieldId="vendor-zip" [required]="true" [hint]="zipMask() ? 'Format: ' + zipMask() : ''" [error]="errorOf('vndrZip', 'Zip')">
+              <input app-input type="text" id="vendor-zip" formControlName="vndrZip" class="uppercase" maxlength="12" [placeholder]="zipMask()" [error]="!!errorOf('vndrZip', 'Zip')" />
+            </app-form-field>
+            <app-form-field label="Phone" fieldId="vendor-phone" [required]="true" [hint]="phoneMask() ? 'Format: ' + phoneMask() : ''" [error]="errorOf('vndrPhoneNum', 'Phone')">
+              <input app-input type="tel" id="vendor-phone" formControlName="vndrPhoneNum" maxlength="20" [placeholder]="phoneMask()" [error]="!!errorOf('vndrPhoneNum', 'Phone')" />
+            </app-form-field>
+            <app-form-field label="Customer ID" fieldId="vendor-customer" [error]="errorOf('vndrCustId', 'Customer ID')">
+              <input app-input type="text" id="vendor-customer" formControlName="vndrCustId" class="uppercase" maxlength="30" (input)="toUpper($event, 'vndrCustId')" />
+            </app-form-field>
+            <app-form-field label="Accounting Code" fieldId="vendor-accounting" [error]="errorOf('acctngVndrCd', 'Accounting Code')">
+              <input app-input type="text" id="vendor-accounting" formControlName="acctngVndrCd" class="uppercase" maxlength="8" (input)="toUpper($event, 'acctngVndrCd')" />
+            </app-form-field>
+            <app-form-field label="Federal Tax ID" fieldId="vendor-fed-tax" [hint]="'Format: ' + fedTaxIdMask" [error]="errorOf('fedTaxId', 'Federal Tax ID')">
+              <input app-input type="text" inputmode="numeric" id="vendor-fed-tax" formControlName="fedTaxId" maxlength="10" placeholder="99-9999999" [error]="!!errorOf('fedTaxId', 'Federal Tax ID')" />
+            </app-form-field>
+            <app-form-field label="Web Address" fieldId="vendor-web" [error]="errorOf('vndrWebAddr', 'Web Address')">
+              <input app-input type="text" id="vendor-web" formControlName="vndrWebAddr" maxlength="50" />
+            </app-form-field>
+            <app-form-field label="Email" fieldId="vendor-email" hint="Separate addresses with commas." [error]="errorOf('vndrEmail', 'Email')">
+              <input app-input type="text" id="vendor-email" formControlName="vndrEmail" maxlength="200" [error]="!!errorOf('vndrEmail', 'Email')" />
+            </app-form-field>
+            <app-form-field label="PO Email" fieldId="vendor-po-email" hint="Separate addresses with commas." [error]="errorOf('vndrOrdEmail', 'PO Email')">
+              <input app-input type="text" id="vendor-po-email" formControlName="vndrOrdEmail" maxlength="200" [error]="!!errorOf('vndrOrdEmail', 'PO Email')" />
+            </app-form-field>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Entered Date</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="vendor-entered">{{ enteredDate() }}</p>
+            </div>
+          </div>
+          <app-flag-switch formControlName="activeInd" label="Active" />
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="vendor-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update Date</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="vendor-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    @if (canOpenContacts()) {
+      <button app-button variant="outline" type="button" (click)="openContacts()" data-testid="vendor-open-contacts">Vendor Contacts</button>
+    }
+    @if (canOpenEmployees()) {
+      <button app-button variant="outline" type="button" (click)="openEmployees()" data-testid="vendor-open-employees">Vendor Employees</button>
+    }
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="vendor-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="vendor-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

@@ -1,0 +1,145 @@
+<app-auth-page-layout>
+  <div class="flex w-full flex-1 flex-col lg:w-1/2">
+    <div class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
+      <div class="mb-5 sm:mb-8">
+        <h1 class="mb-2 text-title-sm font-semibold text-gray-800 sm:text-title-md dark:text-white/90">Sign In</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Sign in with your InsidEdge employee ID or your Windows account.</p>
+      </div>
+
+      <div
+        role="radiogroup"
+        aria-label="Sign-in method"
+        class="mb-6 grid grid-cols-2 gap-1 rounded-[10px] border border-gray-200 bg-gray-100 p-1 dark:border-gray-800 dark:bg-gray-900"
+      >
+        @for (option of modes; track option.value) {
+          <button
+            app-button
+            variant="unstyled"
+            type="button"
+            role="radio"
+            [attr.aria-checked]="mode() === option.value"
+            [attr.data-mode]="option.value"
+            (click)="selectMode(option.value)"
+            class="h-10 rounded-lg px-3 text-sm font-medium transition-colors"
+            [className]="
+              mode() === option.value
+                ? 'bg-white text-gray-800 shadow-theme-xs dark:bg-gray-800 dark:text-white/90'
+                : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+            "
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+
+      @if (notice()) {
+        <app-alert class="mb-5" variant="info" [message]="notice()!" />
+      }
+
+      @if (error(); as failure) {
+        <app-alert class="mb-5" variant="error" [message]="failure.message" data-testid="sign-in-error">
+          @if (failure.offerPasswordReset) {
+            <a routerLink="/forgot-password" class="mt-2 inline-block text-sm font-medium text-brand-500 hover:text-brand-600 dark:text-brand-400">
+              Request a temporary password
+            </a>
+          }
+        </app-alert>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5" novalidate>
+        <div>
+          <label for="userName" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
+            {{ modeText().label }} <span class="text-error-500">*</span>
+          </label>
+          <input
+            app-input
+            id="userName"
+            formControlName="userName"
+            type="text"
+            autocomplete="username"
+            [attr.inputmode]="mode() === 'InsidEdge' ? 'numeric' : null"
+            [placeholder]="modeText().placeholder"
+            [error]="isInvalid('userName')"
+            [attr.aria-invalid]="isInvalid('userName') ? 'true' : null"
+            aria-describedby="userName-hint"
+          />
+          @if (isInvalid('userName')) {
+            <p role="alert" class="mt-1.5 text-sm text-error-500 dark:text-error-400">{{ fieldError('userName') }}</p>
+          } @else {
+            <p id="userName-hint" class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">{{ modeText().hint }}</p>
+          }
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
+            Password <span class="text-error-500">*</span>
+          </label>
+          <div class="relative">
+            <input
+              app-input
+              id="password"
+              formControlName="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              className="pe-12"
+              [error]="isInvalid('password')"
+              [attr.aria-invalid]="isInvalid('password') ? 'true' : null"
+            />
+            <button
+              app-button
+              variant="unstyled"
+              type="button"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              class="absolute end-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-700/50 dark:hover:text-white"
+            >
+              @if (showPassword()) {
+                <svg class="size-5 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M10 13.862a6.519 6.519 0 01-6.077-4.16 6.519 6.519 0 0112.154 0A6.519 6.519 0 0110 13.862zm0-9.819a8.019 8.019 0 00-7.585 5.416.75.75 0 000 .487 8.019 8.019 0 0015.17 0 .75.75 0 000-.487A8.019 8.019 0 0010 4.043zm-.008 3.801a1.858 1.858 0 100 3.716h.014a1.858 1.858 0 000-3.716h-.014z"
+                  />
+                </svg>
+              } @else {
+                <svg class="size-5 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M4.638 3.577a.75.75 0 00-1.06 1.06l1.275 1.277a8.03 8.03 0 00-2.437 3.545.75.75 0 000 .487 8.019 8.019 0 0011.083 4.614l1.864 1.863a.75.75 0 101.06-1.06L4.638 3.576zm7.723 9.844l-1.914-1.913c-.14.034-.289.053-.44.053h-.015a1.858 1.858 0 01-1.803-2.312l-2.27-2.27a6.532 6.532 0 00-1.996 2.723 6.518 6.518 0 008.438 3.72zm3.716-3.719a6.516 6.516 0 01-1.257 2.03l1.061 1.06a8.012 8.012 0 001.704-2.846.75.75 0 000-.487A8.019 8.019 0 007.522 4.433l1.23 1.23a6.519 6.519 0 017.326 4.04z"
+                  />
+                </svg>
+              }
+            </button>
+          </div>
+          @if (isInvalid('password')) {
+            <p role="alert" class="mt-1.5 text-sm text-error-500 dark:text-error-400">{{ fieldError('password') }}</p>
+          }
+        </div>
+
+        @if (mode() === 'InsidEdge') {
+          <div class="flex justify-end">
+            <a routerLink="/forgot-password" class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400">Forgot password?</a>
+          </div>
+        }
+
+        <button
+          app-button
+          type="submit"
+          size="lg"
+          className="w-full"
+          [disabled]="submitting()"
+          data-testid="sign-in-submit"
+        >
+          @if (submitting()) {
+            <app-spinner size="sm" label="Signing in" />
+            Signing in...
+          } @else {
+            Sign In
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</app-auth-page-layout>

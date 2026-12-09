@@ -1,0 +1,86 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="manufacturer-loading">
+      <app-spinner size="lg" label="Loading the manufacturer" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="manufacturer-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="manufacturer-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="manufacturer-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="Manuf ID" fieldId="manuf-id">
+              <input app-input type="text" id="manuf-id" formControlName="manufId" readonly />
+            </app-form-field>
+            <app-form-field label="Manuf Long Name" fieldId="manuf-name" [required]="true" [error]="errorOf('manufName', 'Manuf Long Name')">
+              <input app-input type="text" id="manuf-name" formControlName="manufName" class="uppercase" maxlength="35" [error]="!!errorOf('manufName', 'Manuf Long Name')" (input)="toUpper($event, 'manufName')" />
+            </app-form-field>
+            <app-form-field label="Manuf Short Name" fieldId="manuf-short" [required]="true" [error]="errorOf('manufShortName', 'Manuf Short Name')">
+              <input app-input type="text" id="manuf-short" formControlName="manufShortName" class="uppercase" maxlength="8" [error]="!!errorOf('manufShortName', 'Manuf Short Name')" (input)="toUpper($event, 'manufShortName')" />
+            </app-form-field>
+            <app-form-field label="Manuf Address 1" fieldId="manuf-addr1" [error]="errorOf('manufAddr1', 'Manuf Address 1')">
+              <input app-input type="text" id="manuf-addr1" formControlName="manufAddr1" class="uppercase" maxlength="100" (input)="toUpper($event, 'manufAddr1')" />
+            </app-form-field>
+            <app-form-field label="Manuf Address 2" fieldId="manuf-addr2" [error]="errorOf('manufAddr2', 'Manuf Address 2')">
+              <input app-input type="text" id="manuf-addr2" formControlName="manufAddr2" class="uppercase" maxlength="100" (input)="toUpper($event, 'manufAddr2')" />
+            </app-form-field>
+            <app-form-field label="Country" fieldId="manuf-country" [required]="true" [error]="errorOf('manufCountry', 'Country')">
+              <app-select-field [options]="countryOptions()" [value]="form.controls.manufCountry.value" [disabled]="readOnly" ariaLabel="Country" placeholder="Select a country" (valueChange)="setCountryValue($event)" />
+            </app-form-field>
+            <app-form-field label="State" fieldId="manuf-state">
+              <app-select-field [options]="stateOptions()" [value]="form.controls.manufState.value" [disabled]="readOnly" ariaLabel="State" placeholder="Select a state" (valueChange)="setState($event)" />
+            </app-form-field>
+            <app-form-field label="City" fieldId="manuf-city" [error]="errorOf('manufCity', 'City')">
+              <input app-input type="text" id="manuf-city" formControlName="manufCity" class="uppercase" maxlength="35" (input)="toUpper($event, 'manufCity')" />
+            </app-form-field>
+            <app-form-field label="Zip" fieldId="manuf-zip" [required]="true" [hint]="zipMask() ? 'Format: ' + zipMask() : ''" [error]="errorOf('manufZip', 'Zip')">
+              <input app-input type="text" id="manuf-zip" formControlName="manufZip" maxlength="9" [placeholder]="zipMask()" [error]="!!errorOf('manufZip', 'Zip')" />
+            </app-form-field>
+            <app-form-field label="Manuf Phone Number" fieldId="manuf-phone" [required]="true" [hint]="phoneMask() ? 'Format: ' + phoneMask() : ''" [error]="errorOf('manufPhoneNum', 'Manuf Phone Number')">
+              <input app-input type="text" id="manuf-phone" formControlName="manufPhoneNum" maxlength="20" [placeholder]="phoneMask()" [error]="!!errorOf('manufPhoneNum', 'Manuf Phone Number')" />
+            </app-form-field>
+            <app-form-field label="Manuf Extension" fieldId="manuf-ext" [error]="errorOf('manufPhoneExt', 'Manuf Extension')">
+              <input app-input type="text" inputmode="numeric" id="manuf-ext" formControlName="manufPhoneExt" maxlength="10" (input)="digitsOnly($event, 'manufPhoneExt')" />
+            </app-form-field>
+            <app-form-field label="GL Manuf Code" fieldId="manuf-gl" [required]="true" [error]="errorOf('glManufCd', 'GL Manuf Code')">
+              <input app-input type="text" inputmode="numeric" id="manuf-gl" formControlName="glManufCd" maxlength="2" [error]="!!errorOf('glManufCd', 'GL Manuf Code')" (input)="digitsOnly($event, 'glManufCd')" />
+            </app-form-field>
+          </div>
+          <app-flag-switch formControlName="activeInd" label="Active" />
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="manufacturer-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="manufacturer-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="manufacturer-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="manufacturer-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

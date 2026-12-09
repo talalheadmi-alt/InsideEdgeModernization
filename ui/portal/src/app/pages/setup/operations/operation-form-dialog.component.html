@@ -1,0 +1,69 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="operation-loading">
+      <app-spinner size="lg" label="Loading the operation" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="operation-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="operation-reload">Reload</button>
+        </app-alert>
+      }
+      @if (isMenuOperation() && !readOnly) {
+        <app-alert variant="info" [message]="menuOperationNote" data-testid="operation-menu-note" />
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="operation-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-5">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="Oper Id" fieldId="operation-id">
+              <input app-input type="text" id="operation-id" formControlName="operId" readonly />
+            </app-form-field>
+            <app-form-field label="Menu Name" fieldId="operation-menu" [required]="true" [error]="errorOf('menuId', 'Menu Name')">
+              <app-select-field
+                [options]="menuOptions()"
+                [value]="form.controls.menuId.value"
+                [disabled]="readOnly || isMenuOperation()"
+                ariaLabel="Menu Name"
+                placeholder="Select a menu"
+                (valueChange)="setMenu($event)"
+              />
+            </app-form-field>
+            <app-form-field class="sm:col-span-2" label="Operation Name" fieldId="operation-name" [required]="true" [error]="errorOf('operName', 'Operation Name')">
+              <input app-input type="text" id="operation-name" formControlName="operName" [maxlength]="nameMax" [error]="!!errorOf('operName', 'Operation Name')" data-testid="operation-name" />
+            </app-form-field>
+          </div>
+          <app-flag-switch formControlName="activeInd" label="Active" />
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="operation-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="operation-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

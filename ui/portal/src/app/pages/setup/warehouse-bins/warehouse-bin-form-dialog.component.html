@@ -1,0 +1,115 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="bin-loading">
+      <app-spinner size="lg" label="Loading the bin" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="bin-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="bin-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="bin-error">
+          @if (!record() && mode !== 'create') {
+            <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Try again</button>
+          }
+        </app-alert>
+      }
+
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <app-form-field label="Warehouse Id" fieldId="bin-whse" [required]="true" [error]="errorOf('whseId', 'Warehouse Id')">
+                <app-select-field
+                  [options]="warehouseOptions()"
+                  [value]="form.controls.whseId.value"
+                  [disabled]="keyLocked || readOnly"
+                  ariaLabel="Warehouse Id"
+                  placeholder="Select a warehouse"
+                  (valueChange)="setKey('whseId', $event)"
+                />
+              </app-form-field>
+            </div>
+
+            <app-form-field label="Rack" fieldId="bin-rack" [required]="true" [error]="errorOf('rack', 'Rack')">
+              <app-select-field
+                [options]="rackOptions()"
+                [value]="form.controls.rack.value"
+                [disabled]="keyLocked || readOnly"
+                ariaLabel="Rack"
+                placeholder="Select a rack"
+                (valueChange)="setKey('rack', $event)"
+              />
+            </app-form-field>
+
+            <app-form-field label="Upright" fieldId="bin-upright" [required]="true" [error]="errorOf('upright', 'Upright')">
+              <app-select-field
+                [options]="uprightOptions()"
+                [value]="form.controls.upright.value"
+                [disabled]="keyLocked || readOnly"
+                ariaLabel="Upright"
+                placeholder="Select an upright"
+                (valueChange)="setKey('upright', $event)"
+              />
+            </app-form-field>
+
+            <app-form-field
+              label="Shelf"
+              fieldId="bin-shelf"
+              [required]="true"
+              [hint]="!keyLocked && !shelfOptions().length ? 'Select a rack and upright first.' : ''"
+              [error]="errorOf('shelf', 'Shelf')"
+            >
+              <app-select-field
+                [options]="shelfOptions()"
+                [value]="form.controls.shelf.value"
+                [disabled]="keyLocked || readOnly || !shelfOptions().length"
+                ariaLabel="Shelf"
+                placeholder="Select a shelf"
+                (valueChange)="setKey('shelf', $event)"
+              />
+            </app-form-field>
+
+            <div class="flex items-end pb-2">
+              <app-flag-switch formControlName="activeInd" label="Active" />
+            </div>
+          </div>
+
+          <app-form-field label="Comments" fieldId="bin-comments" [error]="errorOf('comments', 'Comments')">
+            <textarea app-textarea id="bin-comments" rows="3" formControlName="comments" maxlength="255" [error]="!!errorOf('comments', 'Comments')"></textarea>
+          </app-form-field>
+
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="bin-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="bin-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="bin-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || !record() && mode !== 'create'" data-testid="bin-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

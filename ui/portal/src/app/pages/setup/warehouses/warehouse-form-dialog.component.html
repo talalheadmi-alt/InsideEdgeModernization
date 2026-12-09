@@ -1,0 +1,228 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="warehouse-loading">
+      <app-spinner size="lg" label="Loading the warehouse" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="warehouse-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="warehouse-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="warehouse-error">
+          @if (!record() && mode !== 'create') {
+            <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Try again</button>
+          }
+        </app-alert>
+      }
+
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="Warehouse ID" fieldId="whse-id">
+              <input app-input type="text" id="whse-id" formControlName="whseId" readonly />
+            </app-form-field>
+
+            <app-form-field label="Warehouse Description" fieldId="whse-desc" [required]="true" [error]="errorOf('whseDesc', 'Warehouse Description')">
+              <input
+                app-input
+                type="text"
+                id="whse-desc"
+                formControlName="whseDesc"
+                class="uppercase"
+                maxlength="65"
+                [error]="!!errorOf('whseDesc', 'Warehouse Description')"
+                (input)="toUpper($event, 'whseDesc')"
+              />
+            </app-form-field>
+
+            <app-form-field label="Warehouse Location" fieldId="whse-location" [required]="true" [error]="errorOf('whseLocation', 'Warehouse Location')">
+              <input
+                app-input
+                type="text"
+                id="whse-location"
+                formControlName="whseLocation"
+                class="uppercase"
+                maxlength="30"
+                [error]="!!errorOf('whseLocation', 'Warehouse Location')"
+                (input)="toUpper($event, 'whseLocation')"
+              />
+            </app-form-field>
+
+            <app-form-field label="Address1" fieldId="whse-addr1" [error]="errorOf('whseAddr1', 'Address1')">
+              <input
+                app-input
+                type="text"
+                id="whse-addr1"
+                formControlName="whseAddr1"
+                class="uppercase"
+                maxlength="100"
+                [error]="!!errorOf('whseAddr1', 'Address1')"
+                (input)="toUpper($event, 'whseAddr1')"
+              />
+            </app-form-field>
+
+            <app-form-field label="Address2" fieldId="whse-addr2" [error]="errorOf('whseAddr2', 'Address2')">
+              <input
+                app-input
+                type="text"
+                id="whse-addr2"
+                formControlName="whseAddr2"
+                class="uppercase"
+                maxlength="100"
+                [error]="!!errorOf('whseAddr2', 'Address2')"
+                (input)="toUpper($event, 'whseAddr2')"
+              />
+            </app-form-field>
+
+            <app-form-field label="Country" fieldId="whse-country" [required]="true" [error]="errorOf('whseCountry', 'Country')">
+              <app-select-field
+                [options]="countryOptions()"
+                [value]="form.controls.whseCountry.value"
+                [disabled]="readOnly"
+                ariaLabel="Country"
+                placeholder="Select a country"
+                (valueChange)="setCountryValue($event)"
+              />
+            </app-form-field>
+
+            <app-form-field label="State" fieldId="whse-state" [required]="stateRequiredNow()" [error]="errorOf('whseState', 'State')">
+              <app-select-field
+                [options]="stateOptions()"
+                [value]="form.controls.whseState.value"
+                [disabled]="readOnly"
+                ariaLabel="State"
+                placeholder="Select a state"
+                (valueChange)="setSelect('whseState', $event)"
+              />
+            </app-form-field>
+
+            <app-form-field label="City" fieldId="whse-city" [error]="errorOf('whseCity', 'City')">
+              <input
+                app-input
+                type="text"
+                id="whse-city"
+                formControlName="whseCity"
+                class="uppercase"
+                maxlength="35"
+                [error]="!!errorOf('whseCity', 'City')"
+                (input)="toUpper($event, 'whseCity')"
+              />
+            </app-form-field>
+
+            <app-form-field
+              label="Zip"
+              fieldId="whse-zip"
+              [required]="true"
+              [hint]="zipMask() ? 'Format: ' + zipMask() : ''"
+              [error]="errorOf('whseZip', 'Zip')"
+            >
+              <input app-input type="text" id="whse-zip" formControlName="whseZip" maxlength="9" [placeholder]="zipMask()" [error]="!!errorOf('whseZip', 'Zip')" />
+            </app-form-field>
+
+            <app-form-field
+              label="Phone Number"
+              fieldId="whse-phone"
+              [required]="true"
+              [hint]="phoneMask() ? 'Format: ' + phoneMask() : ''"
+              [error]="errorOf('whsePhoneNum', 'Phone Number')"
+            >
+              <input
+                app-input
+                type="text"
+                id="whse-phone"
+                formControlName="whsePhoneNum"
+                maxlength="20"
+                [placeholder]="phoneMask()"
+                [error]="!!errorOf('whsePhoneNum', 'Phone Number')"
+              />
+            </app-form-field>
+
+            <app-form-field label="Employee" fieldId="whse-employee" [error]="errorOf('empId', 'Employee')">
+              <app-select-field
+                [options]="employeeChoices()"
+                [value]="form.controls.empId.value"
+                [disabled]="readOnly"
+                ariaLabel="Employee"
+                placeholder="Select an employee"
+                (valueChange)="setSelect('empId', $event)"
+              />
+            </app-form-field>
+
+            <app-form-field label="Parent Warehouse" fieldId="whse-parent" [error]="errorOf('parentWhseId', 'Parent Warehouse')">
+              <app-select-field
+                [options]="parentOptions()"
+                [value]="form.controls.parentWhseId.value"
+                [disabled]="readOnly"
+                ariaLabel="Parent Warehouse"
+                placeholder="Select a parent warehouse"
+                (valueChange)="setSelect('parentWhseId', $event)"
+              />
+            </app-form-field>
+          </div>
+
+          <fieldset class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800">
+            <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">Options</legend>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <app-flag-switch formControlName="activeInd" label="Active" />
+              <div>
+                <app-flag-switch formControlName="testroomInd" label="Test Room Indicator" />
+                @if (errorOf('testroomInd', 'Test Room Indicator'); as message) {
+                  <p role="alert" class="mt-1.5 text-sm text-error-500 dark:text-error-400" data-testid="testroom-error">{{ message }}</p>
+                }
+              </div>
+              <div>
+                <app-flag-switch formControlName="depotInd" label="Depot Indicator" />
+                @if (errorOf('depotInd', 'Depot Indicator'); as message) {
+                  <p role="alert" class="mt-1.5 text-sm text-error-500 dark:text-error-400" data-testid="depot-error">{{ message }}</p>
+                } @else if (!readOnly && !depotAllowed()) {
+                  <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">Needs a technician employee and no parent warehouse.</p>
+                }
+              </div>
+            </div>
+          </fieldset>
+
+          <app-form-field label="Comments" fieldId="whse-comments" [error]="errorOf('comments', 'Comments')">
+            <textarea
+              app-textarea
+              id="whse-comments"
+              rows="3"
+              formControlName="comments"
+              maxlength="500"
+              [error]="!!errorOf('comments', 'Comments')"
+            ></textarea>
+          </app-form-field>
+
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="warehouse-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="warehouse-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="warehouse-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || !record() && mode !== 'create'" data-testid="warehouse-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

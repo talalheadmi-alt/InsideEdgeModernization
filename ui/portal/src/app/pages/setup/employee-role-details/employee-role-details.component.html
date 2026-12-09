@@ -1,0 +1,112 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <app-employee-picker label="Employee" inputId="role-details-employee" [disabled]="loading()" (picked)="loadEmployee($event)" />
+
+  @if (loading()) {
+    <div class="flex justify-center py-6 text-brand-500"><app-spinner label="Loading the employee" /></div>
+  }
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="details-error" />
+  }
+  @if (notice()) {
+    <app-alert variant="success" [message]="notice()!" data-testid="details-notice" />
+  }
+
+  @if (employee(); as current) {
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-gray-800 dark:text-white/90" data-testid="details-employee">
+        <span class="font-semibold">{{ current.employeeId }} - {{ current.employeeName }}</span>
+        @if (current.activeIndicator === 'N') {
+          <span class="ms-2 text-xs text-gray-500 dark:text-gray-400">(inactive)</span>
+        }
+      </p>
+      @if (canUpdate() && current.roles.length) {
+        <button app-button size="sm" type="button" (click)="copyRoles()" data-testid="copy-roles-open">Copy roles to...</button>
+      }
+    </div>
+
+    @if (current.roles.length) {
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-[18rem_1fr]">
+        <section aria-label="Roles" class="space-y-2">
+          <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90">Roles</h2>
+          <ul class="custom-scrollbar max-h-[60dvh] overflow-auto rounded-xl border border-gray-200 p-1 dark:border-gray-800" data-testid="details-roles">
+            @for (role of current.roles; track role.roleId) {
+              <li>
+                <button
+                  type="button"
+                  class="w-full rounded-lg px-3 py-2 text-start text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-white/[0.04]"
+                  [class.bg-brand-50]="role.roleId === roleId()"
+                  [class.dark:bg-brand-500/10]="role.roleId === roleId()"
+                  [attr.aria-pressed]="role.roleId === roleId()"
+                  (click)="selectRole(role.roleId)"
+                >
+                  {{ role.roleName }}
+                  @if (role.activeInd === 'N') {
+                    <span class="text-xs text-gray-500 dark:text-gray-400">(inactive)</span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section aria-label="Menus of the role" class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90">Menus</h2>
+            <button app-button variant="outline" size="sm" type="button" (click)="toggleAll()" [disabled]="!tree().length" data-testid="expand-all">
+              {{ allExpanded() ? 'Collapse All' : 'Expand All' }}
+            </button>
+          </div>
+          <div class="custom-scrollbar max-h-[60dvh] overflow-auto rounded-xl border border-gray-200 p-2 dark:border-gray-800" [class.opacity-60]="treeLoading()" data-testid="details-tree">
+            @if (tree().length) {
+              <ul role="tree" class="space-y-0.5">
+                @for (node of tree(); track node.menuId) {
+                  <ng-container [ngTemplateOutlet]="branch" [ngTemplateOutletContext]="{ $implicit: node }" />
+                }
+              </ul>
+            } @else if (!treeLoading()) {
+              <p class="px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">This role has no menus.</p>
+            }
+          </div>
+        </section>
+      </div>
+    }
+  }
+</div>
+
+<ng-template #branch let-node>
+  <li role="treeitem" [attr.aria-expanded]="node.children.length ? expanded().has(node.menuId) : null">
+    <div class="flex items-center gap-2 rounded-lg px-1 py-1 text-sm text-gray-700 dark:text-gray-300">
+      @if (node.children.length) {
+        <button type="button" class="flex size-5 items-center justify-center rounded text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5" [attr.aria-label]="(expanded().has(node.menuId) ? 'Collapse ' : 'Expand ') + label(node)" (click)="toggle(node.menuId)">
+          <svg class="size-3.5 transition-transform rtl:-scale-x-100" [class.rotate-90]="expanded().has(node.menuId)" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      } @else {
+        <span class="size-5" aria-hidden="true"></span>
+      }
+      <span>{{ label(node) }}</span>
+      <span
+        class="inline-flex rounded-full px-2 py-0.5 text-theme-xs font-medium"
+        [class]="
+          node.permission === 'U'
+            ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-500'
+            : node.permission === 'V'
+              ? 'bg-blue-light-50 text-blue-light-700 dark:bg-blue-light-500/15 dark:text-blue-light-500'
+              : 'bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400'
+        "
+        [attr.data-permission]="node.permission"
+      >
+        {{ permissionLabel(node.permission) }}
+      </span>
+    </div>
+    @if (node.children.length && expanded().has(node.menuId)) {
+      <ul role="group" class="ms-5 space-y-0.5 border-s border-gray-100 ps-2 dark:border-gray-800">
+        @for (child of node.children; track child.menuId) {
+          <ng-container [ngTemplateOutlet]="branch" [ngTemplateOutletContext]="{ $implicit: child }" />
+        }
+      </ul>
+    }
+  </li>
+</ng-template>

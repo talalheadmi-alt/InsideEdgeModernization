@@ -1,0 +1,86 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div>
+      <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Role Name</p>
+      <app-select-field [options]="roleOptions()" [value]="roleId() ? '' + roleId() : undefined" ariaLabel="Role Name" placeholder="Select a role" (valueChange)="selectRole($event)" />
+    </div>
+    <div>
+      <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Filter By</p>
+      <app-select-field [options]="filterOptions" [value]="filterBy()" ariaLabel="Filter By" (valueChange)="setFilterBy($event)" />
+    </div>
+    @if (filterBy()) {
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">{{ filterBy() === 'type' ? 'Employee Type' : 'Employee Title' }}</p>
+        <app-select-field [options]="codeOptions()" [value]="code()" [ariaLabel]="filterBy() === 'type' ? 'Employee Type' : 'Employee Title'" placeholder="Select" (valueChange)="setCode($event)" />
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="association-error" />
+  }
+
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto_1fr]" [class.opacity-60]="loading()">
+    <section aria-label="Employees not in the role" class="space-y-2">
+      <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90">Employees: (Id-Name-Type-Title) <span class="font-normal text-gray-500 dark:text-gray-400">{{ available().length }}</span></h2>
+      <input app-input type="search" placeholder="Filter the list" aria-label="Filter employees not in the role" [value]="availableSearch()" (input)="onSearch('available', $event)" data-testid="available-search" />
+      <ul class="custom-scrollbar h-96 overflow-auto rounded-xl border border-gray-200 p-1 dark:border-gray-800" data-testid="available-list">
+        @for (employee of visibleAvailable(); track employee.employeeId) {
+          <li>
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-white/[0.04]">
+              <input type="checkbox" class="size-4" [checked]="selectedAvailable().has(employee.employeeId)" [disabled]="!canUpdate()" (change)="toggle('available', employee.employeeId)" />
+              {{ label(employee) }}
+            </label>
+          </li>
+        } @empty {
+          <li class="px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">No employees.</li>
+        }
+      </ul>
+    </section>
+
+    <div class="flex flex-row items-center justify-center gap-2 lg:flex-col">
+      @if (canUpdate()) {
+        <button app-button variant="outline" size="sm" type="button" (click)="add()" [disabled]="!selectedAvailable().size" aria-label="Add selected" data-testid="add">Add &gt;</button>
+        <button app-button variant="outline" size="sm" type="button" (click)="add(true)" [disabled]="!visibleAvailable().length" aria-label="Add all" data-testid="add-all">Add All &gt;&gt;</button>
+        <button app-button variant="outline" size="sm" type="button" (click)="remove()" [disabled]="!selectedMembers().size" aria-label="Remove selected" data-testid="remove">&lt; Remove</button>
+        <button app-button variant="outline" size="sm" type="button" (click)="remove(true)" [disabled]="!visibleMembers().length" aria-label="Remove all" data-testid="remove-all">&lt;&lt; Remove All</button>
+      }
+    </div>
+
+    <section aria-label="Employees in the role" class="space-y-2">
+      <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90">Employees in {{ roleName() }}: (Id-Name-Type-Title) <span class="font-normal text-gray-500 dark:text-gray-400">{{ members().length }}</span></h2>
+      <input app-input type="search" placeholder="Filter the list" aria-label="Filter employees in the role" [value]="memberSearch()" (input)="onSearch('members', $event)" data-testid="member-search" />
+      <ul class="custom-scrollbar h-96 overflow-auto rounded-xl border border-gray-200 p-1 dark:border-gray-800" data-testid="member-list">
+        @for (employee of visibleMembers(); track employee.employeeId) {
+          <li>
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-white/[0.04]" [class.text-gray-400]="employee.activeIndicator === 'N'">
+              <input type="checkbox" class="size-4" [checked]="selectedMembers().has(employee.employeeId)" [disabled]="!canUpdate()" (change)="toggle('members', employee.employeeId)" />
+              {{ label(employee) }}
+              @if (employee.activeIndicator === 'N') {
+                <span class="text-xs text-gray-500 dark:text-gray-400">(inactive)</span>
+              }
+            </label>
+          </li>
+        } @empty {
+          <li class="px-2 py-6 text-center text-sm text-gray-500 dark:text-gray-400">No employees in this role.</li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  @if (canUpdate()) {
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      @if (dirty()) {
+        <span class="text-sm text-gray-600 dark:text-gray-400" data-testid="pending">{{ pending().add.length }} to add, {{ pending().remove.length }} to remove</span>
+      }
+      <button app-button variant="outline" size="sm" type="button" (click)="undo()" [disabled]="!dirty() || saving()" data-testid="undo">Undo</button>
+      <button app-button size="sm" type="button" (click)="save()" [disabled]="!dirty() || saving()" data-testid="save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    </div>
+  }
+</div>

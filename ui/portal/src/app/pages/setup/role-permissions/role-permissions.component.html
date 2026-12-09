@@ -1,0 +1,148 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+    <div class="w-full lg:max-w-sm">
+      <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Role Name</p>
+      <app-select-field [options]="roleOptions()" [value]="roleId() ? '' + roleId() : undefined" ariaLabel="Role Name" placeholder="Select a role" (valueChange)="selectRole($event)" />
+    </div>
+    @if (canUpdate()) {
+      <div class="flex flex-wrap items-center gap-2">
+        @if (dirty()) {
+          <span class="text-sm text-gray-600 dark:text-gray-400" data-testid="change-count">{{ changes().length }} changed</span>
+        }
+        <button app-button variant="outline" size="sm" type="button" (click)="undo()" [disabled]="!dirty() || saving()" data-testid="undo">Undo</button>
+        <button app-button size="sm" type="button" (click)="save()" [disabled]="!dirty() || saving()" data-testid="save">
+          @if (saving()) {
+            <app-spinner size="sm" label="Saving" />
+          }
+          Save
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="permissions-error" />
+  }
+
+  @if (loading() && !data()) {
+    <div class="flex justify-center py-12 text-brand-500"><app-spinner size="lg" label="Loading the permissions" /></div>
+  } @else if (data(); as role) {
+    <div class="grid grid-cols-1 gap-5 xl:grid-cols-2" [class.opacity-60]="loading()">
+      <section aria-label="Menus" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold text-gray-800 dark:text-white/90">Menus : {{ role.roleName }}</h2>
+          @if (canUpdate()) {
+            <div class="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
+              Set all:
+              @for (code of codes; track code.code) {
+                <button app-button variant="outline" size="sm" type="button" (click)="setAll('menus', code.code)" [attr.data-testid]="'menus-all-' + code.code">{{ code.label }}</button>
+              }
+            </div>
+          }
+        </div>
+        <input app-input type="search" placeholder="Filter menus" aria-label="Filter menus" [value]="menuSearch()" (input)="onMenuSearch($event)" data-testid="menu-search" />
+        <div class="custom-scrollbar max-h-[60dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+          <table class="min-w-full text-sm">
+            <thead class="sticky top-0 z-10 bg-white dark:bg-gray-900">
+              <tr class="border-b border-gray-100 text-xs font-medium text-gray-500 dark:border-gray-800 dark:text-gray-400">
+                <th scope="col" class="px-3 py-2 text-start">Menu Id</th>
+                <th scope="col" class="px-3 py-2 text-start">Menu Name</th>
+                @for (code of codes; track code.code) {
+                  <th scope="col" class="px-2 py-2 text-center">{{ code.label }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+              @for (item of menuRows(); track item.row.operId) {
+                <tr
+                  class="cursor-pointer text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-white/[0.04]"
+                  [class.bg-brand-50]="item.row.menuId === selectedMenuId()"
+                  [class.dark:bg-brand-500/10]="item.row.menuId === selectedMenuId()"
+                  (click)="selectMenu(item.row.menuId)"
+                  [attr.data-testid]="'menu-row-' + item.row.menuId"
+                >
+                  <td class="px-3 py-2 whitespace-nowrap">{{ item.row.menuId }}</td>
+                  <td class="px-3 py-2">
+                    <span class="font-medium" [class.text-warning-600]="isChanged(item.row)">{{ item.row.menuName }}</span>
+                    @if (item.path) {
+                      <span class="block text-xs text-gray-500 dark:text-gray-400">{{ item.path }}</span>
+                    }
+                  </td>
+                  @for (code of codes; track code.code) {
+                    <td class="px-2 py-2 text-center">
+                      <input
+                        type="radio"
+                        class="size-4"
+                        [name]="'menu-' + item.row.operId"
+                        [checked]="levelOf(item.row) === code.code"
+                        [disabled]="!canUpdate()"
+                        [attr.aria-label]="item.row.menuName + ' ' + code.label"
+                        (click)="$event.stopPropagation()"
+                        (change)="set(item.row, code.code); selectMenu(item.row.menuId)"
+                      />
+                    </td>
+                  }
+                </tr>
+              } @empty {
+                <tr><td colspan="5" class="px-3 py-8 text-center text-gray-500 dark:text-gray-400">No menus.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-label="Operations" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold text-gray-800 dark:text-white/90">Operations : {{ selectedMenu()?.menuName ?? '' }}</h2>
+          @if (canUpdate() && operationRows().length) {
+            <div class="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
+              Set all:
+              @for (code of codes; track code.code) {
+                <button app-button variant="outline" size="sm" type="button" (click)="setAll('operations', code.code)" [attr.data-testid]="'operations-all-' + code.code">{{ code.label }}</button>
+              }
+            </div>
+          }
+        </div>
+        <div class="custom-scrollbar max-h-[60dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+          <table class="min-w-full text-sm">
+            <thead class="sticky top-0 z-10 bg-white dark:bg-gray-900">
+              <tr class="border-b border-gray-100 text-xs font-medium text-gray-500 dark:border-gray-800 dark:text-gray-400">
+                <th scope="col" class="px-3 py-2 text-start">Operation Name</th>
+                @for (code of codes; track code.code) {
+                  <th scope="col" class="px-2 py-2 text-center">{{ code.label }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+              @for (row of operationRows(); track row.operId) {
+                <tr class="text-gray-700 dark:text-gray-300" [attr.data-testid]="'operation-row-' + row.operId">
+                  <td class="px-3 py-2" [class.text-warning-600]="isChanged(row)">{{ row.operName }}</td>
+                  @for (code of codes; track code.code) {
+                    <td class="px-2 py-2 text-center">
+                      <input
+                        type="radio"
+                        class="size-4"
+                        [name]="'operation-' + row.operId"
+                        [checked]="levelOf(row) === code.code"
+                        [disabled]="!canUpdate()"
+                        [attr.aria-label]="row.operName + ' ' + code.label"
+                        (change)="set(row, code.code)"
+                      />
+                    </td>
+                  }
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="px-3 py-8 text-center text-gray-500 dark:text-gray-400" data-testid="operations-empty">
+                    {{ selectedMenu() && levelOf(selectedMenu()!) === 'N' ? 'Give the menu View or Update to set its operations.' : 'This menu has no other operations.' }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  }
+</div>

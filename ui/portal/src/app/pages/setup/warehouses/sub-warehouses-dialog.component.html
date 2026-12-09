@@ -1,0 +1,42 @@
+<app-dialog-shell [title]="title">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="sub-loading">
+      <app-spinner size="lg" label="Loading the sub warehouses" />
+    </div>
+  } @else if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="sub-error">
+      <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Try again</button>
+    </app-alert>
+  } @else {
+    <div class="custom-scrollbar max-h-[60dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+      <table class="min-w-full">
+        <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+          <tr>
+            <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Sub Warehouse ID</th>
+            <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Sub Warehouse Description</th>
+            <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Testroom Indicator</th>
+            <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Phone Number</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+          @for (row of rows(); track row.whseId) {
+            <tr>
+              <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.whseId }}</td>
+              <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.whseDesc }}</td>
+              <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ isTestroom(row) ? 'Yes' : 'No' }}</td>
+              <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.whsePhoneNum }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="sub-empty">This warehouse has no sub warehouses.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="sub-close">Close</button>
+  </div>
+</app-dialog-shell>

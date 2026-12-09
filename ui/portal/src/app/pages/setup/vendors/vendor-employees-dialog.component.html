@@ -1,0 +1,77 @@
+<app-dialog-shell [title]="title" [description]="canUpdate ? 'Active consultants of type TECH or TS. An employee can belong to one vendor only.' : ''">
+  <div class="space-y-4">
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="vendor-employees-error" />
+    }
+    @if (canUpdate && !loading()) {
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="w-full sm:flex-1">
+          <app-select-field
+            [options]="candidateOptions()"
+            [value]="selected()"
+            [disabled]="busy()"
+            ariaLabel="Employee to assign"
+            placeholder="Select an employee to assign"
+            (valueChange)="select($event)"
+          />
+        </div>
+        <button app-button size="sm" type="button" (click)="add()" [disabled]="busy() || !selected()" data-testid="vendor-employees-add">
+          @if (busy()) {
+            <app-spinner size="sm" label="Saving" />
+          }
+          Add Employee
+        </button>
+      </div>
+    }
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12 text-brand-500" data-testid="vendor-employees-loading">
+        <app-spinner size="lg" label="Loading the vendor employees" />
+      </div>
+    } @else {
+      <div class="custom-scrollbar max-h-[55dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Employee ID</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Last Name</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">First Name</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Employee Type</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Last Updated By</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Last Updated</th>
+              @if (canUpdate) {
+                <th scope="col" class="px-5 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"><span class="sr-only">Actions</span></th>
+              }
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (row of rows(); track row.empId) {
+              <tr>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.empId }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.empLastName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.empFirstName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.empTypeCd }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.lastUpdateUserName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ updated(row) }}</td>
+                @if (canUpdate) {
+                  <td class="px-5 py-3 text-end text-sm whitespace-nowrap">
+                    <button app-button variant="outline" size="sm" type="button" (click)="remove(row)" [disabled]="busy()" data-testid="vendor-employees-remove">Remove</button>
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="canUpdate ? 7 : 6" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="vendor-employees-empty">
+                  No employees are assigned to this vendor.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="vendor-employees-close">Close</button>
+  </div>
+</app-dialog-shell>

@@ -1,0 +1,26 @@
+<div class="xl:pb-6">
+  <app-page-breadcrumb pageTitle="Profile" />
+  <div class="rounded-2xl border border-gray-200 bg-white p-5 lg:p-6 dark:border-gray-800 dark:bg-gray-900">
+    <h3 class="mb-5 text-lg font-semibold text-gray-800 lg:mb-7 dark:text-white/90">
+      Profile
+    </h3>
+    <div class="space-y-6">
+      @if (profile(); as current) {
+        <app-personal-information class="block" [profile]="current" (editPhones)="openEditPhones()" />
+        <app-address class="block" [address]="current.address" />
+      } @else if (error()) {
+        <app-alert variant="error" title="Your profile could not be loaded" [message]="error()!" data-testid="profile-error">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" [disabled]="loading()">
+            Try again
+          </button>
+        </app-alert>
+      } @else {
+        <div class="flex items-center justify-center py-16 text-brand-500" data-testid="profile-loading">
+          <app-spinner size="lg" label="Loading your profile" />
+        </div>
+      }
+      <app-security class="block" (changePassword)="openChangePassword()" />
+      <app-danger class="block" [busy]="signingOut()" (signOutEverywhere)="confirmSignOutEverywhere()" />
+    </div>
+  </div>
+</div>

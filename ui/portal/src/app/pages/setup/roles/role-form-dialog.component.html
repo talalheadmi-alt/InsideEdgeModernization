@@ -1,0 +1,66 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="role-loading">
+      <app-spinner size="lg" label="Loading the role" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="role-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="role-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="role-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-5">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="Role Id" fieldId="role-id">
+              <input app-input type="text" id="role-id" formControlName="roleId" readonly />
+            </app-form-field>
+            <app-form-field label="Role Name" fieldId="role-name" [required]="true" [error]="errorOf('roleName', 'Role Name')">
+              <input app-input type="text" id="role-name" formControlName="roleName" [maxlength]="nameMax" [error]="!!errorOf('roleName', 'Role Name')" data-testid="role-name" />
+            </app-form-field>
+            <app-form-field class="sm:col-span-2" label="Role Description" fieldId="role-desc" [error]="errorOf('roleDesc', 'Role Description')">
+              <input app-input type="text" id="role-desc" formControlName="roleDesc" [maxlength]="descMax" [error]="!!errorOf('roleDesc', 'Role Description')" />
+            </app-form-field>
+            <app-form-field class="sm:col-span-2" label="Comments" fieldId="role-comments" [error]="errorOf('comments', 'Comments')">
+              <textarea app-textarea id="role-comments" rows="4" formControlName="comments" [maxlength]="commentsMax"></textarea>
+            </app-form-field>
+          </div>
+          <app-flag-switch formControlName="activeInd" label="Active" />
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Employees</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="role-employees">{{ record()?.employeeCount ?? 0 }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="role-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="role-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="role-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

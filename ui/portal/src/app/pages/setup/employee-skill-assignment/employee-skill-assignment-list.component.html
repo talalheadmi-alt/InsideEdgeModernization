@@ -1,0 +1,134 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Search by</p>
+        <app-select-field [options]="modeOptions" [value]="mode()" ariaLabel="Search by" (valueChange)="setMode($event)" />
+      </div>
+      @switch (mode()) {
+        @case ('id') {
+          <div>
+            <label for="skill-employee-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee Id</label>
+            <input
+              app-input
+              id="skill-employee-id"
+              type="text"
+              inputmode="numeric"
+              maxlength="9"
+              className="text-end"
+              [value]="employeeIdText()"
+              (input)="onEmployeeIdInput($event)"
+              data-testid="employee-id"
+            />
+            @if (employeeName()) {
+              <p class="mt-1.5 text-xs text-gray-600 dark:text-gray-400" data-testid="employee-name">{{ employeeName() }}</p>
+            }
+          </div>
+        }
+        @case ('lastName') {
+          <div class="sm:col-span-2">
+            <label for="skill-last-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee Last Name</label>
+            <input
+              app-input
+              id="skill-last-name"
+              type="search"
+              autocomplete="off"
+              placeholder="Type the start of a last name"
+              [value]="lastNameText()"
+              (input)="onLastNameInput($event)"
+              data-testid="employee-last-name"
+            />
+            @if (matchOptions().length) {
+              <app-select-field class="mt-2" [options]="matchOptions()" ariaLabel="Matching employees" placeholder="Select an employee" (valueChange)="pickMatch($event)" />
+            } @else if (lastNameText().trim()) {
+              <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400" data-testid="no-matches">No employee matches. Please enter a valid Employee Last Name.</p>
+            }
+          </div>
+        }
+        @case ('all') {
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Zone</p>
+            <app-select-field [options]="dispatchZoneOptions()" [value]="dispatchZone()" ariaLabel="Zone" (valueChange)="setSelect('dispatchZone', $event)" />
+          </div>
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Region</p>
+            <app-select-field [options]="regionOptions()" [value]="region()" ariaLabel="Region" (valueChange)="setSelect('region', $event)" />
+          </div>
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Emp Type</p>
+            <app-select-field [options]="employeeTypeOptions()" [value]="employeeType()" ariaLabel="Emp Type" (valueChange)="setSelect('employeeType', $event)" />
+          </div>
+        }
+      }
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Employee Skill</p>
+        <app-select-field [options]="skillOptions()" [value]="skillCode()" ariaLabel="Employee Skill" (valueChange)="setSelect('skillCode', $event)" />
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="retrieve">
+        @if (loading()) {
+          <app-spinner size="sm" label="Loading" />
+        }
+        Retrieve
+      </button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="skills-error" />
+  }
+
+  @if (result(); as page) {
+    <section aria-label="Employee skills" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-gray-600 dark:text-gray-400" data-testid="total">Total: {{ total() }}{{ selectedCount() ? ' · Selected: ' + selectedCount() : '' }}</p>
+        <div class="flex flex-wrap gap-2">
+          <button app-button variant="outline" size="sm" type="button" [disabled]="!rows().length" (click)="toggleAll()" data-testid="select-all">
+            {{ pageSelected() ? 'UnSelect All' : 'Select All' }}
+          </button>
+          @if (canUpdate()) {
+            <button app-button variant="outline" size="sm" type="button" [disabled]="!selectedCount()" (click)="deleteSelected()" data-testid="delete-selected">Delete</button>
+            <button app-button size="sm" type="button" (click)="add()" data-testid="add-skills">
+              <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              Add
+            </button>
+          }
+        </div>
+      </div>
+      <app-data-table
+        [columns]="columns"
+        [rows]="rows()"
+        [loading]="loading()"
+        [rowKey]="rowKey"
+        [rowClass]="rowClass"
+        emptyText="No records found for selected criteria."
+      >
+        <ng-template appDataTableCell="select" let-row="row">
+          <input type="checkbox" class="size-4" [checked]="isSelected(row)" [attr.aria-label]="'Select ' + row['employeeName'] + ' ' + row['skillCode']" (change)="toggle(row, $any($event.target).checked)" />
+        </ng-template>
+        <ng-template appDataTableCell="phone" let-row="row">{{ phoneText(row) }}</ng-template>
+        <ng-template appDataTableCell="proficiency" let-value>{{ proficiencyText(value) }}</ng-template>
+        <ng-template #rowActions let-row>
+          <div class="flex items-center justify-end gap-2">
+            <app-row-actions-menu [items]="actionsFor()" (action)="onRowAction($event, row)" />
+          </div>
+        </ng-template>
+      </app-data-table>
+      @if (page.totalCount > page.pageSize || page.page > 1) {
+        <app-pagination
+          [page]="page.page"
+          [pageSize]="page.pageSize"
+          [totalCount]="page.totalCount"
+          [pageSizeOptions]="pageSizeOptions"
+          (pageChange)="onPageChange($event)"
+          (pageSizeChange)="onPageSizeChange($event)"
+        />
+      }
+    </section>
+  }
+</div>

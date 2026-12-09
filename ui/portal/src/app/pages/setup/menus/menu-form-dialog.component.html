@@ -1,0 +1,75 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="menu-loading">
+      <app-spinner size="lg" label="Loading the menu" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="menu-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="menu-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="menu-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-5">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="Menu Id" fieldId="menu-id">
+              <input app-input type="text" id="menu-id" formControlName="menuId" readonly />
+            </app-form-field>
+            <app-form-field label="Parent Name" fieldId="menu-parent" [error]="errorOf('parentMenuId', 'Parent Name')">
+              <app-select-field
+                [options]="parentOptions()"
+                [value]="form.controls.parentMenuId.value"
+                [disabled]="readOnly"
+                ariaLabel="Parent Name"
+                placeholder="--"
+                (valueChange)="setParent($event)"
+              />
+            </app-form-field>
+            <app-form-field label="Menu Name" fieldId="menu-name" [required]="true" [error]="errorOf('menuName', 'Menu Name')">
+              <input app-input type="text" id="menu-name" formControlName="menuName" [maxlength]="nameMax" [error]="!!errorOf('menuName', 'Menu Name')" data-testid="menu-name" />
+            </app-form-field>
+            <app-form-field label="Display Name" fieldId="menu-display" [required]="true" [error]="errorOf('displayMenuName', 'Display Name')">
+              <input app-input type="text" id="menu-display" formControlName="displayMenuName" [maxlength]="nameMax" [error]="!!errorOf('displayMenuName', 'Display Name')" />
+            </app-form-field>
+            <app-form-field class="sm:col-span-2" label="Menu Description" fieldId="menu-desc" [error]="errorOf('menuDesc', 'Menu Description')">
+              <input app-input type="text" id="menu-desc" formControlName="menuDesc" [maxlength]="descMax" />
+            </app-form-field>
+          </div>
+          <div class="flex flex-wrap gap-6">
+            <app-flag-switch formControlName="activeInd" label="Active" />
+            <app-flag-switch formControlName="displayInd" label="Display" />
+          </div>
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="menu-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="menu-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="menu-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

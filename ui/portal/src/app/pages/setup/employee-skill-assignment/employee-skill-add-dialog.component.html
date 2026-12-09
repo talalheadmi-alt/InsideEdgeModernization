@@ -1,0 +1,94 @@
+<app-dialog-shell title="Add Skill Codes" description="Choose a skill, then tick the employees that should get it." (closeRequest)="cancel()">
+  <div class="space-y-5">
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="add-error" />
+    }
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Employee Skill <span class="text-error-500" aria-hidden="true">*</span></p>
+        <app-select-field [options]="skillOptions" [value]="skill()" ariaLabel="Employee Skill" placeholder="Select a skill" (valueChange)="setSkill($event)" />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Emp Skill Proficiency</p>
+        <app-select-field [options]="proficiencyOptions" [value]="proficiency()" ariaLabel="Emp Skill Proficiency" (valueChange)="setProficiency($event)" />
+      </div>
+    </div>
+
+    @if (loading()) {
+      <div class="flex items-center justify-center py-8 text-brand-500">
+        <app-spinner size="lg" label="Loading the employees" />
+      </div>
+    } @else if (skill()) {
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-gray-600 dark:text-gray-400" data-testid="add-total">Total: {{ rows().length }} · Selected: {{ selectedCount() }}</p>
+        <button app-button variant="outline" size="sm" type="button" [disabled]="!rows().length" (click)="toggleAll()" data-testid="add-select-all">
+          {{ allSelected() ? 'UnSelect All' : 'Select All' }}
+        </button>
+      </div>
+      <div class="custom-scrollbar max-h-[50dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full text-sm">
+          <thead class="sticky top-0 bg-gray-50 text-gray-600 dark:bg-gray-900 dark:text-gray-400">
+            <tr>
+              <th class="px-3 py-2 text-start font-medium"><span class="sr-only">Select</span></th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Emp Id</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Employee Name</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Cons?</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Zone</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Employee Title</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Employee Type</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Employee City</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">State</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Zip</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Phone</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">Start Date</th>
+              <th class="px-3 py-2 text-start font-medium whitespace-nowrap">End Date</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (row of rows(); track row.candidate.employeeId; let i = $index) {
+              <tr class="text-gray-700 dark:text-gray-300" [class.bg-error-50]="row.error" [attr.data-testid]="'candidate-' + row.candidate.employeeId">
+                <td class="px-3 py-2">
+                  <input type="checkbox" class="size-4" [checked]="row.selected" [attr.aria-label]="'Select ' + row.candidate.employeeName" (change)="toggle(i, $any($event.target).checked)" />
+                </td>
+                <td class="px-3 py-2">{{ row.candidate.employeeId }}</td>
+                <td class="px-3 py-2 whitespace-nowrap">{{ row.candidate.employeeName }}</td>
+                <td class="px-3 py-2">{{ row.candidate.consultantIndicator }}</td>
+                <td class="px-3 py-2 whitespace-nowrap">{{ row.candidate.regionDescription }}</td>
+                <td class="px-3 py-2 whitespace-nowrap">{{ row.candidate.titleDescription }}</td>
+                <td class="px-3 py-2">{{ row.candidate.employeeTypeCode }}</td>
+                <td class="px-3 py-2 whitespace-nowrap">{{ row.candidate.city }}</td>
+                <td class="px-3 py-2">{{ row.candidate.state }}</td>
+                <td class="px-3 py-2">{{ row.candidate.zip }}</td>
+                <td class="px-3 py-2 whitespace-nowrap">{{ phone(row) }}</td>
+                <td class="px-3 py-2">
+                  <input app-input type="date" [min]="minDate" [max]="maxDate" [value]="row.startDate" [attr.aria-label]="'Start Date of ' + row.candidate.employeeName" (change)="setDate(i, 'startDate', $event)" />
+                </td>
+                <td class="px-3 py-2">
+                  <input app-input type="date" [min]="minDate" [max]="maxDate" [value]="row.endDate" [attr.aria-label]="'End Date of ' + row.candidate.employeeName" (change)="setDate(i, 'endDate', $event)" />
+                  @if (row.error) {
+                    <p role="alert" class="mt-1 text-xs text-error-500">{{ row.error }}</p>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="13" class="px-3 py-8 text-center text-gray-500 dark:text-gray-400" data-testid="add-empty">No records found for selected criteria.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="py-6 text-center text-sm text-gray-500 dark:text-gray-400">Select a skill to see the employees that do not have it.</p>
+    }
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="cancel()" [disabled]="saving()" data-testid="add-cancel">Cancel</button>
+    <button app-button type="button" (click)="save()" [disabled]="saving() || loading()" data-testid="add-ok">
+      @if (saving()) {
+        <app-spinner size="sm" label="Saving" />
+      }
+      OK
+    </button>
+  </div>
+</app-dialog-shell>

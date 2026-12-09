@@ -1,0 +1,127 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <fieldset class="flex flex-wrap items-center gap-6">
+    <legend class="sr-only">Mode</legend>
+    <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+      <input type="radio" name="activity-mode" class="size-4" value="search" [checked]="screenMode() === 'search'" (change)="setScreenMode('search')" data-testid="mode-search" />
+      Search
+    </label>
+    @if (canUpdate()) {
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+        <input type="radio" name="activity-mode" class="size-4" value="reset" [checked]="screenMode() === 'reset'" (change)="setScreenMode('reset')" data-testid="mode-reset" />
+        Reset Password
+      </label>
+    }
+  </fieldset>
+
+  <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Search by</p>
+        <app-select-field [options]="employeeModeOptions()" [value]="employeeMode()" ariaLabel="Search by" (valueChange)="setEmployeeMode($event)" />
+      </div>
+      @switch (employeeMode()) {
+        @case ('id') {
+          <div>
+            <label for="activity-employee-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee ID <span class="text-error-500" aria-hidden="true">*</span></label>
+            <input
+              app-input
+              id="activity-employee-id"
+              type="text"
+              inputmode="numeric"
+              maxlength="9"
+              className="text-end"
+              [value]="employeeIdText()"
+              (input)="onEmployeeIdInput($event)"
+              data-testid="employee-id"
+            />
+          </div>
+        }
+        @case ('lastName') {
+          <div class="sm:col-span-2">
+            <label for="activity-last-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee Last Name <span class="text-error-500" aria-hidden="true">*</span></label>
+            <input
+              app-input
+              id="activity-last-name"
+              type="search"
+              autocomplete="off"
+              placeholder="Type the start of a last name"
+              [value]="lastNameText()"
+              (input)="onLastNameInput($event)"
+              data-testid="employee-last-name"
+            />
+            @if (matchOptions().length) {
+              <app-select-field class="mt-2" [options]="matchOptions()" ariaLabel="Matching employees" placeholder="Select an employee" (valueChange)="pickMatch($event)" />
+            } @else if (lastNameText().trim()) {
+              <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400" data-testid="no-matches">No employee matches. Please enter a valid Employee Last Name.</p>
+            }
+          </div>
+        }
+      }
+      @if (screenMode() === 'search') {
+        <div>
+          <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Activity Type</p>
+          <app-select-field [options]="activityTypeOptions()" [value]="activityType()" ariaLabel="Activity Type" (valueChange)="setActivityType($event)" />
+        </div>
+        <div>
+          <label for="activity-start" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Start Date</label>
+          <input app-input id="activity-start" type="date" [value]="startDate()" (input)="onDateInput('startDate', $event)" data-testid="start-date" />
+        </div>
+        <div>
+          <label for="activity-end" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">End Date</label>
+          <input app-input id="activity-end" type="date" [value]="endDate()" (input)="onDateInput('endDate', $event)" data-testid="end-date" />
+        </div>
+      }
+    </div>
+    @if (screenMode() === 'search' && employeeMode() === 'all') {
+      <p class="text-xs text-gray-500 dark:text-gray-400" data-testid="range-hint">A search of all employees covers at most 366 days; without dates it covers the last 30 days. Choose an employee to search longer.</p>
+    }
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="retrieve">
+        @if (loading()) {
+          <app-spinner size="sm" label="Loading" />
+        }
+        Retrieve
+      </button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="activity-error" />
+  }
+  @if (resetNotice()) {
+    <app-alert variant="success" [message]="resetNotice()!" data-testid="reset-notice" />
+  }
+
+  @if (screenMode() === 'search') {
+    @if (retrieved() || loading()) {
+      <section aria-label="Login activity" class="space-y-3">
+        <p class="text-sm text-gray-600 dark:text-gray-400" data-testid="rows-returned">Rows returned: {{ result()?.totalCount ?? 0 }}</p>
+        <app-data-table [columns]="columns" [rows]="rows()" [loading]="loading()" [rowKey]="rowKey" emptyText="No rows found." />
+        @if (result(); as page) {
+          @if (page.totalCount > page.pageSize || page.page > 1) {
+            <app-pagination
+              [page]="page.page"
+              [pageSize]="page.pageSize"
+              [totalCount]="page.totalCount"
+              [pageSizeOptions]="pageSizeOptions"
+              (pageChange)="onPageChange($event)"
+              (pageSizeChange)="onPageSizeChange($event)"
+            />
+          }
+        }
+      </section>
+    }
+  } @else if (retrieved()) {
+    <section aria-label="Employee" class="space-y-3">
+      <p class="text-sm text-gray-600 dark:text-gray-400" data-testid="rows-returned">Rows returned: {{ employee() ? 1 : 0 }}</p>
+      <app-data-table [columns]="employeeColumns" [rows]="employeeRows()" [rowKey]="employeeKey" emptyText="No rows found." />
+      @if (employee() && canUpdate()) {
+        <div class="flex justify-end">
+          <button app-button variant="destructive" size="sm" type="button" (click)="resetPassword()" data-testid="reset-password">Reset Password</button>
+        </div>
+      }
+    </section>
+  }
+</div>

@@ -1,0 +1,57 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Change the proficiency and the dates of the skill.'" (closeRequest)="requestClose()">
+  <div class="space-y-5">
+    @if (conflict()) {
+      <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="skill-conflict">
+        <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="reload()" data-testid="skill-reload">Reload</button>
+      </app-alert>
+    }
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="skill-error" />
+    }
+    <dl class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+      <div>
+        <dt class="text-gray-500 dark:text-gray-400">Employee Name</dt>
+        <dd class="text-gray-800 dark:text-white/90" data-testid="skill-employee">{{ data.assignment.employeeName }} ({{ data.assignment.employeeId }})</dd>
+      </div>
+      <div>
+        <dt class="text-gray-500 dark:text-gray-400">Employee Skill</dt>
+        <dd class="text-gray-800 dark:text-white/90" data-testid="skill-name">{{ data.assignment.skillCode.trim() }} - {{ data.assignment.skillDescription }}</dd>
+      </div>
+    </dl>
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+      <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+        <app-form-field label="Emp Skill Proficiency" fieldId="skill-proficiency" [required]="true">
+          <app-select-field
+            [options]="proficiencyOptions"
+            [value]="form.controls.proficiency.value"
+            [disabled]="readOnly"
+            ariaLabel="Emp Skill Proficiency"
+            (valueChange)="setProficiency($event)"
+          />
+        </app-form-field>
+        <app-form-field label="Start Date" fieldId="skill-start" [error]="errorOf('startDate')">
+          <app-date-input inputId="skill-start" formControlName="startDate" [error]="!!errorOf('startDate')" />
+        </app-form-field>
+        <app-form-field label="End Date" fieldId="skill-end" [error]="errorOf('endDate')">
+          <app-date-input inputId="skill-end" formControlName="endDate" [error]="!!errorOf('endDate')" />
+        </app-form-field>
+      </div>
+      @if (!readOnly) {
+        <p class="text-xs text-gray-500 dark:text-gray-400">Clear a date to leave the skill without that limit.</p>
+      }
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="skill-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving()" data-testid="skill-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

@@ -1,0 +1,89 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 xl:flex xl:min-h-0 xl:flex-1 xl:flex-col dark:border-gray-800 dark:bg-gray-900">
+  <div class="mb-4 flex shrink-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div class="relative w-full lg:max-w-sm">
+      <span class="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" aria-hidden="true">
+        <svg class="size-5" viewBox="0 0 20 20" fill="none">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M3.04 9.37a6.33 6.33 0 1112.67 0 6.33 6.33 0 01-12.67 0zm6.33-7.83a7.83 7.83 0 104.98 13.88l2.82 2.82a.75.75 0 101.06-1.06l-2.82-2.82A7.83 7.83 0 009.37 1.54z"
+            fill="currentColor"
+          />
+        </svg>
+      </span>
+      <input
+        app-input
+        type="search"
+        className="ps-11"
+        placeholder="Vendor ID or vendor name"
+        aria-label="Search vendors"
+        [value]="searchText()"
+        (input)="onSearch($event)"
+        data-testid="vendors-search"
+      />
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-400">
+        <app-switch size="sm" [checked]="!state().includeInactive" (checkedChange)="onActiveOnlyChange($event)" ariaLabel="Active only" />
+        Active only
+      </label>
+      <button app-button variant="outline" size="sm" type="button" (click)="findByEmployee()" data-testid="vendors-find-employee">
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 10a3.33 3.33 0 100-6.67A3.33 3.33 0 0010 10zM4.17 16.67a5.83 5.83 0 0111.66 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        Find by Employee
+      </button>
+      <button app-button variant="outline" size="sm" type="button" (click)="refresh()" [disabled]="loading()" data-testid="vendors-refresh">
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M16.25 10a6.25 6.25 0 11-1.83-4.42M16.25 3.75v3.33h-3.33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Refresh
+      </button>
+      @if (canUpdate()) {
+        <button app-button size="sm" type="button" (click)="create()" data-testid="vendors-add">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          New Vendor
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (error()) {
+    <app-alert class="mb-4 shrink-0" variant="error" [message]="error()!" data-testid="vendors-error">
+      <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="refresh()">Try again</button>
+    </app-alert>
+  }
+
+  <app-data-table
+    class="min-h-0 xl:flex-1"
+    [columns]="columns"
+    [rows]="rows()"
+    [loading]="loading()"
+    [sort]="sort()"
+    [rowKey]="rowKey"
+    [rowClass]="rowClass"
+    [emptyText]="state().search ? 'No vendors match your search.' : 'No vendors yet.'"
+    (sortChange)="onSortChange($event)"
+  >
+    <ng-template #rowActions let-row>
+      <div class="flex items-center justify-end gap-2">
+        <app-row-actions-menu [items]="actionsFor(row)" (action)="onRowAction($event, row)" />
+      </div>
+    </ng-template>
+  </app-data-table>
+
+  @if (result(); as page) {
+    <app-pagination
+      class="mt-4 shrink-0"
+      [page]="page.page"
+      [pageSize]="page.pageSize"
+      [totalCount]="page.totalCount"
+      [pageSizeOptions]="pageSizeOptions"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    />
+  }
+</div>
