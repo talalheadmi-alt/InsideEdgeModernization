@@ -1,0 +1,449 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CountryNotFound" xml:space="preserve">
+    <value>The country does not exist.</value>
+    <comment>State codes: the country entered is not in the country table.</comment>
+  </data>
+  <data name="DecimalPrecisionValidator" xml:space="preserve">
+    <value>Use at most {IntegerDigits} digits before and {Scale} after the decimal point.</value>
+    <comment>DecimalPrecision rule (SQL decimal(p, s)). {IntegerDigits} is p - s, {Scale} is s.</comment>
+  </data>
+  <data name="MaximumLengthValidator" xml:space="preserve">
+    <value>Use at most {MaxLength} characters.</value>
+    <comment>FluentValidation MaximumLength rule. {MaxLength} is the limit, {TotalLength} the length entered.</comment>
+  </data>
+  <data name="NotEmptyValidator" xml:space="preserve">
+    <value>{PropertyName} is required.</value>
+    <comment>FluentValidation NotEmpty rule (text fields; blank text is empty). {PropertyName} is the field label.</comment>
+  </data>
+  <data name="NotNullValidator" xml:space="preserve">
+    <value>{PropertyName} is required.</value>
+    <comment>FluentValidation NotNull rule (numbers, dates, flags, row versions). {PropertyName} is the field label.</comment>
+  </data>
+  <data name="RecordConcurrencyConflict" xml:space="preserve">
+    <value>The record was changed by another user. Reload it and try again.</value>
+    <comment>Code record.concurrency_conflict (409).</comment>
+  </data>
+  <data name="RecordDuplicate" xml:space="preserve">
+    <value>A record with the same key already exists.</value>
+    <comment>Code record.duplicate (409).</comment>
+  </data>
+  <data name="RecordInvalidReference" xml:space="preserve">
+    <value>A value refers to a record that does not exist, or the record is still in use.</value>
+    <comment>Code record.invalid_reference (400).</comment>
+  </data>
+  <data name="RecordKeyRequired" xml:space="preserve">
+    <value>All key fields are required.</value>
+    <comment>Code record.key_required (400).</comment>
+  </data>
+  <data name="RecordNotFound" xml:space="preserve">
+    <value>The record was not found.</value>
+    <comment>Code record.not_found (404).</comment>
+  </data>
+  <data name="RecordRowVersionRequired" xml:space="preserve">
+    <value>The record version (rowVersion or If-Match) is required.</value>
+    <comment>Code record.row_version_required (400).</comment>
+  </data>
+  <data name="ValidationFailed" xml:space="preserve">
+    <value>One or more fields are invalid.</value>
+    <comment>Code validation.failed (400): the detail of a response whose errors list the messages per field.</comment>
+  </data>
+  <data name="YesNoFlagValidator" xml:space="preserve">
+    <value>Use Y or N.</value>
+    <comment>YesNoFlag rule (Y/N flag columns such as active_ind).</comment>
+  </data>
+  <data name="AngleBracketsNotAllowed" xml:space="preserve">
+    <value>Do not use the characters &lt; or &gt;.</value>
+    <comment>Warehouse description and location (legacy screen rule). No placeholders: also used by a DataAnnotations attribute.</comment>
+  </data>
+  <data name="CountryNotActive" xml:space="preserve">
+    <value>The country does not exist or is not active.</value>
+    <comment>Warehouse: whse_country is not an active row of the country table.</comment>
+  </data>
+  <data name="EmployeeNotFound" xml:space="preserve">
+    <value>The employee does not exist.</value>
+    <comment>Warehouse: emp_id is not in the employee table.</comment>
+  </data>
+  <data name="WarehouseDepotAndTestRoom" xml:space="preserve">
+    <value>A warehouse cannot be both a depot and a test room.</value>
+    <comment>Warehouse: depot_ind and testroom_ind are both Y.</comment>
+  </data>
+  <data name="WarehouseDepotEmployeeNotTech" xml:space="preserve">
+    <value>The employee of a depot must be a technician (employee type TECH).</value>
+    <comment>Warehouse: depot_ind Y and the employee has no emp_emp_type row with emp_type_cd TECH.</comment>
+  </data>
+  <data name="WarehouseDepotEmployeeRequired" xml:space="preserve">
+    <value>A depot needs an employee.</value>
+    <comment>Warehouse: depot_ind Y without emp_id.</comment>
+  </data>
+  <data name="WarehouseDepotHasParent" xml:space="preserve">
+    <value>A depot cannot have a parent warehouse.</value>
+    <comment>Warehouse: depot_ind Y with parent_whse_id.</comment>
+  </data>
+  <data name="WarehouseEmployeeAssigned" xml:space="preserve">
+    <value>Employee {0} is already assigned to warehouse {1}.</value>
+    <comment>Warehouse: the employee has another non-depot warehouse. {0} is the emp_id, {1} the other whse_id (string.Format).</comment>
+  </data>
+  <data name="WarehouseParentInvalid" xml:space="preserve">
+    <value>The parent warehouse must be active and cannot have an employee or a parent warehouse.</value>
+    <comment>Warehouse: the parent is inactive, has emp_id or has parent_whse_id.</comment>
+  </data>
+  <data name="WarehouseParentIsSelf" xml:space="preserve">
+    <value>A warehouse cannot be its own parent.</value>
+    <comment>Warehouse: parent_whse_id equals whse_id.</comment>
+  </data>
+  <data name="WarehouseParentNotFound" xml:space="preserve">
+    <value>The parent warehouse does not exist.</value>
+    <comment>Warehouse: parent_whse_id is not in the warehouse table.</comment>
+  </data>
+  <data name="WarehouseTestRoomExists" xml:space="preserve">
+    <value>The parent warehouse already has a test room.</value>
+    <comment>Warehouse: only one test room per parent warehouse (legacy message 521).</comment>
+  </data>
+  <data name="WarehouseTestRoomParentRequired" xml:space="preserve">
+    <value>A test room needs a parent warehouse.</value>
+    <comment>Warehouse: testroom_ind Y without parent_whse_id (legacy screen).</comment>
+  </data>
+  <data name="WhseBinBinNotFound" xml:space="preserve">
+    <value>This rack, upright and shelf is not a bin location.</value>
+    <comment>Warehouse bin: (rack, upright, shelf) is not in the bin table.</comment>
+  </data>
+  <data name="WhseBinWarehouseInvalid" xml:space="preserve">
+    <value>The warehouse does not exist, is not active, or is not a parent warehouse.</value>
+    <comment>Warehouse bin: whse_id must be an active warehouse without employee and parent.</comment>
+  </data>
+  <data name="DigitsOnly" xml:space="preserve">
+    <value>Use digits only.</value>
+    <comment>Manufacturer: the phone extension is a numeric text box (legacy screen). No placeholders: also used by a DataAnnotations attribute.</comment>
+  </data>
+  <data name="ManufacturerGlCodeInvalid" xml:space="preserve">
+    <value>Enter a two-digit GL manufacturer code.</value>
+    <comment>Manufacturer: gl_manuf_cd must be exactly two digits (legacy message 5 &quot;Two Characters GL Manufacturer Code&quot;). No placeholders: also used by a DataAnnotations attribute.</comment>
+  </data>
+  <data name="ClientNotFound" xml:space="preserve">
+    <value>The client does not exist.</value>
+    <comment>Automated reports and client shipping markup: client_id is not in the client table.</comment>
+  </data>
+  <data name="ReportContractRequired" xml:space="preserve">
+    <value>Contract is required.</value>
+    <comment>Client Inventory / Receiving report: a contract is required without the AllowMultipleContracts sub-form permission (legacy mandatory column).</comment>
+  </data>
+  <data name="ReportSingleContract" xml:space="preserve">
+    <value>Select only one contract. Picking several contracts needs the permission to use multiple contracts.</value>
+    <comment>Client Inventory / Receiving report: the legacy contract picker allowed one item without the AllowMultipleContracts sub-form permission.</comment>
+  </data>
+  <data name="ReportContractNotOfClient" xml:space="preserve">
+    <value>Contract {0} does not belong to the client.</value>
+    <comment>Client Inventory / Receiving report: {0} is the contract code (string.Format).</comment>
+  </data>
+  <data name="ReportSubclientNotOfClient" xml:space="preserve">
+    <value>Sub-client {0} does not belong to the client.</value>
+    <comment>Client Receiving report: {0} is the sub-client id (string.Format).</comment>
+  </data>
+  <data name="LookupValueInvalid" xml:space="preserve">
+    <value>Select a value from the list.</value>
+    <comment>A code that is not one of the dropdown values (report frequency, format, report type, shortages).</comment>
+  </data>
+  <data name="FlagZeroOrOne" xml:space="preserve">
+    <value>Use 0 or 1.</value>
+    <comment>Report check boxes stored as int 0/1.</comment>
+  </data>
+  <data name="SerialAttributesTooMany" xml:space="preserve">
+    <value>Select at most 3 serial attributes.</value>
+    <comment>Client Inventory / Receiving report: the legacy serial attribute picker allowed 3 items.</comment>
+  </data>
+  <data name="SerialAttributeInvalid" xml:space="preserve">
+    <value>Serial attribute {0} does not exist or is not active.</value>
+    <comment>Client Inventory / Receiving report: {0} is the &quot;template-attribute&quot; id (string.Format).</comment>
+  </data>
+  <data name="InvalidEmailAddress" xml:space="preserve">
+    <value>Invalid email address: {0}.</value>
+    <comment>Client Inventory / Receiving report: one address of the ; separated list fails the legacy isEmail check. {0} is the address (string.Format).</comment>
+  </data>
+  <data name="ShipMethodNotFound" xml:space="preserve">
+    <value>The shipping method does not exist.</value>
+    <comment>Client shipping markup: ship_cd is not in the ship_method table.</comment>
+  </data>
+  <data name="ShipMarkupContractInvalid" xml:space="preserve">
+    <value>The contract does not belong to the client.</value>
+    <comment>Client shipping markup: (client_id, contract_cd) is not in client_contract.</comment>
+  </data>
+  <data name="SiteStatusLabel" xml:space="preserve">
+    <value>Site Status</value>
+    <comment>Client Site Lookups: the name of the status list in messages (legacy DEFAULT_REQUIRED parameter).</comment>
+  </data>
+  <data name="SiteTypeLabel" xml:space="preserve">
+    <value>Site Type</value>
+    <comment>Client Site Lookups: the name of the type list in messages (legacy DEFAULT_REQUIRED parameter).</comment>
+  </data>
+  <data name="SiteLookupCodeInvalid" xml:space="preserve">
+    <value>{0} is not an active {1}.</value>
+    <comment>Client Site Lookups: {0} is the code, {1} SiteStatusLabel or SiteTypeLabel (string.Format).</comment>
+  </data>
+  <data name="SiteLookupDefaultRequired" xml:space="preserve">
+    <value>Select a default {0}.</value>
+    <comment>Client Site Lookups: codes are selected but none is the default (legacy message 1111660). {0} is SiteStatusLabel or SiteTypeLabel.</comment>
+  </data>
+  <data name="SiteLookupDefaultNotSelected" xml:space="preserve">
+    <value>The default {0} must be one of the selected codes.</value>
+    <comment>Client Site Lookups: {0} is SiteStatusLabel or SiteTypeLabel (string.Format).</comment>
+  </data>
+  <data name="PhoneTypeInvalid" xml:space="preserve">
+    <value>Select an active phone type.</value>
+    <comment>Employee phone: emp_phone_type_cd is not an active row of emp_phone_type.</comment>
+  </data>
+  <data name="PhoneNumberInvalid" xml:space="preserve">
+    <value>Enter a valid phone number. The format for this country is {0}.</value>
+    <comment>Employee phone: the number does not fill the phone mask of the employee country (legacy message 827). {0} is the mask (string.Format).</comment>
+  </data>
+  <data name="PhoneTypeDuplicate" xml:space="preserve">
+    <value>More than one record cannot be saved with the same Phone Type.</value>
+    <comment>Employee phone: the employee already has a phone number of this type (legacy message 8018).</comment>
+  </data>
+  <data name="PhoneCarrierNotFound" xml:space="preserve">
+    <value>The carrier does not exist.</value>
+    <comment>Employee phone: carrier_id is not in the carrier table.</comment>
+  </data>
+  <data name="PhonePriorityRange" xml:space="preserve">
+    <value>Enter a priority between 0 and 255.</value>
+    <comment>Employee phone: priority is a tinyint (legacy message 6).</comment>
+  </data>
+  <data name="SkillChangesRequired" xml:space="preserve">
+    <value>There are no changes to save.</value>
+    <comment>Employee skill assignment: Save without changes (legacy usp_EmpSkillAssign_Save: Cannot Save, There is no data to save).</comment>
+  </data>
+  <data name="SkillChangeModeInvalid" xml:space="preserve">
+    <value>Use A (add), U (update) or D (delete).</value>
+    <comment>Employee skill assignment: the legacy isAdd flag of a change.</comment>
+  </data>
+  <data name="SkillCodeInvalid" xml:space="preserve">
+    <value>{0} is not an active employee skill.</value>
+    <comment>Employee skill assignment: only active skill codes can be assigned. {0} is the skill code (string.Format).</comment>
+  </data>
+  <data name="SkillProficiencyInvalid" xml:space="preserve">
+    <value>Select a proficiency of 0.5, 1.0, 1.5, 2.0, 2.5 or 3.0.</value>
+    <comment>Employee skill assignment: the legacy EMP_SKILL_PROFICIENCY list.</comment>
+  </data>
+  <data name="SkillEndDateBeforeStart" xml:space="preserve">
+    <value>End Date should be greater than Start Date.</value>
+    <comment>Employee skill assignment: start_dt is after end_dt (legacy message 844 with End Date and Start Date).</comment>
+  </data>
+  <data name="SkillDateOutOfRange" xml:space="preserve">
+    <value>Enter a date between 01/01/1900 and 06/06/2079.</value>
+    <comment>Employee skill assignment: start_dt and end_dt are smalldatetime columns.</comment>
+  </data>
+  <data name="SkillAlreadyAssigned" xml:space="preserve">
+    <value>Employee {0} already has the skill {1}.</value>
+    <comment>Employee skill assignment: adding a skill the employee has (legacy message 11030). {0} is the emp_id, {1} the skill code (string.Format).</comment>
+  </data>
+  <data name="SkillEmployeeInactive" xml:space="preserve">
+    <value>Employee {0} does not exist or is not active.</value>
+    <comment>Employee skill assignment: only active employees get skills. {0} is the emp_id (string.Format).</comment>
+  </data>
+  <data name="SkillChangeDuplicate" xml:space="preserve">
+    <value>Employee {0} and skill {1} are listed more than once.</value>
+    <comment>Employee skill assignment: two changes of the same assignment in one Save. {0} is the emp_id, {1} the skill code (string.Format).</comment>
+  </data>
+  <data name="LoginActivityEmployeeInvalid" xml:space="preserve">
+    <value>Please enter a valid Employee Id.</value>
+    <comment>Employee login activity: the employee id is not a positive number (legacy message 814).</comment>
+  </data>
+  <data name="LoginActivityStartDateInvalid" xml:space="preserve">
+    <value>Invalid Start Date</value>
+    <comment>Employee login activity: an end date without a start date (legacy message 55506).</comment>
+  </data>
+  <data name="LoginActivityEndDateInvalid" xml:space="preserve">
+    <value>Invalid End Date</value>
+    <comment>Employee login activity: a start date without an end date (legacy message 55507).</comment>
+  </data>
+  <data name="LoginActivityStartAfterEnd" xml:space="preserve">
+    <value>Start Date cannot be greater than End Date.</value>
+    <comment>Employee login activity: legacy message 5017.</comment>
+  </data>
+  <data name="LoginActivityRangeTooLong" xml:space="preserve">
+    <value>Choose an employee or a date range of at most {0} days.</value>
+    <comment>Employee login activity: the table has hundreds of thousands of rows, so a search of all employees is bounded. {0} is the number of days (string.Format).</comment>
+  </data>
+  <data name="PasswordResetEmployeeInvalid" xml:space="preserve">
+    <value>Employee Id is not valid, or the employee does not have valid email address in the system.</value>
+    <comment>Employee login activity: reset password for an unknown or inactive employee (legacy message 1111732).</comment>
+  </data>
+  <data name="PasswordResetNoEmail" xml:space="preserve">
+    <value>Employee does not have a valid email address in the system. Unable to reset the password.</value>
+    <comment>Employee login activity: reset password for an employee without email (legacy message 1111728).</comment>
+  </data>
+  <data name="PasswordResetEmailFailed" xml:space="preserve">
+    <value>The temporary password was set, but the email could not be sent. Try again.</value>
+    <comment>Employee login activity: the mail server refused the message. The employee can still sign in with the old password.</comment>
+  </data>
+  <data name="SecurityRecordExists" xml:space="preserve">
+    <value>This {0} Already Exists.</value>
+    <comment>Security screens: adding a role, menu or operation whose name is taken (legacy message 1107). {0} is Role, Menu/Operation or Operation (string.Format).</comment>
+  </data>
+  <data name="SecurityDuplicateRecord" xml:space="preserve">
+    <value>Can not add duplicate record.</value>
+    <comment>Security screens: renaming a role, menu or operation to a name that is taken (legacy message 60).</comment>
+  </data>
+  <data name="SecurityPermissionInvalid" xml:space="preserve">
+    <value>Use U (update), V (view) or N (none).</value>
+    <comment>Role permissions: role_oper_perm.permission_ind.</comment>
+  </data>
+  <data name="SecurityPermissionRowMissing" xml:space="preserve">
+    <value>Operation {0} has no permission row for this role.</value>
+    <comment>Role permissions: usp_u_assign_permission only updates existing role_oper_perm rows. {0} is the oper_id (string.Format).</comment>
+  </data>
+  <data name="SecurityPermissionDuplicate" xml:space="preserve">
+    <value>Operation {0} is listed more than once.</value>
+    <comment>Role permissions: two changes of the same operation in one Save. {0} is the oper_id (string.Format).</comment>
+  </data>
+  <data name="SecuritySelfLockout" xml:space="preserve">
+    <value>This change would remove your own Update permission on {0}, so nobody could undo it from your account. Ask another administrator to make it.</value>
+    <comment>Security screens: the change was rolled back because the signed-in user would lose Update on the screen. {0} is the screen name (string.Format).</comment>
+  </data>
+  <data name="MenuParentNotFound" xml:space="preserve">
+    <value>The parent menu does not exist.</value>
+    <comment>Menu Master: parent_menu_id is not a menu.</comment>
+  </data>
+  <data name="MenuParentCycle" xml:space="preserve">
+    <value>A menu cannot be its own parent or sit under one of its own sub-menus.</value>
+    <comment>Menu Master: the parent would make a loop in the menu tree.</comment>
+  </data>
+  <data name="MenuHasChildren" xml:space="preserve">
+    <value>This menu has {0} sub-menus. Move or delete them first.</value>
+    <comment>Menu Master: deleting a menu would leave its sub-menus without a parent. {0} is the number of sub-menus (string.Format).</comment>
+  </data>
+  <data name="MenuNameUsedByPortal" xml:space="preserve">
+    <value>The web portal checks permissions by this menu name, so it cannot be renamed.</value>
+    <comment>Menu Master: renaming a menu the portal's API uses (LegacyMenus) would remove access to its screen.</comment>
+  </data>
+  <data name="MenuNotFound" xml:space="preserve">
+    <value>The menu does not exist.</value>
+    <comment>Operations Master: menu_id is not a menu.</comment>
+  </data>
+  <data name="OperationIsMenuOperation" xml:space="preserve">
+    <value>This operation is the menu's own permission. Rename, move or delete the menu in Menu Master; here only Active can change.</value>
+    <comment>Operations Master: the operation named like its menu is created and renamed by usp_security_i_u_menu_operation for the menu.</comment>
+  </data>
+  <data name="EmployeeInactive" xml:space="preserve">
+    <value>Employee {0} does not exist or is not active.</value>
+    <comment>Role employee association: only active employees can be added to a role. {0} is the emp_id (string.Format).</comment>
+  </data>
+  <data name="RoleEmployeeAddAndRemove" xml:space="preserve">
+    <value>Employee {0} cannot be added and removed in the same save.</value>
+    <comment>Role employee association: the employee is in both lists. {0} is the emp_id (string.Format).</comment>
+  </data>
+  <data name="EmployeeRoleNotAssigned" xml:space="preserve">
+    <value>This Employee have not been assigned a role yet.</value>
+    <comment>Employee role details: the employee to copy from has no role (legacy message 1081).</comment>
+  </data>
+  <data name="EmployeeRoleTargetRequired" xml:space="preserve">
+    <value>Enter Value for Employee to be updated.</value>
+    <comment>Employee role details: copy without the second employee (legacy message 1080).</comment>
+  </data>
+  <data name="EmployeeRoleCopySame" xml:space="preserve">
+    <value>Choose a different employee to copy the roles to.</value>
+    <comment>Employee role details: both employees are the same.</comment>
+  </data>
+  <data name="ZipCodeInvalid" xml:space="preserve">
+    <value>Enter a valid zip code. The format for this country is {0}.</value>
+    <comment>Vendor and vendor contact: the zip does not fill the zip mask of the country (legacy message 8032).</comment>
+  </data>
+  <data name="VendorTypeNotActive" xml:space="preserve">
+    <value>The vendor type does not exist or is not active.</value>
+    <comment>Vendor: vndr_type_cd is not an active vndr_type.</comment>
+  </data>
+  <data name="TermsNotActive" xml:space="preserve">
+    <value>The terms code does not exist or is not active.</value>
+    <comment>Vendor: terms_cd is not an active terms_of_billing row.</comment>
+  </data>
+  <data name="VendorProductOnlyHasEmployees" xml:space="preserve">
+    <value>Employees are assigned to this vendor, so its type cannot be changed to Product Only.</value>
+    <comment>Vendor: type P with vndr_emp rows (legacy message 816).</comment>
+  </data>
+  <data name="VendorProductOnlyNoEmployees" xml:space="preserve">
+    <value>Employees cannot be assigned to a Product Only vendor.</value>
+    <comment>Vendor employees: the legacy screen hides the Vendor Employee button for type P.</comment>
+  </data>
+  <data name="FederalTaxIdInvalid" xml:space="preserve">
+    <value>The federal tax ID can only contain digits (format 99-9999999).</value>
+    <comment>Vendor: the legacy mask ##-####### stores 9 digits.</comment>
+  </data>
+  <data name="VendorEmployeeNotEligible" xml:space="preserve">
+    <value>Employee {0} is not an active consultant technician (employee type TECH or TS).</value>
+    <comment>Vendor employees: the legacy employee list (STR_VNDR_ALLEMP).</comment>
+  </data>
+  <data name="VendorEmployeeAssignedElsewhere" xml:space="preserve">
+    <value>Employee {0} is already assigned to vendor {1}.</value>
+    <comment>Vendor employees: an employee belongs to one vendor (legacy message 845).</comment>
+  </data>
+  <data name="VendorEmployeeAlreadyAssigned" xml:space="preserve">
+    <value>Employee {0} is already assigned to this vendor.</value>
+    <comment>Vendor employees: duplicate employee (legacy message 817).</comment>
+  </data>
+  <data name="VendorContactInUse" xml:space="preserve">
+    <value>This contact is used on a purchase order and cannot be deleted.</value>
+    <comment>Vendor contacts: usp_vendor_i_u_vendor_contacts returns Not Deleted (legacy message 824).</comment>
+  </data>
+  <data name="ContactTypeNotActive" xml:space="preserve">
+    <value>Select an active contact type.</value>
+    <comment>Vendor contacts: contact_type_cd is not an active vendor contact type.</comment>
+  </data>
+</root>

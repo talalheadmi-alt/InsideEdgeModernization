@@ -1,0 +1,203 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Inventory identifiers and write the abbreviation map": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815089798
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815095385
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815548622
+      }
+    ],
+    "1.2 Write the naming guard architecture test": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815089916
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815552841
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796817569395
+      }
+    ],
+    "2.1 Capture the database model baseline": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090447
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796817571748
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796817673004
+      }
+    ],
+    "2.2 Capture endpoint and repository behavior": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090488
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796817675541
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796818347951
+      }
+    ],
+    "2.3 Capture the JSON contract and portal baseline": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090576
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796818350605
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796818469203
+      }
+    ],
+    "3. Checkpoint: exploration test fails, preservation tests pass": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090610
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796818472828
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796818578146
+      }
+    ],
+    "4.1 Rename Domain entities, properties and shared interfaces": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090644
+      },
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796818582643
+      }
+    ],
+    "4.2 Make column mappings explicit and update configurations": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090678
+      }
+    ],
+    "4.3 Rename Application contracts, validators, services and catalog": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090712
+      }
+    ],
+    "4.4 Rename Infrastructure repositories and Dapper result classes": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090747
+      }
+    ],
+    "4.5 Rename WebApi endpoints and OpenAPI metadata": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090779
+      }
+    ],
+    "4.6 Update existing C# tests to the new names": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090816
+      }
+    ],
+    "4.7 Update the portal to the new JSON names": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090847
+      }
+    ],
+    "5.1 Exploration test now passes": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090880
+      }
+    ],
+    "5.2 Preservation tests still pass": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090914
+      }
+    ],
+    "5.3 Run regression and integration tests": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090949
+      }
+    ],
+    "6. Final checkpoint": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796815090985
+      }
+    ],
+    "1. Write the exploration test (fails on unfixed code)": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796817569441
+      }
+    ],
+    "2. Write preservation tests (pass on unfixed code)": [
+      {
+        "executionId": "34e59d7b-0871-4e99-83ca-31b923009c45",
+        "chatSessionId": "sess_ed7a3dd4-75f0-43e9-b8d5-e1a9f219d251",
+        "timestamp": 1796818469239
+      }
+    ]
+  }
+}

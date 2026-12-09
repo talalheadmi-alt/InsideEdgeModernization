@@ -1,0 +1,16 @@
+using Acuative.InsideEdge.Application.Common.Services;
+using Acuative.InsideEdge.Application.Interfaces.Persistence;
+using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Domain.Setup;
+using FluentValidation;
+
+namespace Acuative.InsideEdge.Application.Setup.Services.Setup;
+
+public sealed class ProdMktValFactorService(
+    IUnitOfWork unitOfWork,
+    IReadRepository<ProdMktValFactor> reader,
+    IValidator<CreateProdMktValFactorRequest> createValidator,
+    IValidator<UpdateProdMktValFactorRequest> updateValidator)
+    : GenericService<ProdMktValFactor, ProdMktValFactorDto, CreateProdMktValFactorRequest, UpdateProdMktValFactorRequest>(unitOfWork, reader, createValidator, updateValidator), IProdMktValFactorService
+{
+}

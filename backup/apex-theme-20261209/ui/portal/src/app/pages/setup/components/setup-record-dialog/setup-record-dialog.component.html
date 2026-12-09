@@ -1,0 +1,49 @@
+<app-dialog-shell [title]="title()" [description]="mode === 'create' ? 'Fields marked * are required.' : ''">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="record-loading">
+      <app-spinner size="lg" label="Loading the record" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="record-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Reload</button>
+        </app-alert>
+      }
+
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="record-error">
+          @if (inactiveDuplicate()) {
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">The existing record is inactive.</p>
+            <button app-button variant="outline" size="sm" type="button" className="mt-2" (click)="openInactiveDuplicate()" data-testid="open-inactive">
+              Open it
+            </button>
+          }
+        </app-alert>
+      }
+
+      @if (record()) {
+        <form novalidate (submit)="$event.preventDefault(); save()">
+          <app-dynamic-form [form]="form()" [fields]="fields" [values]="record() ?? {}" [readOnly]="mode === 'view'" idPrefix="setup" />
+        </form>
+      }
+    </div>
+  }
+
+  <div dialogFooter class="contents">
+    @if (lastUpdated()) {
+      <p class="me-auto text-xs text-gray-500 dark:text-gray-400" data-testid="record-last-updated">{{ lastUpdated() }}</p>
+    }
+    <button app-button variant="outline" type="button" (click)="close()" [disabled]="saving()">
+      {{ mode === 'view' ? 'Close' : 'Cancel' }}
+    </button>
+    @if (mode !== 'view') {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading()" data-testid="record-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        {{ mode === 'create' ? 'Create' : 'Save changes' }}
+      </button>
+    }
+  </div>
+</app-dialog-shell>

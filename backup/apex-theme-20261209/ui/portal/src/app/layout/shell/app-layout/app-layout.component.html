@@ -1,0 +1,27 @@
+<div class="min-h-screen xl:flex xl:h-screen xl:overflow-hidden">
+  <div>
+    <app-sidebar></app-sidebar>
+    <app-backdrop></app-backdrop>
+  </div>
+  <div
+      class="min-w-0 flex-1 transition-all duration-300 ease-in-out xl:flex xl:h-screen xl:flex-col"
+      [ngClass]="{
+        'xl:ms-[290px]': !customize.isTopNav() && ((isExpanded$ | async) || (isHovered$ | async)),
+        'xl:ms-[90px]': !customize.isTopNav() && !(isExpanded$ | async) && !(isHovered$ | async),
+        'ms-0': (isMobileOpen$ | async) || customize.isTopNav()
+      }"
+  >
+    <!-- app header start -->
+    <app-header class="block shrink-0"/>
+    <!-- app header end -->
+    <div class="xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
+      <div
+        class="mx-auto flex w-full flex-col p-4 md:p-6 xl:h-full"
+        [ngClass]="customize.container() === 'boxed' ? 'max-w-(--breakpoint-2xl)' : 'max-w-none'"
+      >
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>
+<app-customize-panel></app-customize-panel>

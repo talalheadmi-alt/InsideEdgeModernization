@@ -1,0 +1,109 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Dialog opened via DialogService with <app-date-input> (input is inside .cdk-overlay-pane); after _flatpickr.open(), calendarContainer.closest('.cdk-overlay-pane') is null (\"Expected null not to be null\", form-controls.spec.ts:113). The calendar is appended to document.body, outside the top-layer dialog popover, confirming the bug.",
+      "lastRunTimestamp": 1796825088953
+    },
+    "3.2 Verify the bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796825510534
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825004656
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825008465
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825100650
+      }
+    ],
+    "2. Write preservation tests (BEFORE implementing the fix)": [
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825004693
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825104537
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825330594
+      }
+    ],
+    "3.1 Implement the fix in `DateInputComponent`": [
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825004729
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825334721
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825435901
+      }
+    ],
+    "3.2 Verify the bug condition exploration test now passes": [
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825004789
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825440983
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825520552
+      }
+    ],
+    "3.3 Verify the preservation tests still pass": [
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825004822
+      },
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825524248
+      }
+    ],
+    "4. Checkpoint: ensure all tests pass": [
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825004851
+      }
+    ],
+    "5. Run integration checks": [
+      {
+        "executionId": "6bb604ea-f80f-48a8-9e7a-13b7962f946f",
+        "chatSessionId": "sess_1746f8a8-de07-431e-9473-ff48be41dba1",
+        "timestamp": 1796825004878
+      }
+    ]
+  }
+}

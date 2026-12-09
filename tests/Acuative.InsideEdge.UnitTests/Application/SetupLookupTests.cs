@@ -1,0 +1,86 @@
+using System.Reflection;
+using Acuative.InsideEdge.Application.Setup.Catalog;
+using Acuative.InsideEdge.Application.Setup.Lookups;
+using Acuative.InsideEdge.Infrastructure.Persistence.Metadata;
+using Acuative.InsideEdge.SharedKernel.Results;
+using Acuative.InsideEdge.UnitTests.Infrastructure;
+
+namespace Acuative.InsideEdge.UnitTests.Application;
+
+public sealed class SetupLookupTests
+{
+    private sealed class FakeReader : ILookupReader
+    {
+        public (string Route, string? Search, string? Value, int Take)? Last { get; private set; }
+
+        public Task<IReadOnlyList<LookupItem>> ReadAsync(SetupTableDefinition table, LookupTarget target, string? search, string? value, int take, CancellationToken ct = default)
+        {
+            Last = (table.Route, search, value, take);
+            return Task.FromResult<IReadOnlyList<LookupItem>>([new LookupItem("USA", "United States")]);
+        }
+    }
+
+    [Fact]
+    public void Every_configured_field_and_target_exists()
+    {
+        Assert.Equal(13, SetupLookups.Fields.Count);
+        Assert.Equal(7, SetupLookups.Targets.Count);
+
+        foreach (var (field, targetRoute) in SetupLookups.Fields)
+        {
+            var separator = field.LastIndexOf('.');
+            var table = SetupCatalog.FindByRoute(field[..separator]);
+            Assert.True(table is not null, $"Unknown table in {field}.");
+            Assert.True(table!.DtoType.GetProperty(field[(separator + 1)..], BindingFlags.Public | BindingFlags.Instance) is not null, $"{field} does not exist.");
+            Assert.NotNull(SetupLookups.FindTarget(targetRoute));
+        }
+
+        foreach (var target in SetupLookups.Targets.Values)
+        {
+            var table = SetupCatalog.FindByRoute(target.Route);
+            Assert.NotNull(table);
+            Assert.NotNull(table!.DtoType.GetProperty(target.ValueProperty));
+            Assert.NotNull(table.DtoType.GetProperty(target.LabelProperty));
+            Assert.Contains(target.ValueProperty, table.EntityType.GetProperties().Select(p => p.Name));
+        }
+    }
+
+    [Fact]
+    public void Schema_marks_lookup_fields()
+    {
+        using var context = TestModel.CreateContext();
+        var schema = new SetupSchemaProvider(context).GetSchema(SetupCatalog.FindByRoute("states")!);
+
+        Assert.Equal("countries", schema.Fields.Single(f => f.Name == "country").Lookup?.Route);
+        Assert.Equal("zones", schema.Fields.Single(f => f.Name == "zone").Lookup?.Route);
+        Assert.Null(schema.Fields.Single(f => f.Name == "stateName").Lookup);
+    }
+
+    [Fact]
+    public async Task Only_lookup_tables_are_served()
+    {
+        var service = new SetupLookupService(new FakeReader());
+        var result = await service.GetAsync("offices", null, null, null);
+        Assert.Equal(ErrorType.NotFound, result.Error.Type);
+    }
+
+    [Fact]
+    public async Task Take_is_capped_and_inputs_are_trimmed()
+    {
+        var reader = new FakeReader();
+        var service = new SetupLookupService(reader);
+
+        var result = await service.GetAsync("countries", "  uni ", " ", 5000);
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(("countries", "uni", null, SetupLookups.MaxTake), reader.Last);
+    }
+
+    [Fact]
+    public async Task A_single_value_is_passed_through()
+    {
+        var reader = new FakeReader();
+        await new SetupLookupService(reader).GetAsync("countries", null, "USA", null);
+        Assert.Equal(("countries", null, "USA", SetupLookups.DefaultTake), reader.Last);
+    }
+}

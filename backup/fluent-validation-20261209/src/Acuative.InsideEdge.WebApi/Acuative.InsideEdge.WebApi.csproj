@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>6c1f2a8e-3b7d-4e59-9a41-0d2e5f7c8b13</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Acuative.InsideEdge.Infrastructure\Acuative.InsideEdge.Infrastructure.csproj" />
+    <ProjectReference Include="..\Acuative.InsideEdge.Application\Acuative.InsideEdge.Application.csproj" />
+    <ProjectReference Include="..\Acuative.InsideEdge.Logging\Acuative.InsideEdge.Logging.csproj" />
+  </ItemGroup>
+
+  <!--
+    The Angular portal ships inside the API: dotnet publish builds ui/free-angular-tailwind-dashboard (production
+    configuration) and copies dist/ng-tailadmin/browser into the publish folder's wwwroot.
+    Skip it with -p:SkipPortalBuild=true (for example when the portal was built by an earlier CI step).
+  -->
+  <PropertyGroup>
+    <PortalRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\ui\free-angular-tailwind-dashboard'))\</PortalRoot>
+    <PortalDist>$(PortalRoot)dist\ng-tailadmin\browser\</PortalDist>
+  </PropertyGroup>
+
+  <Target Name="PublishPortal" AfterTargets="ComputeFilesToPublish" Condition="'$(SkipPortalBuild)' != 'true'">
+    <Exec Command="npm ci" WorkingDirectory="$(PortalRoot)" />
+    <Exec Command="npm run build" WorkingDirectory="$(PortalRoot)" />
+    <Error Condition="!Exists('$(PortalDist)index.html')" Text="The portal build did not produce $(PortalDist)index.html." />
+    <ItemGroup>
+      <PortalFiles Include="$(PortalDist)**\*" />
+      <ResolvedFileToPublish Include="@(PortalFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>wwwroot\%(RecursiveDir)%(Filename)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+
+</Project>

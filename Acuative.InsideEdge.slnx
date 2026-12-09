@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Acuative.InsideEdge.Application/Acuative.InsideEdge.Application.csproj" />
+    <Project Path="src/Acuative.InsideEdge.Caching/Acuative.InsideEdge.Caching.csproj" />
+    <Project Path="src/Acuative.InsideEdge.Domain/Acuative.InsideEdge.Domain.csproj" />
+    <Project Path="src/Acuative.InsideEdge.Infrastructure/Acuative.InsideEdge.Infrastructure.csproj" />
+    <Project Path="src/Acuative.InsideEdge.Integrations/Acuative.InsideEdge.Integrations.csproj" />
+    <Project Path="src/Acuative.InsideEdge.Logging/Acuative.InsideEdge.Logging.csproj" />
+    <Project Path="src/Acuative.InsideEdge.SharedKernel/Acuative.InsideEdge.SharedKernel.csproj" />
+    <Project Path="src/Acuative.InsideEdge.WebApi/Acuative.InsideEdge.WebApi.csproj" />
+    <Project Path="src/Acuative.InsideEdge.Worker/Acuative.InsideEdge.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Acuative.InsideEdge.IntegrationTests/Acuative.InsideEdge.IntegrationTests.csproj" />
+    <Project Path="tests/Acuative.InsideEdge.UnitTests/Acuative.InsideEdge.UnitTests.csproj" />
+  </Folder>
+</Solution>

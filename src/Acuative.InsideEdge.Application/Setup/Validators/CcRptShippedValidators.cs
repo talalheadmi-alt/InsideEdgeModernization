@@ -1,0 +1,33 @@
+using Acuative.InsideEdge.Application.Setup.Contracts;
+using FluentValidation;
+
+namespace Acuative.InsideEdge.Application.Setup.Validators;
+
+public sealed class CreateCcRptShippedRequestValidator : AbstractValidator<CreateCcRptShippedRequest>
+{
+    public CreateCcRptShippedRequestValidator()
+    {
+        RuleFor(x => x.ContractCd).NotEmpty().MaximumLength(18);
+        RuleFor(x => x.ClientId).NotNull();
+        RuleFor(x => x.ToEmail).NotEmpty().MaximumLength(1500);
+        RuleFor(x => x.BccEmail).MaximumLength(250);
+        RuleFor(x => x.RptFreq).NotEmpty().MaximumLength(1);
+        RuleFor(x => x.RptFormat).NotEmpty().MaximumLength(15);
+        RuleFor(x => x.Comments).MaximumLength(300);
+    }
+}
+
+public sealed class UpdateCcRptShippedRequestValidator : AbstractValidator<UpdateCcRptShippedRequest>
+{
+    public UpdateCcRptShippedRequestValidator()
+    {
+        RuleFor(x => x.ContractCd).NotEmpty().MaximumLength(18);
+        RuleFor(x => x.ClientId).NotNull();
+        RuleFor(x => x.ToEmail).NotEmpty().MaximumLength(1500);
+        RuleFor(x => x.BccEmail).MaximumLength(250);
+        RuleFor(x => x.RptFreq).NotEmpty().MaximumLength(1);
+        RuleFor(x => x.RptFormat).NotEmpty().MaximumLength(15);
+        RuleFor(x => x.Comments).MaximumLength(300);
+        RuleFor(x => x.RowVersion).NotNull();
+    }
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Acuative.InsideEdge.Application\Acuative.InsideEdge.Application.csproj" />
+  </ItemGroup>
+
+  <!-- SOAP (EzTax, Qas): generate the proxies from the legacy WSDLs with dotnet-svcutil
+       and add System.ServiceModel.Http.
+       EzTax: Acuative.Tax.Adapter\Service References\EZTaxWebService
+       Qas:   Acuative.AddressVerifier\Web References\ProWebServiceReference\QAS.wsdl -->
+
+</Project>
