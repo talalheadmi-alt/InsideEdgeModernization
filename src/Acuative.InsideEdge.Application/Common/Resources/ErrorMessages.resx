@@ -506,4 +506,92 @@
     <value>Select Comm on Account or Comm not Paid.</value>
     <comment>Legacy Sales Commission Payable radio buttons (required). Comm on Total Account (T) is hidden on the legacy form: it is kept when stored but cannot be chosen.</comment>
   </data>
+  <data name="ShiftTemplateStartTimeInvalid" xml:space="preserve">
+    <value>Invalid Start Time</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow, ValidateTemplateRow and the Start Time cell check: a time HH:MM of the 24-hour clock is required.</comment>
+  </data>
+  <data name="ShiftTemplateEndTimeInvalid" xml:space="preserve">
+    <value>Invalid End Time</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow, ValidateTemplateRow and the End Time cell check: a time HH:MM of the 24-hour clock is required.</comment>
+  </data>
+  <data name="ShiftTemplateEndTimeBeforeStart" xml:space="preserve">
+    <value>End Time should be greater than Start Time</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow and ValidateTemplateRow (DatePeriod: an equal time passes).</comment>
+  </data>
+  <data name="ShiftTemplateValueNegative" xml:space="preserve">
+    <value>{0} should be greater or equal to 0</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow and ValidateTemplateRow. {0} is the caption, for example Travel To Hrs.</comment>
+  </data>
+  <data name="ShiftTemplateValueTooHigh" xml:space="preserve">
+    <value>{0} should be {1} or less.</value>
+    <comment>Legacy EmpShiftTemplate: the Shift Parameter hours boxes stop at 24 and the cost boxes at 9999.99; the template columns are decimal(7,2). {0} is the caption, {1} the maximum.</comment>
+  </data>
+  <data name="ShiftTemplateStartDateInvalid" xml:space="preserve">
+    <value>Invalid Scheduled Start Date</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow and the Sched Start Dt cell check.</comment>
+  </data>
+  <data name="ShiftTemplateEndDateInvalid" xml:space="preserve">
+    <value>Invalid Scheduled End Date</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow and the Sched End Dt cell check.</comment>
+  </data>
+  <data name="ShiftTemplateEndDateBeforeStart" xml:space="preserve">
+    <value>Scheduled End Date should be greater than Scheduled Start Date</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow (DatePeriod: an equal date passes).</comment>
+  </data>
+  <data name="ShiftTemplateStartDateBeforeToday" xml:space="preserve">
+    <value>Scheduled Start Date cannot be less than today</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow for a new template row.</comment>
+  </data>
+  <data name="ShiftTemplateDateOutOfRange" xml:space="preserve">
+    <value>Enter a date between 01/01/1900 and 06/06/2079.</value>
+    <comment>smalldatetime range of emp_shift_template.sched_start_dt and sched_end_dt.</comment>
+  </data>
+  <data name="ShiftTemplateRecurrenceRequired" xml:space="preserve">
+    <value>Recurrence cannot be empty</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow.</comment>
+  </data>
+  <data name="ShiftTemplateRecurrenceInvalid" xml:space="preserve">
+    <value>Select an active recurrence from the list.</value>
+    <comment>Legacy EmpShiftTemplate: the Recurrence combo lists the active rows of emp_shift_recurrence.</comment>
+  </data>
+  <data name="ShiftTemplateRecurrenceOverlap" xml:space="preserve">
+    <value>Duplicate recurrence row not allowed for given time period</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow: the same recurrence twice in overlapping dates of one technician (end dates included).</comment>
+  </data>
+  <data name="ShiftTemplateParameterRequired" xml:space="preserve">
+    <value>Please add and save Shift Parameter before adding new template</value>
+    <comment>Legacy EmpShiftTemplate IsParamEdited (the Add and Add Template buttons).</comment>
+  </data>
+  <data name="ShiftTemplateParameterExists" xml:space="preserve">
+    <value>This technician already has a Shift Parameter.</value>
+    <comment>Legacy EmpShiftTemplate: the Shift Parameter Add button is disabled when the technician has one.</comment>
+  </data>
+  <data name="ShiftTemplatePastRowLocked" xml:space="preserve">
+    <value>A template row that ended before today cannot be changed.</value>
+    <comment>Legacy EmpShiftTemplate EnableDisableTemplateRow: every cell of an old template row is disabled.</comment>
+  </data>
+  <data name="ShiftTemplateCurrentRowLocked" xml:space="preserve">
+    <value>The Sched Start Dt, Recurrence, Start Time and End Time of the current template cannot be changed.</value>
+    <comment>Legacy EmpShiftTemplate EnableDisableTemplateRow: those cells of the current template are disabled.</comment>
+  </data>
+  <data name="ShiftTemplateNewStartRequired" xml:space="preserve">
+    <value>Please enter Start Date</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNewStartBeforeToday" xml:space="preserve">
+    <value>Please enter Start Date &gt;= Today</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNewEndRequired" xml:space="preserve">
+    <value>Please enter End Date</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNewEndNotAfterStart" xml:space="preserve">
+    <value>Please enter End Date &gt; Start Date</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNoRecurrenceSelected" xml:space="preserve">
+    <value>Select at least one recurrence.</value>
+    <comment>Add Template: the recurrences that get a new row (the legacy screen added one row per active recurrence and let unsaved rows be deleted).</comment>
+  </data>
 </root>

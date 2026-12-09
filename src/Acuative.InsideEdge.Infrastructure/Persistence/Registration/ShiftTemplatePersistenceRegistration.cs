@@ -1,3 +1,5 @@
+using Acuative.InsideEdge.Application.Interfaces.Persistence;
+using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Registration;
@@ -8,5 +10,11 @@ namespace Acuative.InsideEdge.Infrastructure.Persistence.Registration;
 /// </summary>
 internal static class ShiftTemplatePersistenceRegistration
 {
-    public static IServiceCollection AddShiftTemplatePersistence(this IServiceCollection services) => services;
+    public static IServiceCollection AddShiftTemplatePersistence(this IServiceCollection services)
+    {
+        services.AddScoped<ShiftTemplateQueries>();
+        services.AddScoped<IShiftTemplateQueries>(provider => provider.GetRequiredService<ShiftTemplateQueries>());
+        services.AddScoped<IShiftTemplateStore>(provider => provider.GetRequiredService<ShiftTemplateQueries>());
+        return services;
+    }
 }

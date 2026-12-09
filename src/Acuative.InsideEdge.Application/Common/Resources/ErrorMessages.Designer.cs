@@ -1066,5 +1066,203 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaIndicatorInvalid", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Start Time.
+        /// </summary>
+        public static string ShiftTemplateStartTimeInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateStartTimeInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid End Time.
+        /// </summary>
+        public static string ShiftTemplateEndTimeInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndTimeInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to End Time should be greater than Start Time.
+        /// </summary>
+        public static string ShiftTemplateEndTimeBeforeStart {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndTimeBeforeStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} should be greater or equal to 0.
+        /// </summary>
+        public static string ShiftTemplateValueNegative {
+            get {
+                return ResourceManager.GetString("ShiftTemplateValueNegative", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} should be {1} or less..
+        /// </summary>
+        public static string ShiftTemplateValueTooHigh {
+            get {
+                return ResourceManager.GetString("ShiftTemplateValueTooHigh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Scheduled Start Date.
+        /// </summary>
+        public static string ShiftTemplateStartDateInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateStartDateInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Scheduled End Date.
+        /// </summary>
+        public static string ShiftTemplateEndDateInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndDateInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Scheduled End Date should be greater than Scheduled Start Date.
+        /// </summary>
+        public static string ShiftTemplateEndDateBeforeStart {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndDateBeforeStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Scheduled Start Date cannot be less than today.
+        /// </summary>
+        public static string ShiftTemplateStartDateBeforeToday {
+            get {
+                return ResourceManager.GetString("ShiftTemplateStartDateBeforeToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a date between 01/01/1900 and 06/06/2079..
+        /// </summary>
+        public static string ShiftTemplateDateOutOfRange {
+            get {
+                return ResourceManager.GetString("ShiftTemplateDateOutOfRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Recurrence cannot be empty.
+        /// </summary>
+        public static string ShiftTemplateRecurrenceRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateRecurrenceRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active recurrence from the list..
+        /// </summary>
+        public static string ShiftTemplateRecurrenceInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateRecurrenceInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate recurrence row not allowed for given time period.
+        /// </summary>
+        public static string ShiftTemplateRecurrenceOverlap {
+            get {
+                return ResourceManager.GetString("ShiftTemplateRecurrenceOverlap", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please add and save Shift Parameter before adding new template.
+        /// </summary>
+        public static string ShiftTemplateParameterRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateParameterRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This technician already has a Shift Parameter..
+        /// </summary>
+        public static string ShiftTemplateParameterExists {
+            get {
+                return ResourceManager.GetString("ShiftTemplateParameterExists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A template row that ended before today cannot be changed..
+        /// </summary>
+        public static string ShiftTemplatePastRowLocked {
+            get {
+                return ResourceManager.GetString("ShiftTemplatePastRowLocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The Sched Start Dt, Recurrence, Start Time and End Time of the current template cannot be changed..
+        /// </summary>
+        public static string ShiftTemplateCurrentRowLocked {
+            get {
+                return ResourceManager.GetString("ShiftTemplateCurrentRowLocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter Start Date.
+        /// </summary>
+        public static string ShiftTemplateNewStartRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewStartRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter Start Date &gt;= Today.
+        /// </summary>
+        public static string ShiftTemplateNewStartBeforeToday {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewStartBeforeToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter End Date.
+        /// </summary>
+        public static string ShiftTemplateNewEndRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewEndRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter End Date &gt; Start Date.
+        /// </summary>
+        public static string ShiftTemplateNewEndNotAfterStart {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewEndNotAfterStart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select at least one recurrence..
+        /// </summary>
+        public static string ShiftTemplateNoRecurrenceSelected {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNoRecurrenceSelected", resourceCulture);
+            }
+        }
     }
 }

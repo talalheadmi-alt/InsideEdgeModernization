@@ -1,3 +1,5 @@
+using Acuative.InsideEdge.Application.Setup.Services;
+using Acuative.InsideEdge.Application.Setup.Services.Setup;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Acuative.InsideEdge.Application.Setup.Registration;
@@ -8,5 +10,9 @@ namespace Acuative.InsideEdge.Application.Setup.Registration;
 /// </summary>
 internal static class ShiftTemplateScreenRegistration
 {
-    public static IServiceCollection AddShiftTemplateScreen(this IServiceCollection services) => services;
+    public static IServiceCollection AddShiftTemplateScreen(this IServiceCollection services)
+    {
+        services.AddScoped<IShiftTemplateService, ShiftTemplateService>();
+        return services;
+    }
 }
