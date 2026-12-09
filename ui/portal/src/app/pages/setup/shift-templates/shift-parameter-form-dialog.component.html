@@ -1,0 +1,116 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required. New template rows copy these values.'" (closeRequest)="requestClose()">
+  <div class="space-y-5">
+    @if (conflict()) {
+      <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="parameter-conflict">
+        <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="reload()" data-testid="parameter-reload">Reload</button>
+      </app-alert>
+    }
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="parameter-error" />
+    }
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+      <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+        <app-form-field label="Start Time" fieldId="parameter-start-time" [required]="true" hint="HH:MM (24-hour clock)" [error]="errorOf('startTime')">
+          <input
+            app-input
+            type="text"
+            id="parameter-start-time"
+            formControlName="startTime"
+            maxlength="5"
+            placeholder="HH:MM"
+            autocomplete="off"
+            [error]="!!errorOf('startTime')"
+            (blur)="formatTime('startTime')"
+            data-testid="parameter-start-time"
+          />
+        </app-form-field>
+        <app-form-field label="End Time" fieldId="parameter-end-time" [required]="true" hint="HH:MM (24-hour clock)" [error]="errorOf('endTime')">
+          <input
+            app-input
+            type="text"
+            id="parameter-end-time"
+            formControlName="endTime"
+            maxlength="5"
+            placeholder="HH:MM"
+            autocomplete="off"
+            [error]="!!errorOf('endTime')"
+            (blur)="formatTime('endTime')"
+            data-testid="parameter-end-time"
+          />
+        </app-form-field>
+      </div>
+
+      <fieldset class="space-y-3">
+        <legend class="text-sm font-semibold text-gray-800 dark:text-white/90">Hours</legend>
+        <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+          @for (field of hours; track field.name) {
+            <app-form-field [label]="field.label" [fieldId]="'parameter-' + field.name" [required]="true" [hint]="'0 to ' + field.maximum" [error]="errorOf(field.name)">
+              <input
+                app-input
+                type="number"
+                step="0.01"
+                min="0"
+                [attr.max]="field.maximum"
+                [id]="'parameter-' + field.name"
+                [formControlName]="field.name"
+                className="text-end"
+                [error]="!!errorOf(field.name)"
+                [attr.data-testid]="'parameter-' + field.name"
+              />
+            </app-form-field>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-3">
+        <legend class="text-sm font-semibold text-gray-800 dark:text-white/90">Costs</legend>
+        <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+          @for (field of costs; track field.name) {
+            <app-form-field [label]="field.label" [fieldId]="'parameter-' + field.name" [required]="true" [hint]="'0 to ' + field.maximum" [error]="errorOf(field.name)">
+              <input
+                app-input
+                type="number"
+                step="0.01"
+                min="0"
+                [attr.max]="field.maximum"
+                [id]="'parameter-' + field.name"
+                [formControlName]="field.name"
+                className="text-end"
+                [error]="!!errorOf(field.name)"
+                [attr.data-testid]="'parameter-' + field.name"
+              />
+            </app-form-field>
+          }
+        </div>
+      </fieldset>
+
+      <app-flag-switch formControlName="arsValidIndicator" label="ARS Valid Ind" data-testid="parameter-ars" />
+
+      @if (mode !== 'create' && data.parameter) {
+        <dl class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2" data-testid="parameter-updated">
+          <div>
+            <dt class="text-gray-500 dark:text-gray-400">Last Upd By</dt>
+            <dd class="text-gray-800 dark:text-white/90">{{ data.parameter.lastUpdateName || data.parameter.lastUpdateUserId }}</dd>
+          </div>
+          <div>
+            <dt class="text-gray-500 dark:text-gray-400">Last Upd Dt</dt>
+            <dd class="text-gray-800 dark:text-white/90">{{ lastUpdated() }}</dd>
+          </div>
+        </dl>
+      }
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="parameter-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving()" data-testid="parameter-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

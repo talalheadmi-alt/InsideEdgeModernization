@@ -235,6 +235,10 @@ GET /api/setup/lookups/{**}
 GET /api/setup/tables/{**}
 GET /api/severity-levels
 GET /api/severity-levels/{:int}
+GET /api/shift-templates/lookups/recurrences
+GET /api/shift-templates/technicians
+GET /api/shift-templates/technicians/search
+GET /api/shift-templates/technicians/{:int}
 GET /api/ship-to-locations
 GET /api/ship-to-locations/{}
 GET /api/ship-via
@@ -352,6 +356,9 @@ POST /api/reason-codes
 POST /api/roles
 POST /api/service-types
 POST /api/severity-levels
+POST /api/shift-templates/technicians/{:int}/add-template
+POST /api/shift-templates/technicians/{:int}/parameter
+POST /api/shift-templates/technicians/{:int}/templates
 POST /api/ship-to-locations
 POST /api/ship-via
 POST /api/shipping-carriers
@@ -432,6 +439,8 @@ PUT /api/role-permissions/{:int}
 PUT /api/roles/{:int}
 PUT /api/service-types/{}
 PUT /api/severity-levels/{:int}
+PUT /api/shift-templates/technicians/{:int}/parameter
+PUT /api/shift-templates/technicians/{:int}/templates/{:int}
 PUT /api/ship-to-locations/{}
 PUT /api/shipping-carriers/{}
 PUT /api/shipping-methods/{}
