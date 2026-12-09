@@ -163,6 +163,9 @@ GET /api/employee-phone-types/{}
 GET /api/employee-role-details/employees/search
 GET /api/employee-role-details/employees/{:int}
 GET /api/employee-role-details/roles/{:int}/menus
+GET /api/employee-sales-quota/employees/search
+GET /api/employee-sales-quota/employees/{:int}
+GET /api/employee-sales-quota/lookups/default-percentages
 GET /api/employee-skill-assignment/assignments
 GET /api/employee-skill-assignment/candidates
 GET /api/employee-skill-assignment/employees/search
@@ -404,6 +407,7 @@ PUT /api/departments/{}
 PUT /api/email-formats/{:int}
 PUT /api/employee-phone-numbers/{:int}/phones/{:int}
 PUT /api/employee-phone-types/{}
+PUT /api/employee-sales-quota/employees/{:int}
 PUT /api/employee-skill-assignment/assignments
 PUT /api/employee-skills/{}
 PUT /api/employee-titles/{}

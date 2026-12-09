@@ -1,0 +1,77 @@
+<app-dialog-shell [title]="title" description="Fields marked * are required. The row is saved with the Save button of the screen." (closeRequest)="requestClose()">
+  <div class="space-y-5">
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="percentage-error" />
+    } @else if (duplicate) {
+      <app-alert variant="error" [message]="duplicateMessage" data-testid="percentage-duplicate" />
+    }
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); apply()" class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+      <app-form-field label="Min Percentage Value" fieldId="percentage-minimum" [required]="true" [error]="errorOf('minimumPercentage')">
+        <input
+          app-input
+          id="percentage-minimum"
+          type="text"
+          inputmode="decimal"
+          maxlength="12"
+          autocomplete="off"
+          className="text-end"
+          formControlName="minimumPercentage"
+          [error]="!!errorOf('minimumPercentage')"
+          (input)="filterAmount('minimumPercentage', $event)"
+          data-testid="percentage-minimum"
+        />
+      </app-form-field>
+      <app-form-field label="Max Percentage Value" fieldId="percentage-maximum" [required]="true" [error]="errorOf('maximumPercentage')">
+        <input
+          app-input
+          id="percentage-maximum"
+          type="text"
+          inputmode="decimal"
+          maxlength="12"
+          autocomplete="off"
+          className="text-end"
+          formControlName="maximumPercentage"
+          [error]="!!errorOf('maximumPercentage')"
+          (input)="filterAmount('maximumPercentage', $event)"
+          data-testid="percentage-maximum"
+        />
+      </app-form-field>
+      <app-form-field label="$ Per % Point" fieldId="percentage-dollars" [required]="true" [error]="errorOf('dollarsPerPercentagePoint')">
+        <input
+          app-input
+          id="percentage-dollars"
+          type="text"
+          inputmode="decimal"
+          maxlength="12"
+          autocomplete="off"
+          className="text-end"
+          formControlName="dollarsPerPercentagePoint"
+          [error]="!!errorOf('dollarsPerPercentagePoint')"
+          (input)="filterAmount('dollarsPerPercentagePoint', $event)"
+          data-testid="percentage-dollars"
+        />
+      </app-form-field>
+      <app-form-field
+        label="Effective Date"
+        fieldId="percentage-effective-date"
+        [required]="true"
+        [hint]="data.rowCount > 1 ? 'A changed date applies to every row.' : ''"
+        [error]="errorOf('effectiveDate')"
+      >
+        <app-date-input
+          inputId="percentage-effective-date"
+          formControlName="effectiveDate"
+          [minDate]="minDate"
+          [maxDate]="maxDate"
+          [error]="!!errorOf('effectiveDate')"
+          data-testid="percentage-effective-date"
+        />
+      </app-form-field>
+      <button type="submit" class="hidden" tabindex="-1" aria-hidden="true"></button>
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" data-testid="percentage-cancel">Cancel</button>
+    <button app-button type="button" (click)="apply()" data-testid="percentage-apply">OK</button>
+  </div>
+</app-dialog-shell>
