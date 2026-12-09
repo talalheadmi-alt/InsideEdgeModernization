@@ -1,2 +1,0 @@
-# Portal build output. dotnet publish copies it into the publish folder; a local copy here is for testing only.
-wwwroot/
