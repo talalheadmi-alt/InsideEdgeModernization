@@ -1,3 +1,5 @@
+using Acuative.InsideEdge.Application.Interfaces.Persistence;
+using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Registration;
@@ -8,5 +10,11 @@ namespace Acuative.InsideEdge.Infrastructure.Persistence.Registration;
 /// </summary>
 internal static class EmployeeSalesQuotaPersistenceRegistration
 {
-    public static IServiceCollection AddEmployeeSalesQuotaPersistence(this IServiceCollection services) => services;
+    public static IServiceCollection AddEmployeeSalesQuotaPersistence(this IServiceCollection services)
+    {
+        services.AddScoped<EmployeeSalesQuotaQueries>();
+        services.AddScoped<IEmployeeSalesQuotaQueries>(provider => provider.GetRequiredService<EmployeeSalesQuotaQueries>());
+        services.AddScoped<IEmployeeSalesQuotaStore>(provider => provider.GetRequiredService<EmployeeSalesQuotaQueries>());
+        return services;
+    }
 }

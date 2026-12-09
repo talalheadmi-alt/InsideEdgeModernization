@@ -1,3 +1,5 @@
+using Acuative.InsideEdge.Application.Setup.Services;
+using Acuative.InsideEdge.Application.Setup.Services.Setup;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Acuative.InsideEdge.Application.Setup.Registration;
@@ -8,5 +10,6 @@ namespace Acuative.InsideEdge.Application.Setup.Registration;
 /// </summary>
 internal static class EmployeeSalesQuotaScreenRegistration
 {
-    public static IServiceCollection AddEmployeeSalesQuotaScreen(this IServiceCollection services) => services;
+    public static IServiceCollection AddEmployeeSalesQuotaScreen(this IServiceCollection services) =>
+        services.AddScoped<IEmployeeSalesQuotaService, EmployeeSalesQuotaService>();
 }

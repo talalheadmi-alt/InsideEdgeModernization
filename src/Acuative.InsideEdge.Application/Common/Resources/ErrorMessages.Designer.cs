@@ -931,5 +931,140 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ContactTypeNotActive", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter a valid Employee ID..
+        /// </summary>
+        public static string SalesQuotaEmployeeInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaEmployeeInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: {1} is required..
+        /// </summary>
+        public static string SalesQuotaRowRequired {
+            get {
+                return ResourceManager.GetString("SalesQuotaRowRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: the Effective Date must be the first day of a month..
+        /// </summary>
+        public static string SalesQuotaEffectiveDateFirstOfMonth {
+            get {
+                return ResourceManager.GetString("SalesQuotaEffectiveDateFirstOfMonth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: enter a valid {1} from 01/01/1900 to 06/06/2079..
+        /// </summary>
+        public static string SalesQuotaDateOutOfRange {
+            get {
+                return ResourceManager.GetString("SalesQuotaDateOutOfRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: another quota row already has the Effective Date {1}..
+        /// </summary>
+        public static string SalesQuotaEffectiveDateDuplicate {
+            get {
+                return ResourceManager.GetString("SalesQuotaEffectiveDateDuplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: Quota Amount must be a number with at most 11 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaAmountInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaAmountInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: Min Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaMinimumPercentageInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaMinimumPercentageInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: Max Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaMaximumPercentageInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaMaximumPercentageInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: $ Per % Point must be a number with at most 8 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaDollarsPerPointInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaDollarsPerPointInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: duplicate data cannot be inserted in the Quota Percentage. Another row has the same Min Percentage Value, Max Percentage Value and $ Per % Point..
+        /// </summary>
+        public static string SalesQuotaPercentageDuplicate {
+            get {
+                return ResourceManager.GetString("SalesQuotaPercentageDuplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to All quota percentage rows must have the same Effective Date..
+        /// </summary>
+        public static string SalesQuotaPercentageDateMismatch {
+            get {
+                return ResourceManager.GetString("SalesQuotaPercentageDateMismatch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This employee already has quota percentages. Change the existing rows instead of adding new ones..
+        /// </summary>
+        public static string SalesQuotaPercentagesExist {
+            get {
+                return ResourceManager.GetString("SalesQuotaPercentagesExist", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The employee is not active, so the sales commission setup cannot be changed..
+        /// </summary>
+        public static string SalesQuotaEmployeeInactive {
+            get {
+                return ResourceManager.GetString("SalesQuotaEmployeeInactive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Commission is not paid to this employee (Comm not Paid), so the quota amounts and the percentages cannot be changed..
+        /// </summary>
+        public static string SalesQuotaNotPaidReadOnly {
+            get {
+                return ResourceManager.GetString("SalesQuotaNotPaidReadOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select Comm on Account or Comm not Paid..
+        /// </summary>
+        public static string SalesQuotaIndicatorInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaIndicatorInvalid", resourceCulture);
+            }
+        }
     }
 }
