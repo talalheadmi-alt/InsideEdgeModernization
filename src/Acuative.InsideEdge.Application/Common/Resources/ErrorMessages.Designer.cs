@@ -2020,5 +2020,194 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentAssignRequired", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search by Site ID, Assigned Client, Location Code, Site Code, Site Country, Site Name, Site Phone #, Site Zip Code or Store Number..
+        /// </summary>
+        public static string SiteSearchModeInvalid {
+            get {
+                return ResourceManager.GetString("SiteSearchModeInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter or select the value to search by..
+        /// </summary>
+        public static string SiteSearchValueRequired {
+            get {
+                return ResourceManager.GetString("SiteSearchValueRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at least {0} characters to search by {1}..
+        /// </summary>
+        public static string SiteSearchTooShort {
+            get {
+                return ResourceManager.GetString("SiteSearchTooShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a Site ID between 1 and 2147483647..
+        /// </summary>
+        public static string SiteIdInvalid {
+            get {
+                return ResourceManager.GetString("SiteIdInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        /// </summary>
+        public static string SiteAngleBrackets {
+            get {
+                return ResourceManager.GetString("SiteAngleBrackets", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use only letters, digits, spaces and the characters - . _.
+        /// </summary>
+        public static string SiteCodeCharactersInvalid {
+            get {
+                return ResourceManager.GetString("SiteCodeCharactersInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The Location Code cannot contain spaces..
+        /// </summary>
+        public static string SiteLocationCodeSpaces {
+            get {
+                return ResourceManager.GetString("SiteLocationCodeSpaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use Y or N..
+        /// </summary>
+        public static string SiteFlagInvalid {
+            get {
+                return ResourceManager.GetString("SiteFlagInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A zip code of this country has 5 or 9 digits..
+        /// </summary>
+        public static string SiteZipDigits {
+            get {
+                return ResourceManager.GetString("SiteZipDigits", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid zip code..
+        /// </summary>
+        public static string SiteZipNotFound {
+            get {
+                return ResourceManager.GetString("SiteZipNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select one of the cities of the zip code..
+        /// </summary>
+        public static string SiteCityNotInZip {
+            get {
+                return ResourceManager.GetString("SiteCityNotInZip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active site status of the assigned client..
+        /// </summary>
+        public static string SiteStatusNotAllowed {
+            get {
+                return ResourceManager.GetString("SiteStatusNotAllowed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active site type of the assigned client..
+        /// </summary>
+        public static string SiteTypeNotAllowed {
+            get {
+                return ResourceManager.GetString("SiteTypeNotAllowed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active client banner of the assigned client..
+        /// </summary>
+        public static string SiteBusinessNotAllowed {
+            get {
+                return ResourceManager.GetString("SiteBusinessNotAllowed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active Cherwell client..
+        /// </summary>
+        public static string SiteClientNotActive {
+            get {
+                return ResourceManager.GetString("SiteClientNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Location Code {0} is already used by site {1} - {2}..
+        /// </summary>
+        public static string SiteLocationCodeDuplicate {
+            get {
+                return ResourceManager.GetString("SiteLocationCodeDuplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Only users with the Edit Locked Sites permission can lock or unlock a site..
+        /// </summary>
+        public static string SiteLockPermission {
+            get {
+                return ResourceManager.GetString("SiteLockPermission", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This site is locked. Only users with the Edit Locked Sites permission can change it..
+        /// </summary>
+        public static string SiteLocked {
+            get {
+                return ResourceManager.GetString("SiteLocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This site is locked. Unlock it before changing its contacts..
+        /// </summary>
+        public static string SiteContactsLocked {
+            get {
+                return ResourceManager.GetString("SiteContactsLocked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The contact is used by other records and cannot be deleted..
+        /// </summary>
+        public static string SiteContactInUse {
+            get {
+                return ResourceManager.GetString("SiteContactInUse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This site is locked. Unlock it before changing its comments..
+        /// </summary>
+        public static string SiteCommentsLocked {
+            get {
+                return ResourceManager.GetString("SiteCommentsLocked", resourceCulture);
+            }
+        }
     }
 }

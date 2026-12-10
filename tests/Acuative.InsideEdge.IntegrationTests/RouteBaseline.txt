@@ -54,6 +54,8 @@ DELETE /api/severity-levels/{:int}
 DELETE /api/ship-to-locations/{}
 DELETE /api/shipping-carriers/{}
 DELETE /api/shipping-methods/{}
+DELETE /api/sites/{:int}/comments
+DELETE /api/sites/{:int}/contacts/{:int}
 DELETE /api/states/{}
 DELETE /api/status-codes/{}/{}
 DELETE /api/stocking-codes/{}
@@ -275,6 +277,19 @@ GET /api/shipping-carriers
 GET /api/shipping-carriers/{}
 GET /api/shipping-methods
 GET /api/shipping-methods/{}
+GET /api/sites
+GET /api/sites/lookups/client-codes
+GET /api/sites/lookups/clients
+GET /api/sites/lookups/contact-types
+GET /api/sites/lookups/countries
+GET /api/sites/lookups/search-countries
+GET /api/sites/lookups/zip
+GET /api/sites/options
+GET /api/sites/{:int}
+GET /api/sites/{:int}/comments
+GET /api/sites/{:int}/contacts
+GET /api/sites/{:int}/contacts/{:int}
+GET /api/sites/{:int}/history
 GET /api/states
 GET /api/states/{}
 GET /api/status-codes
@@ -411,6 +426,8 @@ POST /api/ship-to-locations
 POST /api/ship-via
 POST /api/shipping-carriers
 POST /api/shipping-methods
+POST /api/sites
+POST /api/sites/{:int}/contacts
 POST /api/states
 POST /api/status-codes
 POST /api/stocking-codes
@@ -504,6 +521,9 @@ PUT /api/shift-templates/technicians/{:int}/templates/{:int}
 PUT /api/ship-to-locations/{}
 PUT /api/shipping-carriers/{}
 PUT /api/shipping-methods/{}
+PUT /api/sites/{:int}
+PUT /api/sites/{:int}/comments
+PUT /api/sites/{:int}/contacts/{:int}
 PUT /api/states/{}
 PUT /api/status-codes/{}/{}
 PUT /api/stocking-codes/{}

@@ -1,0 +1,103 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 xl:flex xl:min-h-0 xl:flex-1 xl:flex-col dark:border-gray-800 dark:bg-gray-900">
+  <div class="mb-4 flex shrink-0 flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+    <form class="flex w-full flex-col gap-3 sm:flex-row sm:items-start lg:max-w-3xl" novalidate (submit)="$event.preventDefault(); submit()" data-testid="sites-search-form">
+      <div class="w-full sm:w-48 sm:shrink-0">
+        <app-select-field [options]="searchOptions" [value]="searchBy()" ariaLabel="Search By" placeholder="Search By" (valueChange)="onSearchByChange($event)" />
+      </div>
+      <div class="w-full">
+        @if (option().picker) {
+          <app-select-field
+            [options]="pickerOptions()"
+            [value]="searchText() || undefined"
+            [ariaLabel]="option().label"
+            [placeholder]="'Select the ' + option().label"
+            (valueChange)="onPick($event)"
+          />
+        } @else {
+          <input
+            app-input
+            type="search"
+            [placeholder]="'Enter the ' + option().label"
+            [attr.aria-label]="option().label"
+            [attr.maxlength]="option().maxLength"
+            [attr.inputmode]="option().digitsOnly ? 'numeric' : null"
+            [value]="searchText()"
+            [error]="!!searchMessage()"
+            (input)="onSearchInput($event)"
+            data-testid="sites-search"
+          />
+        }
+        @if (searchMessage()) {
+          <p class="mt-1.5 text-theme-xs text-error-500" data-testid="sites-search-message">{{ searchMessage() }}</p>
+        }
+      </div>
+      <div class="flex shrink-0 gap-2">
+        <button app-button size="sm" type="submit" className="h-11" data-testid="sites-search-submit">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M3.04 9.37a6.33 6.33 0 1112.67 0 6.33 6.33 0 01-12.67 0zm6.33-7.83a7.83 7.83 0 104.98 13.88l2.82 2.82a.75.75 0 101.06-1.06l-2.82-2.82A7.83 7.83 0 009.37 1.54z"
+              fill="currentColor"
+            />
+          </svg>
+          Search
+        </button>
+        <button app-button variant="outline" size="sm" type="button" className="h-11" (click)="reset()" data-testid="sites-search-reset">Reset</button>
+      </div>
+    </form>
+    <div class="flex flex-wrap items-center gap-3">
+      <button app-button variant="outline" size="sm" type="button" (click)="refresh()" [disabled]="loading() || !state().search" data-testid="sites-refresh">
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M16.25 10a6.25 6.25 0 11-1.83-4.42M16.25 3.75v3.33h-3.33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Refresh
+      </button>
+      @if (canUpdate()) {
+        <button app-button size="sm" type="button" (click)="create()" data-testid="sites-add">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          New Site
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (error()) {
+    <app-alert class="mb-4 shrink-0" variant="error" [message]="error()!" data-testid="sites-error">
+      <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="refresh()">Try again</button>
+    </app-alert>
+  }
+
+  <app-data-table
+    class="min-h-0 xl:flex-1"
+    [columns]="columns"
+    [rows]="rows()"
+    [loading]="loading()"
+    [sort]="sort()"
+    [rowKey]="rowKey"
+    [rowClass]="rowClass"
+    [emptyText]="emptyText()"
+    (sortChange)="onSortChange($event)"
+  >
+    <ng-template #rowActions let-row>
+      <div class="flex items-center justify-end gap-2">
+        <app-row-actions-menu [items]="actionsFor(row)" (action)="onRowAction($event, row)" />
+      </div>
+    </ng-template>
+  </app-data-table>
+
+  @if (result(); as page) {
+    <app-pagination
+      class="mt-4 shrink-0"
+      [page]="page.page"
+      [pageSize]="page.pageSize"
+      [totalCount]="page.totalCount"
+      [pageSizeOptions]="pageSizeOptions"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    />
+  }
+</div>
