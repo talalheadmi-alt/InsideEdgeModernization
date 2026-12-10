@@ -1,0 +1,77 @@
+<app-dialog-shell [title]="title" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="site-comments-loading">
+      <app-spinner size="lg" label="Loading the site comment" />
+    </div>
+  } @else {
+    <div class="space-y-4">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="site-comments-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="site-comments-reload">Reload</button>
+        </app-alert>
+      }
+      @if (error()) {
+        <app-alert variant="error" [message]="error()!" data-testid="site-comments-error" />
+      }
+      <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-4">
+        <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Site ID</p>
+            <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-comments-site-id">{{ data.siteId }}</p>
+          </div>
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+            <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-comments-updated-by">{{ lastUpdatedBy() }}</p>
+          </div>
+          <div>
+            <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+            <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-comments-updated-at">{{ lastUpdated() }}</p>
+          </div>
+        </div>
+        <app-form-field
+          label="Comments"
+          fieldId="site-comments-text"
+          [required]="editable()"
+          [hint]="editable() ? 'Up to ' + maxLength + ' characters.' : ''"
+          [error]="commentError()"
+        >
+          <textarea
+            #commentBox
+            app-textarea
+            id="site-comments-text"
+            formControlName="comments"
+            rows="10"
+            [attr.maxlength]="maxLength"
+            [readonly]="!editable()"
+            [error]="!!commentError()"
+            (input)="onInput($event)"
+            data-testid="site-comments-text"
+          ></textarea>
+        </app-form-field>
+        @if (!hasComment() && !adding()) {
+          <p class="text-sm text-gray-500 dark:text-gray-400" data-testid="site-comments-empty">This site has no comment.</p>
+        }
+      </form>
+    </div>
+  }
+
+  <div dialogFooter class="contents">
+    @if (canUpdate && !loading()) {
+      @if (!hasComment() && !adding()) {
+        <button app-button variant="outline" type="button" (click)="startNew()" data-testid="site-comments-new">New</button>
+      }
+      @if (hasComment()) {
+        <button app-button variant="outline" type="button" (click)="remove()" [disabled]="saving()" data-testid="site-comments-delete">Delete</button>
+      }
+    }
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="site-comments-close">Close</button>
+    @if (editable() && !loading()) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || !form.dirty" data-testid="site-comments-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>
