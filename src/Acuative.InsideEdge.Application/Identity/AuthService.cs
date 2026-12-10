@@ -350,14 +350,14 @@ public sealed class AuthService(
             return AuthErrors.LockedOut(_options.LockoutMinutes);
         }
 
-        //switch (await activeDirectory.AuthenticateAsync(lanId, request.Password, ct))
-        //{
-        //    case DirectoryAuthenticationResult.Unavailable:
-        //        return AuthErrors.DirectoryUnavailable;
-        //    case DirectoryAuthenticationResult.InvalidCredentials:
-        //        await RecordFailedLoginAsync(account.EmployeeId, client, ct);
-        //        return AuthErrors.InvalidCredentials;
-        //}
+        switch (await activeDirectory.AuthenticateAsync(lanId, request.Password, ct))
+        {
+            case DirectoryAuthenticationResult.Unavailable:
+                return AuthErrors.DirectoryUnavailable;
+            case DirectoryAuthenticationResult.InvalidCredentials:
+                await RecordFailedLoginAsync(account.EmployeeId, client, ct);
+                return AuthErrors.InvalidCredentials;
+        }
 
         return await CompleteLoginAsync(account, AuthenticationMode.Windows, status: null, client, ct);
     }
