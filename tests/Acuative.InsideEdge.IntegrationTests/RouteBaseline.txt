@@ -282,6 +282,15 @@ GET /api/warehouses/lookups/parent-warehouses
 GET /api/warehouses/lookups/states
 GET /api/warehouses/{:int}
 GET /api/warehouses/{:int}/sub-warehouses
+GET /api/zip-code-assignment/lookups/area-codes
+GET /api/zip-code-assignment/lookups/cities
+GET /api/zip-code-assignment/lookups/counties
+GET /api/zip-code-assignment/lookups/states
+GET /api/zip-code-assignment/options
+GET /api/zip-code-assignment/technicians
+GET /api/zip-code-assignment/technicians/{:int}
+GET /api/zip-code-assignment/technicians/{:int}/zip-codes
+GET /api/zip-code-assignment/unassigned
 GET /api/zones
 GET /api/zones/{:int}
 GET,HEAD /{*:nonfile}
@@ -367,6 +376,11 @@ POST /api/vendors/{:int}/employees
 POST /api/versions
 POST /api/warehouse-bins
 POST /api/warehouses
+POST /api/zip-code-assignment/technicians/{:int}/zip-codes/assign
+POST /api/zip-code-assignment/technicians/{:int}/zip-codes/erase
+POST /api/zip-code-assignment/technicians/{:int}/zip-codes/reassign
+POST /api/zip-code-assignment/unassigned/assign
+POST /api/zip-code-assignment/zip-codes/search
 POST /api/zones
 PUT /api/activity-types/{}
 PUT /api/app-resources/{:int}
