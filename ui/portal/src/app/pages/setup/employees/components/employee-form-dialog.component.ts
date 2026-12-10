@@ -3,26 +3,26 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Observable, catchError, filter, finalize, forkJoin, map, of, switchMap } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { DateInputComponent } from '../../../shared/components/form/date-input/date-input.component';
-import { FlagSwitchComponent } from '../../../shared/components/form/flag-switch/flag-switch.component';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { LookupOption, LookupSelectComponent, LookupSource } from '../../../shared/components/form/lookup-select/lookup-select.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
-import { toIsoDate } from '../../../shared/utils/format';
-import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatToMask, matchesMask, removeMaskLiterals } from '../../../shared/utils/input-mask';
-import { legacyEmailListValidator } from '../../../shared/utils/legacy-email';
-import { NONE, countryOf, defaultCountry, formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { DateInputComponent } from '../../../../shared/components/form/date-input/date-input.component';
+import { FlagSwitchComponent } from '../../../../shared/components/form/flag-switch/flag-switch.component';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { LookupOption, LookupSelectComponent, LookupSource } from '../../../../shared/components/form/lookup-select/lookup-select.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { TextareaDirective } from '../../../../shared/components/ui/textarea/textarea.directive';
+import { toIsoDate } from '../../../../shared/utils/format';
+import { applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
+import { formatToMask, matchesMask, removeMaskLiterals } from '../../../../shared/utils/input-mask';
+import { legacyEmailListValidator } from '../../../../shared/utils/legacy-email';
+import { NONE, countryOf, defaultCountry, formatLegacyDateTime } from '../../warehouses/rules/warehouse-form.rules';
 import { EmployeeCreditCardsDialogComponent } from './employee-credit-cards-dialog.component';
 import {
   DATE_RANGE_MESSAGE,
@@ -43,12 +43,12 @@ import {
   noAngleBracketsValidator,
   same,
   todayValue,
-} from './employee-form.rules';
+} from '../rules/employee-form.rules';
 import { EmployeeHistoryDialogComponent } from './employee-history-dialog.component';
 import { EmployeePhoneNumbersDialogComponent } from './employee-phone-numbers-dialog.component';
 import { EmployeeSameNameDialogComponent, EmployeeSameNameDialogData, EmployeeSameNameDialogResult } from './employee-same-name-dialog.component';
 import { EmployeeSkillCodesDialogComponent } from './employee-skill-codes-dialog.component';
-import { EmployeesApiService } from './employees-api.service';
+import { EmployeesApiService } from '../services/employees-api.service';
 import {
   EmployeeCodeOption,
   EmployeeCountryLookup,
@@ -65,7 +65,7 @@ import {
   EmploymentTypeLookup,
   Flag,
   SAME_NAME_CODE,
-} from './employees.models';
+} from '../models/employees.models';
 
 export type EmployeeDialogMode = 'create' | 'edit' | 'view';
 

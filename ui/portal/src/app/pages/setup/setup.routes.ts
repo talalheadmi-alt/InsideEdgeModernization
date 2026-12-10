@@ -267,7 +267,7 @@ export const SETUP_DEDICATED_ROUTES: Routes = [
   },
   {
     matcher: setupScreenMatcher('employees'),
-    loadComponent: () => import('./employees/employees-list.component').then((m) => m.EmployeesListComponent),
+    loadComponent: () => import('./employees/components/employees-list.component').then((m) => m.EmployeesListComponent),
     data: { setupRoute: 'employees' },
     title: 'Employees',
   },

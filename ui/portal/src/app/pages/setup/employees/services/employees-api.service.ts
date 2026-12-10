@@ -1,9 +1,9 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { PagedResult } from '../../../core/setup/setup.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   CarrierLookup,
   EmployeePhone,
@@ -11,7 +11,7 @@ import {
   EmployeePhones,
   PhoneTypeLookup,
   UpdateEmployeePhoneRequest,
-} from '../employee-phone-numbers/models/employee-phone-numbers.models';
+} from '../../employee-phone-numbers/models/employee-phone-numbers.models';
 import {
   CreateEmployeeCreditCardRequest,
   CreateEmployeeRequest,
@@ -38,7 +38,7 @@ import {
   SkillProficiencyOption,
   UpdateEmployeeCreditCardRequest,
   UpdateEmployeeRequest,
-} from './employees.models';
+} from '../models/employees.models';
 
 /** HTTP calls of the Employees screen (legacy menu "Employee") and its popups. The only place that builds their URLs. */
 @Injectable({ providedIn: 'root' })

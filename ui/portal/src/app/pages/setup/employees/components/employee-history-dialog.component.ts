@@ -2,15 +2,15 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
-import { formatShortDate } from './employee-form.rules';
-import { EmployeesApiService } from './employees-api.service';
-import { EmployeeHistoryEntry, EmployeeTabDialogData } from './employees.models';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { formatLegacyDateTime } from '../../warehouses/rules/warehouse-form.rules';
+import { formatShortDate } from '../rules/employee-form.rules';
+import { EmployeesApiService } from '../services/employees-api.service';
+import { EmployeeHistoryEntry, EmployeeTabDialogData } from '../models/employees.models';
 
 export interface EmployeeHistoryColumn {
   key: keyof EmployeeHistoryEntry;

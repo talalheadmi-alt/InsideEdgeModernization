@@ -1,6 +1,6 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { parseLocalDateTime, toIsoDate } from '../../../shared/utils/format';
-import { EmployeeDto, EmploymentTypeLookup } from './employees.models';
+import { parseLocalDateTime, toIsoDate } from '../../../../shared/utils/format';
+import { EmployeeDto, EmploymentTypeLookup } from '../models/employees.models';
 
 /** Field rules of the legacy Employee form (EmployeeProfile.cs), mirrored from the API (EmployeeRules, EmployeeValidators). */
 

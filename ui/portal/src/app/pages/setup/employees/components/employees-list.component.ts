@@ -2,30 +2,30 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signa
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
 import { Subject, catchError, combineLatest, debounceTime, filter, finalize, map, of, startWith, switchMap } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { MenuPermissionService } from '../../../core/navigation/menu-permission.service';
-import { NavigationService } from '../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { PagedResult } from '../../../core/setup/setup.models';
-import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../shared/components/ui/data-table/data-table.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
-import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SwitchComponent } from '../../../shared/components/ui/switch/switch.component';
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../state/setup-list-state';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
+import { NavigationService } from '../../../../core/navigation/navigation.service';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { PagedResult } from '../../../../core/setup/setup.models';
+import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DataTableColumn, DataTableComponent, DataTableSort } from '../../../../shared/components/ui/data-table/data-table.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
 import { EmployeeCreditCardsDialogComponent } from './employee-credit-cards-dialog.component';
-import { EMPLOYEE_ID_MESSAGE, SEARCH_MAX_LENGTH, employeeLabel } from './employee-form.rules';
+import { EMPLOYEE_ID_MESSAGE, SEARCH_MAX_LENGTH, employeeLabel } from '../rules/employee-form.rules';
 import { EmployeeDialogMode, EmployeeFormDialogComponent, EmployeeFormDialogData, EmployeeFormDialogResult } from './employee-form-dialog.component';
 import { EmployeeHistoryDialogComponent } from './employee-history-dialog.component';
 import { EmployeePhoneNumbersDialogComponent } from './employee-phone-numbers-dialog.component';
 import { EmployeeSkillCodesDialogComponent } from './employee-skill-codes-dialog.component';
-import { EmployeesApiService } from './employees-api.service';
+import { EmployeesApiService } from '../services/employees-api.service';
 import {
   EMPLOYEE_MENU,
   EMPLOYEE_SEARCH_BY,
@@ -34,7 +34,7 @@ import {
   EmployeeListQuery,
   EmployeeSearchBy,
   EmployeeTabDialogData,
-} from './employees.models';
+} from '../models/employees.models';
 
 /** What the list shows, kept in the page URL (?by=lastName&q=smi&active=1&sort=-hireDate&page=2&size=50). */
 export interface EmployeeListState {
