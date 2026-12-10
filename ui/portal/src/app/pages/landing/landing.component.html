@@ -1,0 +1,495 @@
+<a
+  href="#landing-content"
+  class="fixed start-4 top-4 z-[100] -translate-y-24 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-900 shadow-theme-lg transition-transform focus:translate-y-0 focus:outline-none focus:ring-4 focus:ring-brand-400/40 dark:bg-brand-950 dark:text-white"
+>
+  Skip to content
+</a>
+
+<main id="landing-content" class="overflow-hidden bg-ink-100 text-ink-900 dark:bg-ink-950 dark:text-white">
+  <section aria-label="Inside Edge portal introduction" class="relative min-h-svh p-3 sm:p-5 lg:p-8">
+    <div class="pointer-events-none absolute -start-24 top-24 size-64 rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-500/20"></div>
+    <div class="pointer-events-none absolute -end-20 bottom-8 size-72 rounded-full bg-gold-500/20 blur-3xl dark:bg-gold-500/10"></div>
+
+    <div class="showcase-shell relative mx-auto flex w-full min-w-0 min-h-[calc(100svh-1.5rem)] max-w-[1600px] flex-col overflow-hidden rounded-[1.75rem] bg-brand-950 shadow-theme-xl sm:min-h-[calc(100svh-2.5rem)] lg:min-h-[calc(100svh-4rem)]">
+      <header class="relative z-40 flex min-w-0 items-center justify-between gap-3 overflow-hidden border-b border-white/10 px-5 py-4 text-white sm:min-h-20 sm:gap-4 sm:px-8 lg:px-10">
+        <a href="#landing-content" aria-label="Acuative Inside Edge home" class="flex min-w-0 max-w-[55%] items-center gap-3 rounded-lg focus:outline-none focus:ring-4 focus:ring-brand-400/40 sm:max-w-none">
+          <img
+            src="/images/logo/acuative-logo-dark.webp"
+            width="638"
+            height="164"
+            alt="Acuative"
+            class="h-auto w-full max-w-32 shrink sm:w-40 sm:max-w-none"
+          />
+          <span class="hidden h-8 w-px bg-white/20 sm:block" aria-hidden="true"></span>
+          <span class="hidden min-w-0 sm:block">
+            <span class="block text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-brand-400">Core portal</span>
+            <span class="block truncate text-sm font-semibold tracking-wide">Inside Edge</span>
+          </span>
+        </a>
+
+        <nav aria-label="Landing page" class="hidden items-center gap-7 text-xs font-semibold uppercase tracking-[0.18em] text-white/70 lg:flex">
+          <a href="#overview" class="transition-colors hover:text-white focus:outline-none focus:text-white">Overview</a>
+          <a href="#capabilities" class="transition-colors hover:text-white focus:outline-none focus:text-white">Capabilities</a>
+          <a href="#access" class="transition-colors hover:text-white focus:outline-none focus:text-white">Access</a>
+        </nav>
+
+        <a
+          routerLink="/signin"
+          [queryParams]="signInQueryParams"
+          class="group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-800 transition hover:bg-brand-500 hover:text-white focus:outline-none focus:ring-4 focus:ring-brand-400/40 sm:px-5"
+        >
+          <span class="hidden xsm:inline">Enter portal</span>
+          <span class="xsm:hidden">Enter</span>
+          <svg class="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </header>
+
+      <div class="hero-stage relative min-w-0 w-full flex-1 overflow-hidden bg-brand-950">
+        <article
+          id="landing-slide-0"
+          class="landing-slide brand-hero absolute inset-0 isolate"
+          [class.is-active]="activeSlide() === 0"
+          [attr.aria-hidden]="activeSlide() !== 0"
+          aria-label="One connected operating view"
+        >
+          <video
+            #networkVideo
+            class="brand-footage absolute inset-0 size-full object-cover"
+            src="/media/network-connections.mp4"
+            poster="/media/network-connections-poster.jpg"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            [autoplay]="!motionPaused()"
+            tabindex="-1"
+            aria-hidden="true"
+          ></video>
+          <div class="absolute inset-0 bg-brand-400 mix-blend-color"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-brand-950/15 via-brand-950/50 to-brand-950"></div>
+          <div class="absolute inset-0 hero-grid opacity-30"></div>
+
+          <div class="relative z-10 flex h-full w-full min-w-0 min-h-[640px] flex-col px-5 pb-28 pt-10 text-white sm:px-8 sm:pt-14 lg:min-h-[720px] lg:px-12 lg:pt-16 xl:px-16">
+            <div class="slide-reveal flex flex-wrap items-center justify-between gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-white/70 sm:text-xs">
+              <span>Acuative operations / connected</span>
+              <span class="inline-flex items-center gap-2">
+                <span class="size-2 rounded-full bg-gold-500 shadow-[0_0_18px_var(--color-gold-500)]"></span>
+                Secure employee access
+              </span>
+            </div>
+
+            <div class="my-auto py-10">
+              <p class="slide-reveal mb-5 text-xs font-bold uppercase tracking-[0.36em] text-brand-400 sm:text-sm">One portal. Every operation.</p>
+              <h1 class="landing-display slide-reveal max-w-[12ch] text-[clamp(4.4rem,13vw,12rem)] font-extrabold leading-[0.72] tracking-[-0.075em] text-white">
+                INSIDE<br />EDGE<span class="text-gold-500">.</span>
+              </h1>
+            </div>
+
+            <div class="slide-reveal grid w-full min-w-0 grid-cols-[minmax(0,1fr)] items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,30rem)]">
+              <div class="flex min-w-0 max-w-full flex-wrap gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/75">
+                <span class="rounded-full border border-white/20 bg-white/5 px-3 py-2 backdrop-blur-sm">Inventory</span>
+                <span class="rounded-full border border-white/20 bg-white/5 px-3 py-2 backdrop-blur-sm">Receiving</span>
+                <span class="rounded-full border border-white/20 bg-white/5 px-3 py-2 backdrop-blur-sm">Reporting</span>
+                <span class="rounded-full border border-white/20 bg-white/5 px-3 py-2 backdrop-blur-sm">Access</span>
+              </div>
+              <div class="border-s border-brand-400/40 ps-5 sm:ps-7">
+                <p class="text-base leading-7 text-white/85 sm:text-lg">
+                  The operational workspace that brings Acuative teams, tools, and day-to-day workflows into one clear view.
+                </p>
+                <a
+                  routerLink="/signin"
+                  [queryParams]="signInQueryParams"
+                  [attr.tabindex]="activeSlide() === 0 ? null : -1"
+                  class="mt-5 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.16em] text-white transition-colors hover:text-brand-400 focus:outline-none focus:text-brand-400"
+                >
+                  Sign in to Inside Edge
+                  <span class="grid size-9 place-items-center rounded-full border border-white/30" aria-hidden="true">
+                    <svg class="size-4 rtl:rotate-180" viewBox="0 0 20 20" fill="none">
+                      <path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          id="landing-slide-1"
+          class="landing-slide absolute inset-0 bg-gradient-to-b from-white to-ink-50 text-ink-900"
+          [class.is-active]="activeSlide() === 1"
+          [attr.aria-hidden]="activeSlide() !== 1"
+          aria-label="A single operational workspace"
+        >
+          <div class="absolute inset-0 hero-grid-light opacity-70"></div>
+          <div class="pointer-events-none absolute start-1/2 top-1/2 size-[min(78vw,44rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink-200"></div>
+          <div class="pointer-events-none absolute start-1/2 top-1/2 size-[min(56vw,31rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink-200"></div>
+
+          <div class="relative z-10 flex h-full w-full min-w-0 min-h-[640px] flex-col px-5 pb-28 pt-10 sm:px-8 lg:min-h-[720px] lg:px-12 xl:px-16">
+            <div class="slide-reveal flex items-center justify-between gap-4 text-[0.62rem] font-bold uppercase tracking-[0.3em] text-ink-600 sm:text-xs">
+              <span>Operational clarity</span>
+              <span>02 / 03</span>
+            </div>
+
+            <div class="my-auto grid w-full min-w-0 grid-cols-[minmax(0,1fr)] items-center gap-5 py-6 sm:gap-8 sm:py-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(28rem,1.15fr)] xl:gap-16">
+              <div class="relative z-10">
+                <p class="slide-reveal mb-4 text-xs font-bold uppercase tracking-[0.3em] text-brand-500">The work, organized</p>
+                <h2 class="landing-display slide-reveal text-[clamp(3.25rem,8.5vw,9rem)] font-extrabold leading-[0.78] tracking-[-0.07em] text-ink-900">
+                  ONE<br />CLEAR<br />VIEW<span class="text-gold-500">.</span>
+                </h2>
+                <p class="slide-reveal mt-4 max-w-md text-sm leading-6 text-ink-600 sm:mt-6 sm:text-lg sm:leading-7">
+                  Find the right screen, act with the right permissions, and keep work moving without jumping between disconnected tools.
+                </p>
+              </div>
+
+              <div class="slide-reveal portal-preview relative mx-auto w-full max-w-3xl rounded-[1.75rem] border border-ink-200 bg-white p-3 shadow-theme-xl sm:p-4">
+                <div class="overflow-hidden rounded-[1.2rem] bg-brand-950 text-white">
+                  <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-5">
+                    <div class="flex items-center gap-2">
+                      <span class="size-2 rounded-full bg-gold-500"></span>
+                      <span class="text-[0.62rem] font-bold uppercase tracking-[0.22em] text-white/70">Inside Edge / Operations</span>
+                    </div>
+                    <div class="flex gap-1.5" aria-hidden="true">
+                      <span class="size-1.5 rounded-full bg-white/20"></span>
+                      <span class="size-1.5 rounded-full bg-white/20"></span>
+                      <span class="size-1.5 rounded-full bg-white/20"></span>
+                    </div>
+                  </div>
+
+                  <div class="grid min-h-[13rem] grid-cols-[3.5rem_minmax(0,1fr)] sm:min-h-[22rem] sm:grid-cols-[10rem_minmax(0,1fr)]">
+                    <div class="border-e border-white/10 bg-white/[0.03] p-3 sm:p-4">
+                      <div class="mb-7 flex items-center gap-2">
+                        <span class="grid size-8 place-items-center rounded-lg bg-brand-500 text-xs font-black">IE</span>
+                        <span class="hidden text-xs font-semibold sm:block">Workspace</span>
+                      </div>
+                      <div class="space-y-2">
+                        <div class="h-9 rounded-lg bg-white/10 sm:px-3 sm:py-2"><span class="hidden text-xs text-white/85 sm:block">Overview</span></div>
+                        <div class="h-9 rounded-lg sm:px-3 sm:py-2"><span class="hidden text-xs text-white/55 sm:block">Operations</span></div>
+                        <div class="h-9 rounded-lg sm:px-3 sm:py-2"><span class="hidden text-xs text-white/55 sm:block">Reports</span></div>
+                        <div class="h-9 rounded-lg sm:px-3 sm:py-2"><span class="hidden text-xs text-white/55 sm:block">People</span></div>
+                      </div>
+                    </div>
+
+                    <div class="bg-ink-50 p-4 text-ink-900 sm:p-5">
+                      <div class="mb-4 flex items-start justify-between gap-3">
+                        <div>
+                          <p class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-ink-400">Good morning</p>
+                          <p class="mt-1 text-lg font-bold">Operations overview</p>
+                        </div>
+                        <span class="rounded-full bg-brand-50 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wide text-brand-500">Live</span>
+                      </div>
+                      <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
+                        <div class="rounded-lg border border-ink-200 bg-white p-2 sm:rounded-xl sm:p-3">
+                          <span class="text-[0.5rem] font-bold uppercase tracking-wide text-ink-400 sm:text-[0.58rem] sm:tracking-wider">Inventory</span>
+                          <span class="mt-3 block text-xs font-black sm:mt-5 sm:text-xl">Ready</span>
+                          <span class="mt-1 hidden text-[0.65rem] text-ink-600 sm:block">Current view</span>
+                        </div>
+                        <div class="rounded-lg border border-ink-200 bg-white p-2 sm:rounded-xl sm:p-3">
+                          <span class="text-[0.5rem] font-bold uppercase tracking-wide text-ink-400 sm:text-[0.58rem] sm:tracking-wider">Receiving</span>
+                          <span class="mt-3 block text-xs font-black sm:mt-5 sm:text-xl">Active</span>
+                          <span class="mt-1 hidden text-[0.65rem] text-ink-600 sm:block">Work queue</span>
+                        </div>
+                        <div class="rounded-lg bg-brand-500 p-2 text-white sm:rounded-xl sm:p-3">
+                          <span class="text-[0.5rem] font-bold uppercase tracking-wide text-white/75 sm:text-[0.58rem] sm:tracking-wider">Reports</span>
+                          <span class="mt-3 block text-xs font-black sm:mt-5 sm:text-xl">Clear</span>
+                          <span class="mt-1 hidden text-[0.65rem] text-white/75 sm:block">Shared context</span>
+                        </div>
+                      </div>
+                      <div class="mt-3 hidden rounded-xl border border-ink-200 bg-white p-4 sm:block">
+                        <div class="mb-5 flex items-center justify-between">
+                          <span class="text-xs font-bold">Recent workflow</span>
+                          <span class="text-[0.62rem] font-semibold text-brand-500">View all</span>
+                        </div>
+                        <div class="space-y-3">
+                          <div class="grid grid-cols-[1fr_5rem] gap-4"><span class="h-2 rounded-full bg-ink-200"></span><span class="h-2 rounded-full bg-brand-400/50"></span></div>
+                          <div class="grid grid-cols-[0.7fr_5rem] gap-4"><span class="h-2 rounded-full bg-ink-200"></span><span class="h-2 rounded-full bg-ink-100"></span></div>
+                          <div class="grid grid-cols-[0.85fr_5rem] gap-4"><span class="h-2 rounded-full bg-ink-200"></span><span class="h-2 rounded-full bg-gold-500/40"></span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          id="landing-slide-2"
+          class="landing-slide brand-glow absolute inset-0 overflow-hidden bg-brand-950 text-white"
+          [class.is-active]="activeSlide() === 2"
+          [attr.aria-hidden]="activeSlide() !== 2"
+          aria-label="Inside Edge capabilities"
+        >
+          <div class="absolute inset-0 hero-grid opacity-35"></div>
+          <div class="pointer-events-none absolute -end-28 top-1/2 size-[38rem] -translate-y-1/2 rounded-full border border-brand-400/20"></div>
+          <div class="pointer-events-none absolute -end-10 top-1/2 size-[28rem] -translate-y-1/2 rounded-full border border-brand-400/20"></div>
+
+          <div class="relative z-10 flex h-full w-full min-w-0 min-h-[640px] flex-col px-5 pb-28 pt-10 sm:px-8 lg:min-h-[720px] lg:px-12 xl:px-16">
+            <div class="slide-reveal flex items-center justify-between gap-4 text-[0.62rem] font-bold uppercase tracking-[0.3em] text-brand-400 sm:text-xs">
+              <span>Built around Acuative teams</span>
+              <span>03 / 03</span>
+            </div>
+
+            <div class="my-auto grid w-full min-w-0 grid-cols-[minmax(0,1fr)] items-end gap-6 py-6 sm:gap-10 sm:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(22rem,0.9fr)] lg:gap-16">
+              <div>
+                <p class="slide-reveal mb-5 text-xs font-bold uppercase tracking-[0.34em] text-gold-500">Work with an edge</p>
+                <h2 class="landing-display slide-reveal text-[clamp(4rem,10vw,10rem)] font-extrabold leading-[0.76] tracking-[-0.075em] text-white">
+                  READY<br />FOR THE<br />WORK<span class="text-gold-500">.</span>
+                </h2>
+              </div>
+
+              <div class="slide-reveal relative z-10 grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-1 xl:grid-cols-2">
+                <div class="pointer-events-none absolute -top-12 end-8 -z-10 size-24 rounded-full bg-gold-500 shadow-[0_0_80px_var(--color-gold-500)]" aria-hidden="true"></div>
+                <div class="rounded-2xl border border-brand-400/40 bg-brand-900 p-4 sm:p-5">
+                  <span class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-brand-400">01 / Operate</span>
+                  <h3 class="mt-4 text-lg font-bold sm:mt-8 sm:text-xl">Move daily work forward</h3>
+                  <p class="mt-2 hidden text-sm leading-6 text-white/70 sm:block">Inventory, receiving, shipping, vendors, and the setup records behind them.</p>
+                </div>
+                <div class="rounded-2xl border border-white/15 bg-brand-900 p-4 sm:p-5">
+                  <span class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-brand-400">02 / Govern</span>
+                  <h3 class="mt-4 text-lg font-bold sm:mt-8 sm:text-xl">Keep access intentional</h3>
+                  <p class="mt-2 hidden text-sm leading-6 text-white/70 sm:block">Role-aware navigation and permission-led access for the people doing the work.</p>
+                </div>
+                <div class="rounded-2xl border border-white/15 bg-brand-900 p-4 sm:col-span-2 sm:p-5 lg:col-span-1 xl:col-span-2">
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <span class="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-brand-400">03 / Understand</span>
+                      <h3 class="mt-2 text-lg font-bold sm:text-xl">Turn activity into a useful view.</h3>
+                    </div>
+                    <span class="grid size-12 shrink-0 place-items-center rounded-full bg-gold-500 text-brand-950" aria-hidden="true">
+                      <svg class="size-5 rtl:rotate-180" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="absolute inset-x-5 bottom-5 z-30 flex items-center justify-between gap-3 sm:inset-x-8 lg:inset-x-12 xl:inset-x-16">
+          <div role="group" aria-label="Introduction scenes" class="flex items-center gap-1 rounded-full border border-white/15 bg-brand-950/70 p-1.5 text-white shadow-theme-lg backdrop-blur-xl">
+            <button
+              type="button"
+              aria-controls="landing-slide-0"
+              [attr.aria-pressed]="activeSlide() === 0"
+              [class.is-active]="activeSlide() === 0"
+              (click)="selectSlide(0)"
+              class="slide-tab"
+            >
+              <span>01</span><span class="hidden sm:inline">Connect</span>
+            </button>
+            <button
+              type="button"
+              aria-controls="landing-slide-1"
+              [attr.aria-pressed]="activeSlide() === 1"
+              [class.is-active]="activeSlide() === 1"
+              (click)="selectSlide(1)"
+              class="slide-tab"
+            >
+              <span>02</span><span class="hidden sm:inline">See</span>
+            </button>
+            <button
+              type="button"
+              aria-controls="landing-slide-2"
+              [attr.aria-pressed]="activeSlide() === 2"
+              [class.is-active]="activeSlide() === 2"
+              (click)="selectSlide(2)"
+              class="slide-tab"
+            >
+              <span>03</span><span class="hidden sm:inline">Act</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            (click)="toggleMotion()"
+            class="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 bg-brand-950/70 text-white shadow-theme-lg backdrop-blur-xl transition hover:bg-brand-800 focus:outline-none focus:ring-4 focus:ring-brand-400/40"
+            [attr.aria-label]="motionButtonLabel()"
+            [attr.title]="motionButtonLabel()"
+          >
+            @if (motionPaused()) {
+              <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5 4.8v10.4a.8.8 0 0 0 1.22.68l7.66-5.2a.82.82 0 0 0 0-1.36L7.72 4.12A.8.8 0 0 0 6.5 4.8Z" /></svg>
+            } @else {
+              <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 4.5h3v11h-3zm6 0h3v11h-3z" /></svg>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" aria-labelledby="overview-title" class="bg-white px-5 py-24 dark:bg-ink-950 sm:px-8 sm:py-32 lg:px-12">
+    <div class="mx-auto max-w-[1440px]">
+      <div class="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
+        <div>
+          <p class="sticky top-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-ink-600 dark:text-ink-400">
+            <span class="grid size-9 place-items-center rounded-full border border-ink-300 text-ink-900 dark:border-white/15 dark:text-white">01</span>
+            Overview
+          </p>
+        </div>
+        <div>
+          <p class="mb-6 max-w-2xl text-sm font-bold uppercase tracking-[0.26em] text-brand-500 dark:text-brand-400">The operational layer inside Acuative</p>
+          <h2 id="overview-title" class="landing-display max-w-[12ch] text-[clamp(3.5rem,8vw,8.5rem)] font-extrabold leading-[0.8] tracking-[-0.065em] text-ink-900 dark:text-white">
+            KEEP WORK<br />MOVING<span class="text-gold-500">.</span>
+          </h2>
+          <div class="mt-10 grid gap-8 border-t border-ink-200 pt-8 dark:border-white/10 md:grid-cols-2 lg:mt-14">
+            <p class="text-xl leading-8 text-ink-900 dark:text-white/85 sm:text-2xl sm:leading-9">
+              Inside Edge gives Acuative employees one place to reach the records, workflows, reports, and controls used throughout daily operations.
+            </p>
+            <p class="text-base leading-7 text-ink-600 dark:text-ink-400">
+              The portal organizes work around the employee. Role-aware navigation surfaces relevant tools, while shared patterns make complex operational screens easier to find and use.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-20 grid overflow-hidden rounded-[1.75rem] bg-brand-950 text-white lg:grid-cols-[1.25fr_0.75fr]">
+        <div class="brand-hero relative isolate min-h-[28rem] overflow-hidden lg:min-h-[38rem]">
+          <img src="/media/network-connections-poster.jpg" alt="Abstract network of connected digital nodes" class="brand-footage absolute inset-0 size-full object-cover" />
+          <div class="absolute inset-0 bg-brand-400 mix-blend-color"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/30 to-transparent"></div>
+          <div class="absolute inset-x-6 bottom-6 sm:inset-x-10 sm:bottom-10">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-brand-400">Connected by design</p>
+            <p class="mt-3 max-w-2xl text-2xl font-semibold leading-9 sm:text-4xl sm:leading-[1.15]">Information stays useful when the people who need it can reach it clearly.</p>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between border-t border-white/10 p-6 sm:p-10 lg:border-s lg:border-t-0">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-[0.24em] text-white/55">
+            <span>Inside Edge</span><span>Core portal</span>
+          </div>
+          <div class="my-16 space-y-7">
+            <div class="border-b border-white/10 pb-6">
+              <span class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand-400">Find</span>
+              <p class="mt-2 text-xl font-semibold">Navigation shaped by your role.</p>
+            </div>
+            <div class="border-b border-white/10 pb-6">
+              <span class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand-400">Work</span>
+              <p class="mt-2 text-xl font-semibold">Purpose-built operational screens.</p>
+            </div>
+            <div>
+              <span class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand-400">Know</span>
+              <p class="mt-2 text-xl font-semibold">Reports and records in context.</p>
+            </div>
+          </div>
+          <span class="text-sm leading-6 text-white/55">Built for secure, focused employee access.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" aria-labelledby="capabilities-title" class="bg-ink-50 px-5 py-24 dark:bg-ink-950 sm:px-8 sm:py-32 lg:px-12">
+    <div class="mx-auto max-w-[1440px]">
+      <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div>
+          <p class="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-ink-600 dark:text-ink-400">02 / Capabilities</p>
+          <h2 id="capabilities-title" class="landing-display max-w-[11ch] text-[clamp(3.5rem,8vw,8.5rem)] font-extrabold leading-[0.8] tracking-[-0.065em] text-ink-900 dark:text-white">
+            BUILT FOR<br />REAL WORK<span class="text-gold-500">.</span>
+          </h2>
+        </div>
+        <p class="max-w-lg text-base leading-7 text-ink-600 dark:text-ink-400 lg:pb-2">Inside Edge brings operational administration and visibility together without hiding the detail teams need to do the job correctly.</p>
+      </div>
+
+      <div class="mt-16 grid gap-px overflow-hidden rounded-[1.75rem] border border-ink-200 bg-ink-200 dark:border-white/10 dark:bg-white/10 md:grid-cols-2 xl:grid-cols-4">
+        <article class="capability-card group bg-white p-7 dark:bg-brand-950 sm:p-8">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-brand-500 dark:text-brand-400">01 / Operations</span>
+            <span class="grid size-10 place-items-center rounded-full border border-ink-200 text-ink-600 transition group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white dark:border-white/15 dark:text-ink-300">
+              <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6.5 10 3l6.5 3.5L10 10 3.5 6.5Zm0 3.5 6.5 3.5 6.5-3.5M3.5 13.5 10 17l6.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </div>
+          <h3 class="mt-20 text-2xl font-bold text-ink-900 dark:text-white">Inventory and fulfillment</h3>
+          <p class="mt-3 text-sm leading-6 text-ink-600 dark:text-ink-400">Warehouse, manufacturer, receiving, shipping, and vendor records that support the movement of work.</p>
+        </article>
+
+        <article class="capability-card group bg-white p-7 dark:bg-brand-950 sm:p-8">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-brand-500 dark:text-brand-400">02 / People</span>
+            <span class="grid size-10 place-items-center rounded-full border border-ink-200 text-ink-600 transition group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white dark:border-white/15 dark:text-ink-300">
+              <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.5 6c.55-2.35 2.62-4 5.5-4s4.95 1.65 5.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+            </span>
+          </div>
+          <h3 class="mt-20 text-2xl font-bold text-ink-900 dark:text-white">People and permissions</h3>
+          <p class="mt-3 text-sm leading-6 text-ink-600 dark:text-ink-400">Employee roles, skills, login activity, and permission assignments kept in a controlled workspace.</p>
+        </article>
+
+        <article class="capability-card group bg-white p-7 dark:bg-brand-950 sm:p-8">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-brand-500 dark:text-brand-400">03 / Insight</span>
+            <span class="grid size-10 place-items-center rounded-full border border-ink-200 text-ink-600 transition group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white dark:border-white/15 dark:text-ink-300">
+              <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V9m6 7V4m6 12v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+            </span>
+          </div>
+          <h3 class="mt-20 text-2xl font-bold text-ink-900 dark:text-white">Reporting and visibility</h3>
+          <p class="mt-3 text-sm leading-6 text-ink-600 dark:text-ink-400">Automated inventory and receiving reports that make operational information easier to review and share.</p>
+        </article>
+
+        <article class="capability-card brand-card group p-7 text-white sm:p-8">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-[0.24em] text-white/75">04 / Control</span>
+            <span class="grid size-10 place-items-center rounded-full border border-white/25 text-white transition group-hover:bg-white group-hover:text-brand-800">
+              <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8 15 5v4.2c0 3.3-2 6.1-5 8-3-1.9-5-4.7-5-8V5l5-2.2Zm-2 7.1 1.3 1.3 2.9-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </div>
+          <h3 class="mt-20 text-2xl font-bold">Secure by role</h3>
+          <p class="mt-3 text-sm leading-6 text-white/90">Each employee enters through authenticated access and sees navigation aligned with assigned permissions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" aria-labelledby="access-title" class="brand-glow relative overflow-hidden bg-brand-950 px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12">
+    <div class="absolute inset-0 hero-grid opacity-25"></div>
+    <div class="pointer-events-none absolute -end-32 top-1/2 size-[34rem] -translate-y-1/2 rounded-full border border-brand-400/20"></div>
+
+    <div class="relative mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.42fr)] lg:items-end">
+      <div>
+        <p class="mb-6 text-xs font-bold uppercase tracking-[0.3em] text-brand-400">03 / Access</p>
+        <h2 id="access-title" class="landing-display max-w-[10ch] text-[clamp(4rem,10vw,10rem)] font-extrabold leading-[0.76] tracking-[-0.07em]">
+          YOUR WORK<br />STARTS<br />HERE<span class="text-gold-500">.</span>
+        </h2>
+      </div>
+      <div class="relative z-10">
+        <div class="pointer-events-none absolute -top-14 end-10 -z-10 size-28 rounded-full bg-gold-500 shadow-[0_0_90px_var(--color-gold-500)]" aria-hidden="true"></div>
+        <div class="rounded-[1.5rem] border border-white/15 bg-brand-900 p-6 sm:p-8">
+          <p class="text-2xl font-semibold leading-9">Use your Inside Edge ID or Windows account to continue.</p>
+          <p class="mt-4 text-sm leading-6 text-white/70">Authentication keeps portal access tied to your Acuative employee identity and assigned role.</p>
+          <a
+            routerLink="/signin"
+            [queryParams]="signInQueryParams"
+            class="group mt-8 flex items-center justify-between gap-4 rounded-full bg-white px-5 py-3.5 text-sm font-bold uppercase tracking-[0.14em] text-brand-800 transition hover:bg-brand-500 hover:text-white focus:outline-none focus:ring-4 focus:ring-brand-400/40"
+          >
+            Enter Inside Edge
+            <svg class="size-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-ink-950 px-5 py-8 text-white sm:px-8 lg:px-12">
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <img src="/images/logo/acuative-logo-dark.webp" width="638" height="164" alt="Acuative" class="h-auto w-36" />
+        <p class="mt-3 text-xs uppercase tracking-[0.2em] text-ink-400">Inside Edge Core Portal</p>
+      </div>
+      <div class="flex flex-col gap-2 text-xs text-ink-400 sm:text-end">
+        <span>For authorized Acuative employees.</span>
+        <a
+          href="https://www.pexels.com/video/digital-projection-of-abstract-geometrical-lines-3129671/"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="transition-colors hover:text-white focus:outline-none focus:text-white"
+        >
+          Motion footage by Pressmaster on Pexels
+        </a>
+      </div>
+    </div>
+  </footer>
+</main>

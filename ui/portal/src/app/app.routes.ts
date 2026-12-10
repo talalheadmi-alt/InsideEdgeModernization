@@ -8,6 +8,12 @@ import { SETUP_ROUTES } from './pages/setup/setup.routes';
 
 export const routes: Routes = [
   {
+    path: 'welcome',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./pages/landing/landing.component').then((m) => m.LandingComponent),
+    title: 'Welcome',
+  },
+  {
     path: '',
     component: AppLayoutComponent,
     canActivate: [authGuard],

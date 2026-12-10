@@ -61,6 +61,20 @@ layer(base);
   --color-brand-900: #0a3162;
   --color-brand-950: #002547;
 
+  /* acuative.com accent (--accent). */
+  --color-gold-500: #f4b400;
+
+  /* acuative.com neutrals: 50 = --bg-2, 100 = --bg-3, 200 = --line, 300 = --line-2,
+     400 = --ink-3, 600 = --ink-2, 900 = --ink, 950 = the site footer. */
+  --color-ink-50: #f6f8fb;
+  --color-ink-100: #eaeef3;
+  --color-ink-200: #e4e9ef;
+  --color-ink-300: #ccd5df;
+  --color-ink-400: #8a98a8;
+  --color-ink-600: #445566;
+  --color-ink-900: #0f1b2d;
+  --color-ink-950: #06101e;
+
   --color-blue-light-25: #f5fbff;
   --color-blue-light-50: #f0f9ff;
   --color-blue-light-100: #e0f2fe;

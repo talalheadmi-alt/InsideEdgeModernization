@@ -12,7 +12,9 @@ export const authGuard: CanActivateFn = (_route, state) => {
     case 'passwordChangeRequired':
       return router.createUrlTree(['/change-password'], { queryParams: { returnUrl: state.url } });
     default:
-      return router.createUrlTree(['/signin'], { queryParams: { returnUrl: state.url === '/' ? undefined : state.url } });
+      return router.createUrlTree(['/welcome'], {
+        queryParams: { returnUrl: state.url === '/' ? undefined : state.url },
+      });
   }
 };
 

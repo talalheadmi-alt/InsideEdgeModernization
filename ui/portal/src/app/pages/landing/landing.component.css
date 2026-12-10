@@ -1,0 +1,197 @@
+:host {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: clip;
+}
+
+.showcase-shell,
+.hero-stage {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.showcase-shell {
+  isolation: isolate;
+  box-shadow: 0 2rem 5rem color-mix(in srgb, var(--color-brand-950) 30%, transparent);
+}
+
+/* acuative.com hero gradient: --brand-deep, --brand-dark, --brand. */
+.brand-hero {
+  background: linear-gradient(100deg, var(--color-brand-950) 0%, var(--color-brand-800) 55%, var(--color-brand-500) 100%);
+}
+
+/* acuative.com glow for dark sections. */
+.brand-glow {
+  background-image:
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--color-brand-400) 35%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 15% 90%, color-mix(in srgb, var(--color-brand-500) 40%, transparent) 0%, transparent 55%);
+}
+
+.brand-card {
+  background: linear-gradient(135deg, var(--color-brand-800) 0%, var(--color-brand-500) 100%);
+}
+
+/* The stock footage is teal: drop its color so the brand-400 layer above recolors it. */
+.brand-footage {
+  opacity: 0.75;
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: screen;
+}
+
+.landing-display {
+  font-family: "Arial Narrow", "Roboto Condensed", var(--font-sans);
+  font-stretch: condensed;
+  text-wrap: balance;
+}
+
+.hero-stage {
+  min-height: 40rem;
+}
+
+.landing-slide {
+  z-index: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.025);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 1100ms;
+}
+
+.landing-slide.is-active {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  transition-delay: 0s;
+}
+
+.landing-slide .slide-reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-slide.is-active .slide-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 180ms;
+}
+
+.landing-slide.is-active .slide-reveal:nth-child(2) {
+  transition-delay: 280ms;
+}
+
+.landing-slide.is-active .slide-reveal:nth-child(3) {
+  transition-delay: 380ms;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-white) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-white) 8%, transparent) 1px, transparent 1px);
+  background-size: 25% 25%;
+}
+
+.hero-grid-light {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-ink-900) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink-900) 7%, transparent) 1px, transparent 1px);
+  background-size: 25% 25%;
+}
+
+.portal-preview {
+  transform: perspective(90rem) rotateY(-2deg) rotateX(1deg);
+  transform-origin: center;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-slide.is-active .portal-preview:hover {
+  transform: perspective(90rem) rotateY(0) rotateX(0) translateY(-0.3rem);
+}
+
+.slide-tab {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding-inline: 0.75rem;
+  color: color-mix(in srgb, var(--color-white) 55%, transparent);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.slide-tab:hover,
+.slide-tab:focus-visible {
+  color: var(--color-white);
+  outline: none;
+}
+
+.slide-tab:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-400) 45%, transparent);
+}
+
+.slide-tab.is-active {
+  background: var(--color-white);
+  color: var(--color-brand-950);
+}
+
+.capability-card {
+  min-height: 25rem;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capability-card:hover {
+  z-index: 1;
+  transform: translateY(-0.35rem);
+}
+
+@media (max-width: 639px) {
+  .hero-stage {
+    min-height: 42rem;
+  }
+
+  .slide-tab {
+    min-width: 2rem;
+    justify-content: center;
+    padding-inline: 0.55rem;
+  }
+
+  .portal-preview {
+    transform: none;
+  }
+
+  .capability-card {
+    min-height: 21rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-slide,
+  .landing-slide .slide-reveal,
+  .portal-preview,
+  .capability-card,
+  .slide-tab {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .capability-card:hover,
+  .landing-slide.is-active .portal-preview:hover {
+    transform: none;
+  }
+}
