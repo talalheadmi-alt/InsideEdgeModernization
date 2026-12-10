@@ -1,0 +1,168 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <label for="tech-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Tech Id</label>
+        <input
+          app-input
+          id="tech-id"
+          type="text"
+          inputmode="numeric"
+          maxlength="9"
+          className="text-end"
+          placeholder="All technicians"
+          [value]="employeeIdText()"
+          (input)="onEmployeeIdInput($event)"
+          data-testid="tech-id"
+        />
+      </div>
+      <div class="sm:col-span-2">
+        <label for="tech-last-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Tech Last Name</label>
+        <input
+          app-input
+          id="tech-last-name"
+          type="search"
+          autocomplete="off"
+          placeholder="Type the start of a last name"
+          [value]="lastNameText()"
+          (input)="onLastNameInput($event)"
+          data-testid="tech-last-name"
+        />
+        @if (matchOptions().length) {
+          <app-select-field class="mt-2" [options]="matchOptions()" ariaLabel="Matching technicians" placeholder="Select a technician" (valueChange)="pickMatch($event)" />
+        } @else if (lastNameText().trim()) {
+          <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400" data-testid="no-matches">No technician matches this last name.</p>
+        }
+      </div>
+      <div class="flex items-end gap-2">
+        <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+        <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="retrieve">
+          @if (loading()) {
+            <app-spinner size="sm" label="Loading" />
+          }
+          Retrieve
+        </button>
+      </div>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="technicians-error" />
+  }
+
+  @if (technicians(); as result) {
+    <section aria-label="Tech" class="space-y-3">
+      <app-data-table [exportTitle]="title"
+        [columns]="technicianColumns"
+        [rows]="technicianRows()"
+        [loading]="loading()"
+        [sort]="sort()"
+        [rowKey]="technicianKey"
+        [rowClass]="technicianRowClass"
+        emptyText="No technicians found."
+        (sortChange)="onSortChange($event)"
+      >
+        <ng-template #rowActions let-row>
+          <div class="flex items-center justify-end gap-2">
+            <app-row-actions-menu [items]="technicianActions()" (action)="onTechnicianAction($event, row)" />
+          </div>
+        </ng-template>
+      </app-data-table>
+      @if (result.totalCount > result.pageSize || result.page > 1) {
+        <app-pagination
+          [page]="result.page"
+          [pageSize]="result.pageSize"
+          [totalCount]="result.totalCount"
+          [pageSizeOptions]="pageSizeOptions"
+          (pageChange)="onPageChange($event)"
+          (pageSizeChange)="onPageSizeChange($event)"
+        />
+      }
+    </section>
+  } @else if (loading()) {
+    <div class="flex justify-center py-6"><app-spinner label="Loading technicians" /></div>
+  }
+
+  @if (selected(); as technician) {
+    <section aria-label="Selected technician" class="space-y-5 border-t border-gray-200 pt-5 dark:border-gray-800">
+      <div>
+        <h2 class="text-base font-semibold text-gray-800 dark:text-white/90" data-testid="selected-technician">{{ technician.fullName }} ({{ technician.employeeId }})</h2>
+        @if (technician.titleDescription) {
+          <p class="text-xs text-gray-500 dark:text-gray-400">{{ technician.titleDescription }}</p>
+        }
+      </div>
+
+      @if (detailsError()) {
+        <app-alert variant="error" [message]="detailsError()!" data-testid="details-error">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="loadDetails(technician.employeeId)">Try again</button>
+        </app-alert>
+      }
+
+      @if (details(); as data) {
+        <section aria-label="Shift Parameter" class="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-800">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-sm font-semibold text-gray-800 dark:text-white/90">Shift Parameter</h3>
+            @if (data.parameter) {
+              <button app-button variant="outline" size="sm" type="button" (click)="openParameter()" data-testid="parameter-open">{{ canUpdate() ? 'Edit' : 'View' }}</button>
+            } @else if (canUpdate()) {
+              <button app-button size="sm" type="button" (click)="openParameter()" data-testid="parameter-add">Add</button>
+            }
+          </div>
+          @if (data.parameter) {
+            <dl class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-4 xl:grid-cols-7" data-testid="parameter-values">
+              @for (field of parameterFields(); track field.label) {
+                <div>
+                  <dt class="text-gray-500 dark:text-gray-400">{{ field.label }}</dt>
+                  <dd class="text-gray-800 dark:text-white/90">{{ field.value }}</dd>
+                </div>
+              }
+            </dl>
+          } @else {
+            <p class="text-sm text-gray-500 dark:text-gray-400" data-testid="no-parameter">This technician has no Shift Parameter. Add it before adding a template.</p>
+          }
+        </section>
+
+        <section aria-label="Shift Template" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-sm font-semibold text-gray-800 dark:text-white/90">Shift Template</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-400">
+                <app-switch size="sm" [checked]="currentOnly()" (checkedChange)="setCurrentOnly($event)" ariaLabel="Display Current Template" />
+                Display Current Template
+              </label>
+              @if (canUpdate()) {
+                <button app-button variant="outline" size="sm" type="button" (click)="addTemplate()" data-testid="add-template">Add Template</button>
+                <button app-button size="sm" type="button" (click)="addRow()" data-testid="add-row">
+                  <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  Add
+                </button>
+              }
+            </div>
+          </div>
+          @if (templateError()) {
+            <app-alert variant="error" [message]="templateError()!" data-testid="template-error" />
+          }
+          <app-data-table
+            [columns]="templateColumns"
+            [rows]="templateRows()"
+            [loading]="detailsLoading()"
+            [rowKey]="templateKey"
+            [rowClass]="templateRowClass"
+            [emptyText]="currentOnly() ? 'No current or future template rows.' : 'This technician has no template rows.'"
+          >
+            <ng-template #rowActions let-row>
+              <div class="flex items-center justify-end gap-2">
+                <app-row-actions-menu [items]="templateActions(row)" (action)="onTemplateAction($event, row)" />
+              </div>
+            </ng-template>
+          </app-data-table>
+        </section>
+      } @else if (detailsLoading()) {
+        <div class="flex justify-center py-6"><app-spinner label="Loading the shift template" /></div>
+      }
+    </section>
+  }
+</div>

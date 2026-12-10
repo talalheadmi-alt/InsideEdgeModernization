@@ -1,0 +1,242 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="grid grid-cols-1 gap-4 sm:grid-cols-[12rem_1fr] lg:grid-cols-[12rem_minmax(0,28rem)_auto] lg:items-end" (submit)="$event.preventDefault(); find()">
+    <div>
+      <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Search by</p>
+      <app-select-field [options]="modeOptions" [value]="mode()" ariaLabel="Search by" (valueChange)="setMode($event)" />
+    </div>
+    @if (mode() === 'id') {
+      <div>
+        <label for="sales-quota-employee-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
+          Employee ID <span class="text-error-500" aria-hidden="true">*</span>
+        </label>
+        <input
+          app-input
+          id="sales-quota-employee-id"
+          type="text"
+          inputmode="numeric"
+          maxlength="9"
+          autocomplete="off"
+          className="text-end"
+          [value]="idText()"
+          (input)="onIdInput($event)"
+          data-testid="employee-id"
+        />
+      </div>
+      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="find">
+        @if (loading()) {
+          <app-spinner size="sm" label="Loading" />
+        }
+        Find
+      </button>
+    } @else {
+      <div class="lg:col-span-2">
+        <label for="sales-quota-last-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee Last Name</label>
+        <input
+          app-input
+          id="sales-quota-last-name"
+          type="search"
+          autocomplete="off"
+          placeholder="Type at least 3 letters"
+          [value]="nameText()"
+          (input)="onNameInput($event)"
+          data-testid="employee-last-name"
+        />
+        @if (matchOptions().length) {
+          <app-select-field class="mt-2" [options]="matchOptions()" ariaLabel="Matching employees" placeholder="Select an employee" (valueChange)="pickMatch($event)" />
+        }
+      </div>
+    }
+  </form>
+
+  @if (searchError()) {
+    <app-alert variant="error" [message]="searchError()!" data-testid="search-error" />
+  }
+
+  @if (employee(); as employee) {
+    <section aria-label="Employee" class="grid grid-cols-1 gap-4 rounded-xl border border-gray-200 p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-gray-800">
+      <div>
+        <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Last Name</p>
+        <p class="mt-1 text-sm font-semibold text-gray-800 dark:text-white/90" data-testid="employee-last-name-value">{{ employee.lastName }}</p>
+      </div>
+      <div>
+        <p class="text-xs font-medium text-gray-500 dark:text-gray-400">First Name</p>
+        <p class="mt-1 text-sm font-semibold text-gray-800 dark:text-white/90" data-testid="employee-first-name-value">{{ employee.firstName }}</p>
+      </div>
+      <div>
+        <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Employee Type</p>
+        <p class="mt-1 text-sm text-gray-800 dark:text-white/90" data-testid="employee-type-value">{{ employee.employeeTypeDescription }}</p>
+      </div>
+      <div>
+        <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Active</p>
+        <label class="mt-1 inline-flex items-center gap-2 text-sm text-gray-800 dark:text-white/90">
+          <input type="checkbox" class="size-4 accent-brand-500" [checked]="active()" disabled data-testid="employee-active" />
+          {{ active() ? 'Yes' : 'No' }}
+        </label>
+      </div>
+    </section>
+
+    <section aria-label="Sales Commission Payable" class="grid grid-cols-1 gap-4 rounded-xl border border-gray-200 p-4 lg:grid-cols-3 dark:border-gray-800">
+      <fieldset class="lg:col-span-3" [disabled]="!indicatorEditable()">
+        <legend class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-400">Sales Commission Payable <span class="text-error-500" aria-hidden="true">*</span></legend>
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <label class="inline-flex items-center gap-2 text-sm text-gray-800 dark:text-white/90">
+            <input
+              type="radio"
+              name="commission-payable"
+              class="size-4 accent-brand-500"
+              [value]="onAccount"
+              [checked]="indicator() === onAccount"
+              (change)="setIndicator(onAccount)"
+              data-testid="commission-on-account"
+            />
+            Comm on Account
+          </label>
+          @if (showTotalAccount()) {
+            <label class="inline-flex items-center gap-2 text-sm text-gray-800 dark:text-white/90">
+              <input
+                type="radio"
+                name="commission-payable"
+                class="size-4 accent-brand-500"
+                [value]="onTotalAccount"
+                [checked]="indicator() === onTotalAccount"
+                (change)="setIndicator(onTotalAccount)"
+                data-testid="commission-on-total-account"
+              />
+              Comm on Total Account
+            </label>
+          }
+          <label class="inline-flex items-center gap-2 text-sm text-gray-800 dark:text-white/90">
+            <input
+              type="radio"
+              name="commission-payable"
+              class="size-4 accent-brand-500"
+              [value]="notPaid"
+              [checked]="indicator() === notPaid"
+              (change)="setIndicator(notPaid)"
+              data-testid="commission-not-paid"
+            />
+            Comm not Paid
+          </label>
+        </div>
+      </fieldset>
+      <div>
+        <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+        <p class="mt-1 text-sm text-gray-800 dark:text-white/90" data-testid="last-updated-by">{{ lastUpdatedBy() }}</p>
+      </div>
+      <div>
+        <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+        <p class="mt-1 text-sm text-gray-800 dark:text-white/90" data-testid="last-updated-date">{{ lastUpdatedDate() }}</p>
+      </div>
+    </section>
+
+    @if (!active()) {
+      <app-alert variant="info" message="The employee is not active, so the sales commission setup is read-only." data-testid="inactive-note" />
+    } @else if (indicator() === notPaid) {
+      <app-alert variant="info" message="Comm not Paid: the quota amounts and the percentages are read-only." data-testid="not-paid-note" />
+    }
+
+    @if (conflict()) {
+      <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="save-conflict">
+        <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="reload()" data-testid="reload">Reload</button>
+      </app-alert>
+    }
+    @if (saveErrors().length) {
+      <app-alert variant="error" title="The changes were not saved" message="" data-testid="save-errors">
+        <ul class="mt-2 list-disc space-y-1 ps-5 text-sm">
+          @for (message of saveErrors(); track $index) {
+            <li>{{ message }}</li>
+          }
+        </ul>
+      </app-alert>
+    }
+
+    <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+      <section aria-label="Quota" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-base font-semibold text-gray-800 dark:text-white/90">Quota</h2>
+          @if (canUpdate()) {
+            <button app-button size="sm" type="button" (click)="addQuota()" [disabled]="!gridsEditable()" data-testid="quota-add">
+              <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              Add
+            </button>
+          }
+        </div>
+        <app-data-table [exportTitle]="title" [columns]="quotaColumns" [rows]="quotaTableRows()" [rowKey]="rowKey" [rowClass]="quotaRowClass" emptyText="No quota amounts." data-testid="quota-table">
+          <ng-template appDataTableCell="effectiveDate" let-value>{{ legacyDate(value) }}</ng-template>
+          <ng-template appDataTableCell="quotaAmount" let-value let-row="row">
+            <span class="tabular-nums">{{ money(value) }}</span>
+            @if (isUnsavedQuota(row)) {
+              <span class="ms-2 inline-flex rounded-full bg-warning-50 px-2 py-0.5 text-theme-xs font-medium text-warning-700 dark:bg-warning-500/15 dark:text-warning-400">Unsaved</span>
+            }
+          </ng-template>
+          <ng-template #rowActions let-row>
+            @if (quotaActions(row).length) {
+              <div class="flex items-center justify-end gap-2">
+                <app-row-actions-menu [items]="quotaActions(row)" (action)="onQuotaAction($event, row)" />
+              </div>
+            }
+          </ng-template>
+        </app-data-table>
+      </section>
+
+      <section aria-label="Quota Percentages" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-base font-semibold text-gray-800 dark:text-white/90">Quota Percentages</h2>
+          @if (canUpdate()) {
+            <button app-button size="sm" type="button" (click)="addPercentages()" [disabled]="!canAddPercentages() || addingPercentages()" data-testid="percentage-add">
+              @if (addingPercentages()) {
+                <app-spinner size="sm" label="Loading" />
+              } @else {
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              }
+              Add
+            </button>
+          }
+        </div>
+        <app-data-table
+          [columns]="percentageColumns"
+          [rows]="percentageTableRows()"
+          [rowKey]="rowKey"
+          [rowClass]="percentageRowClass"
+          emptyText="No quota percentages."
+          data-testid="percentage-table"
+        >
+          <ng-template appDataTableCell="minimumPercentage" let-value><span class="tabular-nums">{{ decimal(value) }}</span></ng-template>
+          <ng-template appDataTableCell="maximumPercentage" let-value><span class="tabular-nums">{{ decimal(value) }}</span></ng-template>
+          <ng-template appDataTableCell="dollarsPerPercentagePoint" let-value><span class="tabular-nums">{{ decimal(value) }}</span></ng-template>
+          <ng-template appDataTableCell="effectiveDate" let-value let-row="row">
+            {{ legacyDate(value) }}
+            @if (isUnsavedPercentage(row)) {
+              <span class="ms-2 inline-flex rounded-full bg-warning-50 px-2 py-0.5 text-theme-xs font-medium text-warning-700 dark:bg-warning-500/15 dark:text-warning-400">Unsaved</span>
+            }
+          </ng-template>
+          <ng-template #rowActions let-row>
+            @if (percentageActions().length) {
+              <div class="flex items-center justify-end gap-2">
+                <app-row-actions-menu [items]="percentageActions()" (action)="onPercentageAction($event, row)" />
+              </div>
+            }
+          </ng-template>
+        </app-data-table>
+      </section>
+    </div>
+  }
+
+  <div class="flex flex-wrap justify-end gap-2 border-t border-gray-200 pt-4 print:hidden dark:border-gray-800">
+    <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+    <button app-button variant="outline" size="sm" type="button" (click)="print()" [disabled]="!employee()" data-testid="print">Print</button>
+    @if (canUpdate()) {
+      <button app-button size="sm" type="button" (click)="save()" [disabled]="!dirty() || saving()" data-testid="save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</div>
