@@ -931,5 +931,293 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ContactTypeNotActive", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Product ID must have at least 2 characters..
+        /// </summary>
+        public static string ProductIdTooShort {
+            get {
+                return ResourceManager.GetString("ProductIdTooShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Product Desc must have at least 2 characters..
+        /// </summary>
+        public static string ProductDescTooShort {
+            get {
+                return ResourceManager.GetString("ProductDescTooShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Product ID cannot contain the characters " &amp; ' &lt; or &gt;..
+        /// </summary>
+        public static string ProductIdInvalidCharacters {
+            get {
+                return ResourceManager.GetString("ProductIdInvalidCharacters", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Manufacturer List Price cannot be negative..
+        /// </summary>
+        public static string ProductListPriceNegative {
+            get {
+                return ResourceManager.GetString("ProductListPriceNegative", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The manufacturer does not exist or is not active..
+        /// </summary>
+        public static string ProductManufacturerNotActive {
+            get {
+                return ResourceManager.GetString("ProductManufacturerNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The stocking code does not exist or is not active..
+        /// </summary>
+        public static string ProductStockingCodeNotActive {
+            get {
+                return ResourceManager.GetString("ProductStockingCodeNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The inventory tracking type does not exist..
+        /// </summary>
+        public static string ProductInventoryTypeNotFound {
+            get {
+                return ResourceManager.GetString("ProductInventoryTypeNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The product class code does not exist..
+        /// </summary>
+        public static string ProductClassNotFound {
+            get {
+                return ResourceManager.GetString("ProductClassNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The tax code is not an active tax code..
+        /// </summary>
+        public static string ProductTaxCodeNotActive {
+            get {
+                return ResourceManager.GetString("ProductTaxCodeNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The maintenance tax code is not an active tax code..
+        /// </summary>
+        public static string ProductMaintenanceTaxCodeNotActive {
+            get {
+                return ResourceManager.GetString("ProductMaintenanceTaxCodeNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to You do not have permission to change Serial Ind..
+        /// </summary>
+        public static string ProductSerialIndicatorNoPermission {
+            get {
+                return ResourceManager.GetString("ProductSerialIndicatorNoPermission", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Serial Ind cannot be changed: the product is on an RMA, in vendor or warehouse stock, or on an open order with serial numbers..
+        /// </summary>
+        public static string ProductSerialIndicatorInUse {
+            get {
+                return ResourceManager.GetString("ProductSerialIndicatorInUse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bundled Product cannot be cleared while the product has component parts..
+        /// </summary>
+        public static string ProductBundledHasComponents {
+            get {
+                return ResourceManager.GetString("ProductBundledHasComponents", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The product was not deleted: it has component parts. Remove them first..
+        /// </summary>
+        public static string ProductDeleteHasComponents {
+            get {
+                return ResourceManager.GetString("ProductDeleteHasComponents", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The product was not deleted: it is on an RMA, in vendor or warehouse stock, on an open order, or used by other records..
+        /// </summary>
+        public static string ProductDeleteInUse {
+            get {
+                return ResourceManager.GetString("ProductDeleteInUse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at least 2 characters of the Product ID..
+        /// </summary>
+        public static string ProductSearchIdTooShort {
+            get {
+                return ResourceManager.GetString("ProductSearchIdTooShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at least 3 characters of the Product Desc..
+        /// </summary>
+        public static string ProductSearchDescTooShort {
+            get {
+                return ResourceManager.GetString("ProductSearchDescTooShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at most 10 characters of the contained phrase..
+        /// </summary>
+        public static string ProductSearchPhraseTooLong {
+            get {
+                return ResourceManager.GetString("ProductSearchPhraseTooLong", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search by productId, productDesc, prodClassCd or containedPhrase..
+        /// </summary>
+        public static string ProductSearchModeInvalid {
+            get {
+                return ResourceManager.GetString("ProductSearchModeInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Only a bundled product has component parts..
+        /// </summary>
+        public static string ProductNotBundled {
+            get {
+                return ResourceManager.GetString("ProductNotBundled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: select a product ID..
+        /// </summary>
+        public static string ProductComponentProductRequired {
+            get {
+                return ResourceManager.GetString("ProductComponentProductRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: enter the quantity..
+        /// </summary>
+        public static string ProductComponentQuantityRequired {
+            get {
+                return ResourceManager.GetString("ProductComponentQuantityRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the quantity must be greater than 0..
+        /// </summary>
+        public static string ProductComponentQuantityPositive {
+            get {
+                return ResourceManager.GetString("ProductComponentQuantityPositive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the quantity can have at most 6 digits..
+        /// </summary>
+        public static string ProductComponentQuantityTooLarge {
+            get {
+                return ResourceManager.GetString("ProductComponentQuantityTooLarge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: select the manufacturer..
+        /// </summary>
+        public static string ProductComponentManufacturerRequired {
+            get {
+                return ResourceManager.GetString("ProductComponentManufacturerRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: a bundled product cannot be its own component part..
+        /// </summary>
+        public static string ProductComponentIsBundle {
+            get {
+                return ResourceManager.GetString("ProductComponentIsBundle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the product is already a component part of this bundle..
+        /// </summary>
+        public static string ProductComponentDuplicate {
+            get {
+                return ResourceManager.GetString("ProductComponentDuplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the product ID is not an active product of the manufacturer..
+        /// </summary>
+        public static string ProductComponentNotActive {
+            get {
+                return ResourceManager.GetString("ProductComponentNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select a memo code..
+        /// </summary>
+        public static string ProductCommentMemoCodeRequired {
+            get {
+                return ResourceManager.GetString("ProductCommentMemoCodeRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The memo code must be PROD-PCK or PROD-STA..
+        /// </summary>
+        public static string ProductCommentMemoCodeInvalid {
+            get {
+                return ResourceManager.GetString("ProductCommentMemoCodeInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a comment..
+        /// </summary>
+        public static string ProductCommentRequired {
+            get {
+                return ResourceManager.GetString("ProductCommentRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The product was not saved. Try again..
+        /// </summary>
+        public static string ProductSaveFailed {
+            get {
+                return ResourceManager.GetString("ProductSaveFailed", resourceCulture);
+            }
+        }
     }
 }

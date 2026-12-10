@@ -446,4 +446,132 @@
     <value>Select an active contact type.</value>
     <comment>Vendor contacts: contact_type_cd is not an active vendor contact type.</comment>
   </data>
+  <data name="ProductIdTooShort" xml:space="preserve">
+    <value>Product ID must have at least 2 characters.</value>
+    <comment>Legacy 10 "Product ID or Desc should not be less than 2 char" (new product).</comment>
+  </data>
+  <data name="ProductDescTooShort" xml:space="preserve">
+    <value>Product Desc must have at least 2 characters.</value>
+    <comment>Legacy 10 "Product ID or Desc should not be less than 2 char" (new product).</comment>
+  </data>
+  <data name="ProductIdInvalidCharacters" xml:space="preserve">
+    <value>Product ID cannot contain the characters " &amp; ' &lt; or &gt;.</value>
+    <comment>Legacy txtProductId removes these characters (CommonUtility.ECharType.ProductIdAdd).</comment>
+  </data>
+  <data name="ProductListPriceNegative" xml:space="preserve">
+    <value>Manufacturer List Price cannot be negative.</value>
+    <comment>Legacy 20517 (ctxtManufListPrice_Leave).</comment>
+  </data>
+  <data name="ProductManufacturerNotActive" xml:space="preserve">
+    <value>The manufacturer does not exist or is not active.</value>
+    <comment>Legacy Manufacturer dropdown: active manufacturers (STR_GETMANUFACTURER_SQL).</comment>
+  </data>
+  <data name="ProductStockingCodeNotActive" xml:space="preserve">
+    <value>The stocking code does not exist or is not active.</value>
+    <comment>Legacy Stocking Code dropdown: active stocking statuses (STR_GETSTOCKING_CD_SQL).</comment>
+  </data>
+  <data name="ProductInventoryTypeNotFound" xml:space="preserve">
+    <value>The inventory tracking type does not exist.</value>
+    <comment>Legacy Inventory Tracking dropdown (STR_GETINVENTORY_TYPE_SQL).</comment>
+  </data>
+  <data name="ProductClassNotFound" xml:space="preserve">
+    <value>The product class code does not exist.</value>
+    <comment>Legacy Product Class Cd dropdown (STR_GETPRODUCT_CLASSCD_SQL).</comment>
+  </data>
+  <data name="ProductTaxCodeNotActive" xml:space="preserve">
+    <value>The tax code is not an active tax code.</value>
+    <comment>Legacy Tax Code dropdown: active tax_code rows (LaborComponent.GetTaxType).</comment>
+  </data>
+  <data name="ProductMaintenanceTaxCodeNotActive" xml:space="preserve">
+    <value>The maintenance tax code is not an active tax code.</value>
+    <comment>Legacy Maintenance Tax Code dropdown: active tax_code rows (LaborComponent.GetTaxType).</comment>
+  </data>
+  <data name="ProductSerialIndicatorNoPermission" xml:space="preserve">
+    <value>You do not have permission to change Serial Ind.</value>
+    <comment>Legacy 8016 and the field permission "chkSerialInd" of the menu.</comment>
+  </data>
+  <data name="ProductSerialIndicatorInUse" xml:space="preserve">
+    <value>Serial Ind cannot be changed: the product is on an RMA, in vendor or warehouse stock, or on an open order with serial numbers.</value>
+    <comment>Legacy 20516 (usp_check_product in chkSerialInd_Click).</comment>
+  </data>
+  <data name="ProductBundledHasComponents" xml:space="preserve">
+    <value>Bundled Product cannot be cleared while the product has component parts.</value>
+    <comment>Legacy chkBundled is disabled while usp_get_bundled_Product returns component parts.</comment>
+  </data>
+  <data name="ProductDeleteHasComponents" xml:space="preserve">
+    <value>The product was not deleted: it has component parts. Remove them first.</value>
+    <comment>Legacy 2036 (GetBundledComponentParts before the delete).</comment>
+  </data>
+  <data name="ProductDeleteInUse" xml:space="preserve">
+    <value>The product was not deleted: it is on an RMA, in vendor or warehouse stock, on an open order, or used by other records.</value>
+    <comment>Legacy 2036 (usp_check_product before the delete; foreign keys of the product).</comment>
+  </data>
+  <data name="ProductSearchIdTooShort" xml:space="preserve">
+    <value>Enter at least 2 characters of the Product ID.</value>
+    <comment>Legacy 3039 (search by Product ID).</comment>
+  </data>
+  <data name="ProductSearchDescTooShort" xml:space="preserve">
+    <value>Enter at least 3 characters of the Product Desc.</value>
+    <comment>Legacy 2027 (search by Product Desc).</comment>
+  </data>
+  <data name="ProductSearchPhraseTooLong" xml:space="preserve">
+    <value>Enter at most 10 characters of the contained phrase.</value>
+    <comment>Legacy search text box MaxLength 10 (Contained Phrase).</comment>
+  </data>
+  <data name="ProductSearchModeInvalid" xml:space="preserve">
+    <value>Search by productId, productDesc, prodClassCd or containedPhrase.</value>
+    <comment>The four modes of the legacy search control.</comment>
+  </data>
+  <data name="ProductNotBundled" xml:space="preserve">
+    <value>Only a bundled product has component parts.</value>
+    <comment>Legacy Components button: shown for bundled products only.</comment>
+  </data>
+  <data name="ProductComponentProductRequired" xml:space="preserve">
+    <value>Component part {0}: select a product ID.</value>
+    <comment>Legacy 2040 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentQuantityRequired" xml:space="preserve">
+    <value>Component part {0}: enter the quantity.</value>
+    <comment>Legacy 2041 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentQuantityPositive" xml:space="preserve">
+    <value>Component part {0}: the quantity must be greater than 0.</value>
+    <comment>Legacy 2024 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentQuantityTooLarge" xml:space="preserve">
+    <value>Component part {0}: the quantity can have at most 6 digits.</value>
+    <comment>Legacy quantity cell MaxLength 6. {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentManufacturerRequired" xml:space="preserve">
+    <value>Component part {0}: select the manufacturer.</value>
+    <comment>Legacy 20519 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentIsBundle" xml:space="preserve">
+    <value>Component part {0}: a bundled product cannot be its own component part.</value>
+    <comment>Legacy 20515 (BundledProduct CheckBundledProd). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentDuplicate" xml:space="preserve">
+    <value>Component part {0}: the product is already a component part of this bundle.</value>
+    <comment>Legacy 11 (BundledProduct CheckDuplicate). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentNotActive" xml:space="preserve">
+    <value>Component part {0}: the product ID is not an active product of the manufacturer.</value>
+    <comment>Legacy 2026 (BundledProduct: component products are active products). {0} is the line number.</comment>
+  </data>
+  <data name="ProductCommentMemoCodeRequired" xml:space="preserve">
+    <value>Select a memo code.</value>
+    <comment>Legacy 2032 (ProductComments btn_Save_Click).</comment>
+  </data>
+  <data name="ProductCommentMemoCodeInvalid" xml:space="preserve">
+    <value>The memo code must be PROD-PCK or PROD-STA.</value>
+    <comment>Legacy memo codes of the Internal Comments popup (STR_GET_MEMOCODE_SQL).</comment>
+  </data>
+  <data name="ProductCommentRequired" xml:space="preserve">
+    <value>Enter a comment.</value>
+    <comment>Legacy 17 (ProductComments btn_Save_Click).</comment>
+  </data>
+  <data name="ProductSaveFailed" xml:space="preserve">
+    <value>The product was not saved. Try again.</value>
+    <comment>Legacy 119 (general error): usp_i_u_product returned neither 1 (saved) nor 2 (already exists).</comment>
+  </data>
 </root>
