@@ -15,7 +15,7 @@ import { InputDirective } from '../../../shared/components/ui/input/input.direct
 import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
 import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { EmployeeSalesQuotaApiService } from './employee-sales-quota-api.service';
 import { EmployeeSalesQuotaFormDialogComponent, QuotaFormDialogData } from './employee-sales-quota-form-dialog.component';
 import { EmployeeSalesQuotaPercentageDialogComponent, PercentageDialogData } from './employee-sales-quota-percentage-dialog.component';

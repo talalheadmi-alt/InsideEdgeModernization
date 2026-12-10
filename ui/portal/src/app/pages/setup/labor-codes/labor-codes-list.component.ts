@@ -16,7 +16,7 @@ import { PaginationComponent } from '../../../shared/components/ui/pagination/pa
 import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
 import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
 import { SwitchComponent } from '../../../shared/components/ui/switch/switch.component';
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../state/setup-list-state';
 import { LaborCodeDialogMode, LaborCodeFormDialogComponent, LaborCodeFormDialogData, LaborCodeFormDialogResult } from './labor-code-form-dialog.component';
 import { LaborCodesApiService } from './labor-codes-api.service';
 import {

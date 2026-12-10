@@ -7,7 +7,7 @@ import { AlertComponent } from '../../../shared/components/ui/alert/alert.compon
 import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
 import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { SitesApiService } from './sites-api.service';
 import { SiteHistoryEntry } from './sites.models';
 

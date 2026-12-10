@@ -11,7 +11,7 @@ import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell
 import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
 import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { formatLegacyDate, removeAngleBrackets } from './product-form.rules';
 import { ProductsApiService } from './products-api.service';
 import { PRODUCT_LIMITS, ProductCodeOption, ProductCommentDto, SubFormPermission } from './products.models';

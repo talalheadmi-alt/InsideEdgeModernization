@@ -15,8 +15,8 @@ import { RowActionItem, RowActionsMenuComponent } from '../../../shared/componen
 import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
 import { SwitchComponent } from '../../../shared/components/ui/switch/switch.component';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
-import { PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
+import { PAGE_SIZE_OPTIONS } from '../state/setup-list-state';
 import { ShiftParameterDialogData, ShiftParameterDialogMode, ShiftParameterDialogResult, ShiftParameterFormDialogComponent } from './shift-parameter-form-dialog.component';
 import { ShiftTemplateDatesDialogComponent, ShiftTemplateDatesDialogData, ShiftTemplateDatesDialogResult } from './shift-template-dates-dialog.component';
 import { ShiftTemplateDialogData, ShiftTemplateDialogMode, ShiftTemplateDialogResult, ShiftTemplateFormDialogComponent } from './shift-template-form-dialog.component';

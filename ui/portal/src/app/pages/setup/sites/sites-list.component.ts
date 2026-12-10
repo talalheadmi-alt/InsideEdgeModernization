@@ -16,7 +16,7 @@ import { PaginationComponent } from '../../../shared/components/ui/pagination/pa
 import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
 import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
 import { formatToMask } from '../../../shared/utils/input-mask';
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../state/setup-list-state';
 import { cleanSearchValue, searchError } from './site-form.rules';
 import { SiteCommentsDialogComponent, SiteCommentsDialogData } from './site-comments-dialog.component';
 import { SiteContactsDialogComponent, SiteContactsDialogData } from './site-contacts-dialog.component';

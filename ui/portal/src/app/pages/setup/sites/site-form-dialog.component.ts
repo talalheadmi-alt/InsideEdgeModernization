@@ -18,7 +18,7 @@ import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.
 import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
 import { SERVER_ERROR_KEY, applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
 import { formatToMask, matchesMask } from '../../../shared/utils/input-mask';
-import { ANGLE_BRACKETS_MESSAGE, NONE, formatLegacyDateTime, hasAngleBrackets } from '../warehouses/warehouse-form.rules';
+import { ANGLE_BRACKETS_MESSAGE, NONE, formatLegacyDateTime, hasAngleBrackets } from '../warehouses/rules/warehouse-form.rules';
 import {
   CITY_IN_ZIP_MESSAGE,
   CODE_CHARACTERS_MESSAGE,

@@ -14,7 +14,7 @@ import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell
 import { InputDirective } from '../../../shared/components/ui/input/input.directive';
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
 import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { ShiftTemplatesApiService } from './shift-templates-api.service';
 import { ShiftParameter, ShiftParameterRequest, ShiftTechnician } from './shift-templates.models';
 import {

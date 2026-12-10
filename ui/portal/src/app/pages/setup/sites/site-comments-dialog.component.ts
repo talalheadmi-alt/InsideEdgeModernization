@@ -13,7 +13,7 @@ import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
 import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
 import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { SitesApiService } from './sites-api.service';
 import { SITE_COMMENT_MAX_LENGTH, SiteCommentDto, SubFormPermission } from './sites.models';
 

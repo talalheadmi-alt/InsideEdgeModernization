@@ -19,7 +19,7 @@ import { SelectFieldComponent } from '../../../shared/components/ui/select/selec
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
 import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
 import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { NONE, formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { NONE, formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { ProductCommentsDialogComponent, ProductCommentsDialogData } from './product-comments-dialog.component';
 import { ProductComponentsDialogComponent, ProductComponentsDialogData, ProductComponentsDialogResult } from './product-components-dialog.component';
 import {

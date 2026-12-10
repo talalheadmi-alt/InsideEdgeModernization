@@ -15,7 +15,7 @@ import { InputDirective } from '../../../shared/components/ui/input/input.direct
 import { PaginationComponent } from '../../../shared/components/ui/pagination/pagination.component';
 import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { PAGE_SIZE_OPTIONS } from '../setup-list-state';
+import { PAGE_SIZE_OPTIONS } from '../state/setup-list-state';
 import { UnassignedDialogData, UnassignedDialogResult, UnassignedZipCodesDialogComponent } from './unassigned-zip-codes-dialog.component';
 import { ZipCodeAssignmentApiService } from './zip-code-assignment-api.service';
 import {

@@ -17,7 +17,7 @@ import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.
 import { SERVER_ERROR_KEY, applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
 import { formatToMask, matchesMask } from '../../../shared/utils/input-mask';
 import { legacyEmailListValidator } from '../../../shared/utils/legacy-email';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { CITY_IN_ZIP_MESSAGE, cityFor, cleanZip, isZipLookupCountry, phoneMaskOf, siteCountryOf, stateFor, trimmedOrNull, zipShapeError } from './site-form.rules';
 import { SitesApiService } from './sites-api.service';
 import {

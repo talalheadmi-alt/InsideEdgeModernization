@@ -17,7 +17,7 @@ import { SelectFieldComponent } from '../../../shared/components/ui/select/selec
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
 import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
 import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
+import { formatLegacyDateTime } from '../warehouses/rules/warehouse-form.rules';
 import { LABOR_CODE_COMMENTS_MAX_LENGTH, LaborCodeCommentsDialogComponent, LaborCodeCommentsDialogData } from './labor-code-comments-dialog.component';
 import { LaborCodesApiService } from './labor-codes-api.service';
 import { Flag, LABOR_CODE_NOTE, LaborCodeCreateRequest, LaborCodeDto, LaborCodeOption, LaborCodeUpdateRequest, LaborTaxCodeOption } from './labor-codes.models';
