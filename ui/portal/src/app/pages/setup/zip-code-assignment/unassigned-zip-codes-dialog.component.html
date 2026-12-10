@@ -1,0 +1,135 @@
+<app-dialog-shell [title]="title" [description]="subtitle" (closeRequest)="close()">
+  <div class="space-y-5">
+    <form class="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end" (submit)="$event.preventDefault(); ok()" aria-label="Filter">
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Column <span class="text-error-500" aria-hidden="true">*</span></p>
+        <app-select-field [options]="columnOptions" [value]="column()" ariaLabel="Column" placeholder="Select a column" (valueChange)="setColumn($event)" />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Operator</p>
+        <app-select-field [options]="operatorOptions" [value]="operator()" [disabled]="filterDisabled()" ariaLabel="Operator" placeholder="Select an operator" (valueChange)="setOperator($event)" />
+      </div>
+      <div>
+        <label for="unassigned-value" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Value</label>
+        <input
+          app-input
+          id="unassigned-value"
+          type="text"
+          autocomplete="off"
+          [attr.inputmode]="numericValue() ? 'numeric' : null"
+          [attr.maxlength]="valueMaxLength"
+          [disabled]="filterDisabled()"
+          [value]="value()"
+          (input)="onValueInput($event)"
+          data-testid="unassigned-value"
+        />
+      </div>
+      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="unassigned-ok">Ok</button>
+    </form>
+
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="unassigned-error" />
+    }
+
+    <section aria-label="Unassigned Zipcodes" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600 dark:text-gray-400">
+        <p data-testid="unassigned-total">
+          Total Records: {{ result()?.totalCount ?? 0 }} · Total Pages: {{ result()?.totalPages ?? 0 }}
+          @if (pendingCount()) {
+            · To assign: {{ pendingCount() }}
+          }
+        </p>
+        @if (loading()) {
+          <app-spinner size="sm" label="Loading" class="text-brand-500" />
+        }
+      </div>
+      <datalist [id]="listId">
+        @for (technician of technicians(); track technician.employeeId) {
+          <option [value]="technicianText(technician)"></option>
+        }
+      </datalist>
+      <div class="custom-scrollbar max-h-[50dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full text-sm">
+          <thead class="sticky top-0 z-10 bg-gray-50 text-gray-600 dark:bg-gray-900 dark:text-gray-400">
+            <tr>
+              <th scope="col" class="px-3 py-2 text-start font-medium whitespace-nowrap">Zip Code</th>
+              @if (isUnitedStates) {
+                <th scope="col" class="px-3 py-2 text-end font-medium whitespace-nowrap">Zone</th>
+                <th scope="col" class="px-3 py-2 text-start font-medium whitespace-nowrap">Fips</th>
+                <th scope="col" class="px-3 py-2 text-start font-medium whitespace-nowrap">State</th>
+              } @else {
+                <th scope="col" class="px-3 py-2 text-start font-medium whitespace-nowrap">Province</th>
+              }
+              <th scope="col" class="px-3 py-2 text-start font-medium whitespace-nowrap">Area Code</th>
+              <th scope="col" class="px-3 py-2 text-start font-medium whitespace-nowrap">Assign</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-gray-700 dark:divide-white/5 dark:text-gray-300">
+            @for (row of rows(); track rowKey(row)) {
+              <tr [attr.data-testid]="'unassigned-' + row.zip.trim()">
+                <td class="px-3 py-2 whitespace-nowrap tabular-nums">{{ row.zip }}</td>
+                @if (isUnitedStates) {
+                  <td class="px-3 py-2 text-end tabular-nums">{{ row.zone }}</td>
+                  <td class="px-3 py-2 tabular-nums">{{ row.fips }}</td>
+                  <td class="px-3 py-2">{{ row.state }}</td>
+                } @else {
+                  <td class="px-3 py-2">{{ row.state }}</td>
+                }
+                <td class="px-3 py-2 tabular-nums">{{ row.areaCode }}</td>
+                <td class="min-w-64 px-3 py-1.5">
+                  <input
+                    app-input
+                    type="text"
+                    autocomplete="off"
+                    className="h-9"
+                    [attr.list]="listId"
+                    [disabled]="!canUpdate"
+                    [error]="rowInvalid(row)"
+                    [value]="assignText(row)"
+                    placeholder="Employee Id or name"
+                    [attr.aria-label]="'Assign zip code ' + row.zip.trim()"
+                    (change)="onAssignInput(row, $event)"
+                    (input)="onAssignInput(row, $event)"
+                    [attr.data-testid]="'assign-' + row.zip.trim()"
+                  />
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="isUnitedStates ? 6 : 4" class="px-3 py-8 text-center text-gray-500 dark:text-gray-400" data-testid="unassigned-empty">
+                  {{ loading() ? 'Loading...' : emptyText }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (result(); as page) {
+        @if (page.totalCount > page.pageSize || page.page > 1) {
+          <app-pagination
+            [page]="page.page"
+            [pageSize]="page.pageSize"
+            [totalCount]="page.totalCount"
+            [pageSizeOptions]="pageSizeOptions"
+            (pageChange)="onPageChange($event)"
+            (pageSizeChange)="onPageSizeChange($event)"
+          />
+        }
+      }
+    </section>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="exportRows()" data-testid="unassigned-export">Export to Excel</button>
+    <button app-button variant="outline" type="button" (click)="reset()" [disabled]="saving()" data-testid="unassigned-reset">Reset</button>
+    <button app-button variant="outline" type="button" (click)="print()" data-testid="unassigned-print">Print</button>
+    @if (canUpdate) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || !pendingCount()" data-testid="unassigned-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+    <button app-button variant="outline" type="button" (click)="close()" [disabled]="saving()" data-testid="unassigned-close">Close</button>
+  </div>
+</app-dialog-shell>

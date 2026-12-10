@@ -858,4 +858,76 @@
     <value>The contract to copy from has no labor rates.</value>
     <comment>Labor Codes, Labor Rates copy (legacy usp_ClientContractLaborRates mode SFA copied nothing and the screen still reported success).</comment>
   </data>
+  <data name="ZipAssignmentCountryInvalid" xml:space="preserve">
+    <value>Country must be USA (US) or Canada (CA).</value>
+    <comment>Technician Area Assignment: the legacy Country combo lists USA and Canada only.</comment>
+  </data>
+  <data name="ZipAssignmentOptionInvalid" xml:space="preserve">
+    <value>Choose an Assignment Option of the country: By State, By Area Code, By County, By City or By ZipCode Block for USA; By Province, By Area Code, By Municipality or By ZipCode Block for Canada.</value>
+    <comment>Technician Area Assignment: the Assignment Option combo (cmbAssignOptions).</comment>
+  </data>
+  <data name="ZipAssignmentPleaseSelect" xml:space="preserve">
+    <value>Please select {0}.</value>
+    <comment>Legacy message 8030 (PLEASE_SELECT) with the caption of the empty list (State, Province, Area Code, County, City, Municipality).</comment>
+  </data>
+  <data name="ZipAssignmentSelectOne" xml:space="preserve">
+    <value>Select one {0} for this Assignment Option.</value>
+    <comment>Technician Area Assignment: the state list takes one selection except for By State and By Province.</comment>
+  </data>
+  <data name="ZipAssignmentTooManyValues" xml:space="preserve">
+    <value>Select at most {0} values of {1}.</value>
+    <comment>Technician Area Assignment: the largest list of area codes, counties, cities or municipalities one search accepts.</comment>
+  </data>
+  <data name="ZipAssignmentZipCodeFormat" xml:space="preserve">
+    <value>{0} must match the zip code format {1}.</value>
+    <comment>Technician Area Assignment: the ZipCode From and Thru boxes use the zip mask of the country (legacy 837 when empty).</comment>
+  </data>
+  <data name="ZipAssignmentZipCodeRange" xml:space="preserve">
+    <value>Zipcode From cannot be greater than Zipcode Thru.</value>
+    <comment>Legacy message 838 (ZIPCODE_RANGE), checked for USA only like the legacy form.</comment>
+  </data>
+  <data name="ZipAssignmentTechnicianInvalid" xml:space="preserve">
+    <value>Employee {0} is not an active technician. Please enter a valid Employee Id.</value>
+    <comment>Legacy message 814 (VALID_EMP_ID): the Employee combo lists active employees of type TECH.</comment>
+  </data>
+  <data name="ZipAssignmentNothingSelected" xml:space="preserve">
+    <value>Select the zip codes to assign: tick Reassign(Y/N) or use Select All.</value>
+    <comment>Technician Area Assignment: Save stays disabled until a row is ticked.</comment>
+  </data>
+  <data name="ZipAssignmentTooManySelected" xml:space="preserve">
+    <value>Select at most {0} zip codes, or use Select All to assign every zip code of the search.</value>
+    <comment>Technician Area Assignment: the largest list of ticked rows one Save accepts.</comment>
+  </data>
+  <data name="ZipAssignmentZipCodeNotFound" xml:space="preserve">
+    <value>Zip code {0} ({1}) is not a zip code of {2}.</value>
+    <comment>Technician Area Assignment: the ticked rows must be zip codes of the country (zipcode_us or zipcode_canada).</comment>
+  </data>
+  <data name="ZipAssignmentCannotReassign" xml:space="preserve">
+    <value>Employee {0} has no assigned zip codes to reassign.</value>
+    <comment>Legacy message 830 (CAN_NOT_REASSIGN).</comment>
+  </data>
+  <data name="ZipAssignmentNothingToErase" xml:space="preserve">
+    <value>There are no assigned zip codes to erase for this selection.</value>
+    <comment>Legacy message 831 (CAN_NOT_ERASE).</comment>
+  </data>
+  <data name="ZipAssignmentSameTechnician" xml:space="preserve">
+    <value>Choose a technician other than employee {0} to reassign the zip codes to.</value>
+    <comment>Technician Area Assignment: Reassign To.</comment>
+  </data>
+  <data name="ZipAssignmentFilterColumnInvalid" xml:space="preserve">
+    <value>Choose a Column of the list.</value>
+    <comment>Unassigned Zip Code: the Column combo (cmbColumn).</comment>
+  </data>
+  <data name="ZipAssignmentFilterOperatorInvalid" xml:space="preserve">
+    <value>Choose an Operator of the list.</value>
+    <comment>Unassigned Zip Code: the Operator combo (cmbOperator).</comment>
+  </data>
+  <data name="ZipAssignmentZoneNumeric" xml:space="preserve">
+    <value>Zone must be a whole number.</value>
+    <comment>Unassigned Zip Code: the Zone value box takes digits only (txtNumericValue).</comment>
+  </data>
+  <data name="ZipAssignmentAssignRequired" xml:space="preserve">
+    <value>Select a technician in the Assign column of the zip codes to save.</value>
+    <comment>Unassigned Zip Code: only the rows with an Assign value are saved.</comment>
+  </data>
 </root>

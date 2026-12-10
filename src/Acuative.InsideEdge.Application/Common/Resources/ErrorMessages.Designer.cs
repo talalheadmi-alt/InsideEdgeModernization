@@ -1858,5 +1858,167 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateCopySourceEmpty", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Country must be USA (US) or Canada (CA)..
+        /// </summary>
+        public static string ZipAssignmentCountryInvalid {
+            get {
+                return ResourceManager.GetString("ZipAssignmentCountryInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an Assignment Option of the country: By State, By Area Code, By County, By City or By ZipCode Block for USA; By Province, By Area Code, By Municipality or By ZipCode Block for Canada..
+        /// </summary>
+        public static string ZipAssignmentOptionInvalid {
+            get {
+                return ResourceManager.GetString("ZipAssignmentOptionInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please select {0}..
+        /// </summary>
+        public static string ZipAssignmentPleaseSelect {
+            get {
+                return ResourceManager.GetString("ZipAssignmentPleaseSelect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select one {0} for this Assignment Option..
+        /// </summary>
+        public static string ZipAssignmentSelectOne {
+            get {
+                return ResourceManager.GetString("ZipAssignmentSelectOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select at most {0} values of {1}..
+        /// </summary>
+        public static string ZipAssignmentTooManyValues {
+            get {
+                return ResourceManager.GetString("ZipAssignmentTooManyValues", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} must match the zip code format {1}..
+        /// </summary>
+        public static string ZipAssignmentZipCodeFormat {
+            get {
+                return ResourceManager.GetString("ZipAssignmentZipCodeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zipcode From cannot be greater than Zipcode Thru..
+        /// </summary>
+        public static string ZipAssignmentZipCodeRange {
+            get {
+                return ResourceManager.GetString("ZipAssignmentZipCodeRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} is not an active technician. Please enter a valid Employee Id..
+        /// </summary>
+        public static string ZipAssignmentTechnicianInvalid {
+            get {
+                return ResourceManager.GetString("ZipAssignmentTechnicianInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select the zip codes to assign: tick Reassign(Y/N) or use Select All..
+        /// </summary>
+        public static string ZipAssignmentNothingSelected {
+            get {
+                return ResourceManager.GetString("ZipAssignmentNothingSelected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select at most {0} zip codes, or use Select All to assign every zip code of the search..
+        /// </summary>
+        public static string ZipAssignmentTooManySelected {
+            get {
+                return ResourceManager.GetString("ZipAssignmentTooManySelected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zip code {0} ({1}) is not a zip code of {2}..
+        /// </summary>
+        public static string ZipAssignmentZipCodeNotFound {
+            get {
+                return ResourceManager.GetString("ZipAssignmentZipCodeNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} has no assigned zip codes to reassign..
+        /// </summary>
+        public static string ZipAssignmentCannotReassign {
+            get {
+                return ResourceManager.GetString("ZipAssignmentCannotReassign", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to There are no assigned zip codes to erase for this selection..
+        /// </summary>
+        public static string ZipAssignmentNothingToErase {
+            get {
+                return ResourceManager.GetString("ZipAssignmentNothingToErase", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a technician other than employee {0} to reassign the zip codes to..
+        /// </summary>
+        public static string ZipAssignmentSameTechnician {
+            get {
+                return ResourceManager.GetString("ZipAssignmentSameTechnician", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a Column of the list..
+        /// </summary>
+        public static string ZipAssignmentFilterColumnInvalid {
+            get {
+                return ResourceManager.GetString("ZipAssignmentFilterColumnInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an Operator of the list..
+        /// </summary>
+        public static string ZipAssignmentFilterOperatorInvalid {
+            get {
+                return ResourceManager.GetString("ZipAssignmentFilterOperatorInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zone must be a whole number..
+        /// </summary>
+        public static string ZipAssignmentZoneNumeric {
+            get {
+                return ResourceManager.GetString("ZipAssignmentZoneNumeric", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select a technician in the Assign column of the zip codes to save..
+        /// </summary>
+        public static string ZipAssignmentAssignRequired {
+            get {
+                return ResourceManager.GetString("ZipAssignmentAssignRequired", resourceCulture);
+            }
+        }
     }
 }
