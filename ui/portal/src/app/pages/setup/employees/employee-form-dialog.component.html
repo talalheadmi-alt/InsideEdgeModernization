@@ -1,0 +1,394 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="employee-loading">
+      <app-spinner size="lg" label="Loading the employee" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="employee-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="employee-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="employee-error">
+          @if (!record() && mode !== 'create') {
+            <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Try again</button>
+          }
+        </app-alert>
+      }
+
+      @if (record(); as current) {
+        <div class="flex flex-wrap gap-2" data-testid="employee-tabs">
+          <button app-button variant="outline" size="sm" type="button" (click)="openTab('phones')" data-testid="employee-open-phones">Phone Numbers</button>
+          <button app-button variant="outline" size="sm" type="button" (click)="openTab('skills')" data-testid="employee-open-skills">Skill Codes</button>
+          <button app-button variant="outline" size="sm" type="button" (click)="openTab('cards')" data-testid="employee-open-cards">Credit Cards</button>
+          <button app-button variant="outline" size="sm" type="button" (click)="openTab('history')" data-testid="employee-open-history">View History</button>
+          @if (!readOnly) {
+            <button app-button variant="outline" size="sm" type="button" (click)="resetPassword()" [disabled]="busy()" data-testid="employee-reset-password">
+              @if (busy()) {
+                <app-spinner size="sm" label="Sending" />
+              }
+              Reset Password
+            </button>
+          }
+        </div>
+      }
+
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            <app-form-field label="Employee ID" fieldId="employee-id">
+              <input app-input type="text" id="employee-id" formControlName="employeeId" readonly />
+            </app-form-field>
+            <app-form-field label="Last Name" fieldId="employee-last-name" [required]="true" [error]="errorOf('lastName', 'Last Name')">
+              <input
+                app-input
+                type="text"
+                id="employee-last-name"
+                formControlName="lastName"
+                class="uppercase"
+                maxlength="30"
+                [error]="!!errorOf('lastName', 'Last Name')"
+                (input)="toUpper($event, 'lastName')"
+              />
+            </app-form-field>
+            <app-form-field label="First Name" fieldId="employee-first-name" [required]="true" [error]="errorOf('firstName', 'First Name')">
+              <input
+                app-input
+                type="text"
+                id="employee-first-name"
+                formControlName="firstName"
+                class="uppercase"
+                maxlength="30"
+                [error]="!!errorOf('firstName', 'First Name')"
+                (input)="toUpper($event, 'firstName')"
+              />
+            </app-form-field>
+
+            <app-form-field label="Employee Type" fieldId="employee-type" [required]="true" [error]="errorOf('employeeTypeCode', 'Employee Type')">
+              <app-select-field
+                [options]="typeOptions()"
+                [value]="form.controls.employeeTypeCode.value"
+                [disabled]="isDisabled('employeeTypeCode')"
+                ariaLabel="Employee Type"
+                placeholder="Select an employee type"
+                (valueChange)="setSelect('employeeTypeCode', $event)"
+              />
+            </app-form-field>
+            <app-form-field
+              label="Employment Type"
+              fieldId="employee-employment-type"
+              [required]="true"
+              [hint]="!readOnly && !form.controls.employeeTypeCode.value ? 'Select an employee type first.' : ''"
+              [error]="errorOf('employmentTypeCode', 'Employment Type')"
+            >
+              <app-select-field
+                [options]="employmentOptions()"
+                [value]="form.controls.employmentTypeCode.value"
+                [disabled]="isDisabled('employmentTypeCode') || !form.controls.employeeTypeCode.value"
+                ariaLabel="Employment Type"
+                placeholder="Select an employment type"
+                (valueChange)="setSelect('employmentTypeCode', $event)"
+              />
+            </app-form-field>
+            <app-form-field label="Office" fieldId="employee-office" [required]="true" [error]="errorOf('officeCode', 'Office')">
+              <app-select-field
+                [options]="officeOptions()"
+                [value]="form.controls.officeCode.value"
+                [disabled]="isDisabled('officeCode')"
+                ariaLabel="Office"
+                placeholder="Select an office"
+                (valueChange)="setSelect('officeCode', $event)"
+              />
+            </app-form-field>
+
+            <app-form-field label="Hire Date" fieldId="employee-hire-date" [required]="mode === 'create'" [error]="errorOf('hireDate', 'Hire Date')">
+              <app-date-input inputId="employee-hire-date" formControlName="hireDate" [minDate]="minDate" [maxDate]="maxDate" [error]="!!errorOf('hireDate', 'Hire Date')" />
+            </app-form-field>
+            <app-form-field
+              label="Term Date"
+              fieldId="employee-term-date"
+              [hint]="!readOnly && form.controls.activeIndicator.value !== 'N' ? 'Uncheck Active? to enter a term date.' : ''"
+              [error]="errorOf('termDate', 'Term Date')"
+            >
+              <app-date-input inputId="employee-term-date" formControlName="termDate" [minDate]="minDate" [maxDate]="maxDate" [error]="!!errorOf('termDate', 'Term Date')" />
+            </app-form-field>
+            <app-form-field label="Title" fieldId="employee-title" [error]="errorOf('titleCode', 'Title')">
+              <app-select-field
+                [options]="titleOptions()"
+                [value]="form.controls.titleCode.value"
+                [disabled]="isDisabled('titleCode')"
+                ariaLabel="Title"
+                placeholder="Select a title"
+                (valueChange)="setSelect('titleCode', $event)"
+              />
+            </app-form-field>
+
+            <app-form-field label="Department" fieldId="employee-department" [error]="errorOf('departmentId', 'Department')">
+              <app-select-field
+                [options]="departmentOptions()"
+                [value]="form.controls.departmentId.value"
+                [disabled]="isDisabled('departmentId')"
+                ariaLabel="Department"
+                placeholder="Select a department"
+                (valueChange)="setSelect('departmentId', $event)"
+              />
+            </app-form-field>
+            <app-form-field label="Reports To" fieldId="employee-reports-to" hint="Type an employee ID, or Last or Last, First." [error]="errorOf('reportsTo', 'Reports To')">
+              <app-lookup-select
+                inputId="employee-reports-to"
+                formControlName="reportsTo"
+                [source]="reportsToSource"
+                placeholder="Search an active employee"
+                [error]="!!errorOf('reportsTo', 'Reports To')"
+              />
+            </app-form-field>
+            <app-form-field label="Company Name" fieldId="employee-company" [error]="errorOf('company', 'Company Name')">
+              <input
+                app-input
+                type="text"
+                id="employee-company"
+                formControlName="company"
+                class="uppercase"
+                maxlength="35"
+                [error]="!!errorOf('company', 'Company Name')"
+                (input)="toUpper($event, 'company')"
+              />
+            </app-form-field>
+
+            <app-form-field label="Region" fieldId="employee-region" [required]="regionRequired()" [error]="errorOf('region', 'Region')">
+              <app-select-field
+                [options]="regionOptions()"
+                [value]="form.controls.region.value"
+                [disabled]="isDisabled('region')"
+                ariaLabel="Region"
+                placeholder="Select a region"
+                (valueChange)="setSelect('region', $event)"
+              />
+            </app-form-field>
+            <app-form-field label="Dispatch Zone" fieldId="employee-dispatch-zone" [required]="dispatchZoneRequired()" [error]="errorOf('dispatchZone', 'Dispatch Zone')">
+              <app-select-field
+                [options]="dispatchZoneOptions()"
+                [value]="form.controls.dispatchZone.value"
+                [disabled]="isDisabled('dispatchZone')"
+                ariaLabel="Dispatch Zone"
+                placeholder="Select a dispatch zone"
+                (valueChange)="setSelect('dispatchZone', $event)"
+              />
+            </app-form-field>
+            <app-form-field label="GPS Source" fieldId="employee-gps-source" [error]="errorOf('gpsSourceCode', 'GPS Source')">
+              <app-select-field
+                [options]="gpsOptions()"
+                [value]="form.controls.gpsSourceCode.value"
+                [disabled]="isDisabled('gpsSourceCode')"
+                ariaLabel="GPS Source"
+                placeholder="Select a GPS source"
+                (valueChange)="setSelect('gpsSourceCode', $event)"
+              />
+            </app-form-field>
+          </div>
+
+          <fieldset class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800" data-testid="employee-address">
+            <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">Address</legend>
+            @if (!readOnly && !addressEditable()) {
+              <p class="mb-3 text-xs text-gray-500 dark:text-gray-400" data-testid="employee-address-locked">
+                You can view the country, state, city and zip but not change them (field permission empAddressControl).
+              </p>
+            }
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <app-form-field label="Address 1" fieldId="employee-address1" [error]="errorOf('address1', 'Address 1')">
+                <input
+                  app-input
+                  type="text"
+                  id="employee-address1"
+                  formControlName="address1"
+                  class="uppercase"
+                  maxlength="100"
+                  [error]="!!errorOf('address1', 'Address 1')"
+                  (input)="toUpper($event, 'address1')"
+                />
+              </app-form-field>
+              <app-form-field label="Address 2" fieldId="employee-address2" [error]="errorOf('address2', 'Address 2')">
+                <input
+                  app-input
+                  type="text"
+                  id="employee-address2"
+                  formControlName="address2"
+                  class="uppercase"
+                  maxlength="100"
+                  [error]="!!errorOf('address2', 'Address 2')"
+                  (input)="toUpper($event, 'address2')"
+                />
+              </app-form-field>
+              <app-form-field label="Country" fieldId="employee-country" [required]="true" [error]="errorOf('country', 'Country')">
+                <app-select-field
+                  [options]="countryOptions()"
+                  [value]="form.controls.country.value"
+                  [disabled]="isDisabled('country')"
+                  ariaLabel="Country"
+                  placeholder="Select a country"
+                  (valueChange)="setCountry($event)"
+                />
+              </app-form-field>
+              <app-form-field label="State" fieldId="employee-state" [error]="errorOf('state', 'State')">
+                <app-select-field
+                  [options]="stateOptions()"
+                  [value]="form.controls.state.value"
+                  [disabled]="isDisabled('state')"
+                  ariaLabel="State"
+                  placeholder="Select a state"
+                  (valueChange)="setSelect('state', $event)"
+                />
+              </app-form-field>
+              <app-form-field label="City" fieldId="employee-city" [error]="errorOf('city', 'City')">
+                <input
+                  app-input
+                  type="text"
+                  id="employee-city"
+                  formControlName="city"
+                  class="uppercase"
+                  maxlength="35"
+                  [error]="!!errorOf('city', 'City')"
+                  (input)="toUpper($event, 'city')"
+                />
+              </app-form-field>
+              <app-form-field label="Zip" fieldId="employee-zip" [hint]="zipMask() ? 'Format: ' + zipMask() : ''" [error]="errorOf('zip', 'Zip')">
+                <input app-input type="text" id="employee-zip" formControlName="zip" class="uppercase" maxlength="12" [placeholder]="zipMask()" [error]="!!errorOf('zip', 'Zip')" />
+              </app-form-field>
+            </div>
+          </fieldset>
+
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            <app-form-field label="Email Address" fieldId="employee-email" hint="Separate addresses with commas." [error]="errorOf('email', 'Email Address')">
+              <input app-input type="text" id="employee-email" formControlName="email" maxlength="50" [error]="!!errorOf('email', 'Email Address')" />
+            </app-form-field>
+            @if (payrollEmailShown()) {
+              <app-form-field label="Payroll Email" fieldId="employee-payroll-email" hint="Separate addresses with commas." [error]="errorOf('payrollEmail', 'Payroll Email')">
+                <input
+                  app-input
+                  type="text"
+                  id="employee-payroll-email"
+                  formControlName="payrollEmail"
+                  maxlength="50"
+                  [error]="!!errorOf('payrollEmail', 'Payroll Email')"
+                  data-testid="employee-payroll-email"
+                />
+              </app-form-field>
+            }
+            <app-form-field label="LAN ID" fieldId="employee-lan-id" [error]="errorOf('lanId', 'LAN ID')">
+              <input
+                app-input
+                type="text"
+                id="employee-lan-id"
+                formControlName="lanId"
+                class="uppercase"
+                maxlength="50"
+                [error]="!!errorOf('lanId', 'LAN ID')"
+                (input)="toUpper($event, 'lanId')"
+              />
+            </app-form-field>
+            <app-form-field label="Payroll ID" fieldId="employee-payroll-id" [error]="errorOf('payrollId', 'Payroll ID')">
+              <input app-input type="text" id="employee-payroll-id" formControlName="payrollId" maxlength="35" [error]="!!errorOf('payrollId', 'Payroll ID')" (input)="onPayrollIdInput($event)" />
+            </app-form-field>
+          </div>
+
+          <fieldset class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800">
+            <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">Options</legend>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <app-flag-switch formControlName="activeIndicator" label="Active?" />
+              <app-flag-switch formControlName="consultantIndicator" label="Consultant?" />
+              <app-flag-switch formControlName="shipToHoldIndicator" label="Ship to Hold?" />
+              <div class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400" data-testid="employee-ars-valid">
+                <span class="inline-flex rounded-full px-2 py-0.5 text-theme-xs font-medium" [class]="arsValid() ? 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-500' : 'bg-gray-100 text-gray-600 dark:bg-white/5 dark:text-gray-400'">
+                  {{ arsValid() ? 'Yes' : 'No' }}
+                </span>
+                ARS Valid?
+              </div>
+            </div>
+          </fieldset>
+
+          @if (mode !== 'create') {
+            <fieldset class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800" data-testid="employee-gps-data">
+              <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">GPS Data</legend>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Assigned Truck</p>
+                  <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="employee-assigned-truck">{{ assignedTruck() }}</p>
+                </div>
+                <div>
+                  <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Truck Active?</p>
+                  <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ truckActive() ? 'Yes' : 'No' }}</p>
+                </div>
+                <div>
+                  <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Truck GPS Active?</p>
+                  <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ truckGpsEnabled() ? 'Yes' : 'No' }}</p>
+                </div>
+              </div>
+            </fieldset>
+          }
+
+          <app-form-field label="Comments" fieldId="employee-comments" [error]="errorOf('comments', 'Comments')">
+            <textarea app-textarea id="employee-comments" rows="3" formControlName="comments" maxlength="255" [error]="!!errorOf('comments', 'Comments')"></textarea>
+          </app-form-field>
+
+          @if (trackedChanges().length) {
+            <fieldset class="rounded-2xl border border-warning-500/40 bg-warning-50/40 p-4 dark:border-warning-500/30 dark:bg-warning-500/5" data-testid="employee-reason">
+              <legend class="px-2 text-sm font-medium text-gray-700 dark:text-gray-400">Reason for Change</legend>
+              <p class="mb-3 text-sm text-gray-600 dark:text-gray-300">Changed: {{ trackedChanges().join(', ') }}. Select a reason code to save the change history.</p>
+              <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+                <app-form-field label="Reason Code" fieldId="employee-reason-code" [required]="true" [error]="errorOf('reasonCode', 'Reason Code')">
+                  <app-select-field
+                    [options]="reasonOptions()"
+                    [value]="form.controls.reasonCode.value"
+                    [disabled]="isDisabled('reasonCode')"
+                    ariaLabel="Reason Code"
+                    placeholder="Select a reason code"
+                    (valueChange)="setSelect('reasonCode', $event)"
+                  />
+                </app-form-field>
+                <app-form-field label="Reason Comments" fieldId="employee-reason-comments" [required]="reasonCommentsRequired()" [error]="errorOf('reasonComments', 'Reason Comments')">
+                  <textarea
+                    app-textarea
+                    id="employee-reason-comments"
+                    rows="2"
+                    formControlName="reasonComments"
+                    maxlength="255"
+                    [error]="!!errorOf('reasonComments', 'Reason Comments')"
+                  ></textarea>
+                </app-form-field>
+              </div>
+            </fieldset>
+          }
+
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="employee-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="employee-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="employee-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="employee-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

@@ -1,0 +1,107 @@
+<app-dialog-shell [title]="title" [description]="canUpdate ? 'Corporate credit cards of the employee. A saved card changes only its expiration date.' : ''">
+  <div class="space-y-4">
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="cards-error" />
+    }
+
+    @if (canUpdate && !loading()) {
+      <form [formGroup]="addForm" novalidate (submit)="$event.preventDefault(); add()" class="rounded-2xl border border-gray-200 p-4 dark:border-gray-800" data-testid="cards-add-form">
+        <div class="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-3">
+          <app-form-field label="Credit Card Type" fieldId="card-type" [required]="true" [error]="addError('creditCardTypeCode')">
+            <app-select-field [options]="typeOptions()" [value]="addForm.controls.creditCardTypeCode.value" [disabled]="busy()" ariaLabel="Credit Card Type" placeholder="Select a type" (valueChange)="setType($event)" />
+          </app-form-field>
+          <app-form-field label="Credit Card Number" fieldId="card-number" [required]="true" [error]="addError('creditCardNumber')">
+            <input
+              app-input
+              type="text"
+              id="card-number"
+              formControlName="creditCardNumber"
+              class="uppercase"
+              [attr.maxlength]="numberMaxLength"
+              [error]="!!addError('creditCardNumber')"
+              (input)="upperNumber($event)"
+              data-testid="card-number"
+            />
+          </app-form-field>
+          <app-form-field label="Expiration Date" fieldId="card-expire" [required]="true" [error]="dateError(addForm.controls.expireDate)">
+            <app-date-input inputId="card-expire" formControlName="expireDate" [minDate]="minDate" [maxDate]="maxDate" [error]="!!dateError(addForm.controls.expireDate)" />
+          </app-form-field>
+        </div>
+        <div class="mt-3 flex justify-end">
+          <button app-button size="sm" type="submit" [disabled]="busy()" data-testid="cards-add">
+            @if (busy()) {
+              <app-spinner size="sm" label="Saving" />
+            }
+            Add
+          </button>
+        </div>
+      </form>
+    }
+
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12 text-brand-500" data-testid="cards-loading">
+        <app-spinner size="lg" label="Loading the credit cards" />
+      </div>
+    } @else {
+      <div class="custom-scrollbar max-h-[50dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Credit Card Type</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Credit Card Number</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Expiration Date</th>
+              @if (canUpdate) {
+                <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"><span class="sr-only">Actions</span></th>
+              }
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (card of cards(); track key(card)) {
+              <tr data-testid="card-row">
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ card.creditCardDescription || card.creditCardTypeCode }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ card.creditCardNumber }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">
+                  @if (editing() === key(card)) {
+                    <div class="min-w-44">
+                      <app-date-input inputId="card-edit-expire" [formControl]="editExpireDate" [minDate]="minDate" [maxDate]="maxDate" [error]="!!dateError(editExpireDate)" />
+                      @if (dateError(editExpireDate); as message) {
+                        <p role="alert" class="mt-1.5 text-sm text-error-500 dark:text-error-400" data-testid="card-edit-error">{{ message }}</p>
+                      }
+                    </div>
+                  } @else {
+                    {{ expires(card) }}
+                  }
+                </td>
+                @if (canUpdate) {
+                  <td class="px-4 py-3 text-end text-sm whitespace-nowrap">
+                    @if (editing() === key(card)) {
+                      <div class="flex justify-end gap-2">
+                        <button app-button variant="outline" size="sm" type="button" (click)="cancelEdit()" [disabled]="busy()">Cancel</button>
+                        <button app-button size="sm" type="button" (click)="saveEdit(card)" [disabled]="busy()" data-testid="card-save">Save</button>
+                      </div>
+                    } @else {
+                      <div class="flex justify-end gap-2">
+                        <button app-button variant="outline" size="sm" type="button" (click)="startEdit(card)" [disabled]="busy()" data-testid="card-edit">Change Date</button>
+                        <button app-button variant="outline" size="sm" type="button" (click)="remove(card)" [disabled]="busy()" data-testid="card-delete">Delete</button>
+                      </div>
+                    }
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="canUpdate ? 4 : 3" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="cards-empty">
+                  This employee has no credit cards.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="cards-close">Close</button>
+  </div>
+</app-dialog-shell>
