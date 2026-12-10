@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard, passwordChangeGuard } from './core/auth/auth.guards';
+import { pageTransitionGuard } from './core/navigation/page-transition';
 import { ProfileComponent } from './pages/profile/components/profile.component';
 import { NotFoundComponent } from './pages/other-page/not-found/not-found.component';
 import { AppLayoutComponent } from './layout/shell/app-layout/app-layout.component';
@@ -10,6 +11,7 @@ export const routes: Routes = [
   {
     path: 'welcome',
     canActivate: [guestGuard],
+    canDeactivate: [pageTransitionGuard],
     loadComponent: () => import('./pages/landing/landing.component').then((m) => m.LandingComponent),
     title: 'Welcome',
   },
@@ -31,7 +33,13 @@ export const routes: Routes = [
     ],
   },
   // auth pages
-  { path: 'signin', component: SignInComponent, canActivate: [guestGuard], title: 'Sign In' },
+  {
+    path: 'signin',
+    component: SignInComponent,
+    canActivate: [guestGuard],
+    canDeactivate: [pageTransitionGuard],
+    title: 'Sign In',
+  },
   {
     path: 'forgot-password',
     canActivate: [guestGuard],

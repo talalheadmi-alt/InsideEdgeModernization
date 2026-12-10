@@ -1627,3 +1627,87 @@ pre code,
 html[data-density='compact'] { font-size: 14.5px; }
 html[data-density='spacious'] { font-size: 17px; }
 
+/*
+  Landing <-> sign-in page transition, started by core/navigation/page-transition.ts.
+  page-forward (landing to sign-in) moves toward the viewer, page-back moves away.
+  Browsers without view transition types play their default cross-fade instead.
+  plus-lighter is set explicitly because a custom animation-name drops the browser's own blending.
+*/
+:root:active-view-transition-type(page-forward, page-back)::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+:root:active-view-transition-type(page-forward, page-back)::view-transition-old(root),
+:root:active-view-transition-type(page-forward, page-back)::view-transition-new(root) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: plus-lighter;
+}
+
+:root:active-view-transition-type(page-forward)::view-transition-old(root) {
+  animation-name: page-out-forward;
+}
+
+:root:active-view-transition-type(page-forward)::view-transition-new(root) {
+  animation-name: page-in-forward;
+}
+
+:root:active-view-transition-type(page-back)::view-transition-old(root) {
+  animation-name: page-out-back;
+}
+
+:root:active-view-transition-type(page-back)::view-transition-new(root) {
+  animation-name: page-in-back;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:active-view-transition-type(page-forward, page-back)::view-transition-old(root) {
+    animation-name: page-fade-out;
+  }
+
+  :root:active-view-transition-type(page-forward, page-back)::view-transition-new(root) {
+    animation-name: page-fade-in;
+  }
+}
+
+@keyframes page-out-forward {
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes page-in-forward {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes page-out-back {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+

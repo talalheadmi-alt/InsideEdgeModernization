@@ -15,6 +15,12 @@ import { safeReturnUrl } from '../../core/auth/auth.service';
 
 const SLIDE_COUNT = 3;
 const SLIDE_INTERVAL_MS = 7500;
+const REVEAL_SELECTOR = [
+  'main > section:not(:first-of-type) h2',
+  'main > section:not(:first-of-type) p',
+  'main > section:not(:first-of-type) .capability-card',
+  'main > section:not(:first-of-type) .reveal-block',
+].join(',');
 
 @Component({
   selector: 'app-landing',
@@ -27,6 +33,7 @@ export class LandingComponent {
   private readonly document = inject(DOCUMENT);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly browserWindow = this.document.defaultView;
   private timerId: number | undefined;
 
@@ -43,7 +50,18 @@ export class LandingComponent {
     this.signInQueryParams = returnUrl === '/' ? null : { returnUrl };
 
     afterNextRender(() => {
-      if (!this.motionPaused()) this.startTimer();
+      this.setupSmoothScroll();
+      if (!this.reducedMotion()) this.setupScrollMotion();
+
+      if (this.motionPaused()) return;
+
+      this.startTimer();
+
+      const video = this.networkVideo?.nativeElement;
+      if (video) {
+        video.muted = true;
+        void video.play().catch(() => undefined);
+      }
     });
 
     this.destroyRef.onDestroy(() => this.clearTimer());
@@ -71,6 +89,74 @@ export class LandingComponent {
 
     this.startTimer();
     void this.networkVideo?.nativeElement.play().catch(() => undefined);
+  }
+
+  /**
+   * Scrolls to a section of this page in place. A plain `#id` link resolves against `<base href="/">`,
+   * so following it would leave /welcome and reload the app at /#id.
+   */
+  scrollToSection(event: MouseEvent, id: string): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const section = this.document.getElementById(id);
+    if (!section) return;
+
+    event.preventDefault();
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: this.reducedMotion() ? 'instant' : 'smooth', block: 'start' });
+  }
+
+  private setupSmoothScroll(): void {
+    const root = this.document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = this.reducedMotion() ? 'auto' : 'smooth';
+    this.destroyRef.onDestroy(() => (root.style.scrollBehavior = previous));
+  }
+
+  private setupScrollMotion(): void {
+    const win = this.browserWindow;
+    if (!win) return;
+
+    const targets = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)).filter(
+      (el, _i, all) => !all.some((other) => other !== el && other.contains(el)),
+    );
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      );
+      for (const el of targets) {
+        el.classList.add('scroll-reveal');
+        const siblingIndex = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+        el.style.transitionDelay = `${Math.min(siblingIndex, 5) * 90}ms`;
+        observer.observe(el);
+      }
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    }
+
+    const shell = this.host.nativeElement.querySelector<HTMLElement>('.showcase-shell');
+    if (!shell) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const progress = Math.min(Math.max(win.scrollY / (win.innerHeight || 1), 0), 1);
+      shell.style.setProperty('--hero-progress', progress.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = win.requestAnimationFrame(update);
+    };
+    win.addEventListener('scroll', onScroll, { passive: true });
+    this.destroyRef.onDestroy(() => {
+      win.removeEventListener('scroll', onScroll);
+      if (frame) win.cancelAnimationFrame(frame);
+    });
   }
 
   private restartTimer(): void {

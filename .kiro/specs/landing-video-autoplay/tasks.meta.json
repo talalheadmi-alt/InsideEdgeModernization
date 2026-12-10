@@ -1,0 +1,116 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Write exploration test for the autoplay bug": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882154130
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882158454
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882227005
+      }
+    ],
+    "2.1 Reduced motion on: assert `play()` is not called on load": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882154164
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882231164
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882264377
+      }
+    ],
+    "2.2 Toggle pause calls `pause()` and clears the timer; toggle resume calls `play()` and restarts the timer": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882154193
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882268300
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882367635
+      }
+    ],
+    "3.1 In `landing.component.html`, replace `muted` with `[muted]=\"true\"` and remove `[autoplay]`": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882154226
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882371630
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882384819
+      }
+    ],
+    "3.2 In `landing.component.ts`, call `play()` on the video inside `afterNextRender` when motion is not paused, swallowing rejection": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882154271
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882388528
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882407022
+      }
+    ],
+    "3.3 Confirm the exploration test now passes and preservation tests still pass": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882154308
+      },
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882410823
+      }
+    ],
+    "4. Checkpoint": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882154338
+      }
+    ],
+    "2. Write preservation tests": [
+      {
+        "executionId": "bacfb61b-1cd2-48c1-a0ff-c211d9eb63e2",
+        "chatSessionId": "sess_ba9eb20e-557a-42dd-83f0-5a040c79681c",
+        "timestamp": 1796882367675
+      }
+    ]
+  }
+}

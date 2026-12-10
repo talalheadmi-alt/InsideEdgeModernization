@@ -1,18 +1,19 @@
 <a
   href="#landing-content"
+  (click)="scrollToSection($event, 'landing-content')"
   class="fixed start-4 top-4 z-[100] -translate-y-24 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-900 shadow-theme-lg transition-transform focus:translate-y-0 focus:outline-none focus:ring-4 focus:ring-brand-400/40 dark:bg-brand-950 dark:text-white"
 >
   Skip to content
 </a>
 
-<main id="landing-content" class="overflow-hidden bg-ink-100 text-ink-900 dark:bg-ink-950 dark:text-white">
+<main id="landing-content" tabindex="-1" class="overflow-hidden bg-ink-100 text-ink-900 focus:outline-none dark:bg-ink-950 dark:text-white">
   <section aria-label="Inside Edge portal introduction" class="relative min-h-svh p-3 sm:p-5 lg:p-8">
     <div class="pointer-events-none absolute -start-24 top-24 size-64 rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-500/20"></div>
     <div class="pointer-events-none absolute -end-20 bottom-8 size-72 rounded-full bg-gold-500/20 blur-3xl dark:bg-gold-500/10"></div>
 
     <div class="showcase-shell relative mx-auto flex w-full min-w-0 min-h-[calc(100svh-1.5rem)] max-w-[1600px] flex-col overflow-hidden rounded-[1.75rem] bg-brand-950 shadow-theme-xl sm:min-h-[calc(100svh-2.5rem)] lg:min-h-[calc(100svh-4rem)]">
       <header class="relative z-40 flex min-w-0 items-center justify-between gap-3 overflow-hidden border-b border-white/10 px-5 py-4 text-white sm:min-h-20 sm:gap-4 sm:px-8 lg:px-10">
-        <a href="#landing-content" aria-label="Acuative Inside Edge home" class="flex min-w-0 max-w-[55%] items-center gap-3 rounded-lg focus:outline-none focus:ring-4 focus:ring-brand-400/40 sm:max-w-none">
+        <a href="#landing-content" (click)="scrollToSection($event, 'landing-content')" aria-label="Acuative Inside Edge home" class="flex min-w-0 max-w-[55%] items-center gap-3 rounded-lg focus:outline-none focus:ring-4 focus:ring-brand-400/40 sm:max-w-none">
           <img
             src="/images/logo/acuative-logo-dark.webp"
             width="638"
@@ -28,9 +29,9 @@
         </a>
 
         <nav aria-label="Landing page" class="hidden items-center gap-7 text-xs font-semibold uppercase tracking-[0.18em] text-white/70 lg:flex">
-          <a href="#overview" class="transition-colors hover:text-white focus:outline-none focus:text-white">Overview</a>
-          <a href="#capabilities" class="transition-colors hover:text-white focus:outline-none focus:text-white">Capabilities</a>
-          <a href="#access" class="transition-colors hover:text-white focus:outline-none focus:text-white">Access</a>
+          <a href="#overview" (click)="scrollToSection($event, 'overview')" class="transition-colors hover:text-white focus:outline-none focus:text-white">Overview</a>
+          <a href="#capabilities" (click)="scrollToSection($event, 'capabilities')" class="transition-colors hover:text-white focus:outline-none focus:text-white">Capabilities</a>
+          <a href="#access" (click)="scrollToSection($event, 'access')" class="transition-colors hover:text-white focus:outline-none focus:text-white">Access</a>
         </nav>
 
         <a
@@ -59,11 +60,10 @@
             class="brand-footage absolute inset-0 size-full object-cover"
             src="/media/network-connections.mp4"
             poster="/media/network-connections-poster.jpg"
-            muted
+            [muted]="true"
             loop
             playsinline
             preload="metadata"
-            [autoplay]="!motionPaused()"
             tabindex="-1"
             aria-hidden="true"
           ></video>
@@ -323,7 +323,7 @@
     </div>
   </section>
 
-  <section id="overview" aria-labelledby="overview-title" class="bg-white px-5 py-24 dark:bg-ink-950 sm:px-8 sm:py-32 lg:px-12">
+  <section id="overview" tabindex="-1" aria-labelledby="overview-title" class="bg-white px-5 py-24 focus:outline-none dark:bg-ink-950 sm:px-8 sm:py-32 lg:px-12">
     <div class="mx-auto max-w-[1440px]">
       <div class="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
         <div>
@@ -348,7 +348,7 @@
         </div>
       </div>
 
-      <div class="mt-20 grid overflow-hidden rounded-[1.75rem] bg-brand-950 text-white lg:grid-cols-[1.25fr_0.75fr]">
+      <div class="reveal-block mt-20 grid overflow-hidden rounded-[1.75rem] bg-brand-950 text-white lg:grid-cols-[1.25fr_0.75fr]">
         <div class="brand-hero relative isolate min-h-[28rem] overflow-hidden lg:min-h-[38rem]">
           <img src="/media/network-connections-poster.jpg" alt="Abstract network of connected digital nodes" class="brand-footage absolute inset-0 size-full object-cover" />
           <div class="absolute inset-0 bg-brand-400 mix-blend-color"></div>
@@ -382,7 +382,7 @@
     </div>
   </section>
 
-  <section id="capabilities" aria-labelledby="capabilities-title" class="bg-ink-50 px-5 py-24 dark:bg-ink-950 sm:px-8 sm:py-32 lg:px-12">
+  <section id="capabilities" tabindex="-1" aria-labelledby="capabilities-title" class="bg-ink-50 px-5 py-24 focus:outline-none dark:bg-ink-950 sm:px-8 sm:py-32 lg:px-12">
     <div class="mx-auto max-w-[1440px]">
       <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <div>
@@ -442,7 +442,7 @@
     </div>
   </section>
 
-  <section id="access" aria-labelledby="access-title" class="brand-glow relative overflow-hidden bg-brand-950 px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12">
+  <section id="access" tabindex="-1" aria-labelledby="access-title" class="brand-glow relative overflow-hidden bg-brand-950 px-5 py-24 text-white focus:outline-none sm:px-8 sm:py-32 lg:px-12">
     <div class="absolute inset-0 hero-grid opacity-25"></div>
     <div class="pointer-events-none absolute -end-32 top-1/2 size-[34rem] -translate-y-1/2 rounded-full border border-brand-400/20"></div>
 
@@ -482,12 +482,11 @@
       <div class="flex flex-col gap-2 text-xs text-ink-400 sm:text-end">
         <span>For authorized Acuative employees.</span>
         <a
-          href="https://www.pexels.com/video/digital-projection-of-abstract-geometrical-lines-3129671/"
           target="_blank"
           rel="noreferrer noopener"
           class="transition-colors hover:text-white focus:outline-none focus:text-white"
         >
-          Motion footage by Pressmaster on Pexels
+        © 2026 Acuative . All rights reserved.
         </a>
       </div>
     </div>
