@@ -1,0 +1,24 @@
+# Shift Template screen (legacy ShiftPlanner\EmpShiftTemplate.cs and ShiftTemplatePopUp.cs, menu EmpShiftTemplate).
+# The legacy texts are literals of the WinForms code (no message numbers); they are kept as they were.
+ShiftTemplateStartTimeInvalid|Invalid Start Time|Legacy EmpShiftTemplate ValidateParmRow, ValidateTemplateRow and the Start Time cell check: a time HH:MM of the 24-hour clock is required.
+ShiftTemplateEndTimeInvalid|Invalid End Time|Legacy EmpShiftTemplate ValidateParmRow, ValidateTemplateRow and the End Time cell check: a time HH:MM of the 24-hour clock is required.
+ShiftTemplateEndTimeBeforeStart|End Time should be greater than Start Time|Legacy EmpShiftTemplate ValidateParmRow and ValidateTemplateRow (DatePeriod: an equal time passes).
+ShiftTemplateValueNegative|{0} should be greater or equal to 0|Legacy EmpShiftTemplate ValidateParmRow and ValidateTemplateRow. {0} is the caption, for example Travel To Hrs.
+ShiftTemplateValueTooHigh|{0} should be {1} or less.|Legacy EmpShiftTemplate: the Shift Parameter hours boxes stop at 24 and the cost boxes at 9999.99; the template columns are decimal(7,2). {0} is the caption, {1} the maximum.
+ShiftTemplateStartDateInvalid|Invalid Scheduled Start Date|Legacy EmpShiftTemplate ValidateTemplateRow and the Sched Start Dt cell check.
+ShiftTemplateEndDateInvalid|Invalid Scheduled End Date|Legacy EmpShiftTemplate ValidateTemplateRow and the Sched End Dt cell check.
+ShiftTemplateEndDateBeforeStart|Scheduled End Date should be greater than Scheduled Start Date|Legacy EmpShiftTemplate ValidateTemplateRow (DatePeriod: an equal date passes).
+ShiftTemplateStartDateBeforeToday|Scheduled Start Date cannot be less than today|Legacy EmpShiftTemplate ValidateTemplateRow for a new template row.
+ShiftTemplateDateOutOfRange|Enter a date between 01/01/1900 and 06/06/2079.|smalldatetime range of emp_shift_template.sched_start_dt and sched_end_dt.
+ShiftTemplateRecurrenceRequired|Recurrence cannot be empty|Legacy EmpShiftTemplate ValidateTemplateRow.
+ShiftTemplateRecurrenceInvalid|Select an active recurrence from the list.|Legacy EmpShiftTemplate: the Recurrence combo lists the active rows of emp_shift_recurrence.
+ShiftTemplateRecurrenceOverlap|Duplicate recurrence row not allowed for given time period|Legacy EmpShiftTemplate ValidateTemplateRow: the same recurrence twice in overlapping dates of one technician (end dates included).
+ShiftTemplateParameterRequired|Please add and save Shift Parameter before adding new template|Legacy EmpShiftTemplate IsParamEdited (the Add and Add Template buttons).
+ShiftTemplateParameterExists|This technician already has a Shift Parameter.|Legacy EmpShiftTemplate: the Shift Parameter Add button is disabled when the technician has one.
+ShiftTemplatePastRowLocked|A template row that ended before today cannot be changed.|Legacy EmpShiftTemplate EnableDisableTemplateRow: every cell of an old template row is disabled.
+ShiftTemplateCurrentRowLocked|The Sched Start Dt, Recurrence, Start Time and End Time of the current template cannot be changed.|Legacy EmpShiftTemplate EnableDisableTemplateRow: those cells of the current template are disabled.
+ShiftTemplateNewStartRequired|Please enter Start Date|Legacy ShiftTemplatePopUp (Enter Template Dates).
+ShiftTemplateNewStartBeforeToday|Please enter Start Date >= Today|Legacy ShiftTemplatePopUp (Enter Template Dates).
+ShiftTemplateNewEndRequired|Please enter End Date|Legacy ShiftTemplatePopUp (Enter Template Dates).
+ShiftTemplateNewEndNotAfterStart|Please enter End Date > Start Date|Legacy ShiftTemplatePopUp (Enter Template Dates).
+ShiftTemplateNoRecurrenceSelected|Select at least one recurrence.|Add Template: the recurrences that get a new row (the legacy screen added one row per active recurrence and let unsaved rows be deleted).

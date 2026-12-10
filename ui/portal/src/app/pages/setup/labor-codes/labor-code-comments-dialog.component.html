@@ -1,0 +1,28 @@
+<app-dialog-shell title="Labor Codes Comments" [description]="data.readOnly ? '' : 'Labor Codes Comments - 255 characters max'">
+  <div class="space-y-2">
+    <label for="labor-code-comments" class="sr-only">Comments</label>
+    <textarea
+      app-textarea
+      id="labor-code-comments"
+      rows="8"
+      [attr.maxlength]="maxLength"
+      [value]="text()"
+      [readOnly]="data.readOnly"
+      (input)="onInput($event)"
+      data-testid="labor-comments-text"
+    ></textarea>
+    @if (!data.readOnly) {
+      <p class="text-xs text-gray-500 dark:text-gray-400" data-testid="labor-comments-remaining">
+        Press OK to keep these comments ({{ remaining() }} characters left). They are saved with the labor code.
+      </p>
+    }
+  </div>
+  <div dialogFooter class="contents">
+    @if (data.readOnly) {
+      <button app-button variant="outline" type="button" (click)="cancel()" data-testid="labor-comments-close">Close</button>
+    } @else {
+      <button app-button variant="outline" type="button" (click)="cancel()" data-testid="labor-comments-cancel">Cancel</button>
+      <button app-button type="button" (click)="ok()" data-testid="labor-comments-ok">Ok</button>
+    }
+  </div>
+</app-dialog-shell>

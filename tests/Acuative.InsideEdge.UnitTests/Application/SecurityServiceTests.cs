@@ -31,7 +31,7 @@ public sealed class SecurityServiceTests
             .AddMenu(3, LegacyMenus.AssignPermission, 149)
             .AddMenu(92, LegacyMenus.RoleEmployeeAssociation, 149)
             .AddMenu(39, LegacyMenus.EmployeeRoleDetails, 149)
-            .AddMenu(500, "Sites")
+            .AddMenu(500, "Site Search")
             .AddOperation(5001, 500, "SiteDelete")
             .AddRole(AdminRole, "Administrator", "U")
             .AddRole(ClerkRole, "Clerk")
@@ -200,7 +200,7 @@ public sealed class SecurityServiceTests
         Assert.Equal("validation.failed", renamed.Error.Code);
         Assert.Equal("validation.failed", (await Operations().DeleteAsync(5000)).Error.Code);
 
-        var deactivated = await Operations().UpdateAsync(5000, new UpdateOperationRequest { MenuId = 500, OperName = "SITES", ActiveInd = "N", RowVersion = own.RowVersion });
+        var deactivated = await Operations().UpdateAsync(5000, new UpdateOperationRequest { MenuId = 500, OperName = "SITE SEARCH", ActiveInd = "N", RowVersion = own.RowVersion });
         Assert.True(deactivated.IsSuccess);
         Assert.Equal(1, _cache.AllPermissions);
     }

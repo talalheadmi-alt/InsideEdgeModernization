@@ -1,0 +1,74 @@
+<app-dialog-shell [title]="title" [description]="canUpdate ? 'Newest first. Each record is saved on its own.' : 'Newest first.'">
+  <div class="space-y-4">
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="truck-maintenance-error" />
+    }
+    @if (canUpdate && !loading()) {
+      <div class="flex justify-end">
+        <button app-button size="sm" type="button" (click)="add()" [disabled]="busy()" data-testid="truck-maintenance-add">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          New Record
+        </button>
+      </div>
+    }
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12 text-brand-500" data-testid="truck-maintenance-loading">
+        <app-spinner size="lg" label="Loading the truck maintenance records" />
+      </div>
+    } @else {
+      <div class="custom-scrollbar max-h-[55dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Maint Date</th>
+              <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Mileage</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Serviced By</th>
+              <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Maint Amt</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">PO Number</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Driver</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Approved By</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Comments</th>
+              <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (row of rows(); track row.maintenanceDate) {
+              <tr data-testid="truck-maintenance-row">
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ date(row) }}</td>
+                <td class="px-4 py-3 text-end text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.mileage }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.servicedBy }}</td>
+                <td class="px-4 py-3 text-end text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ amount(row) }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.purchaseOrderNumber }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.driverName }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.approvedByName }}</td>
+                <td class="max-w-56 truncate px-4 py-3 text-sm text-gray-700 dark:text-gray-300" [attr.title]="row.comments">{{ row.comments }}</td>
+                <td class="px-4 py-3 text-end text-sm whitespace-nowrap">
+                  <div class="flex justify-end gap-2">
+                    <button app-button variant="outline" size="sm" type="button" (click)="open(row)" data-testid="truck-maintenance-open">
+                      {{ canUpdate ? 'Edit' : 'View' }}
+                    </button>
+                    @if (canUpdate) {
+                      <button app-button variant="outline" size="sm" type="button" (click)="remove(row)" [disabled]="busy()" data-testid="truck-maintenance-delete">Delete</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="truck-maintenance-empty">
+                  This truck has no maintenance records.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="truck-maintenance-close">Close</button>
+  </div>
+</app-dialog-shell>

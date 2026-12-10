@@ -448,6 +448,22 @@ table dbo.holiday
   column holiday_name | varchar(30) | NOT NULL
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
+table dbo.labor
+  column active_ind | char(1) | NOT NULL
+  column comments | varchar(255) | NULL
+  column common_ind | char(1) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column etc | decimal(5,2) | NULL
+  column labor_cd | varchar(24) | NOT NULL | PK 1
+  column labor_class_cd | char(3) | NULL
+  column labor_desc | varchar(80) | NOT NULL
+  column labor_type_cd | char(3) | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column list_price | decimal(9,2) | NULL
+  column num_of_trips | smallint | NULL
+  column restricted_ind | char(1) | NULL
+  column tax_cd_type | varchar(20) | NULL
 table dbo.labor_class
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL

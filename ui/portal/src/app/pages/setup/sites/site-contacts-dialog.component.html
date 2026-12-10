@@ -1,0 +1,65 @@
+<app-dialog-shell [title]="title">
+  <div class="space-y-4">
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="site-contacts-error" />
+    }
+    @if (canUpdate) {
+      <div class="flex justify-end">
+        <button app-button size="sm" type="button" (click)="create()" [disabled]="loading() || busy()" data-testid="site-contacts-add">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          New Contact
+        </button>
+      </div>
+    }
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12 text-brand-500" data-testid="site-contacts-loading">
+        <app-spinner size="lg" label="Loading the site contacts" />
+      </div>
+    } @else {
+      <div class="custom-scrollbar max-h-[55dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Active</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Contact Id</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">First Name</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Last Name</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Title</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Vendor User Id</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Contact Type</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Email Address</th>
+              <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (row of rows(); track row.contactId) {
+              <tr [class.text-gray-400]="!isActive(row)">
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ isActive(row) ? 'Yes' : 'No' }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.contactId }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.contactFirstName }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.contactLastName }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.titleDesc }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.vndrUserId }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.contactTypeDesc || row.contactTypeCd }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.contactEmailAddr }}</td>
+                <td class="px-4 py-3 text-end text-sm whitespace-nowrap">
+                  <app-row-actions-menu [items]="actionsFor()" (action)="onAction($event, row)" />
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="9" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="site-contacts-empty">This site has no contacts.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="site-contacts-close">Close</button>
+  </div>
+</app-dialog-shell>

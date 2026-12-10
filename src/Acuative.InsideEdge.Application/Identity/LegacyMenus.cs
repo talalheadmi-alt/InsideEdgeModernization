@@ -1,6 +1,10 @@
 namespace Acuative.InsideEdge.Application.Identity;
 
-public static class LegacyMenus
+/// <summary>
+/// Legacy menu_name values (the permission keys). Partial: a screen may add its own sub-form permission (operation)
+/// names in its own LegacyMenus.{Screen}.cs file.
+/// </summary>
+public static partial class LegacyMenus
 {
     public const string TermsOfBilling = "Billing Terms";
     public const string ServiceType = "Client Service Type";
@@ -81,6 +85,14 @@ public static class LegacyMenus
     public const string RoleEmployeeAssociation = "Role Employee Association";
     public const string EmployeeRoleDetails = "Employee Role Details";
     public const string Vendor = "Vendor";
+    public const string Employee = "Employee";
+    public const string EmployeeSalesQuota = "EmpSalesCommission";
+    public const string LaborCode = "Labor Codes";
+    public const string Product = "Product Maintain";
+    public const string Site = "Sites";
+    public const string Truck = "Trucks";
+    public const string ZipCodeAssignment = "Technician Area Assignment";
+    public const string EmployeeShiftTemplate = "EmpShiftTemplate";
 
     /// <summary>Operation (sub-form permission) of "Vendor": the Vendor Employee popup.</summary>
     public const string VendorEmployeeOperation = "Vendor Employee";

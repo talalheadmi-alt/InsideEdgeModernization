@@ -1,0 +1,39 @@
+<app-dialog-shell [title]="title" description="Fields marked * are required. The row is saved with the Save button of the screen." (closeRequest)="requestClose()">
+  <div class="space-y-5">
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="quota-error" />
+    }
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); apply()" class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+      <app-form-field label="Effective Date" fieldId="quota-effective-date" [required]="true" hint="The first day of a month." [error]="errorOf('effectiveDate')">
+        <app-date-input
+          inputId="quota-effective-date"
+          formControlName="effectiveDate"
+          [minDate]="minDate"
+          [maxDate]="maxDate"
+          [error]="!!errorOf('effectiveDate')"
+          data-testid="quota-effective-date"
+        />
+      </app-form-field>
+      <app-form-field label="Quota Amount" fieldId="quota-amount" [required]="true" hint="Up to 11 digits and 2 decimals." [error]="errorOf('quotaAmount')">
+        <input
+          app-input
+          id="quota-amount"
+          type="text"
+          inputmode="decimal"
+          maxlength="20"
+          autocomplete="off"
+          className="text-end"
+          formControlName="quotaAmount"
+          [error]="!!errorOf('quotaAmount')"
+          (input)="filterAmount($event)"
+          data-testid="quota-amount"
+        />
+      </app-form-field>
+      <button type="submit" class="hidden" tabindex="-1" aria-hidden="true"></button>
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" data-testid="quota-cancel">Cancel</button>
+    <button app-button type="button" (click)="apply()" data-testid="quota-apply">OK</button>
+  </div>
+</app-dialog-shell>

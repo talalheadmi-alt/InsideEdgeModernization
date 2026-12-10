@@ -1,0 +1,94 @@
+<app-dialog-shell [title]="title()" [description]="description()" (closeRequest)="requestClose()">
+  <div class="space-y-5">
+    @if (conflict()) {
+      <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="row-conflict">
+        <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="reload()" data-testid="row-reload">Reload</button>
+      </app-alert>
+    }
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="row-error" />
+    }
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+      <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+        <app-form-field label="Sched Start Dt" fieldId="row-start-date" [required]="!isLocked('startDate')" [error]="errorOf('startDate')">
+          <app-date-input inputId="row-start-date" formControlName="startDate" [minDate]="minStartDate" [error]="!!errorOf('startDate')" />
+        </app-form-field>
+        <app-form-field label="Sched End Dt" fieldId="row-end-date" [required]="!readOnly" [error]="errorOf('endDate')">
+          <app-date-input inputId="row-end-date" formControlName="endDate" [error]="!!errorOf('endDate')" />
+        </app-form-field>
+        <app-form-field label="Recurrence" fieldId="row-recurrence" [required]="!isLocked('recurrence')" [error]="errorOf('recurrence')">
+          <app-select-field
+            [options]="recurrenceOptions"
+            [value]="form.controls.recurrence.value"
+            [disabled]="isLocked('recurrence')"
+            ariaLabel="Recurrence"
+            placeholder="Select a recurrence"
+            (valueChange)="setRecurrence($event)"
+          />
+        </app-form-field>
+        <app-form-field label="Start Time" fieldId="row-start-time" [required]="!isLocked('startTime')" hint="HH:MM (24-hour clock)" [error]="errorOf('startTime')">
+          <input
+            app-input
+            type="text"
+            id="row-start-time"
+            formControlName="startTime"
+            maxlength="5"
+            placeholder="HH:MM"
+            autocomplete="off"
+            [error]="!!errorOf('startTime')"
+            (blur)="formatTime('startTime')"
+            data-testid="row-start-time"
+          />
+        </app-form-field>
+        <app-form-field label="End Time" fieldId="row-end-time" [required]="!isLocked('endTime')" hint="HH:MM (24-hour clock)" [error]="errorOf('endTime')">
+          <input
+            app-input
+            type="text"
+            id="row-end-time"
+            formControlName="endTime"
+            maxlength="5"
+            placeholder="HH:MM"
+            autocomplete="off"
+            [error]="!!errorOf('endTime')"
+            (blur)="formatTime('endTime')"
+            data-testid="row-end-time"
+          />
+        </app-form-field>
+      </div>
+
+      <fieldset class="space-y-3">
+        <legend class="text-sm font-semibold text-gray-800 dark:text-white/90">Hours and costs</legend>
+        <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-3">
+          @for (field of amounts; track field.name) {
+            <app-form-field [label]="field.label" [fieldId]="'row-' + field.name" [required]="!readOnly" [error]="errorOf(field.name)">
+              <input
+                app-input
+                type="number"
+                step="0.01"
+                min="0"
+                [id]="'row-' + field.name"
+                [formControlName]="field.name"
+                className="text-end"
+                [error]="!!errorOf(field.name)"
+                [attr.data-testid]="'row-' + field.name"
+              />
+            </app-form-field>
+          }
+        </div>
+      </fieldset>
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="row-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving()" data-testid="row-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>
