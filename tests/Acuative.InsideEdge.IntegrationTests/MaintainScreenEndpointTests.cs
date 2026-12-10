@@ -40,6 +40,7 @@ public sealed class MaintainScreenEndpointTests(ApiFactory factory)
     [InlineData("/api/employee-phone-numbers", LegacyMenus.EmployeePhone, true)]
     [InlineData("/api/employee-skill-assignment", LegacyMenus.EmployeeSkillAssignment, false)]
     [InlineData("/api/employee-login-activity", LegacyMenus.EmployeeLoginActivity, false)]
+    [InlineData("/api/business-data", LegacyMenus.BusinessData, false)]
     public void Every_route_needs_the_legacy_menu_and_only_the_reports_and_phone_numbers_delete(string prefix, string menu, bool deletes)
     {
         var endpoints = Endpoints(prefix);

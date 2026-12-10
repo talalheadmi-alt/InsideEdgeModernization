@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Make the existing screens read the four named lists from the maintained data, as legacy did, without changing behaviour on default data: CLNINVFREQ and CLNINVTYPE (client inventory and client receiving reports), PHONETYPESITE (site and vendor contacts), EMP_SKILL_PROFICIENCY (employee skill assignment). Depends on FEAT-001. Then finish the gap report.",
+  "status": "pending",
+  "steps": [
+    "Add IBusinessDataLookup (Application/Interfaces/Setup) with Task<IReadOnlyList<BusinessDataRowDto>> GetListAsync(string root, ct) returning rows sorted by numeric SEQ_NUM (stable; non-numeric last) — legacy consumers sort by SEQ_NUM — implemented on top of IBusinessDataStore; register in DependencyInjection.cs. Missing or empty root: callers use their existing constants as fallback (never throw, nothing new errors).",
+    "Reports: in AutomatedReportContracts.cs keep AutomatedReportLists.Frequencies/Formats as the defaults; make the lookups endpoints (CcRptClientInventoryEndpoints.cs and CcRptClientReceivingEndpoints.cs lines ~87-91) and AutomatedReportChecks.cs (lines ~88-93) read CLNINVFREQ / CLNINVTYPE through IBusinessDataLookup. Mapping rule from the existing code: frequency Value = VALUE_MEMBER, label = DISPLAY_MEMBER; format Value = DISPLAY_MEMBER (legacy combo stores DISPLAY_MEMBER in rpt_format, see comment at AutomatedReportContracts.cs ~line 69). Keep the response JSON shape (CodeOption).",
+    "Contacts: SiteContactService.cs and VendorContactService.cs validate the phone type against PHONETYPESITE (Code = VALUE_MEMBER, Name = DISPLAY_MEMBER) with the static P/P2/F as fallback; if the portal gets phone types from a hard-coded constant (CONTACT_PHONE_TYPES in ui/portal/src/app/pages/setup/vendors/models/vendors.models.ts and the sites equivalent), add a GET lookups/phone-types endpoint to the existing site and vendor contact endpoint groups under their own permissions, add it to RouteBaseline.txt, and make the dialogs load it with the constant as the fallback if the call fails; keep nextPhoneType behaviour (first unused type).",
+    "Skill proficiency: the employee skill assignment service/endpoint proficiencies lookup (SkillProficiencyOption(decimal Value, string Label), values 0.5..3.0) reads EMP_SKILL_PROFICIENCY (Value = decimal.Parse(VALUE_MEMBER, InvariantCulture), Label = DISPLAY_MEMBER; skip rows that do not parse); fallback is the current list. Existing test EmployeeScreenEndpointTests expecting 0.5,1.0,1.5,2.0,2.5,3.0 must still pass.",
+    "Unit tests: for each of the four consumers a test that edited data in a fake store changes the list/validation and one that an empty/missing root falls back to the constants. Update existing tests only where the constructor signature changed.",
+    "Update .agents/tasks/business-data-maintenance/gap-report.md: set every row of the legacy table to 'implemented' with the test or file that proves it, record the deviations (valid XML root name check, duplicate root check, GetBusinessXml string replace not reproduced, file store instead of DB) and the final decision on the existing hard-coded lists."
+  ],
+  "acceptance_criteria": [
+    "Default data gives byte-identical API responses for the four lists as before",
+    "Editing a root through PUT /api/business-data/{root} changes the corresponding lookup/validation",
+    "Missing/empty root falls back to the constants and does not error",
+    "Full dotnet test and portal build/tests pass (except the known NamingGuardTests failure)"
+  ],
+  "verification": [
+    "dotnet build Acuative.InsideEdge.slnx",
+    "dotnet test Acuative.InsideEdge.slnx",
+    "cd ui/portal && npm run build && npm test -- --watch=false --browsers=ChromeHeadless"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

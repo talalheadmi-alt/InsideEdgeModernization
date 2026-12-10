@@ -1086,4 +1086,16 @@
     <value>Enter a valid Employee ID.</value>
     <comment>Legacy 814 (VALID_EMP_ID) of the Employee ID search</comment>
   </data>
+  <data name="BusinessDataDisplayRequired" xml:space="preserve">
+    <value>Please Enter Display Member in row {0}</value>
+    <comment>Legacy XmlMaintenance Save: empty DISPLAY_MEMBER cell of the displayed root</comment>
+  </data>
+  <data name="BusinessDataValueRequired" xml:space="preserve">
+    <value>Please Enter Value Member in row {0}</value>
+    <comment>Legacy XmlMaintenance Save: empty VALUE_MEMBER cell of the displayed root</comment>
+  </data>
+  <data name="BusinessDataRootNameInvalid" xml:space="preserve">
+    <value>Enter a valid node name (letters, digits, '_', '-' or '.', starting with a letter or '_').</value>
+    <comment>Not in legacy: the root name becomes an XML element name (legacy would corrupt the file)</comment>
+  </data>
 </root>

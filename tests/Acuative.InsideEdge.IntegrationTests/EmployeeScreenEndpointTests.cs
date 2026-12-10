@@ -159,6 +159,27 @@ public sealed class EmployeeScreenEndpointTests(ApiFactory factory)
         }
     }
 
+    [Fact]
+    public async Task Business_data_writes_need_update_and_reads_a_sign_in_and_a_permission()
+    {
+        var anonymous = await factory.CreateClient().GetAsync("/api/business-data");
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
+
+        factory.Permissions.Level = PermissionLevel.View;
+        try
+        {
+            var save = await factory.CreateClientFor().PutAsJsonAsync("/api/business-data/CLNINVFREQ", new { rows = Array.Empty<object>() });
+            Assert.Equal(HttpStatusCode.Forbidden, save.StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await factory.CreateClientFor().GetAsync("/api/business-data")).StatusCode);
+            var delete = await factory.CreateClientFor().DeleteAsync("/api/business-data/CLNINVFREQ");
+            Assert.True(delete.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.MethodNotAllowed, delete.StatusCode.ToString());
+        }
+        finally
+        {
+            factory.Permissions.Level = PermissionLevel.Update;
+        }
+    }
+
     [Theory]
     [InlineData("/api/employee-phone-numbers")]
     [InlineData("/api/employee-skill-assignment/assignments")]

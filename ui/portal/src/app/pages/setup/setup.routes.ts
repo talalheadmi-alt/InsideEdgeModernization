@@ -200,6 +200,12 @@ export const SETUP_DEDICATED_ROUTES: Routes = [
     title: 'Client Site Lookups',
   },
   {
+    matcher: setupScreenMatcher('business-data'),
+    loadComponent: () => import('./business-data/components/business-data-list.component').then((m) => m.BusinessDataListComponent),
+    data: { setupRoute: 'business-data' },
+    title: 'Business Data Maintenance',
+  },
+  {
     matcher: setupScreenMatcher('client-shipping-markup'),
     loadComponent: () => import('./client-shipping-markup/components/client-shipping-markup-list.component').then((m) => m.ClientShippingMarkupListComponent),
     data: { setupRoute: 'client-shipping-markup' },

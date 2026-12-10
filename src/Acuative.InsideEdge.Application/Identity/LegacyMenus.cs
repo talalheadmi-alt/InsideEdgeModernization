@@ -78,6 +78,7 @@ public static partial class LegacyMenus
     public const string EmployeePhone = "EmpPhone";
     public const string EmployeeSkillAssignment = "Employee Skill Assignment";
     public const string EmployeeLoginActivity = "EmpLoginActivity";
+    public const string BusinessData = "BusinessData Maintenance";
     public const string RoleMaster = "Role Master";
     public const string MenuMaster = "Menu Master";
     public const string OperationsMaster = "Operations Master";

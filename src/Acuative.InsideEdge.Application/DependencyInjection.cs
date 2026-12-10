@@ -33,6 +33,7 @@ public static class DependencyInjection
         services.AddScoped<IProfileService, ProfileService>();
         services.AddScoped<ISetupLookupService, SetupLookupService>();
         services.AddScoped<Setup.Services.IClientSiteLookupService, Setup.Services.Setup.ClientSiteLookupService>();
+        services.AddScoped<Setup.Services.IBusinessDataService, Setup.Services.Setup.BusinessDataService>();
         services.AddScoped<Setup.Services.IEmployeePhoneService, Setup.Services.Setup.EmployeePhoneService>();
         services.AddScoped<Setup.Services.IEmployeeSkillAssignmentService, Setup.Services.Setup.EmployeeSkillAssignmentService>();
         services.AddScoped<Setup.Services.IEmployeeLoginActivityService, Setup.Services.Setup.EmployeeLoginActivityService>();

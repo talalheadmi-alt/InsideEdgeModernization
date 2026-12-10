@@ -1,0 +1,7 @@
+{
+  "task_id": "task-business-data-maintenance",
+  "task_description": "Implement the legacy 'BusinessData Maintenance' screen (XmlMaintenance, BusinessData.xml roots with DISPLAY_MEMBER/VALUE_MEMBER/SEQ_NUM/COMMENT) in the new system: XML-file store, API, SetupCatalog screen route, dedicated portal component set, tests, and read the four named lists from the maintained data.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}

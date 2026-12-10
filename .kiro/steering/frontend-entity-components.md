@@ -1,5 +1,6 @@
 ---
-inclusion: always
+inclusion: fileMatch
+fileMatchPattern: "ui/portal/src/app/pages/setup/**"
 ---
 
 # Frontend: one dedicated component set per new entity
@@ -18,6 +19,7 @@ For a setup entity, put it in its own folder under `ui/portal/src/app/pages/setu
 - `*.spec.ts` for the list, the dialog and the service.
 
 Reuse the shared UI building blocks (`shared/components/ui/*`, `shared/components/form/*`, `DialogService`,
-`ConfirmDialogService`, `ToastService`, `api-problem.ts`, `form-errors.ts`) and follow the existing styling.
+`ConfirmDialogService` and `ToastService` in `core/services/`, `core/http/api-problem.ts`,
+`shared/utils/form-errors.ts`) and follow the existing styling.
 Behaviour must match the legacy InsidEdge screen (fields, captions, required rules, defaults, dropdown filters,
 no delete where legacy had none).

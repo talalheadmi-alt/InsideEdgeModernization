@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "System/Programming, Shipping, Payroll, Field Technicians, Automated Reports, and Business Data Maintenance. Convert remaining tier-B tables, fix automated-report dedicated screens, and add Business Data Maintenance. Driven by FEAT-001 specs and discovery report 04. Depends on FEAT-001 and runs after FEAT-003 (shared setup.routes.ts).",
+  "status": "pending",
+  "steps": [
+    "Convert to dedicated sets: versions, app-resources, email-formats, product-market-value-factors, unit-cost-adjustments, shipping-carriers, shipping-methods, ship-to-locations, ship-via, country-shipping-methods, country-shipping-requirements, compensation-types, holidays, payroll-schedules, activity-types (legacy 'Prviate Activity Types'), automated-reports/client-inventory-levels, code-off, open-labor, project-status, shipped. Include only entries visible under menu 58 per catalog-menus.csv; keep sub-record popups (country-shipping-*, holidays, payroll-schedules).",
+    "Fix existing dedicated screens automated-reports/client-inventory and automated-reports/client-receiving against specs.",
+    "Business Data Maintenance: read legacy PresentationTier\\Utilities\\XmlMaintenance.cs, MainController.BusinessXmlData, LoginComponent.GetBusinessData and SaveBusinessXml to find the exact store. Add a code-only API (read, save) in src/Acuative.InsideEdge.* that reads and writes that same store with no new table/column/proc. Add portal folder pages/setup/business-data-maintenance with list/editor, models, api service, specs; reproduce node dropdown, grid DISPLAY_MEMBER/VALUE_MEMBER/SEQ_NUM/COMMENT, Add row, Add node ('Enter Node Name.'), save checks ('Please Enter Display Member in row n', 'Please Enter Value Member in row n'), confirm text and 'Business Data Saved'. Register route and menu mapping; update RouteBaseline.txt.",
+    "If the store cannot be reached without a DB change, or the store location is UNKNOWN: send_message warning and wait.",
+    "Move converted routes out of SETUP_SCREEN_ROUTES in setup.routes.ts and delete unused tables/<name> components. After this FEAT SETUP_SCREEN_ROUTES should hold only out-of-scope tables (carriers, carrier-pic-codes, equipment-mountings, credit-card-types) or be empty.",
+    "Extend integration tests (rollback only; save of Business Data uses the rollback harness or a fake store) and add parity scenarios."
+  ],
+  "acceptance_criteria": [
+    "Every listed entity has a dedicated folder with passing specs",
+    "Business Data Maintenance reads and saves the same store as legacy and its messages match legacy text exactly",
+    "SETUP_SCREEN_ROUTES contains no in-scope entity",
+    "dotnet test and portal npm test pass; portal build has no errors"
+  ],
+  "verification": [
+    "dotnet build C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "dotnet test C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "In C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\ui\\portal run: npm run build",
+    "In the same folder run: npm test -- --watch=false --browsers=ChromeHeadless"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

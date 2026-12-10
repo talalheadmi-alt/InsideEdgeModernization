@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-005",
+  "type": "test",
+  "description": "Full parity run and sign-off for every in-scope screen. Depends on FEAT-001 to FEAT-004.",
+  "status": "pending",
+  "steps": [
+    "Write Playwright E2E scenarios (ui/portal/e2e or the location agreed with the user) and legacy UI-automation scenarios for non-committing steps only: open screen, permissions U/V/N, search, dropdown contents/order, popups, every validation message, rejected Save attempts. Never click a Save that would succeed. If Playwright/FlaUI packages are not yet approved, send_message warning and wait; fall back to direct legacy business-layer calls only where the user agrees.",
+    "Run write scenarios (new, edit, deactivate) through the FEAT-001 rollback harness against both the new API and the legacy business layer/stored procs with the same inputs; compare rows with the comparer.",
+    "Take DB snapshot (row counts/checksums of all touched tables) before and after the full run and assert equality.",
+    "Capture API logs and browser console during the E2E run; fail on any unhandled backend exception or console error.",
+    "Generate docs/maintain-parity-report.md (per-screen pass/fail matrix) and finalise docs/maintain-parity-exceptions.md (allowed differences, a reason each). Fix every failing step in the code until all pass.",
+    "Run the whole solution build/tests and portal build/tests."
+  ],
+  "acceptance_criteria": [
+    "Every scenario step passes on both apps for every in-scope screen",
+    "Report matrix shows no unexplained differences",
+    "No unhandled backend exceptions and no browser console errors in the run",
+    "Database before/after snapshots are identical",
+    "dotnet build/test and portal build/test all pass"
+  ],
+  "verification": [
+    "dotnet build C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "dotnet test C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "In C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\ui\\portal run: npm run build and npm test -- --watch=false --browsers=ChromeHeadless",
+    "Run the parity suite and the Playwright E2E command recorded in findings; confirm all pass"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

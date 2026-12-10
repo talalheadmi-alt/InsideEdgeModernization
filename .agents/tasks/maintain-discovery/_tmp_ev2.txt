@@ -1,0 +1,185 @@
+### carrier
+PK: carrier_id
+UQ: 
+CK: 
+COLS: carrier_id int(4) NN IDENT, carrier_name varchar(30) NN, carrier_country char(3) NN, carrier_addr_1 varchar(100), carrier_addr_2 varchar(100), carrier_city varchar(35), carrier_state char(3), carrier_zip char(9), carrier_phone_num char(20), carrier_phone_ext char(10), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, text_msg_addr varchar(100)
+### circuit_interface_type
+PK: connector_type_cd,interface_type_cd
+UQ: 
+CK: 
+COLS: connector_type_cd char(8) NN, interface_type_cd char(1) NN, active_ind char(1) NN def('Y'), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### circuit_signaling_type
+PK: signaling_type_cd
+UQ: 
+CK: 
+COLS: signaling_type_cd char(1) NN, signaling_type_desc varchar(35) NN, active_ind char(1) NN def('Y'), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### line_num_option
+PK: line_num_option_cd
+UQ: 
+CK: 
+COLS: line_num_option_cd char(2) NN, line_num_option_desc varchar(20) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### line_type
+PK: line_type_cd
+UQ: 
+CK: 
+COLS: line_type_cd char(10) NN, line_type_desc varchar(30) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### ship_carrier
+PK: carrier_cd
+UQ: 
+CK: 
+COLS: carrier_cd char(3) NN, carrier_desc varchar(25), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, carrier_web_addr varchar(50), active_ind char(1) NN def('Y')
+### ship_method
+PK: ship_cd
+UQ: 
+CK: 
+COLS: ship_cd char(3) NN, ship_desc varchar(35) NN, discount_pct decimal(5,5.2) NN def((0)), business_days tinyint(1) NN def('Y'), active_ind char(1) NN def('Y'), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, carrier_cd char(3), markup_pct decimal(5,5.2) NN def((0))
+### ship_to_location
+PK: ship_to_location_cd
+UQ: 
+CK: 
+COLS: ship_to_location_cd char(1) NN, ship_to_location_desc varchar(20) NN, active_ind char(1) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### ship_via
+PK: contract_cd,client_id,carrier_cd
+UQ: 
+CK: 
+COLS: contract_cd varchar(18) NN, client_id int(4) NN, carrier_cd char(3) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### country_ship_method
+PK: ship_method_id
+UQ: uk_CountryShipMethod_Country_ShipMethod:country,uk_CountryShipMethod_Country_ShipMethod:ship_cd
+CK: 
+COLS: ship_method_id int(4) NN IDENT, country char(3) NN, ship_cd char(3) NN, transit_days tinyint(1) NN def((0)), discount_pct decimal(5,5.2) NN def((0)), active_ind char(1) NN def('Y'), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### country_shipping_req
+PK: shipping_req_id
+UQ: uk_CountryShipReq_Country_ReqInd_LineItem:country,uk_CountryShipReq_Country_ReqInd_LineItem:req_ind,uk_CountryShipReq_Country_ReqInd_LineItem:line_item_num
+CK: 
+COLS: shipping_req_id int(4) NN IDENT, country char(3) NN, req_ind char(1) NN, comments varchar(8000), active_ind char(1) NN def('Y'), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, line_item_num smallint(2) NN def((0))
+### cc_ship_method
+PK: 
+UQ: AK_CcShipMethod:client_id,AK_CcShipMethod:contract_cd,AK_CcShipMethod:ship_cd
+CK: 
+COLS: client_id int(4) NN, contract_cd varchar(18), ship_cd char(3) NN, markup_pct decimal(5,5.2) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN def(getdate()), curr_timestamp timestamp(8) NN
+### compensation
+PK: comp_cd
+UQ: 
+CK: 
+COLS: comp_cd char(2) NN, comp_desc varchar(50), comp_amt decimal(5,9.2) NN def((0)), active_ind char(1) NN def('Y'), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### holiday
+PK: holiday_dt
+UQ: 
+CK: 
+COLS: holiday_dt smalldatetime(4) NN, holiday_name varchar(30) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### payroll_schedule
+PK: start_dt,end_dt
+UQ: 
+CK: 
+COLS: start_dt smalldatetime(4) NN, end_dt smalldatetime(4) NN, pay_dt smalldatetime(4) NN, payroll_num tinyint(1) NN, w2_year smallint(2) NN, closed_ind char(1), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### sched_activity_type
+PK: activity_type
+UQ: 
+CK: 
+COLS: activity_type char(3) NN, activity_desc varchar(50) NN, work_time_ind char(1) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, active_ind char(1) NN def('Y'), comments_req bit(1) NN def((0))
+### cc_rpt_client_inv_levels
+PK: record_id
+UQ: 
+CK: 
+COLS: record_id int(4) NN IDENT, contract_cd varchar(18) NN, client_id int(4) NN, to_email varchar(1500) NN, bcc_email varchar(250), rpt_freq char(1) NN, rpt_format char(15) NN, output_detail tinyint(1) NN, comments varchar(300), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### cc_rpt_code_off
+PK: record_id
+UQ: 
+CK: 
+COLS: record_id int(4) NN IDENT, contract_cd varchar(18) NN, client_id int(4) NN, to_email varchar(1500) NN, bcc_email varchar(250), rpt_freq char(1) NN, rpt_format char(15) NN, comments varchar(300), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, xml_export_path varchar(1000)
+### cc_rpt_open_labor
+PK: record_id
+UQ: 
+CK: 
+COLS: record_id int(4) NN IDENT, contract_cd varchar(18) NN, client_id int(4) NN, to_email varchar(1500) NN, bcc_email varchar(250), rpt_freq char(1) NN, rpt_format char(15) NN, output_scheduled_emp tinyint(1) NN, comments varchar(300), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, xml_export_path varchar(1000)
+### cc_rpt_project_status
+PK: record_id
+UQ: 
+CK: 
+COLS: record_id int(4) NN IDENT, contract_cd varchar(18) NN, client_id int(4) NN, to_email varchar(1500) NN, bcc_email varchar(250), rpt_freq char(1) NN, rpt_format char(15) NN, emp_type_cd char(4) NN, emp_id int(4), by_zone smallint(2) NN, by_state char(3) NN, output_detail tinyint(1) NN, daily_rpt smallint(2), comments varchar(300), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### cc_rpt_shipped
+PK: record_id
+UQ: 
+CK: 
+COLS: record_id int(4) NN IDENT, contract_cd varchar(18) NN, client_id int(4) NN, to_email varchar(1500) NN, bcc_email varchar(250), rpt_freq char(1) NN, rpt_format char(15) NN, comments varchar(300), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### cc_rpt_client_inventory
+PK: record_id
+UQ: 
+CK: 
+COLS: record_id int(4) NN IDENT, client_id int(4) NN, contract_cd varchar(2800), to_email varchar(1500) NN, bcc_email varchar(250), rpt_freq char(1) NN, rpt_format char(15) NN, include_sub_whse int(4) NN def((0)), report_type int(4) NN def((0)), include_field int(4) NN def((1)), include_vendor int(4) NN def((0)), include_client_po int(4) NN def((0)), only_shortages int(4) NN def((0)), app_attributes varchar(30) def(NULL), excel_friendly int(4) NN def((0)), comments varchar(300), last_update_userid int(4) NN, active_ind char(1) NN def('Y'), last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### cc_rpt_client_receiving
+PK: record_id
+UQ: 
+CK: 
+COLS: record_id int(4) NN IDENT, client_id int(4) NN, subclient_id varchar(250), contract_cd varchar(2800), to_email varchar(1500) NN, bcc_email varchar(250), rpt_freq char(1) NN, rpt_format char(15) NN, include_rma int(4) NN def((1)), report_type int(4) NN def((0)), app_attributes varchar(30) def(NULL), excel_friendly int(4) NN def((0)), comments varchar(300), last_update_userid int(4) NN, active_ind char(1) NN def('Y'), last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### version
+PK: version_num
+UQ: 
+CK: 
+COLS: version_num char(8) NN, version_dt smalldatetime(4) NN, comments varchar(500), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### role
+PK: role_id
+UQ: 
+CK: 
+COLS: role_id smallint(2) NN IDENT, role_name varchar(50) NN, role_desc varchar(100), comments varchar(1000), active_ind char(1) NN def('Y'), curr_timestamp timestamp(8) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN
+### menu
+PK: menu_id
+UQ: 
+CK: 
+COLS: menu_id smallint(2) NN IDENT, menu_name varchar(50) NN, menu_desc varchar(100), display_menu_name varchar(50) NN, parent_menu_id smallint(2), display_ind char(1) NN def('Y'), active_ind char(1) NN def('Y'), curr_timestamp timestamp(8) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN
+### operation
+PK: oper_id
+UQ: 
+CK: 
+COLS: oper_id int(4) NN IDENT, menu_id smallint(2), oper_name varchar(50) NN, active_ind char(1) NN def('Y'), curr_timestamp timestamp(8) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN
+### role_oper_perm
+PK: role_id,oper_id
+UQ: 
+CK: 
+COLS: role_id smallint(2) NN, oper_id int(4) NN, permission_ind char(1) NN, curr_timestamp timestamp(8) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN
+### role_emp
+PK: role_id,emp_id
+UQ: 
+CK: 
+COLS: role_id smallint(2) NN, emp_id int(4) NN, curr_timestamp timestamp(8) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN
+### emp_login_activity
+PK: activity_id
+UQ: 
+CK: 
+COLS: activity_id int(4) NN IDENT, emp_id int(4) NN, last_login_dt datetime(8,23.3) NN, ip_address varchar(50), changed_pw char(1), forgot_pw char(1), successful_login char(1), web_pw_history varchar(100), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, activity_error char(1), comments varchar(500), reset_pw_by_admin char(1)
+### app_resource
+PK: resource_id
+UQ: 
+CK: 
+COLS: resource_id int(4) NN IDENT, app_id smallint(2) NN, group_id smallint(2) NN, resource_name varchar(50) NN, varchar_value varchar(255), text_value text(16), dev_comments text(16), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### email
+PK: email_id
+UQ: 
+CK: 
+COLS: email_id smallint(2) NN IDENT, email_resource_name varchar(50) NN, email_from varchar(500) NN, email_to varchar(500) NN, email_cc varchar(500), email_subject varchar(100), email_body varchar(-1) NN, comments varchar(1000), curr_timestamp timestamp(8) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, email_bcc varchar(500), active_ind char(1) NN def('Y'), mime_type varchar(64)
+### prod_mkt_val_factor
+PK: term_year
+UQ: 
+CK: 
+COLS: term_year smallint(2) NN, rate decimal(9,11.4) NN, active_ind char(1) NN, last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### unit_cost_adj
+PK: unit_cost_adj_cd
+UQ: 
+CK: 
+COLS: unit_cost_adj_cd tinyint(1) NN, unit_cost_adj_desc varchar(35) NN, active_ind char(1) NN def('Y'), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN
+### emp_shift_param
+PK: emp_id
+UQ: 
+CK: 
+COLS: emp_id int(4) NN, travel_to_hrs decimal(5,7.2) NN def((0)), travel_from_hrs decimal(5,7.2) NN def((0)), travel_max_hrs decimal(5,7.2) NN def((0)), start_time char(5) NN, end_time char(5) NN, snap_time_hrs decimal(5,7.2) NN def((0)), cost_km decimal(5,7.2) NN def((0)), cost_hrs decimal(5,7.2) NN def((0)), cost_ot decimal(5,7.2) NN def((0)), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, alt_travel_to_hrs decimal(5,7.2) NN def((0)), ot_hrs decimal(5,7.2) NN def((0))
+### emp_shift_template
+PK: emp_shift_id
+UQ: 
+CK: 
+COLS: emp_shift_id int(4) NN IDENT, emp_id int(4) NN, sched_start_dt smalldatetime(4) NN, sched_end_dt smalldatetime(4), recurrence char(5) NN, start_time char(5) NN, end_time char(5) NN, travel_to_hrs decimal(5,7.2) NN def((0)), travel_from_hrs decimal(5,7.2) NN def((0)), travel_max_hrs decimal(5,7.2) NN def((0)), snap_time_hrs decimal(5,7.2) NN def((0)), cost_km decimal(5,7.2) NN def((0)), cost_hrs decimal(5,7.2) NN def((0)), cost_ot decimal(5,7.2) NN def((0)), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN, alt_travel_to_hrs decimal(5,7.2) NN def((0)), ot_hrs decimal(5,7.2) NN def((0))
+### emp_zip
+PK: zip,emp_id
+UQ: 
+CK: 
+COLS: zip char(9) NN, state char(3) NN, emp_id int(4) NN, fips char(5), last_update_userid int(4) NN, last_update_dt datetime(8,23.3) NN, curr_timestamp timestamp(8) NN

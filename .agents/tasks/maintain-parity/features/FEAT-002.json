@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Employees, Labor, Products, Vendors/Bins groups. Convert the tier-B generic tables to dedicated component sets and fix existing dedicated screens that differ from legacy, driven by the FEAT-001 specs and discovery reports 01 and 02. Depends on FEAT-001; independent of FEAT-003 and FEAT-004 except that it establishes the conversion pattern they reuse.",
+  "status": "pending",
+  "steps": [
+    "Convert to dedicated sets under ui/portal/src/app/pages/setup/<route>/{components,models,services} following the manufacturers pattern: employee-phone-types, employee-skills, employee-titles, employee-types, departments, appointment-types, labor-classes, labor-types, labor-ticket-types, severity-levels, product-classes, inventory-tracking-codes, product-types, stocking-codes, packages, vendor-types, bins. Skip any that is not visible under legacy menu 58 (credit-card-types is hidden, out of scope).",
+    "Each set has <route>-list, <route>-form-dialog, extra popups the legacy form had, <route>.models.ts, <route>-api.service.ts, and specs for list, dialog and service. Match legacy captions, required rules, defaults, dropdown order, exact messages, U/V/N view mode; no delete where legacy had none.",
+    "Move each route from SETUP_SCREEN_ROUTES to SETUP_DEDICATED_ROUTES in ui/portal/src/app/pages/setup/setup.routes.ts and delete the now-unused tables/<name> component.",
+    "Compare existing dedicated screens against specs and fix differences (UI and server): employees, employee-phone-numbers, employee-skill-assignment, employee-sales-quota, employee-login-activity, roles, menus, operations, role-permissions, role-employee-association, employee-role-details, labor-codes, products, vendors, manufacturers, warehouses, warehouse-bins.",
+    "Server: add dedicated validators/lookups/rules in src/Acuative.InsideEdge.Application/Setup only where legacy behaviour is missing (in-use checks, cascading dropdowns). No DB changes. Extend integration tests (rollback only) and update RouteBaseline.txt if routes change.",
+    "Add parity scenarios for these entities to the FEAT-001 harness; record differences in docs/maintain-parity-exceptions.md only with a reason.",
+    "Any legacy behaviour still UNKNOWN after reading code, or any apparent DB need: call send_message with severity warning and wait."
+  ],
+  "acceptance_criteria": [
+    "Each listed entity has its own folder with list, dialog, models, api service and passing specs, and no longer uses setup-table or setup-record-dialog",
+    "setup.routes.ts has none of these entities in SETUP_SCREEN_ROUTES",
+    "Parity scenarios for these entities pass in the harness",
+    "dotnet test and portal npm test pass; portal build has no errors"
+  ],
+  "verification": [
+    "dotnet build C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "dotnet test C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "In C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\ui\\portal run: npm run build",
+    "In the same folder run: npm test -- --watch=false --browsers=ChromeHeadless"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

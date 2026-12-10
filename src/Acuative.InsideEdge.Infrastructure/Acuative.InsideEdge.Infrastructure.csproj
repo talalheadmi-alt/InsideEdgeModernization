@@ -11,6 +11,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="BusinessData\BusinessData.seed.xml" LogicalName="BusinessData.seed.xml" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Acuative.InsideEdge.IntegrationTests" />
   </ItemGroup>
 

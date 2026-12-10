@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Reference, Clients, Sites and Circuits groups. Convert tier-B tables to dedicated sets and fix existing dedicated screens, driven by FEAT-001 specs and discovery report 03. Depends on FEAT-001 and reuses the pattern from FEAT-002; touches different route files, but setup.routes.ts is shared so run after FEAT-002.",
+  "status": "pending",
+  "steps": [
+    "Convert to dedicated sets (same layout and rules as FEAT-002): billing-terms, billing-periods, service-types, comment-types, contact-types, countries, states, status-codes, reason-codes, offices, zones (Regions), contract-approvals, contract-coverages, circuit-interface-types, circuit-signaling-types, line-number-options, line-types, client-account-types, client-billing-frequencies, client-billing-types, client-business-types. Skip hidden ones (carriers, carrier-pic-codes, equipment-mountings).",
+    "Dropdown-heavy ones (service-types, reason-codes, status-codes, countries, states, offices, zones) need legacy dropdown sources, filters and order exactly; add lookup endpoints in src/Acuative.InsideEdge.Application/Setup/Lookups only where the generic service lacks them.",
+    "Fix existing dedicated screens against specs: sites, trucks, zip-code-assignment, shift-templates, client-site-lookups, client-shipping-markup.",
+    "Move routes from SETUP_SCREEN_ROUTES to SETUP_DEDICATED_ROUTES in setup.routes.ts and delete the unused tables/<name> components.",
+    "Extend integration tests (rollback only), update RouteBaseline.txt if needed, add parity scenarios to the harness.",
+    "UNKNOWN legacy behaviour, or an apparent DB need: send_message warning and wait."
+  ],
+  "acceptance_criteria": [
+    "Each listed entity has its own folder with list, dialog, models, api service and passing specs",
+    "None of them remain in SETUP_SCREEN_ROUTES",
+    "Parity scenarios for these entities pass",
+    "dotnet test and portal npm test pass; portal build has no errors"
+  ],
+  "verification": [
+    "dotnet build C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "dotnet test C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\Acuative.InsideEdge.slnx",
+    "In C:\\Users\\talhadmi\\source\\repos\\InsideEdgeModernization\\.worktrees\\maintain-parity\\ui\\portal run: npm run build",
+    "In the same folder run: npm test -- --watch=false --browsers=ChromeHeadless"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

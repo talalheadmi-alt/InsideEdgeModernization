@@ -35,6 +35,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("Authentication:LegacyPassword:Passphrase", "integration-tests");
         builder.UseSetting("Authentication:LegacyPassword:InitializationVector", Convert.ToBase64String(new byte[8]));
         builder.UseSetting("ConnectionStrings:DefaultConnection", "Server=unused;Database=unused;Integrated Security=true;TrustServerCertificate=true");
+        builder.UseSetting("BusinessData:FilePath", Path.Combine(Path.GetTempPath(), "insideedge-business-data-" + Guid.NewGuid().ToString("N") + ".xml"));
         builder.UseSetting("LogSinks:File:Enabled", "false");
         builder.UseSetting("LogSinks:Console:Enabled", "false");
 

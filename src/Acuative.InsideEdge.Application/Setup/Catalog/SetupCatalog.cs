@@ -93,7 +93,8 @@ public static class SetupCatalog
     /// Hand-built screens of legacy menu items that are not one setup table (no schema, no generic CRUD), keyed by
     /// menu_name, with the route the menu API returns for them. "ClientSiteInfo" edits client_site_status and
     /// client_site_type of one Cherwell client at a time; "EmpPhone", "Employee Skill Assignment" and "EmpLoginActivity"
-    /// are the employee phone numbers, skill assignment and login activity screens.
+    /// are the employee phone numbers, skill assignment and login activity screens; "BusinessData Maintenance" edits the
+    /// business data XML file (no database table).
     /// </summary>
     public static IReadOnlyDictionary<string, string> Screens { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
@@ -101,6 +102,7 @@ public static class SetupCatalog
         [LegacyMenus.EmployeePhone] = "employee-phone-numbers",
         [LegacyMenus.EmployeeSkillAssignment] = "employee-skill-assignment",
         [LegacyMenus.EmployeeLoginActivity] = "employee-login-activity",
+        [LegacyMenus.BusinessData] = "business-data",
         [LegacyMenus.RoleMaster] = "roles",
         [LegacyMenus.MenuMaster] = "menus",
         [LegacyMenus.OperationsMaster] = "operations",

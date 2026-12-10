@@ -2371,5 +2371,32 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("EmployeeIdInvalid", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please Enter Display Member in row {0}.
+        /// </summary>
+        public static string BusinessDataDisplayRequired {
+            get {
+                return ResourceManager.GetString("BusinessDataDisplayRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Please Enter Value Member in row {0}.
+        /// </summary>
+        public static string BusinessDataValueRequired {
+            get {
+                return ResourceManager.GetString("BusinessDataValueRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid node name (letters, digits, '_', '-' or '.', starting with a letter or '_')..
+        /// </summary>
+        public static string BusinessDataRootNameInvalid {
+            get {
+                return ResourceManager.GetString("BusinessDataRootNameInvalid", resourceCulture);
+            }
+        }
     }
 }

@@ -1,0 +1,25 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Portal screen for Business Data Maintenance as a dedicated component set under ui/portal/src/app/pages/setup/business-data/, wired to /api/business-data from FEAT-001 (must be completed first). Mirrors legacy XmlMaintenance.",
+  "status": "pending",
+  "steps": [
+    "Read gap-report.md and ui/portal/AGENTS.md, then study ui/portal/src/app/pages/setup/client-site-lookups/ (list component, api service, models, specs) as the pattern.",
+    "Create models/business-data.models.ts (BusinessDataRoot {name,rowCount}, BusinessDataRow {seqNum,displayMember,valueMember,comment}, BusinessDataRootDetail, SaveBusinessDataRootRequest, BUSINESS_DATA_MENU = 'BusinessData Maintenance', exact legacy texts: CONFIRM_SAVE_TITLE 'Confirm Save', CONFIRM_SAVE_TEXT 'You are about to change the sensitive Business data required for the program\\n Are really sure you want to save the change?', SAVED_TEXT 'Business Data Saved', ENTER_NODE_NAME 'Enter Node Name.') and services/business-data-api.service.ts (roots(), root(name), save(name, rows); only place that builds URLs, use API_BASE_URL and handledErrors like client-site-lookups-api.service.ts).",
+    "Create components/business-data-list.component.ts|html: breadcrumb via navigation.trailFor('business-data'), title 'Business Data Maintenance'; select 'Business Data Roots' (all roots, file order); table with columns Seq Num, Display Member, Value Member, Comment (editable text inputs, this order); buttons 'Add Value' (appends blank row), per-row remove (legacy Delete key), 'Save'; text field 'Name of Root:' + ' Add Node' button (trim; empty -> 'Enter Node Name.'; duplicate case-insensitive or invalid XML name -> inline error; otherwise adds an empty local root and selects it). Save: client validation in row order with the legacy messages 'Please Enter Display Member in row {n}' / 'Please Enter Value Member in row {n}' (0-based), then ConfirmDialogService (title/text above, Yes/No), then PUT, then ToastService 'Business Data Saved' and reload; server problem-details errors shown through api-problem.ts / form-errors.ts. Edit controls (add, remove, save, add node) shown only when the user has Update permission for BUSINESS_DATA_MENU (same canUpdate pattern as client-site-lookups-list.component.ts); no delete-root control anywhere. Warn on switching root with unsaved changes only if the pattern already exists in client-site-lookups; otherwise keep unsaved edits per root in memory and save the displayed root only (legacy saved the whole dataset, so saving persists every edited root: send one PUT per root with local changes).",
+    "Register the route in ui/portal/src/app/pages/setup/setup.routes.ts (matcher setupScreenMatcher('business-data'), loadComponent, data: { setupRoute: 'business-data' }, title 'Business Data Maintenance') next to client-site-lookups, and add `'businessdata maintenance': '/setup/business-data'` to ui/portal/src/app/core/navigation/menu-screens.ts. Check any navigation/route spec that enumerates dedicated routes or menu screens and update it.",
+    "Specs next to the code: business-data-api.service.spec.ts (URLs, verbs, no DELETE), business-data-list.component.spec.ts (roots combo order, columns/captions, Add Value, row remove, validation messages with 0-based index, confirm No does not call save, Yes saves and toasts 'Business Data Saved', Add Node empty/duplicate/valid, read-only user sees no edit controls)."
+  ],
+  "acceptance_criteria": [
+    "npm run build in ui/portal succeeds",
+    "npm test -- --watch=false --browsers=ChromeHeadless passes including the new specs",
+    "The route /setup/business-data resolves from the menu 'BusinessData Maintenance'",
+    "No use of app-setup-table, setup-record-dialog or dynamic-form for this screen"
+  ],
+  "verification": [
+    "cd ui/portal && npm run build",
+    "cd ui/portal && npm test -- --watch=false --browsers=ChromeHeadless"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

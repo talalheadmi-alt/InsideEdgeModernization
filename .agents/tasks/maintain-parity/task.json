@@ -1,0 +1,7 @@
+{
+  "task_id": "task-maintain-parity",
+  "task_description": "Make every visible legacy InsidEdge Maintain menu screen work in the new app exactly like legacy (dedicated component sets, Business Data Maintenance), then run a rollback-only parity suite proving identical results, with no BE exceptions or console errors and no database changes.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null
+}

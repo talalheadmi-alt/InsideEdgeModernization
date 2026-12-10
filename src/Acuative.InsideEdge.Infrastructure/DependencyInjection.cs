@@ -6,6 +6,7 @@ using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Lookups;
 using Acuative.InsideEdge.Application.Setup.Metadata;
 using Acuative.InsideEdge.Caching;
+using Acuative.InsideEdge.Infrastructure.BusinessData;
 using Acuative.InsideEdge.Infrastructure.Identity;
 using Acuative.InsideEdge.Infrastructure.Notifications;
 using Acuative.InsideEdge.Infrastructure.Persistence;
@@ -41,6 +42,9 @@ public static class DependencyInjection
 
         services.AddOptions<SmtpOptions>().BindConfiguration(SmtpOptions.SectionName).ValidateDataAnnotations();
         services.AddScoped<IEmailSender, SmtpEmailSender>();
+
+        services.AddOptions<BusinessDataOptions>().BindConfiguration(BusinessDataOptions.SectionName);
+        services.AddSingleton<IBusinessDataStore, XmlBusinessDataStore>();
 
         services.AddIntegrations();
 

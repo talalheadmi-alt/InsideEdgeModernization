@@ -1,0 +1,5 @@
+38314 C:\Users\talhadmi\source\repos\insidedge-wcf-develop_new\insidedge-wcf-develop_new\Acuative.InsidEdge\TelSource.InsidEdge.PresentationTier\OrderEntry\OrderEntry.cs
+21144 C:\Users\talhadmi\source\repos\insidedge-wcf-develop_new\insidedge-wcf-develop_new\Acuative.InsidEdge\TelSource.InsidEdge.BusinessTier\FieldNationApi\WorkorderApi.cs
+13129 C:\Users\talhadmi\source\repos\insidedge-wcf-develop_new\insidedge-wcf-develop_new\Acuative.InsidEdge\TelSource.InsidEdge.PresentationTier\OrderEntry\OrderEntry.designer.cs
+11423 C:\Users\talhadmi\source\repos\insidedge-wcf-develop_new\insidedge-wcf-develop_new\Acuative.InsidEdge\TelSource.InsidEdge.PresentationTier\PunchIn\PunchIn.cs
+8300 C:\Users\talhadmi\source\repos\insidedge-wcf-develop_new\insidedge-wcf-develop_new\Acuative.InsidEdge\TelSource.InsidEdge.BusinessTier\OrderComponent.cs

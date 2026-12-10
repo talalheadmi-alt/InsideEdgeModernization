@@ -1,0 +1,4 @@
+# Business Data Maintenance screen (legacy Utilities\XmlMaintenance.cs, menu "BusinessData Maintenance"). {0} is the 0-based grid row index.
+BusinessDataDisplayRequired|Please Enter Display Member in row {0}|Legacy XmlMaintenance Save: empty DISPLAY_MEMBER cell of the displayed root
+BusinessDataValueRequired|Please Enter Value Member in row {0}|Legacy XmlMaintenance Save: empty VALUE_MEMBER cell of the displayed root
+BusinessDataRootNameInvalid|Enter a valid node name (letters, digits, '_', '-' or '.', starting with a letter or '_').|Not in legacy: the root name becomes an XML element name (legacy would corrupt the file)

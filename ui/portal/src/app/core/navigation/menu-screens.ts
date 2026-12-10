@@ -9,6 +9,7 @@ export const MENU_SCREENS: Readonly<Record<string, string>> = {
   'client inventory report': '/setup/automated-reports/client-inventory',
   'client receiving report': '/setup/automated-reports/client-receiving',
   clientsiteinfo: '/setup/client-site-lookups',
+  'businessdata maintenance': '/setup/business-data',
   'client shipping methods': '/setup/client-shipping-markup',
   empphone: '/setup/employee-phone-numbers',
   'employee skill assignment': '/setup/employee-skill-assignment',

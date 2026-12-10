@@ -110,6 +110,8 @@ GET /api/billing-terms
 GET /api/billing-terms/{}
 GET /api/bins
 GET /api/bins/{}/{:int}/{}
+GET /api/business-data
+GET /api/business-data/{}
 GET /api/carrier-pic-codes
 GET /api/carrier-pic-codes/{:int}/{}
 GET /api/carriers
@@ -492,6 +494,7 @@ PUT /api/automated-reports/shipped/{:int}
 PUT /api/billing-periods/{:decimal}/{:decimal}
 PUT /api/billing-terms/{}
 PUT /api/bins/{}/{:int}/{}
+PUT /api/business-data/{}
 PUT /api/carrier-pic-codes/{:int}/{}
 PUT /api/carriers/{:int}
 PUT /api/circuit-interface-types/{}/{}
