@@ -2,25 +2,25 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, filter, finalize, forkJoin, of, switchMap } from 'rxjs';
-import { problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { RowActionItem, RowActionsMenuComponent } from '../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { CarrierLookup, EmployeePhone, EmployeePhoneEmployee, PhoneTypeLookup } from '../employee-phone-numbers/employee-phone-numbers.models';
-import { CONFIRM_DELETE_MESSAGE, formatPhone } from '../employee-phone-numbers/employee-phone-numbers.rules';
+import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { CarrierLookup, EmployeePhone, EmployeePhoneEmployee, PhoneTypeLookup } from '../../employee-phone-numbers/models/employee-phone-numbers.models';
+import { CONFIRM_DELETE_MESSAGE, formatPhone } from '../../employee-phone-numbers/rules/employee-phone-numbers.rules';
 import {
   EmployeePhoneEditDialogComponent,
   EmployeePhoneEditDialogData,
   EmployeePhoneEditDialogResult,
   EmployeePhoneEditMode,
 } from './employee-phone-edit-dialog.component';
-import { EmployeesApiService } from './employees-api.service';
-import { EmployeeTabDialogData } from './employees.models';
+import { EmployeesApiService } from '../services/employees-api.service';
+import { EmployeeTabDialogData } from '../models/employees.models';
 
 /**
  * The Phone Numbers tab of the Employee form (legacy dgdPhoneNumber, the default tab): Phone Number in the phone mask

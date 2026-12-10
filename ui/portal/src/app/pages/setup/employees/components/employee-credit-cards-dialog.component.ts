@@ -3,22 +3,22 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Observable, filter, finalize, forkJoin } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { DateInputComponent } from '../../../shared/components/form/date-input/date-input.component';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { toIsoDate } from '../../../shared/utils/format';
-import { CONFIRM_DELETE_MESSAGE } from '../employee-phone-numbers/employee-phone-numbers.rules';
-import { DATE_RANGE_MESSAGE, MAX_DATE, MIN_DATE, dateRangeValidator, formatShortDate, same, todayValue } from './employee-form.rules';
-import { EmployeesApiService } from './employees-api.service';
-import { EmployeeCodeOption, EmployeeCreditCard, EmployeeTabDialogData } from './employees.models';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { DateInputComponent } from '../../../../shared/components/form/date-input/date-input.component';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { toIsoDate } from '../../../../shared/utils/format';
+import { CONFIRM_DELETE_MESSAGE } from '../../employee-phone-numbers/rules/employee-phone-numbers.rules';
+import { DATE_RANGE_MESSAGE, MAX_DATE, MIN_DATE, dateRangeValidator, formatShortDate, same, todayValue } from '../rules/employee-form.rules';
+import { EmployeesApiService } from '../services/employees-api.service';
+import { EmployeeCodeOption, EmployeeCreditCard, EmployeeTabDialogData } from '../models/employees.models';
 
 /** The legacy Credit Card Number cell (MaxInputLength 15). */
 export const CREDIT_CARD_NUMBER_MAX_LENGTH = 15;
