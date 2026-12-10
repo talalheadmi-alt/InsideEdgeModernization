@@ -311,6 +311,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("WhseBinWarehouseInvalid", resourceCulture);
             }
         }
+        
         /// <summary>
         ///   Looks up a localized string similar to Use digits only..
         /// </summary>
@@ -832,7 +833,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("EmployeeRoleCopySame", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a valid zip code. The format for this country is {0}..
         /// </summary>
@@ -841,7 +842,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipCodeInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The vendor type does not exist or is not active..
         /// </summary>
@@ -850,7 +851,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("VendorTypeNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The terms code does not exist or is not active..
         /// </summary>
@@ -859,7 +860,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TermsNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Employees are assigned to this vendor, so its type cannot be changed to Product Only..
         /// </summary>
@@ -868,7 +869,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("VendorProductOnlyHasEmployees", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Employees cannot be assigned to a Product Only vendor..
         /// </summary>
@@ -877,7 +878,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("VendorProductOnlyNoEmployees", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The federal tax ID can only contain digits (format 99-9999999)..
         /// </summary>
@@ -886,7 +887,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("FederalTaxIdInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Employee {0} is not an active consultant technician (employee type TECH or TS)..
         /// </summary>
@@ -895,7 +896,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("VendorEmployeeNotEligible", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Employee {0} is already assigned to vendor {1}..
         /// </summary>
@@ -904,7 +905,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("VendorEmployeeAssignedElsewhere", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Employee {0} is already assigned to this vendor..
         /// </summary>
@@ -913,7 +914,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("VendorEmployeeAlreadyAssigned", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This contact is used on a purchase order and cannot be deleted..
         /// </summary>
@@ -922,7 +923,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("VendorContactInUse", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active contact type..
         /// </summary>
@@ -931,7 +932,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ContactTypeNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Please enter a valid Employee ID..
         /// </summary>
@@ -940,7 +941,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaEmployeeInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: {1} is required..
         /// </summary>
@@ -949,7 +950,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaRowRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: the Effective Date must be the first day of a month..
         /// </summary>
@@ -958,7 +959,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaEffectiveDateFirstOfMonth", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: enter a valid {1} from 01/01/1900 to 06/06/2079..
         /// </summary>
@@ -967,7 +968,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaDateOutOfRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: another quota row already has the Effective Date {1}..
         /// </summary>
@@ -976,7 +977,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaEffectiveDateDuplicate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: Quota Amount must be a number with at most 11 digits before and 2 digits after the decimal point..
         /// </summary>
@@ -985,7 +986,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaAmountInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: Min Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
         /// </summary>
@@ -994,7 +995,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaMinimumPercentageInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: Max Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
         /// </summary>
@@ -1003,7 +1004,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaMaximumPercentageInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: $ Per % Point must be a number with at most 8 digits before and 2 digits after the decimal point..
         /// </summary>
@@ -1012,7 +1013,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaDollarsPerPointInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Row {0}: duplicate data cannot be inserted in the Quota Percentage. Another row has the same Min Percentage Value, Max Percentage Value and $ Per % Point..
         /// </summary>
@@ -1021,7 +1022,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaPercentageDuplicate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to All quota percentage rows must have the same Effective Date..
         /// </summary>
@@ -1030,7 +1031,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaPercentageDateMismatch", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This employee already has quota percentages. Change the existing rows instead of adding new ones..
         /// </summary>
@@ -1039,7 +1040,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaPercentagesExist", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The employee is not active, so the sales commission setup cannot be changed..
         /// </summary>
@@ -1048,7 +1049,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaEmployeeInactive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Commission is not paid to this employee (Comm not Paid), so the quota amounts and the percentages cannot be changed..
         /// </summary>
@@ -1057,7 +1058,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaNotPaidReadOnly", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select Comm on Account or Comm not Paid..
         /// </summary>
@@ -1066,7 +1067,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SalesQuotaIndicatorInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Invalid Start Time.
         /// </summary>
@@ -1075,7 +1076,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateStartTimeInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Invalid End Time.
         /// </summary>
@@ -1084,7 +1085,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateEndTimeInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to End Time should be greater than Start Time.
         /// </summary>
@@ -1093,7 +1094,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateEndTimeBeforeStart", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to {0} should be greater or equal to 0.
         /// </summary>
@@ -1102,7 +1103,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateValueNegative", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to {0} should be {1} or less..
         /// </summary>
@@ -1111,7 +1112,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateValueTooHigh", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Invalid Scheduled Start Date.
         /// </summary>
@@ -1120,7 +1121,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateStartDateInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Invalid Scheduled End Date.
         /// </summary>
@@ -1129,7 +1130,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateEndDateInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Scheduled End Date should be greater than Scheduled Start Date.
         /// </summary>
@@ -1138,7 +1139,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateEndDateBeforeStart", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Scheduled Start Date cannot be less than today.
         /// </summary>
@@ -1147,7 +1148,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateStartDateBeforeToday", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a date between 01/01/1900 and 06/06/2079..
         /// </summary>
@@ -1156,7 +1157,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateDateOutOfRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Recurrence cannot be empty.
         /// </summary>
@@ -1165,7 +1166,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateRecurrenceRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active recurrence from the list..
         /// </summary>
@@ -1174,7 +1175,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateRecurrenceInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Duplicate recurrence row not allowed for given time period.
         /// </summary>
@@ -1183,7 +1184,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateRecurrenceOverlap", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Please add and save Shift Parameter before adding new template.
         /// </summary>
@@ -1192,7 +1193,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateParameterRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This technician already has a Shift Parameter..
         /// </summary>
@@ -1201,7 +1202,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateParameterExists", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to A template row that ended before today cannot be changed..
         /// </summary>
@@ -1210,7 +1211,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplatePastRowLocked", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The Sched Start Dt, Recurrence, Start Time and End Time of the current template cannot be changed..
         /// </summary>
@@ -1219,7 +1220,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateCurrentRowLocked", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Please enter Start Date.
         /// </summary>
@@ -1228,7 +1229,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateNewStartRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Please enter Start Date &gt;= Today.
         /// </summary>
@@ -1237,7 +1238,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateNewStartBeforeToday", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Please enter End Date.
         /// </summary>
@@ -1246,7 +1247,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateNewEndRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Please enter End Date &gt; Start Date.
         /// </summary>
@@ -1255,7 +1256,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateNewEndNotAfterStart", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select at least one recurrence..
         /// </summary>
@@ -1264,7 +1265,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateNoRecurrenceSelected", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter an assigned truck number from 1 to 32767..
         /// </summary>
@@ -1273,7 +1274,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckNumberRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Truck number {0} already exists..
         /// </summary>
@@ -1282,7 +1283,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckNumberExists", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a cap number from 0 to 32767..
         /// </summary>
@@ -1291,7 +1292,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckCapNumberRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a mileage from 0 to 2147483647..
         /// </summary>
@@ -1300,7 +1301,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckMileageRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a year from 1 to {0}..
         /// </summary>
@@ -1309,7 +1310,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckYearRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a registration expiry date from 01/01/1900 to 06/06/2079..
         /// </summary>
@@ -1318,7 +1319,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckRegistrationDateRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The truck record was not saved..
         /// </summary>
@@ -1327,7 +1328,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckNotSaved", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Search by employeeId, employeeLastName, truckNumber or vin..
         /// </summary>
@@ -1336,7 +1337,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckSearchByInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The trucks cannot be sorted by '{0}'..
         /// </summary>
@@ -1345,7 +1346,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckSortInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The maintenance date cannot be later than today..
         /// </summary>
@@ -1354,7 +1355,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckMaintenanceDateInFuture", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a maintenance amount from 0.00 to 999999.99..
         /// </summary>
@@ -1363,7 +1364,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("TruckMaintenanceAmountRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Product ID must have at least 2 characters..
         /// </summary>
@@ -1372,7 +1373,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductIdTooShort", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Product Desc must have at least 2 characters..
         /// </summary>
@@ -1381,7 +1382,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductDescTooShort", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Product ID cannot contain the characters " &amp; ' &lt; or &gt;..
         /// </summary>
@@ -1390,7 +1391,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductIdInvalidCharacters", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Manufacturer List Price cannot be negative..
         /// </summary>
@@ -1399,7 +1400,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductListPriceNegative", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The manufacturer does not exist or is not active..
         /// </summary>
@@ -1408,7 +1409,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductManufacturerNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The stocking code does not exist or is not active..
         /// </summary>
@@ -1417,7 +1418,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductStockingCodeNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The inventory tracking type does not exist..
         /// </summary>
@@ -1426,7 +1427,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductInventoryTypeNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The product class code does not exist..
         /// </summary>
@@ -1435,7 +1436,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductClassNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The tax code is not an active tax code..
         /// </summary>
@@ -1444,7 +1445,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductTaxCodeNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The maintenance tax code is not an active tax code..
         /// </summary>
@@ -1453,7 +1454,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductMaintenanceTaxCodeNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to You do not have permission to change Serial Ind..
         /// </summary>
@@ -1462,7 +1463,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductSerialIndicatorNoPermission", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Serial Ind cannot be changed: the product is on an RMA, in vendor or warehouse stock, or on an open order with serial numbers..
         /// </summary>
@@ -1471,7 +1472,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductSerialIndicatorInUse", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Bundled Product cannot be cleared while the product has component parts..
         /// </summary>
@@ -1480,7 +1481,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductBundledHasComponents", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The product was not deleted: it has component parts. Remove them first..
         /// </summary>
@@ -1489,7 +1490,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductDeleteHasComponents", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The product was not deleted: it is on an RMA, in vendor or warehouse stock, on an open order, or used by other records..
         /// </summary>
@@ -1498,7 +1499,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductDeleteInUse", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter at least 2 characters of the Product ID..
         /// </summary>
@@ -1507,7 +1508,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductSearchIdTooShort", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter at least 3 characters of the Product Desc..
         /// </summary>
@@ -1516,7 +1517,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductSearchDescTooShort", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter at most 10 characters of the contained phrase..
         /// </summary>
@@ -1525,7 +1526,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductSearchPhraseTooLong", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Search by productId, productDesc, prodClassCd or containedPhrase..
         /// </summary>
@@ -1534,7 +1535,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductSearchModeInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Only a bundled product has component parts..
         /// </summary>
@@ -1543,7 +1544,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductNotBundled", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: select a product ID..
         /// </summary>
@@ -1552,7 +1553,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentProductRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: enter the quantity..
         /// </summary>
@@ -1561,7 +1562,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentQuantityRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: the quantity must be greater than 0..
         /// </summary>
@@ -1570,7 +1571,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentQuantityPositive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: the quantity can have at most 6 digits..
         /// </summary>
@@ -1579,7 +1580,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentQuantityTooLarge", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: select the manufacturer..
         /// </summary>
@@ -1588,7 +1589,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentManufacturerRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: a bundled product cannot be its own component part..
         /// </summary>
@@ -1597,7 +1598,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentIsBundle", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: the product is already a component part of this bundle..
         /// </summary>
@@ -1606,7 +1607,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentDuplicate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Component part {0}: the product ID is not an active product of the manufacturer..
         /// </summary>
@@ -1615,7 +1616,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductComponentNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select a memo code..
         /// </summary>
@@ -1624,7 +1625,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductCommentMemoCodeRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The memo code must be PROD-PCK or PROD-STA..
         /// </summary>
@@ -1633,7 +1634,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductCommentMemoCodeInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a comment..
         /// </summary>
@@ -1642,7 +1643,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductCommentRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The product was not saved. Try again..
         /// </summary>
@@ -1651,7 +1652,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ProductSaveFailed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This labor code already exists..
         /// </summary>
@@ -1660,7 +1661,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeExists", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to A labor code can contain only letters, digits, spaces, hyphens (-), periods (.) and underscores (_)..
         /// </summary>
@@ -1669,7 +1670,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeInvalidCharacters", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to A labor description cannot contain the characters &lt; or &gt;..
         /// </summary>
@@ -1678,7 +1679,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeDescriptionInvalidCharacters", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active labor type..
         /// </summary>
@@ -1687,7 +1688,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeTypeNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active labor class..
         /// </summary>
@@ -1696,7 +1697,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeClassNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active tax code..
         /// </summary>
@@ -1705,7 +1706,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeTaxCodeNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a valid List Price: 0 or more, with at most 7 digits before and 2 after the decimal point..
         /// </summary>
@@ -1714,7 +1715,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeListPriceInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a valid ETC: 0 or more, with at most 3 digits before and 2 after the decimal point..
         /// </summary>
@@ -1723,7 +1724,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeEtcInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a valid Number of Trips: a whole number from 0 to 99..
         /// </summary>
@@ -1732,7 +1733,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeTripsInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to You do not have permission to view labor rates (Client Profile, labor rates)..
         /// </summary>
@@ -1741,7 +1742,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRatesViewForbidden", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to You do not have permission to change labor rates (Client Profile, labor rates)..
         /// </summary>
@@ -1750,7 +1751,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRatesUpdateForbidden", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This contract is finalized, so its labor rates cannot be changed..
         /// </summary>
@@ -1759,7 +1760,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateContractFinalized", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to There are no labor rate changes to save..
         /// </summary>
@@ -1768,7 +1769,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateNoChanges", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to At most 192 labor rates (24 hours on 8 days) can be saved at once..
         /// </summary>
@@ -1777,7 +1778,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateTooMany", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The day must be 1 (Sunday) to 8 (Holiday)..
         /// </summary>
@@ -1786,7 +1787,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateDayInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The hour must be 1 (12-1AM) to 24 (11-12AM)..
         /// </summary>
@@ -1795,7 +1796,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateHourInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Each day and hour can be sent only once..
         /// </summary>
@@ -1804,7 +1805,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateDuplicate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter Rate/Min and Hrs from 0 to 999.99 with at most 2 decimals..
         /// </summary>
@@ -1813,7 +1814,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateValueInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter the client to copy the labor rates from..
         /// </summary>
@@ -1822,7 +1823,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateCopyClientRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter the contract to copy the labor rates from..
         /// </summary>
@@ -1831,7 +1832,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateCopyContractRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select a different contract to copy the labor rates from..
         /// </summary>
@@ -1840,7 +1841,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateCopySameContract", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The contract to copy from was not found. You can copy the standard labor rates instead..
         /// </summary>
@@ -1849,7 +1850,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateCopySourceNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The contract to copy from has no labor rates..
         /// </summary>
@@ -1858,7 +1859,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("LaborCodeRateCopySourceEmpty", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Country must be USA (US) or Canada (CA)..
         /// </summary>
@@ -1867,7 +1868,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentCountryInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Choose an Assignment Option of the country: By State, By Area Code, By County, By City or By ZipCode Block for USA; By Province, By Area Code, By Municipality or By ZipCode Block for Canada..
         /// </summary>
@@ -1876,7 +1877,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentOptionInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Please select {0}..
         /// </summary>
@@ -1885,7 +1886,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentPleaseSelect", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select one {0} for this Assignment Option..
         /// </summary>
@@ -1894,7 +1895,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentSelectOne", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select at most {0} values of {1}..
         /// </summary>
@@ -1903,7 +1904,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentTooManyValues", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to {0} must match the zip code format {1}..
         /// </summary>
@@ -1912,7 +1913,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentZipCodeFormat", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Zipcode From cannot be greater than Zipcode Thru..
         /// </summary>
@@ -1921,7 +1922,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentZipCodeRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Employee {0} is not an active technician. Please enter a valid Employee Id..
         /// </summary>
@@ -1930,7 +1931,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentTechnicianInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select the zip codes to assign: tick Reassign(Y/N) or use Select All..
         /// </summary>
@@ -1939,7 +1940,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentNothingSelected", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select at most {0} zip codes, or use Select All to assign every zip code of the search..
         /// </summary>
@@ -1948,7 +1949,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentTooManySelected", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Zip code {0} ({1}) is not a zip code of {2}..
         /// </summary>
@@ -1957,7 +1958,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentZipCodeNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Employee {0} has no assigned zip codes to reassign..
         /// </summary>
@@ -1966,7 +1967,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentCannotReassign", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to There are no assigned zip codes to erase for this selection..
         /// </summary>
@@ -1975,7 +1976,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentNothingToErase", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Choose a technician other than employee {0} to reassign the zip codes to..
         /// </summary>
@@ -1984,7 +1985,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentSameTechnician", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Choose a Column of the list..
         /// </summary>
@@ -1993,7 +1994,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentFilterColumnInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Choose an Operator of the list..
         /// </summary>
@@ -2002,7 +2003,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentFilterOperatorInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Zone must be a whole number..
         /// </summary>
@@ -2011,7 +2012,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentZoneNumeric", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select a technician in the Assign column of the zip codes to save..
         /// </summary>
@@ -2020,7 +2021,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentAssignRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Search by Site ID, Assigned Client, Location Code, Site Code, Site Country, Site Name, Site Phone #, Site Zip Code or Store Number..
         /// </summary>
@@ -2029,7 +2030,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteSearchModeInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter or select the value to search by..
         /// </summary>
@@ -2038,7 +2039,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteSearchValueRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter at least {0} characters to search by {1}..
         /// </summary>
@@ -2047,7 +2048,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteSearchTooShort", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a Site ID between 1 and 2147483647..
         /// </summary>
@@ -2056,7 +2057,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteIdInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
         /// </summary>
@@ -2065,7 +2066,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteAngleBrackets", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Use only letters, digits, spaces and the characters - . _.
         /// </summary>
@@ -2074,7 +2075,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteCodeCharactersInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The Location Code cannot contain spaces..
         /// </summary>
@@ -2083,7 +2084,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteLocationCodeSpaces", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Use Y or N..
         /// </summary>
@@ -2092,7 +2093,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteFlagInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to A zip code of this country has 5 or 9 digits..
         /// </summary>
@@ -2101,7 +2102,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteZipDigits", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Enter a valid zip code..
         /// </summary>
@@ -2110,7 +2111,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteZipNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select one of the cities of the zip code..
         /// </summary>
@@ -2119,7 +2120,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteCityNotInZip", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active site status of the assigned client..
         /// </summary>
@@ -2128,7 +2129,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteStatusNotAllowed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active site type of the assigned client..
         /// </summary>
@@ -2137,7 +2138,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteTypeNotAllowed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active client banner of the assigned client..
         /// </summary>
@@ -2146,7 +2147,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteBusinessNotAllowed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Select an active Cherwell client..
         /// </summary>
@@ -2155,7 +2156,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteClientNotActive", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Location Code {0} is already used by site {1} - {2}..
         /// </summary>
@@ -2164,7 +2165,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteLocationCodeDuplicate", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Only users with the Edit Locked Sites permission can lock or unlock a site..
         /// </summary>
@@ -2173,7 +2174,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteLockPermission", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This site is locked. Only users with the Edit Locked Sites permission can change it..
         /// </summary>
@@ -2182,7 +2183,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteLocked", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This site is locked. Unlock it before changing its contacts..
         /// </summary>
@@ -2191,7 +2192,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteContactsLocked", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to The contact is used by other records and cannot be deleted..
         /// </summary>
@@ -2200,13 +2201,175 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteContactInUse", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This site is locked. Unlock it before changing its comments..
         /// </summary>
         public static string SiteCommentsLocked {
             get {
                 return ResourceManager.GetString("SiteCommentsLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An employee named {0} {1} already exists. Open the existing employee, or confirm that this is a different person..
+        /// </summary>
+        public static string EmployeeSameName {
+            get {
+                return ResourceManager.GetString("EmployeeSameName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LAN ID {0} is already used by the active employee {1}..
+        /// </summary>
+        public static string EmployeeLanIdInUse {
+            get {
+                return ResourceManager.GetString("EmployeeLanIdInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The LAN ID can contain letters, digits, spaces, hyphens (-), periods (.) and underscores (_) only..
+        /// </summary>
+        public static string EmployeeLanIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeLanIdInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        /// </summary>
+        public static string EmployeeAngleBrackets {
+            get {
+                return ResourceManager.GetString("EmployeeAngleBrackets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Payroll ID can contain letters, digits and spaces only..
+        /// </summary>
+        public static string EmployeePayrollIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeePayrollIdInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter valid email addresses separated by commas..
+        /// </summary>
+        public static string EmployeeEmailInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeEmailInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a date from 01/01/1900 to 06/06/2079..
+        /// </summary>
+        public static string EmployeeDateOutOfRange {
+            get {
+                return ResourceManager.GetString("EmployeeDateOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Term Date cannot be earlier than the Hire Date..
+        /// </summary>
+        public static string EmployeeTermBeforeHire {
+            get {
+                return ResourceManager.GetString("EmployeeTermBeforeHire", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an employment type that fits the employee type and the Consultant setting..
+        /// </summary>
+        public static string EmployeeEmploymentTypeMismatch {
+            get {
+                return ResourceManager.GetString("EmployeeEmploymentTypeMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vehicle can be the GPS source only of an employee with an assigned truck..
+        /// </summary>
+        public static string EmployeeGpsVehicleNeedsTruck {
+            get {
+                return ResourceManager.GetString("EmployeeGpsVehicleNeedsTruck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a Reason Code: {0} changed..
+        /// </summary>
+        public static string EmployeeReasonRequired {
+            get {
+                return ResourceManager.GetString("EmployeeReasonRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected Reason Code requires Reason Comments..
+        /// </summary>
+        public static string EmployeeReasonCommentsRequired {
+            get {
+                return ResourceManager.GetString("EmployeeReasonCommentsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No temporary password was sent: only an active employee with an email address can receive one..
+        /// </summary>
+        public static string EmployeePasswordNotSent {
+            get {
+                return ResourceManager.GetString("EmployeePasswordNotSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The employee already has skill {0}..
+        /// </summary>
+        public static string EmployeeSkillDuplicate {
+            get {
+                return ResourceManager.GetString("EmployeeSkillDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The employee already has this credit card..
+        /// </summary>
+        public static string EmployeeCreditCardDuplicate {
+            get {
+                return ResourceManager.GetString("EmployeeCreditCardDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Expiration Date must be later than today..
+        /// </summary>
+        public static string EmployeeCreditCardExpired {
+            get {
+                return ResourceManager.GetString("EmployeeCreditCardExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sort by one of the columns of the employee list..
+        /// </summary>
+        public static string EmployeeSortInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeSortInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid Employee ID..
+        /// </summary>
+        public static string EmployeeIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeIdInvalid", resourceCulture);
             }
         }
     }
