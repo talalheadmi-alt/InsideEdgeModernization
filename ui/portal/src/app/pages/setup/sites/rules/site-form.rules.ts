@@ -1,6 +1,6 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { matchesMask } from '../../../shared/utils/input-mask';
-import { SiteCityOption, SiteCountryLookup, SiteSearchOption } from './sites.models';
+import { matchesMask } from '../../../../shared/utils/input-mask';
+import { SiteCityOption, SiteCountryLookup, SiteSearchOption } from '../models/sites.models';
 
 /**
  * Rules of the Sites screen shared by the list, the site form and the site contact form (legacy SitesMaint.cs,

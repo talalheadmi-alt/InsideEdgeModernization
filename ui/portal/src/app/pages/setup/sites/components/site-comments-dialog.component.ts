@@ -3,19 +3,19 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, OnInit, Vie
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { filter, finalize, switchMap } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
-import { applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatLegacyDateTime } from '../warehouses/warehouse-form.rules';
-import { SitesApiService } from './sites-api.service';
-import { SITE_COMMENT_MAX_LENGTH, SiteCommentDto, SubFormPermission } from './sites.models';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { TextareaDirective } from '../../../../shared/components/ui/textarea/textarea.directive';
+import { applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
+import { formatLegacyDateTime } from '../../warehouses/rules/warehouse-form.rules';
+import { SitesApiService } from '../services/sites-api.service';
+import { SITE_COMMENT_MAX_LENGTH, SiteCommentDto, SubFormPermission } from '../models/sites.models';
 
 export interface SiteCommentsDialogData {
   siteId: number;

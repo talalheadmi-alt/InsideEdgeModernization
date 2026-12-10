@@ -291,7 +291,7 @@ export const SETUP_DEDICATED_ROUTES: Routes = [
   },
   {
     matcher: setupScreenMatcher('sites'),
-    loadComponent: () => import('./sites/sites-list.component').then((m) => m.SitesListComponent),
+    loadComponent: () => import('./sites/components/sites-list.component').then((m) => m.SitesListComponent),
     data: { setupRoute: 'sites' },
     title: 'Sites',
   },

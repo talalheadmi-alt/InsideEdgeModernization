@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../core/config/api.config';
-import { handledErrors } from '../../../core/http/http-context';
-import { PagedResult } from '../../../core/setup/setup.models';
+import { API_BASE_URL } from '../../../../core/config/api.config';
+import { handledErrors } from '../../../../core/http/http-context';
+import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   SiteClientCodes,
   SiteClientOption,
@@ -22,7 +22,7 @@ import {
   SiteSummaryDto,
   SiteUpdateRequest,
   SiteZipLookup,
-} from './sites.models';
+} from '../models/sites.models';
 
 /** HTTP calls of the Sites screen and its Site Contacts, Site Comments and Site History popups. The only place that builds their URLs. */
 @Injectable({ providedIn: 'root' })

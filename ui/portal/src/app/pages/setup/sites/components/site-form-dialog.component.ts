@@ -3,22 +3,22 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { Observable, catchError, filter, finalize, forkJoin, map, of, switchMap } from 'rxjs';
-import { ProblemCodes, problemMessage, toApiProblem } from '../../../core/http/api-problem';
-import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
-import { DialogService } from '../../../core/services/dialog.service';
-import { ToastService } from '../../../core/services/toast.service';
-import { FlagSwitchComponent } from '../../../shared/components/form/flag-switch/flag-switch.component';
-import { FormFieldComponent } from '../../../shared/components/form/form-field/form-field.component';
-import { AlertComponent } from '../../../shared/components/ui/alert/alert.component';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { DialogShellComponent } from '../../../shared/components/ui/dialog-shell/dialog-shell.component';
-import { InputDirective } from '../../../shared/components/ui/input/input.directive';
-import { SelectFieldComponent } from '../../../shared/components/ui/select/select-field.component';
-import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
-import { TextareaDirective } from '../../../shared/components/ui/textarea/textarea.directive';
-import { SERVER_ERROR_KEY, applyProblemToForm, serverError } from '../../../shared/utils/form-errors';
-import { formatToMask, matchesMask } from '../../../shared/utils/input-mask';
-import { ANGLE_BRACKETS_MESSAGE, NONE, formatLegacyDateTime, hasAngleBrackets } from '../warehouses/warehouse-form.rules';
+import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
+import { DialogService } from '../../../../core/services/dialog.service';
+import { ToastService } from '../../../../core/services/toast.service';
+import { FlagSwitchComponent } from '../../../../shared/components/form/flag-switch/flag-switch.component';
+import { FormFieldComponent } from '../../../../shared/components/form/form-field/form-field.component';
+import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
+import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { DialogShellComponent } from '../../../../shared/components/ui/dialog-shell/dialog-shell.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
+import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
+import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
+import { TextareaDirective } from '../../../../shared/components/ui/textarea/textarea.directive';
+import { SERVER_ERROR_KEY, applyProblemToForm, serverError } from '../../../../shared/utils/form-errors';
+import { formatToMask, matchesMask } from '../../../../shared/utils/input-mask';
+import { ANGLE_BRACKETS_MESSAGE, NONE, formatLegacyDateTime, hasAngleBrackets } from '../../warehouses/rules/warehouse-form.rules';
 import {
   CITY_IN_ZIP_MESSAGE,
   CODE_CHARACTERS_MESSAGE,
@@ -34,11 +34,11 @@ import {
   stateFor,
   trimmedOrNull,
   zipShapeError,
-} from './site-form.rules';
+} from '../rules/site-form.rules';
 import { SiteCommentsDialogComponent, SiteCommentsDialogData } from './site-comments-dialog.component';
 import { SiteContactsDialogComponent, SiteContactsDialogData } from './site-contacts-dialog.component';
 import { SiteHistoryDialogComponent, SiteHistoryDialogData } from './site-history-dialog.component';
-import { SitesApiService } from './sites-api.service';
+import { SitesApiService } from '../services/sites-api.service';
 import {
   Flag,
   SiteCityOption,
@@ -49,7 +49,7 @@ import {
   SiteOptions,
   SiteSaveRequest,
   SiteZipLookup,
-} from './sites.models';
+} from '../models/sites.models';
 
 export type SiteDialogMode = 'create' | 'edit' | 'view';
 

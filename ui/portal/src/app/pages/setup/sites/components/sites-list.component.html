@@ -71,7 +71,7 @@
     </app-alert>
   }
 
-  <app-data-table
+  <app-data-table [exportTitle]="title"
     class="min-h-0 xl:flex-1"
     [columns]="columns"
     [rows]="rows()"
