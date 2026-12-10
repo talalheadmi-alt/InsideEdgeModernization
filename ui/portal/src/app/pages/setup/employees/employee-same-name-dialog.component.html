@@ -1,0 +1,77 @@
+<app-dialog-shell [title]="'Employee ' + data.firstName + ' ' + data.lastName + ' already exists'" [showClose]="false">
+  <div class="space-y-4">
+    <app-alert variant="warning" [message]="message" data-testid="same-name-message" />
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="same-name-error" />
+    }
+    @if (loading()) {
+      <div class="flex items-center justify-center py-10 text-brand-500" data-testid="same-name-loading">
+        <app-spinner size="lg" label="Loading the employees with this name" />
+      </div>
+    } @else {
+      <div class="custom-scrollbar max-h-[45dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="w-px px-4 py-3"><span class="sr-only">Select</span></th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Id</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Last Name</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">First Name</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Employee Type</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Department</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Office</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">City</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">State</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Hire Dt</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Active?</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (row of matches(); track row.employeeId) {
+              <tr
+                class="cursor-pointer hover:bg-gray-50/50 dark:hover:bg-white/2"
+                [class.bg-brand-50]="selected() === row.employeeId"
+                [class.dark:bg-brand-500/10]="selected() === row.employeeId"
+                (click)="select(row.employeeId)"
+                (dblclick)="select(row.employeeId); open()"
+                [attr.data-testid]="'same-name-row-' + row.employeeId"
+              >
+                <td class="px-4 py-3">
+                  <input
+                    type="radio"
+                    name="same-name-employee"
+                    class="size-4 accent-brand-500"
+                    [checked]="selected() === row.employeeId"
+                    [attr.aria-label]="'Select employee ' + row.employeeId"
+                    (change)="select(row.employeeId)"
+                  />
+                </td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.employeeId }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.lastName }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.firstName }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.employeeTypeDescription }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.departmentDescription }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.officeDescription }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.city }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.state }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ day(row.hireDate) }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ isActive(row) ? 'Yes' : 'No' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="11" class="px-5 py-8 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="same-name-empty">No employees found matching search.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400">{{ hint }}</p>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="cancel()" data-testid="same-name-cancel">Cancel</button>
+    <button app-button variant="outline" type="button" (click)="open()" [disabled]="selected() === null" data-testid="same-name-open">Open Selected Employee</button>
+    <button app-button type="button" (click)="saveAnyway()" data-testid="same-name-save">Save as New Employee</button>
+  </div>
+</app-dialog-shell>

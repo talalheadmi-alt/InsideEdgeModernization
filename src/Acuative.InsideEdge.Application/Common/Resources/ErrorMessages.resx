@@ -446,4 +446,76 @@
     <value>Select an active contact type.</value>
     <comment>Vendor contacts: contact_type_cd is not an active vendor contact type.</comment>
   </data>
+  <data name="EmployeeSameName" xml:space="preserve">
+    <value>An employee named {0} {1} already exists. Open the existing employee, or confirm that this is a different person.</value>
+    <comment>Legacy 10006: EmployeeNameExists check before a new employee is saved</comment>
+  </data>
+  <data name="EmployeeLanIdInUse" xml:space="preserve">
+    <value>LAN ID {0} is already used by the active employee {1}.</value>
+    <comment>Legacy 10008 (LAN_ID_IN_USE), Employee_GetConflictingEmpIdByLanId</comment>
+  </data>
+  <data name="EmployeeLanIdInvalid" xml:space="preserve">
+    <value>The LAN ID can contain letters, digits, spaces, hyphens (-), periods (.) and underscores (_) only.</value>
+    <comment>Legacy txtLanId InvalidChars</comment>
+  </data>
+  <data name="EmployeeAngleBrackets" xml:space="preserve">
+    <value>Do not use the characters &lt; or &gt;.</value>
+    <comment>Legacy TAlphanumericTextBox InvalidChars of the name, company and address text boxes</comment>
+  </data>
+  <data name="EmployeePayrollIdInvalid" xml:space="preserve">
+    <value>The Payroll ID can contain letters, digits and spaces only.</value>
+    <comment>Legacy txtPaycor RemoveSpecialChar(Alphanumeric)</comment>
+  </data>
+  <data name="EmployeeEmailInvalid" xml:space="preserve">
+    <value>Enter valid email addresses separated by commas.</value>
+    <comment>Legacy 825 (INVALID_EMAIL)</comment>
+  </data>
+  <data name="EmployeeDateOutOfRange" xml:space="preserve">
+    <value>Enter a date from 01/01/1900 to 06/06/2079.</value>
+    <comment>Legacy 5033 (INVALID_DATE_FORMAT); the smalldatetime range of the date columns</comment>
+  </data>
+  <data name="EmployeeTermBeforeHire" xml:space="preserve">
+    <value>The Term Date cannot be earlier than the Hire Date.</value>
+    <comment>Legacy 844 (INVALID_DATE: Term Date, Hire Date)</comment>
+  </data>
+  <data name="EmployeeEmploymentTypeMismatch" xml:space="preserve">
+    <value>Select an employment type that fits the employee type and the Consultant setting.</value>
+    <comment>Legacy drpConsultantType filter (emp_employment_type consultant_ind and employment_type_ind)</comment>
+  </data>
+  <data name="EmployeeGpsVehicleNeedsTruck" xml:space="preserve">
+    <value>Vehicle can be the GPS source only of an employee with an assigned truck.</value>
+    <comment>Legacy FillGpsSourceCombo: no Vehicle source without a truck</comment>
+  </data>
+  <data name="EmployeeReasonRequired" xml:space="preserve">
+    <value>Select a Reason Code: {0} changed.</value>
+    <comment>Legacy cmbReasonCode: required when the employee type, hire date, term date, consultant, active or employment type changes</comment>
+  </data>
+  <data name="EmployeeReasonCommentsRequired" xml:space="preserve">
+    <value>The selected Reason Code requires Reason Comments.</value>
+    <comment>Legacy 8020 (REASON_CODE), reason_cd.comments_req_ind</comment>
+  </data>
+  <data name="EmployeePasswordNotSent" xml:space="preserve">
+    <value>No temporary password was sent: only an active employee with an email address can receive one.</value>
+    <comment>Legacy 1111731 (iERROR_NO_EMP_EMAIL) after a new employee is saved</comment>
+  </data>
+  <data name="EmployeeSkillDuplicate" xml:space="preserve">
+    <value>The employee already has skill {0}.</value>
+    <comment>Legacy 811 (DUPLICATE_RECORD: Skills)</comment>
+  </data>
+  <data name="EmployeeCreditCardDuplicate" xml:space="preserve">
+    <value>The employee already has this credit card.</value>
+    <comment>Legacy 811 (DUPLICATE_RECORD: Credit Card)</comment>
+  </data>
+  <data name="EmployeeCreditCardExpired" xml:space="preserve">
+    <value>The Expiration Date must be later than today.</value>
+    <comment>Legacy 844 (INVALID_DATE: Expiry date, Today's date)</comment>
+  </data>
+  <data name="EmployeeSortInvalid" xml:space="preserve">
+    <value>Sort by one of the columns of the employee list.</value>
+    <comment>Employee search (paged on the server)</comment>
+  </data>
+  <data name="EmployeeIdInvalid" xml:space="preserve">
+    <value>Enter a valid Employee ID.</value>
+    <comment>Legacy 814 (VALID_EMP_ID) of the Employee ID search</comment>
+  </data>
 </root>

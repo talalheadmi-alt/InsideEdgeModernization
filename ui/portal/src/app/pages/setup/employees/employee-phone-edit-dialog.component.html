@@ -1,0 +1,72 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  <div class="space-y-5">
+    @if (conflict()) {
+      <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="phone-conflict">
+        <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="reload()" data-testid="phone-reload">Reload</button>
+      </app-alert>
+    }
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="phone-error" />
+    }
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+      <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+        <app-form-field label="Type" fieldId="tab-phone-type" [required]="true" [error]="errorOf('typeCode', 'Type')">
+          <app-select-field [options]="typeOptions" [value]="form.controls.typeCode.value" [disabled]="readOnly" ariaLabel="Type" placeholder="Select a phone type" (valueChange)="setType($event)" />
+        </app-form-field>
+        <app-form-field
+          label="Phone Number"
+          fieldId="tab-phone-number"
+          [required]="true"
+          [hint]="mask ? 'Format: ' + mask + (digitsOnly ? ' (saved as digits only)' : '') : ''"
+          [error]="errorOf('number', 'Phone Number')"
+        >
+          <input
+            app-input
+            type="text"
+            id="tab-phone-number"
+            formControlName="number"
+            [attr.maxlength]="numberMaxLength"
+            [placeholder]="placeholder"
+            [error]="!!errorOf('number', 'Phone Number')"
+            data-testid="tab-phone-number"
+          />
+        </app-form-field>
+        <app-form-field label="Extension" fieldId="tab-phone-ext" [error]="errorOf('extension', 'Extension')">
+          <input
+            app-input
+            type="text"
+            inputmode="numeric"
+            id="tab-phone-ext"
+            formControlName="extension"
+            [attr.maxlength]="extensionMaxLength"
+            [error]="!!errorOf('extension', 'Extension')"
+            (input)="onExtensionInput($event)"
+            data-testid="tab-phone-extension"
+          />
+        </app-form-field>
+        <app-form-field label="Carrier" fieldId="tab-phone-carrier">
+          <app-select-field [options]="carrierOptions" [value]="form.controls.carrier.value" [disabled]="readOnly" ariaLabel="Carrier" placeholder="Select a carrier" (valueChange)="setCarrier($event)" />
+        </app-form-field>
+        <app-form-field label="Priority" fieldId="tab-phone-priority" hint="0 to 255" [error]="errorOf('priority', 'Priority')">
+          <input app-input type="number" min="0" max="255" id="tab-phone-priority" formControlName="priority" [error]="!!errorOf('priority', 'Priority')" data-testid="tab-phone-priority" />
+        </app-form-field>
+      </div>
+      @if (mode !== 'create' && lastUpdated()) {
+        <p class="text-sm text-gray-500 dark:text-gray-400" data-testid="tab-phone-updated">Last updated {{ lastUpdated() }}</p>
+      }
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="tab-phone-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving()" data-testid="tab-phone-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>
