@@ -55,6 +55,7 @@ DELETE /api/shipping-methods/{}
 DELETE /api/states/{}
 DELETE /api/status-codes/{}/{}
 DELETE /api/stocking-codes/{}
+DELETE /api/trucks/{:int}/maintenance/{:datetime}
 DELETE /api/unit-cost-adjustments/{:int}
 DELETE /api/vendor-types/{}
 DELETE /api/vendors/{:int}/contacts/{:int}
@@ -256,6 +257,13 @@ GET /api/status-codes
 GET /api/status-codes/{}/{}
 GET /api/stocking-codes
 GET /api/stocking-codes/{}
+GET /api/trucks
+GET /api/trucks/lookups/employees
+GET /api/trucks/lookups/employees/{:int}
+GET /api/trucks/options
+GET /api/trucks/{:int}
+GET /api/trucks/{:int}/history
+GET /api/trucks/{:int}/maintenance
 GET /api/unit-cost-adjustments
 GET /api/unit-cost-adjustments/{:int}
 GET /api/vendor-types
@@ -369,6 +377,8 @@ POST /api/shipping-methods
 POST /api/states
 POST /api/status-codes
 POST /api/stocking-codes
+POST /api/trucks
+POST /api/trucks/{:int}/maintenance
 POST /api/unit-cost-adjustments
 POST /api/vendor-types
 POST /api/vendors
@@ -451,6 +461,8 @@ PUT /api/shipping-methods/{}
 PUT /api/states/{}
 PUT /api/status-codes/{}/{}
 PUT /api/stocking-codes/{}
+PUT /api/trucks/{:int}
+PUT /api/trucks/{:int}/maintenance/{:datetime}
 PUT /api/unit-cost-adjustments/{:int}
 PUT /api/vendor-types/{}
 PUT /api/vendors/{:int}

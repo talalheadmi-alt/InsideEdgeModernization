@@ -1,0 +1,204 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="truck-loading">
+      <app-spinner size="lg" label="Loading the truck" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="truck-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="truck-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="truck-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <section class="space-y-4" aria-labelledby="truck-details-heading">
+            <h4 id="truck-details-heading" class="text-sm font-semibold text-gray-800 dark:text-white/90">Truck</h4>
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Truck ID</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="truck-id">{{ record()?.truckId ?? '' }}</p>
+              </div>
+              <app-form-field
+                label="Assigned Truck Num"
+                fieldId="truck-number"
+                [required]="true"
+                [hint]="mode === 'create' ? 'Cannot be changed after the truck is saved.' : ''"
+                [error]="errorOf('assignedTruckNumber', 'Assigned Truck Num')"
+              >
+                <input
+                  app-input
+                  type="text"
+                  inputmode="numeric"
+                  id="truck-number"
+                  formControlName="assignedTruckNumber"
+                  maxlength="5"
+                  className="text-end"
+                  [readOnly]="readOnly || mode !== 'create'"
+                  [error]="!!errorOf('assignedTruckNumber', 'Assigned Truck Num')"
+                  (input)="onDigits($event, 'assignedTruckNumber')"
+                  (blur)="checkTruckNumber()"
+                  data-testid="truck-number"
+                />
+              </app-form-field>
+              <app-form-field label="VIN" fieldId="truck-vin" [required]="true" [error]="errorOf('vin', 'VIN')">
+                <input app-input type="text" id="truck-vin" formControlName="vin" class="uppercase" maxlength="30" [readOnly]="readOnly" [error]="!!errorOf('vin', 'VIN')" (input)="onText($event, 'vin')" />
+              </app-form-field>
+              <app-form-field label="Key Num" fieldId="truck-key" [error]="errorOf('keyNumber', 'Key Num')">
+                <input app-input type="text" id="truck-key" formControlName="keyNumber" class="uppercase" maxlength="10" [readOnly]="readOnly" (input)="onText($event, 'keyNumber')" />
+              </app-form-field>
+              <app-form-field label="Make" fieldId="truck-make" [error]="errorOf('make', 'Make')">
+                <input app-input type="text" id="truck-make" formControlName="make" class="uppercase" maxlength="25" [readOnly]="readOnly" (input)="onText($event, 'make')" />
+              </app-form-field>
+              <app-form-field label="Model" fieldId="truck-model" [error]="errorOf('model', 'Model')">
+                <input app-input type="text" id="truck-model" formControlName="model" class="uppercase" maxlength="25" [readOnly]="readOnly" (input)="onText($event, 'model')" />
+              </app-form-field>
+              <app-form-field label="Year" fieldId="truck-year" [error]="errorOf('year', 'Year')">
+                <input
+                  app-input
+                  type="text"
+                  inputmode="numeric"
+                  id="truck-year"
+                  formControlName="year"
+                  maxlength="4"
+                  className="text-end"
+                  [readOnly]="readOnly"
+                  [error]="!!errorOf('year', 'Year')"
+                  (input)="onDigits($event, 'year')"
+                />
+              </app-form-field>
+              <app-form-field label="Mileage" fieldId="truck-mileage" [required]="true" [error]="errorOf('mileage', 'Mileage')">
+                <input
+                  app-input
+                  type="text"
+                  inputmode="numeric"
+                  id="truck-mileage"
+                  formControlName="mileage"
+                  maxlength="10"
+                  className="text-end"
+                  [readOnly]="readOnly"
+                  [error]="!!errorOf('mileage', 'Mileage')"
+                  (input)="onDigits($event, 'mileage')"
+                />
+              </app-form-field>
+              <app-form-field label="Registration" fieldId="truck-registration" [error]="errorOf('registrationNumber', 'Registration')">
+                <input app-input type="text" id="truck-registration" formControlName="registrationNumber" class="uppercase" maxlength="20" [readOnly]="readOnly" (input)="onText($event, 'registrationNumber')" />
+              </app-form-field>
+              <app-form-field label="Reg Exp Date" fieldId="truck-reg-exp" [error]="errorOf('registrationExpireDate', 'Reg Exp Date')">
+                @if (readOnly) {
+                  <input app-input type="text" id="truck-reg-exp" readonly [value]="registrationDateText()" />
+                } @else {
+                  <app-date-input
+                    formControlName="registrationExpireDate"
+                    inputId="truck-reg-exp"
+                    [minDate]="minRegistrationDate"
+                    [maxDate]="maxRegistrationDate"
+                    [error]="!!errorOf('registrationExpireDate', 'Reg Exp Date')"
+                  />
+                }
+              </app-form-field>
+              <app-form-field label="Lic Plate" fieldId="truck-plate" [error]="errorOf('licensePlateNumber', 'Lic Plate')">
+                <input app-input type="text" id="truck-plate" formControlName="licensePlateNumber" class="uppercase" maxlength="8" [readOnly]="readOnly" (input)="onText($event, 'licensePlateNumber')" />
+              </app-form-field>
+              <app-form-field label="Cap Num" fieldId="truck-cap" [error]="errorOf('capNumber', 'Cap Num')">
+                <input
+                  app-input
+                  type="text"
+                  inputmode="numeric"
+                  id="truck-cap"
+                  formControlName="capNumber"
+                  maxlength="5"
+                  className="text-end"
+                  [readOnly]="readOnly"
+                  [error]="!!errorOf('capNumber', 'Cap Num')"
+                  (input)="onDigits($event, 'capNumber')"
+                />
+              </app-form-field>
+              <app-form-field label="WEX Card Num" fieldId="truck-wex" [error]="errorOf('wexCardNumber', 'WEX Card Num')">
+                <input app-input type="text" id="truck-wex" formControlName="wexCardNumber" class="uppercase" maxlength="20" [readOnly]="readOnly" (input)="onText($event, 'wexCardNumber')" />
+              </app-form-field>
+              <app-form-field label="Condition" fieldId="truck-condition" [error]="errorOf('condition', 'Condition')">
+                <input app-input type="text" id="truck-condition" formControlName="condition" class="uppercase" maxlength="10" [readOnly]="readOnly" (input)="onText($event, 'condition')" />
+              </app-form-field>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+              <app-flag-switch formControlName="acIndicator" label="AC Indicator" />
+              <label class="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-400">
+                <app-switch [checked]="form.controls.gpsEnabled.value" [disabled]="readOnly" ariaLabel="GPS Enabled?" (checkedChange)="setFlag('gpsEnabled', $event)" />
+                GPS Enabled?
+              </label>
+              <app-flag-switch formControlName="activeIndicator" label="Active" />
+            </div>
+            @if (mode !== 'create') {
+              <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+                <div>
+                  <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+                  <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="truck-updated-at">{{ lastUpdated() }}</p>
+                </div>
+                <div>
+                  <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                  <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="truck-updated-by">{{ lastUpdatedBy() }}</p>
+                </div>
+              </div>
+            }
+          </section>
+
+          <section class="space-y-4 border-t border-gray-100 pt-5 dark:border-gray-800" aria-labelledby="truck-assign-heading">
+            <h4 id="truck-assign-heading" class="text-sm font-semibold text-gray-800 dark:text-white/90">Assignment</h4>
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-[minmax(0,1fr)_auto_8rem] sm:items-end">
+              <app-form-field label="Assigned To" fieldId="truck-assigned-to" hint="Active employees." [error]="errorOf('assignedEmployeeId', 'Assigned To')">
+                <app-lookup-select
+                  formControlName="assignedEmployeeId"
+                  inputId="truck-assigned-to"
+                  placeholder="Search by last name, first name or ID"
+                  [source]="employeeSource"
+                  [error]="!!errorOf('assignedEmployeeId', 'Assigned To')"
+                  data-testid="truck-assigned-to"
+                />
+              </app-form-field>
+              <label class="flex items-center gap-3 text-sm text-gray-700 sm:mb-8 dark:text-gray-400">
+                <app-switch
+                  [checked]="form.controls.unassignEmployee.value"
+                  [disabled]="readOnly"
+                  ariaLabel="Unassign Employee"
+                  (checkedChange)="setUnassign($event)"
+                  data-testid="truck-unassign"
+                />
+                Unassign Employee
+              </label>
+              <div class="sm:mb-8">
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">ID</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="truck-employee-id">{{ employeeIdText() }}</p>
+              </div>
+            </div>
+            <app-form-field label="Comments" fieldId="truck-comments" hint="255 characters max." [error]="errorOf('comments', 'Comments')">
+              <textarea app-textarea id="truck-comments" rows="4" formControlName="comments" maxlength="255" [readOnly]="readOnly" (input)="onComments($event)"></textarea>
+            </app-form-field>
+          </section>
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    @if (canOpenMaintenance()) {
+      <button app-button variant="outline" type="button" (click)="openMaintenance()" data-testid="truck-open-maintenance">Truck Maintenance</button>
+    }
+    @if (canOpenHistory()) {
+      <button app-button variant="outline" type="button" (click)="openHistory()" data-testid="truck-open-history">History</button>
+    }
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="truck-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="truck-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

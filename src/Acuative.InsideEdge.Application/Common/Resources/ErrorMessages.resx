@@ -594,4 +594,48 @@
     <value>Select at least one recurrence.</value>
     <comment>Add Template: the recurrences that get a new row (the legacy screen added one row per active recurrence and let unsaved rows be deleted).</comment>
   </data>
+  <data name="TruckNumberRange" xml:space="preserve">
+    <value>Enter an assigned truck number from 1 to 32767.</value>
+    <comment>Legacy 562 ASSIGNTRUCKNUM_RANGEVALIDATE (smallint column; 0 counts as empty)</comment>
+  </data>
+  <data name="TruckNumberExists" xml:space="preserve">
+    <value>Truck number {0} already exists.</value>
+    <comment>Legacy 547 ERROR_TRUCK_EXIST (checked for a new truck; the number cannot change afterwards)</comment>
+  </data>
+  <data name="TruckCapNumberRange" xml:space="preserve">
+    <value>Enter a cap number from 0 to 32767.</value>
+    <comment>Legacy 563 CAPNUM_RANGEVALIDATE</comment>
+  </data>
+  <data name="TruckMileageRange" xml:space="preserve">
+    <value>Enter a mileage from 0 to 2147483647.</value>
+    <comment>Legacy 565 MILEAGE_RANGEVALIDATE (Trucks and Truck Maintenance)</comment>
+  </data>
+  <data name="TruckYearRange" xml:space="preserve">
+    <value>Enter a year from 1 to {0}.</value>
+    <comment>Legacy 561 ERROR_YEAR: the year can be at most two years after the current year</comment>
+  </data>
+  <data name="TruckRegistrationDateRange" xml:space="preserve">
+    <value>Enter a registration expiry date from 01/01/1900 to 06/06/2079.</value>
+    <comment>Range of the legacy Reg Exp Date picker (smalldatetime column)</comment>
+  </data>
+  <data name="TruckNotSaved" xml:space="preserve">
+    <value>The truck record was not saved.</value>
+    <comment>Legacy 540 TRK_NOT_SAVE (usp_Trucks_Save returned no success message)</comment>
+  </data>
+  <data name="TruckSearchByInvalid" xml:space="preserve">
+    <value>Search by employeeId, employeeLastName, truckNumber or vin.</value>
+    <comment>Legacy Search By modes Employee ID, Employee Last Name, Assigned Truck Num and VIN</comment>
+  </data>
+  <data name="TruckSortInvalid" xml:space="preserve">
+    <value>The trucks cannot be sorted by '{0}'.</value>
+    <comment>Sort field of the truck list</comment>
+  </data>
+  <data name="TruckMaintenanceDateInFuture" xml:space="preserve">
+    <value>The maintenance date cannot be later than today.</value>
+    <comment>Legacy 551 DateLessThan (Truck Maintenance)</comment>
+  </data>
+  <data name="TruckMaintenanceAmountRange" xml:space="preserve">
+    <value>Enter a maintenance amount from 0.00 to 999999.99.</value>
+    <comment>Legacy Maint Amt currency cell: 6 whole digits and 2 decimals</comment>
+  </data>
 </root>

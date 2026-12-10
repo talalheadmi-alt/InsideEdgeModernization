@@ -1264,5 +1264,104 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ShiftTemplateNoRecurrenceSelected", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter an assigned truck number from 1 to 32767..
+        /// </summary>
+        public static string TruckNumberRange {
+            get {
+                return ResourceManager.GetString("TruckNumberRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Truck number {0} already exists..
+        /// </summary>
+        public static string TruckNumberExists {
+            get {
+                return ResourceManager.GetString("TruckNumberExists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a cap number from 0 to 32767..
+        /// </summary>
+        public static string TruckCapNumberRange {
+            get {
+                return ResourceManager.GetString("TruckCapNumberRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a mileage from 0 to 2147483647..
+        /// </summary>
+        public static string TruckMileageRange {
+            get {
+                return ResourceManager.GetString("TruckMileageRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a year from 1 to {0}..
+        /// </summary>
+        public static string TruckYearRange {
+            get {
+                return ResourceManager.GetString("TruckYearRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a registration expiry date from 01/01/1900 to 06/06/2079..
+        /// </summary>
+        public static string TruckRegistrationDateRange {
+            get {
+                return ResourceManager.GetString("TruckRegistrationDateRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The truck record was not saved..
+        /// </summary>
+        public static string TruckNotSaved {
+            get {
+                return ResourceManager.GetString("TruckNotSaved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search by employeeId, employeeLastName, truckNumber or vin..
+        /// </summary>
+        public static string TruckSearchByInvalid {
+            get {
+                return ResourceManager.GetString("TruckSearchByInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The trucks cannot be sorted by '{0}'..
+        /// </summary>
+        public static string TruckSortInvalid {
+            get {
+                return ResourceManager.GetString("TruckSortInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The maintenance date cannot be later than today..
+        /// </summary>
+        public static string TruckMaintenanceDateInFuture {
+            get {
+                return ResourceManager.GetString("TruckMaintenanceDateInFuture", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a maintenance amount from 0.00 to 999999.99..
+        /// </summary>
+        public static string TruckMaintenanceAmountRange {
+            get {
+                return ResourceManager.GetString("TruckMaintenanceAmountRange", resourceCulture);
+            }
+        }
     }
 }
