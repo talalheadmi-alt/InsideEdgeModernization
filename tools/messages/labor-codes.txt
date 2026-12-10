@@ -1,0 +1,24 @@
+# Labor Codes screen (legacy Labor\LaborCodesandRates.cs and the Labor Rates grid of Client Profile\LaborRates.cs).
+LaborCodeExists|This labor code already exists.|Legacy message 301 (LABOR_CODE_EXISTS): Labor Codes, save of a new code.
+LaborCodeInvalidCharacters|A labor code can contain only letters, digits, spaces, hyphens (-), periods (.) and underscores (_).|Legacy txtLaborCode.InvalidChars and CommonUtility.RemoveSpecialChar(OtherIdCd): Labor Codes, new code.
+LaborCodeDescriptionInvalidCharacters|A labor description cannot contain the characters < or >.|Legacy txtLaborDesc.InvalidChars: Labor Codes.
+LaborCodeTypeNotActive|Select an active labor type.|Legacy dropdown mlbrTypeCode (v_labor_type, active_ind = 'Y'): Labor Codes.
+LaborCodeClassNotActive|Select an active labor class.|Legacy dropdown mlbrClsCode (v_labor_class, active_ind = 'Y'): Labor Codes.
+LaborCodeTaxCodeNotActive|Select an active tax code.|Legacy dropdown mlbrTaxTypeCode (tax_code, active_ind = 'Y'): Labor Codes.
+LaborCodeListPriceInvalid|Enter a valid List Price: 0 or more, with at most 7 digits before and 2 after the decimal point.|Legacy message 1098 (ENTER_VALID_LAB_CODE_DESC, " List Price") and ctxtListPrice (MaxWholeDigits 7, RangeMin 0): Labor Codes.
+LaborCodeEtcInvalid|Enter a valid ETC: 0 or more, with at most 3 digits before and 2 after the decimal point.|Legacy message 1098 (ENTER_VALID_LAB_CODE_DESC, " ETC") and ctxtETC (MaxWholeDigits 3, MaxDecimalPlaces 2): Labor Codes.
+LaborCodeTripsInvalid|Enter a valid Number of Trips: a whole number from 0 to 99.|Legacy message 1098 (ENTER_VALID_LAB_CODE_DESC, " Number Of Trips") and ntxtNoofTrips (2 digits, RangeMin 0): Labor Codes.
+LaborCodeRatesViewForbidden|You do not have permission to view labor rates (Client Profile, labor rates).|Legacy sub-form permission "labor rates" of "Client Profile" (message iNONEPERMISSION): Labor Codes, Labor Rates.
+LaborCodeRatesUpdateForbidden|You do not have permission to change labor rates (Client Profile, labor rates).|Legacy LaborRates opens in view mode without Update on the sub-form permission "labor rates": Labor Codes, Labor Rates.
+LaborCodeRateContractFinalized|This contract is finalized, so its labor rates cannot be changed.|Legacy ClientContract.btnLbrRates_Click opens LaborRates read-only for a finalized contract: Labor Codes, Labor Rates.
+LaborCodeRateNoChanges|There are no labor rate changes to save.|Legacy message 137 (COULDNT_PROCESS) when nothing was changed: Labor Codes, Labor Rates.
+LaborCodeRateTooMany|At most 192 labor rates (24 hours on 8 days) can be saved at once.|The 24 hour rows and 8 day columns of the legacy Labor Rates grid: Labor Codes, Labor Rates.
+LaborCodeRateDayInvalid|The day must be 1 (Sunday) to 8 (Holiday).|Legacy grid columns Sunday to Saturday and Holiday (day_id 1 to 8): Labor Codes, Labor Rates.
+LaborCodeRateHourInvalid|The hour must be 1 (12-1AM) to 24 (11-12AM).|Legacy grid rows (hour_id 1 to 24): Labor Codes, Labor Rates.
+LaborCodeRateDuplicate|Each day and hour can be sent only once.|Labor Codes, Labor Rates save.
+LaborCodeRateValueInvalid|Enter Rate/Min and Hrs from 0 to 999.99 with at most 2 decimals.|Legacy message 158 (CORRECT_DECIMAL, 3 and 2 digits) of the Labor Rates grid: Labor Codes, Labor Rates.
+LaborCodeRateCopyClientRequired|Enter the client to copy the labor rates from.|Legacy message 138 (PLEASE_ENTER_NUMBER, "Client"): Labor Codes, Labor Rates copy.
+LaborCodeRateCopyContractRequired|Enter the contract to copy the labor rates from.|Legacy message 138 (PLEASE_ENTER_NUMBER, "Contract"): Labor Codes, Labor Rates copy.
+LaborCodeRateCopySameContract|Select a different contract to copy the labor rates from.|Legacy message 760 (PLEASE_SELECT_CD, "differnet contract cd"): Labor Codes, Labor Rates copy.
+LaborCodeRateCopySourceNotFound|The contract to copy from was not found. You can copy the standard labor rates instead.|Legacy message 117 (iDEFAULTLBRRTE) asks whether to use the standard (DEFAULT) labor rates: Labor Codes, Labor Rates copy.
+LaborCodeRateCopySourceEmpty|The contract to copy from has no labor rates.|Labor Codes, Labor Rates copy (legacy usp_ClientContractLaborRates mode SFA copied nothing and the screen still reported success).

@@ -446,4 +446,488 @@
     <value>Select an active contact type.</value>
     <comment>Vendor contacts: contact_type_cd is not an active vendor contact type.</comment>
   </data>
+  <data name="SalesQuotaEmployeeInvalid" xml:space="preserve">
+    <value>Please enter a valid Employee ID.</value>
+    <comment>Legacy 230 (iVALID_EMPID). Employee Sales Quota: the id is unknown, or the employee has no employee type (the legacy query joins emp_emp_type and emp_type).</comment>
+  </data>
+  <data name="SalesQuotaRowRequired" xml:space="preserve">
+    <value>Row {0}: {1} is required.</value>
+    <comment>Legacy 1027 (iMANDATORY_FIELD, "row N field: 'Caption'") and 1026 (iINVALIDDATA, empty Effective Date). {0} row number in the grid, {1} column caption. Employee Sales Quota.</comment>
+  </data>
+  <data name="SalesQuotaEffectiveDateFirstOfMonth" xml:space="preserve">
+    <value>Row {0}: the Effective Date must be the first day of a month.</value>
+    <comment>Legacy 1029 (iINVALID_EFF_DATE). {0} row number. Employee Sales Quota quota grid.</comment>
+  </data>
+  <data name="SalesQuotaDateOutOfRange" xml:space="preserve">
+    <value>Row {0}: enter a valid {1} from 01/01/1900 to 06/06/2079.</value>
+    <comment>Legacy 1037 (iINCORRECT_DATE_FORMAT); the smalldatetime range. {0} row number, {1} column caption. Employee Sales Quota.</comment>
+  </data>
+  <data name="SalesQuotaEffectiveDateDuplicate" xml:space="preserve">
+    <value>Row {0}: another quota row already has the Effective Date {1}.</value>
+    <comment>Legacy 1034 (iINVALID_DATE). {0} row number, {1} the date (MM/dd/yyyy). Employee Sales Quota quota grid.</comment>
+  </data>
+  <data name="SalesQuotaAmountInvalid" xml:space="preserve">
+    <value>Row {0}: Quota Amount must be a number with at most 11 digits before and 2 digits after the decimal point.</value>
+    <comment>Legacy 1033 (iINVALID_QUOTA_AMT); emp_quota_setup.quota_amt is decimal(13,2). {0} row number.</comment>
+  </data>
+  <data name="SalesQuotaMinimumPercentageInvalid" xml:space="preserve">
+    <value>Row {0}: Min Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point.</value>
+    <comment>Legacy 1030 (iINVALID_MIN_PERCENTAGE); min_pct_value is decimal(10,2). {0} row number.</comment>
+  </data>
+  <data name="SalesQuotaMaximumPercentageInvalid" xml:space="preserve">
+    <value>Row {0}: Max Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point.</value>
+    <comment>Legacy 1031 (iINVALID_MAX_PERCENTAGE); max_pct_value is decimal(10,2). {0} row number.</comment>
+  </data>
+  <data name="SalesQuotaDollarsPerPointInvalid" xml:space="preserve">
+    <value>Row {0}: $ Per % Point must be a number with at most 8 digits before and 2 digits after the decimal point.</value>
+    <comment>Legacy 1032 (iINVALID_PERCENTAGE); dollar_per_percentage_point is decimal(10,2). {0} row number.</comment>
+  </data>
+  <data name="SalesQuotaPercentageDuplicate" xml:space="preserve">
+    <value>Row {0}: duplicate data cannot be inserted in the Quota Percentage. Another row has the same Min Percentage Value, Max Percentage Value and $ Per % Point.</value>
+    <comment>Legacy 1038 (iPRIMARY_VIOLATION); the primary key of emp_quota_percentages. {0} row number.</comment>
+  </data>
+  <data name="SalesQuotaPercentageDateMismatch" xml:space="preserve">
+    <value>All quota percentage rows must have the same Effective Date.</value>
+    <comment>Legacy dgPercentage_CellEndEdit copies a changed Effective Date to every row; no legacy number. Employee Sales Quota percentages grid.</comment>
+  </data>
+  <data name="SalesQuotaPercentagesExist" xml:space="preserve">
+    <value>This employee already has quota percentages. Change the existing rows instead of adding new ones.</value>
+    <comment>Legacy: the percentages Add button is enabled only while the grid is empty; no legacy number.</comment>
+  </data>
+  <data name="SalesQuotaEmployeeInactive" xml:space="preserve">
+    <value>The employee is not active, so the sales commission setup cannot be changed.</value>
+    <comment>Legacy: both grids and the Sales Commission Payable choice are read-only for an inactive employee; no legacy number.</comment>
+  </data>
+  <data name="SalesQuotaNotPaidReadOnly" xml:space="preserve">
+    <value>Commission is not paid to this employee (Comm not Paid), so the quota amounts and the percentages cannot be changed.</value>
+    <comment>Legacy 1036 (iCOMMNOTPAID): Comm not Paid makes both grids read-only and discards their unsaved changes.</comment>
+  </data>
+  <data name="SalesQuotaIndicatorInvalid" xml:space="preserve">
+    <value>Select Comm on Account or Comm not Paid.</value>
+    <comment>Legacy Sales Commission Payable radio buttons (required). Comm on Total Account (T) is hidden on the legacy form: it is kept when stored but cannot be chosen.</comment>
+  </data>
+  <data name="ShiftTemplateStartTimeInvalid" xml:space="preserve">
+    <value>Invalid Start Time</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow, ValidateTemplateRow and the Start Time cell check: a time HH:MM of the 24-hour clock is required.</comment>
+  </data>
+  <data name="ShiftTemplateEndTimeInvalid" xml:space="preserve">
+    <value>Invalid End Time</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow, ValidateTemplateRow and the End Time cell check: a time HH:MM of the 24-hour clock is required.</comment>
+  </data>
+  <data name="ShiftTemplateEndTimeBeforeStart" xml:space="preserve">
+    <value>End Time should be greater than Start Time</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow and ValidateTemplateRow (DatePeriod: an equal time passes).</comment>
+  </data>
+  <data name="ShiftTemplateValueNegative" xml:space="preserve">
+    <value>{0} should be greater or equal to 0</value>
+    <comment>Legacy EmpShiftTemplate ValidateParmRow and ValidateTemplateRow. {0} is the caption, for example Travel To Hrs.</comment>
+  </data>
+  <data name="ShiftTemplateValueTooHigh" xml:space="preserve">
+    <value>{0} should be {1} or less.</value>
+    <comment>Legacy EmpShiftTemplate: the Shift Parameter hours boxes stop at 24 and the cost boxes at 9999.99; the template columns are decimal(7,2). {0} is the caption, {1} the maximum.</comment>
+  </data>
+  <data name="ShiftTemplateStartDateInvalid" xml:space="preserve">
+    <value>Invalid Scheduled Start Date</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow and the Sched Start Dt cell check.</comment>
+  </data>
+  <data name="ShiftTemplateEndDateInvalid" xml:space="preserve">
+    <value>Invalid Scheduled End Date</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow and the Sched End Dt cell check.</comment>
+  </data>
+  <data name="ShiftTemplateEndDateBeforeStart" xml:space="preserve">
+    <value>Scheduled End Date should be greater than Scheduled Start Date</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow (DatePeriod: an equal date passes).</comment>
+  </data>
+  <data name="ShiftTemplateStartDateBeforeToday" xml:space="preserve">
+    <value>Scheduled Start Date cannot be less than today</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow for a new template row.</comment>
+  </data>
+  <data name="ShiftTemplateDateOutOfRange" xml:space="preserve">
+    <value>Enter a date between 01/01/1900 and 06/06/2079.</value>
+    <comment>smalldatetime range of emp_shift_template.sched_start_dt and sched_end_dt.</comment>
+  </data>
+  <data name="ShiftTemplateRecurrenceRequired" xml:space="preserve">
+    <value>Recurrence cannot be empty</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow.</comment>
+  </data>
+  <data name="ShiftTemplateRecurrenceInvalid" xml:space="preserve">
+    <value>Select an active recurrence from the list.</value>
+    <comment>Legacy EmpShiftTemplate: the Recurrence combo lists the active rows of emp_shift_recurrence.</comment>
+  </data>
+  <data name="ShiftTemplateRecurrenceOverlap" xml:space="preserve">
+    <value>Duplicate recurrence row not allowed for given time period</value>
+    <comment>Legacy EmpShiftTemplate ValidateTemplateRow: the same recurrence twice in overlapping dates of one technician (end dates included).</comment>
+  </data>
+  <data name="ShiftTemplateParameterRequired" xml:space="preserve">
+    <value>Please add and save Shift Parameter before adding new template</value>
+    <comment>Legacy EmpShiftTemplate IsParamEdited (the Add and Add Template buttons).</comment>
+  </data>
+  <data name="ShiftTemplateParameterExists" xml:space="preserve">
+    <value>This technician already has a Shift Parameter.</value>
+    <comment>Legacy EmpShiftTemplate: the Shift Parameter Add button is disabled when the technician has one.</comment>
+  </data>
+  <data name="ShiftTemplatePastRowLocked" xml:space="preserve">
+    <value>A template row that ended before today cannot be changed.</value>
+    <comment>Legacy EmpShiftTemplate EnableDisableTemplateRow: every cell of an old template row is disabled.</comment>
+  </data>
+  <data name="ShiftTemplateCurrentRowLocked" xml:space="preserve">
+    <value>The Sched Start Dt, Recurrence, Start Time and End Time of the current template cannot be changed.</value>
+    <comment>Legacy EmpShiftTemplate EnableDisableTemplateRow: those cells of the current template are disabled.</comment>
+  </data>
+  <data name="ShiftTemplateNewStartRequired" xml:space="preserve">
+    <value>Please enter Start Date</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNewStartBeforeToday" xml:space="preserve">
+    <value>Please enter Start Date &gt;= Today</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNewEndRequired" xml:space="preserve">
+    <value>Please enter End Date</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNewEndNotAfterStart" xml:space="preserve">
+    <value>Please enter End Date &gt; Start Date</value>
+    <comment>Legacy ShiftTemplatePopUp (Enter Template Dates).</comment>
+  </data>
+  <data name="ShiftTemplateNoRecurrenceSelected" xml:space="preserve">
+    <value>Select at least one recurrence.</value>
+    <comment>Add Template: the recurrences that get a new row (the legacy screen added one row per active recurrence and let unsaved rows be deleted).</comment>
+  </data>
+  <data name="TruckNumberRange" xml:space="preserve">
+    <value>Enter an assigned truck number from 1 to 32767.</value>
+    <comment>Legacy 562 ASSIGNTRUCKNUM_RANGEVALIDATE (smallint column; 0 counts as empty)</comment>
+  </data>
+  <data name="TruckNumberExists" xml:space="preserve">
+    <value>Truck number {0} already exists.</value>
+    <comment>Legacy 547 ERROR_TRUCK_EXIST (checked for a new truck; the number cannot change afterwards)</comment>
+  </data>
+  <data name="TruckCapNumberRange" xml:space="preserve">
+    <value>Enter a cap number from 0 to 32767.</value>
+    <comment>Legacy 563 CAPNUM_RANGEVALIDATE</comment>
+  </data>
+  <data name="TruckMileageRange" xml:space="preserve">
+    <value>Enter a mileage from 0 to 2147483647.</value>
+    <comment>Legacy 565 MILEAGE_RANGEVALIDATE (Trucks and Truck Maintenance)</comment>
+  </data>
+  <data name="TruckYearRange" xml:space="preserve">
+    <value>Enter a year from 1 to {0}.</value>
+    <comment>Legacy 561 ERROR_YEAR: the year can be at most two years after the current year</comment>
+  </data>
+  <data name="TruckRegistrationDateRange" xml:space="preserve">
+    <value>Enter a registration expiry date from 01/01/1900 to 06/06/2079.</value>
+    <comment>Range of the legacy Reg Exp Date picker (smalldatetime column)</comment>
+  </data>
+  <data name="TruckNotSaved" xml:space="preserve">
+    <value>The truck record was not saved.</value>
+    <comment>Legacy 540 TRK_NOT_SAVE (usp_Trucks_Save returned no success message)</comment>
+  </data>
+  <data name="TruckSearchByInvalid" xml:space="preserve">
+    <value>Search by employeeId, employeeLastName, truckNumber or vin.</value>
+    <comment>Legacy Search By modes Employee ID, Employee Last Name, Assigned Truck Num and VIN</comment>
+  </data>
+  <data name="TruckSortInvalid" xml:space="preserve">
+    <value>The trucks cannot be sorted by '{0}'.</value>
+    <comment>Sort field of the truck list</comment>
+  </data>
+  <data name="TruckMaintenanceDateInFuture" xml:space="preserve">
+    <value>The maintenance date cannot be later than today.</value>
+    <comment>Legacy 551 DateLessThan (Truck Maintenance)</comment>
+  </data>
+  <data name="TruckMaintenanceAmountRange" xml:space="preserve">
+    <value>Enter a maintenance amount from 0.00 to 999999.99.</value>
+    <comment>Legacy Maint Amt currency cell: 6 whole digits and 2 decimals</comment>
+  </data>
+  <data name="ProductIdTooShort" xml:space="preserve">
+    <value>Product ID must have at least 2 characters.</value>
+    <comment>Legacy 10 "Product ID or Desc should not be less than 2 char" (new product).</comment>
+  </data>
+  <data name="ProductDescTooShort" xml:space="preserve">
+    <value>Product Desc must have at least 2 characters.</value>
+    <comment>Legacy 10 "Product ID or Desc should not be less than 2 char" (new product).</comment>
+  </data>
+  <data name="ProductIdInvalidCharacters" xml:space="preserve">
+    <value>Product ID cannot contain the characters " &amp; ' &lt; or &gt;.</value>
+    <comment>Legacy txtProductId removes these characters (CommonUtility.ECharType.ProductIdAdd).</comment>
+  </data>
+  <data name="ProductListPriceNegative" xml:space="preserve">
+    <value>Manufacturer List Price cannot be negative.</value>
+    <comment>Legacy 20517 (ctxtManufListPrice_Leave).</comment>
+  </data>
+  <data name="ProductManufacturerNotActive" xml:space="preserve">
+    <value>The manufacturer does not exist or is not active.</value>
+    <comment>Legacy Manufacturer dropdown: active manufacturers (STR_GETMANUFACTURER_SQL).</comment>
+  </data>
+  <data name="ProductStockingCodeNotActive" xml:space="preserve">
+    <value>The stocking code does not exist or is not active.</value>
+    <comment>Legacy Stocking Code dropdown: active stocking statuses (STR_GETSTOCKING_CD_SQL).</comment>
+  </data>
+  <data name="ProductInventoryTypeNotFound" xml:space="preserve">
+    <value>The inventory tracking type does not exist.</value>
+    <comment>Legacy Inventory Tracking dropdown (STR_GETINVENTORY_TYPE_SQL).</comment>
+  </data>
+  <data name="ProductClassNotFound" xml:space="preserve">
+    <value>The product class code does not exist.</value>
+    <comment>Legacy Product Class Cd dropdown (STR_GETPRODUCT_CLASSCD_SQL).</comment>
+  </data>
+  <data name="ProductTaxCodeNotActive" xml:space="preserve">
+    <value>The tax code is not an active tax code.</value>
+    <comment>Legacy Tax Code dropdown: active tax_code rows (LaborComponent.GetTaxType).</comment>
+  </data>
+  <data name="ProductMaintenanceTaxCodeNotActive" xml:space="preserve">
+    <value>The maintenance tax code is not an active tax code.</value>
+    <comment>Legacy Maintenance Tax Code dropdown: active tax_code rows (LaborComponent.GetTaxType).</comment>
+  </data>
+  <data name="ProductSerialIndicatorNoPermission" xml:space="preserve">
+    <value>You do not have permission to change Serial Ind.</value>
+    <comment>Legacy 8016 and the field permission "chkSerialInd" of the menu.</comment>
+  </data>
+  <data name="ProductSerialIndicatorInUse" xml:space="preserve">
+    <value>Serial Ind cannot be changed: the product is on an RMA, in vendor or warehouse stock, or on an open order with serial numbers.</value>
+    <comment>Legacy 20516 (usp_check_product in chkSerialInd_Click).</comment>
+  </data>
+  <data name="ProductBundledHasComponents" xml:space="preserve">
+    <value>Bundled Product cannot be cleared while the product has component parts.</value>
+    <comment>Legacy chkBundled is disabled while usp_get_bundled_Product returns component parts.</comment>
+  </data>
+  <data name="ProductDeleteHasComponents" xml:space="preserve">
+    <value>The product was not deleted: it has component parts. Remove them first.</value>
+    <comment>Legacy 2036 (GetBundledComponentParts before the delete).</comment>
+  </data>
+  <data name="ProductDeleteInUse" xml:space="preserve">
+    <value>The product was not deleted: it is on an RMA, in vendor or warehouse stock, on an open order, or used by other records.</value>
+    <comment>Legacy 2036 (usp_check_product before the delete; foreign keys of the product).</comment>
+  </data>
+  <data name="ProductSearchIdTooShort" xml:space="preserve">
+    <value>Enter at least 2 characters of the Product ID.</value>
+    <comment>Legacy 3039 (search by Product ID).</comment>
+  </data>
+  <data name="ProductSearchDescTooShort" xml:space="preserve">
+    <value>Enter at least 3 characters of the Product Desc.</value>
+    <comment>Legacy 2027 (search by Product Desc).</comment>
+  </data>
+  <data name="ProductSearchPhraseTooLong" xml:space="preserve">
+    <value>Enter at most 10 characters of the contained phrase.</value>
+    <comment>Legacy search text box MaxLength 10 (Contained Phrase).</comment>
+  </data>
+  <data name="ProductSearchModeInvalid" xml:space="preserve">
+    <value>Search by productId, productDesc, prodClassCd or containedPhrase.</value>
+    <comment>The four modes of the legacy search control.</comment>
+  </data>
+  <data name="ProductNotBundled" xml:space="preserve">
+    <value>Only a bundled product has component parts.</value>
+    <comment>Legacy Components button: shown for bundled products only.</comment>
+  </data>
+  <data name="ProductComponentProductRequired" xml:space="preserve">
+    <value>Component part {0}: select a product ID.</value>
+    <comment>Legacy 2040 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentQuantityRequired" xml:space="preserve">
+    <value>Component part {0}: enter the quantity.</value>
+    <comment>Legacy 2041 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentQuantityPositive" xml:space="preserve">
+    <value>Component part {0}: the quantity must be greater than 0.</value>
+    <comment>Legacy 2024 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentQuantityTooLarge" xml:space="preserve">
+    <value>Component part {0}: the quantity can have at most 6 digits.</value>
+    <comment>Legacy quantity cell MaxLength 6. {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentManufacturerRequired" xml:space="preserve">
+    <value>Component part {0}: select the manufacturer.</value>
+    <comment>Legacy 20519 (BundledProduct btnSav_Click). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentIsBundle" xml:space="preserve">
+    <value>Component part {0}: a bundled product cannot be its own component part.</value>
+    <comment>Legacy 20515 (BundledProduct CheckBundledProd). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentDuplicate" xml:space="preserve">
+    <value>Component part {0}: the product is already a component part of this bundle.</value>
+    <comment>Legacy 11 (BundledProduct CheckDuplicate). {0} is the line number.</comment>
+  </data>
+  <data name="ProductComponentNotActive" xml:space="preserve">
+    <value>Component part {0}: the product ID is not an active product of the manufacturer.</value>
+    <comment>Legacy 2026 (BundledProduct: component products are active products). {0} is the line number.</comment>
+  </data>
+  <data name="ProductCommentMemoCodeRequired" xml:space="preserve">
+    <value>Select a memo code.</value>
+    <comment>Legacy 2032 (ProductComments btn_Save_Click).</comment>
+  </data>
+  <data name="ProductCommentMemoCodeInvalid" xml:space="preserve">
+    <value>The memo code must be PROD-PCK or PROD-STA.</value>
+    <comment>Legacy memo codes of the Internal Comments popup (STR_GET_MEMOCODE_SQL).</comment>
+  </data>
+  <data name="ProductCommentRequired" xml:space="preserve">
+    <value>Enter a comment.</value>
+    <comment>Legacy 17 (ProductComments btn_Save_Click).</comment>
+  </data>
+  <data name="ProductSaveFailed" xml:space="preserve">
+    <value>The product was not saved. Try again.</value>
+    <comment>Legacy 119 (general error): usp_i_u_product returned neither 1 (saved) nor 2 (already exists).</comment>
+  </data>
+  <data name="LaborCodeExists" xml:space="preserve">
+    <value>This labor code already exists.</value>
+    <comment>Legacy message 301 (LABOR_CODE_EXISTS): Labor Codes, save of a new code.</comment>
+  </data>
+  <data name="LaborCodeInvalidCharacters" xml:space="preserve">
+    <value>A labor code can contain only letters, digits, spaces, hyphens (-), periods (.) and underscores (_).</value>
+    <comment>Legacy txtLaborCode.InvalidChars and CommonUtility.RemoveSpecialChar(OtherIdCd): Labor Codes, new code.</comment>
+  </data>
+  <data name="LaborCodeDescriptionInvalidCharacters" xml:space="preserve">
+    <value>A labor description cannot contain the characters &lt; or &gt;.</value>
+    <comment>Legacy txtLaborDesc.InvalidChars: Labor Codes.</comment>
+  </data>
+  <data name="LaborCodeTypeNotActive" xml:space="preserve">
+    <value>Select an active labor type.</value>
+    <comment>Legacy dropdown mlbrTypeCode (v_labor_type, active_ind = 'Y'): Labor Codes.</comment>
+  </data>
+  <data name="LaborCodeClassNotActive" xml:space="preserve">
+    <value>Select an active labor class.</value>
+    <comment>Legacy dropdown mlbrClsCode (v_labor_class, active_ind = 'Y'): Labor Codes.</comment>
+  </data>
+  <data name="LaborCodeTaxCodeNotActive" xml:space="preserve">
+    <value>Select an active tax code.</value>
+    <comment>Legacy dropdown mlbrTaxTypeCode (tax_code, active_ind = 'Y'): Labor Codes.</comment>
+  </data>
+  <data name="LaborCodeListPriceInvalid" xml:space="preserve">
+    <value>Enter a valid List Price: 0 or more, with at most 7 digits before and 2 after the decimal point.</value>
+    <comment>Legacy message 1098 (ENTER_VALID_LAB_CODE_DESC, " List Price") and ctxtListPrice (MaxWholeDigits 7, RangeMin 0): Labor Codes.</comment>
+  </data>
+  <data name="LaborCodeEtcInvalid" xml:space="preserve">
+    <value>Enter a valid ETC: 0 or more, with at most 3 digits before and 2 after the decimal point.</value>
+    <comment>Legacy message 1098 (ENTER_VALID_LAB_CODE_DESC, " ETC") and ctxtETC (MaxWholeDigits 3, MaxDecimalPlaces 2): Labor Codes.</comment>
+  </data>
+  <data name="LaborCodeTripsInvalid" xml:space="preserve">
+    <value>Enter a valid Number of Trips: a whole number from 0 to 99.</value>
+    <comment>Legacy message 1098 (ENTER_VALID_LAB_CODE_DESC, " Number Of Trips") and ntxtNoofTrips (2 digits, RangeMin 0): Labor Codes.</comment>
+  </data>
+  <data name="LaborCodeRatesViewForbidden" xml:space="preserve">
+    <value>You do not have permission to view labor rates (Client Profile, labor rates).</value>
+    <comment>Legacy sub-form permission "labor rates" of "Client Profile" (message iNONEPERMISSION): Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRatesUpdateForbidden" xml:space="preserve">
+    <value>You do not have permission to change labor rates (Client Profile, labor rates).</value>
+    <comment>Legacy LaborRates opens in view mode without Update on the sub-form permission "labor rates": Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRateContractFinalized" xml:space="preserve">
+    <value>This contract is finalized, so its labor rates cannot be changed.</value>
+    <comment>Legacy ClientContract.btnLbrRates_Click opens LaborRates read-only for a finalized contract: Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRateNoChanges" xml:space="preserve">
+    <value>There are no labor rate changes to save.</value>
+    <comment>Legacy message 137 (COULDNT_PROCESS) when nothing was changed: Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRateTooMany" xml:space="preserve">
+    <value>At most 192 labor rates (24 hours on 8 days) can be saved at once.</value>
+    <comment>The 24 hour rows and 8 day columns of the legacy Labor Rates grid: Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRateDayInvalid" xml:space="preserve">
+    <value>The day must be 1 (Sunday) to 8 (Holiday).</value>
+    <comment>Legacy grid columns Sunday to Saturday and Holiday (day_id 1 to 8): Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRateHourInvalid" xml:space="preserve">
+    <value>The hour must be 1 (12-1AM) to 24 (11-12AM).</value>
+    <comment>Legacy grid rows (hour_id 1 to 24): Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRateDuplicate" xml:space="preserve">
+    <value>Each day and hour can be sent only once.</value>
+    <comment>Labor Codes, Labor Rates save.</comment>
+  </data>
+  <data name="LaborCodeRateValueInvalid" xml:space="preserve">
+    <value>Enter Rate/Min and Hrs from 0 to 999.99 with at most 2 decimals.</value>
+    <comment>Legacy message 158 (CORRECT_DECIMAL, 3 and 2 digits) of the Labor Rates grid: Labor Codes, Labor Rates.</comment>
+  </data>
+  <data name="LaborCodeRateCopyClientRequired" xml:space="preserve">
+    <value>Enter the client to copy the labor rates from.</value>
+    <comment>Legacy message 138 (PLEASE_ENTER_NUMBER, "Client"): Labor Codes, Labor Rates copy.</comment>
+  </data>
+  <data name="LaborCodeRateCopyContractRequired" xml:space="preserve">
+    <value>Enter the contract to copy the labor rates from.</value>
+    <comment>Legacy message 138 (PLEASE_ENTER_NUMBER, "Contract"): Labor Codes, Labor Rates copy.</comment>
+  </data>
+  <data name="LaborCodeRateCopySameContract" xml:space="preserve">
+    <value>Select a different contract to copy the labor rates from.</value>
+    <comment>Legacy message 760 (PLEASE_SELECT_CD, "differnet contract cd"): Labor Codes, Labor Rates copy.</comment>
+  </data>
+  <data name="LaborCodeRateCopySourceNotFound" xml:space="preserve">
+    <value>The contract to copy from was not found. You can copy the standard labor rates instead.</value>
+    <comment>Legacy message 117 (iDEFAULTLBRRTE) asks whether to use the standard (DEFAULT) labor rates: Labor Codes, Labor Rates copy.</comment>
+  </data>
+  <data name="LaborCodeRateCopySourceEmpty" xml:space="preserve">
+    <value>The contract to copy from has no labor rates.</value>
+    <comment>Labor Codes, Labor Rates copy (legacy usp_ClientContractLaborRates mode SFA copied nothing and the screen still reported success).</comment>
+  </data>
+  <data name="ZipAssignmentCountryInvalid" xml:space="preserve">
+    <value>Country must be USA (US) or Canada (CA).</value>
+    <comment>Technician Area Assignment: the legacy Country combo lists USA and Canada only.</comment>
+  </data>
+  <data name="ZipAssignmentOptionInvalid" xml:space="preserve">
+    <value>Choose an Assignment Option of the country: By State, By Area Code, By County, By City or By ZipCode Block for USA; By Province, By Area Code, By Municipality or By ZipCode Block for Canada.</value>
+    <comment>Technician Area Assignment: the Assignment Option combo (cmbAssignOptions).</comment>
+  </data>
+  <data name="ZipAssignmentPleaseSelect" xml:space="preserve">
+    <value>Please select {0}.</value>
+    <comment>Legacy message 8030 (PLEASE_SELECT) with the caption of the empty list (State, Province, Area Code, County, City, Municipality).</comment>
+  </data>
+  <data name="ZipAssignmentSelectOne" xml:space="preserve">
+    <value>Select one {0} for this Assignment Option.</value>
+    <comment>Technician Area Assignment: the state list takes one selection except for By State and By Province.</comment>
+  </data>
+  <data name="ZipAssignmentTooManyValues" xml:space="preserve">
+    <value>Select at most {0} values of {1}.</value>
+    <comment>Technician Area Assignment: the largest list of area codes, counties, cities or municipalities one search accepts.</comment>
+  </data>
+  <data name="ZipAssignmentZipCodeFormat" xml:space="preserve">
+    <value>{0} must match the zip code format {1}.</value>
+    <comment>Technician Area Assignment: the ZipCode From and Thru boxes use the zip mask of the country (legacy 837 when empty).</comment>
+  </data>
+  <data name="ZipAssignmentZipCodeRange" xml:space="preserve">
+    <value>Zipcode From cannot be greater than Zipcode Thru.</value>
+    <comment>Legacy message 838 (ZIPCODE_RANGE), checked for USA only like the legacy form.</comment>
+  </data>
+  <data name="ZipAssignmentTechnicianInvalid" xml:space="preserve">
+    <value>Employee {0} is not an active technician. Please enter a valid Employee Id.</value>
+    <comment>Legacy message 814 (VALID_EMP_ID): the Employee combo lists active employees of type TECH.</comment>
+  </data>
+  <data name="ZipAssignmentNothingSelected" xml:space="preserve">
+    <value>Select the zip codes to assign: tick Reassign(Y/N) or use Select All.</value>
+    <comment>Technician Area Assignment: Save stays disabled until a row is ticked.</comment>
+  </data>
+  <data name="ZipAssignmentTooManySelected" xml:space="preserve">
+    <value>Select at most {0} zip codes, or use Select All to assign every zip code of the search.</value>
+    <comment>Technician Area Assignment: the largest list of ticked rows one Save accepts.</comment>
+  </data>
+  <data name="ZipAssignmentZipCodeNotFound" xml:space="preserve">
+    <value>Zip code {0} ({1}) is not a zip code of {2}.</value>
+    <comment>Technician Area Assignment: the ticked rows must be zip codes of the country (zipcode_us or zipcode_canada).</comment>
+  </data>
+  <data name="ZipAssignmentCannotReassign" xml:space="preserve">
+    <value>Employee {0} has no assigned zip codes to reassign.</value>
+    <comment>Legacy message 830 (CAN_NOT_REASSIGN).</comment>
+  </data>
+  <data name="ZipAssignmentNothingToErase" xml:space="preserve">
+    <value>There are no assigned zip codes to erase for this selection.</value>
+    <comment>Legacy message 831 (CAN_NOT_ERASE).</comment>
+  </data>
+  <data name="ZipAssignmentSameTechnician" xml:space="preserve">
+    <value>Choose a technician other than employee {0} to reassign the zip codes to.</value>
+    <comment>Technician Area Assignment: Reassign To.</comment>
+  </data>
+  <data name="ZipAssignmentFilterColumnInvalid" xml:space="preserve">
+    <value>Choose a Column of the list.</value>
+    <comment>Unassigned Zip Code: the Column combo (cmbColumn).</comment>
+  </data>
+  <data name="ZipAssignmentFilterOperatorInvalid" xml:space="preserve">
+    <value>Choose an Operator of the list.</value>
+    <comment>Unassigned Zip Code: the Operator combo (cmbOperator).</comment>
+  </data>
+  <data name="ZipAssignmentZoneNumeric" xml:space="preserve">
+    <value>Zone must be a whole number.</value>
+    <comment>Unassigned Zip Code: the Zone value box takes digits only (txtNumericValue).</comment>
+  </data>
+  <data name="ZipAssignmentAssignRequired" xml:space="preserve">
+    <value>Select a technician in the Assign column of the zip codes to save.</value>
+    <comment>Unassigned Zip Code: only the rows with an Assign value are saved.</comment>
+  </data>
 </root>

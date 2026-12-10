@@ -1,0 +1,19 @@
+# Maintain > Field Technicians > Zip Code Assignment (legacy menu "Technician Area Assignment", Employee\TechnicianAreaAssign.cs and Employee\UnassingnedZipcode.cs).
+ZipAssignmentCountryInvalid|Country must be USA (US) or Canada (CA).|Technician Area Assignment: the legacy Country combo lists USA and Canada only.
+ZipAssignmentOptionInvalid|Choose an Assignment Option of the country: By State, By Area Code, By County, By City or By ZipCode Block for USA; By Province, By Area Code, By Municipality or By ZipCode Block for Canada.|Technician Area Assignment: the Assignment Option combo (cmbAssignOptions).
+ZipAssignmentPleaseSelect|Please select {0}.|Legacy message 8030 (PLEASE_SELECT) with the caption of the empty list (State, Province, Area Code, County, City, Municipality).
+ZipAssignmentSelectOne|Select one {0} for this Assignment Option.|Technician Area Assignment: the state list takes one selection except for By State and By Province.
+ZipAssignmentTooManyValues|Select at most {0} values of {1}.|Technician Area Assignment: the largest list of area codes, counties, cities or municipalities one search accepts.
+ZipAssignmentZipCodeFormat|{0} must match the zip code format {1}.|Technician Area Assignment: the ZipCode From and Thru boxes use the zip mask of the country (legacy 837 when empty).
+ZipAssignmentZipCodeRange|Zipcode From cannot be greater than Zipcode Thru.|Legacy message 838 (ZIPCODE_RANGE), checked for USA only like the legacy form.
+ZipAssignmentTechnicianInvalid|Employee {0} is not an active technician. Please enter a valid Employee Id.|Legacy message 814 (VALID_EMP_ID): the Employee combo lists active employees of type TECH.
+ZipAssignmentNothingSelected|Select the zip codes to assign: tick Reassign(Y/N) or use Select All.|Technician Area Assignment: Save stays disabled until a row is ticked.
+ZipAssignmentTooManySelected|Select at most {0} zip codes, or use Select All to assign every zip code of the search.|Technician Area Assignment: the largest list of ticked rows one Save accepts.
+ZipAssignmentZipCodeNotFound|Zip code {0} ({1}) is not a zip code of {2}.|Technician Area Assignment: the ticked rows must be zip codes of the country (zipcode_us or zipcode_canada).
+ZipAssignmentCannotReassign|Employee {0} has no assigned zip codes to reassign.|Legacy message 830 (CAN_NOT_REASSIGN).
+ZipAssignmentNothingToErase|There are no assigned zip codes to erase for this selection.|Legacy message 831 (CAN_NOT_ERASE).
+ZipAssignmentSameTechnician|Choose a technician other than employee {0} to reassign the zip codes to.|Technician Area Assignment: Reassign To.
+ZipAssignmentFilterColumnInvalid|Choose a Column of the list.|Unassigned Zip Code: the Column combo (cmbColumn).
+ZipAssignmentFilterOperatorInvalid|Choose an Operator of the list.|Unassigned Zip Code: the Operator combo (cmbOperator).
+ZipAssignmentZoneNumeric|Zone must be a whole number.|Unassigned Zip Code: the Zone value box takes digits only (txtNumericValue).
+ZipAssignmentAssignRequired|Select a technician in the Assign column of the zip codes to save.|Unassigned Zip Code: only the rows with an Assign value are saved.

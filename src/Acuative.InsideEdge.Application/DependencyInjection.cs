@@ -5,6 +5,7 @@ using Acuative.InsideEdge.Application.Identity.Menus;
 using Acuative.InsideEdge.Application.Identity.Profile;
 using Acuative.InsideEdge.Application.Setup.Lookups;
 using Acuative.InsideEdge.Application.Setup.Metadata;
+using Acuative.InsideEdge.Application.Setup.Registration;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -44,6 +45,16 @@ public static class DependencyInjection
         services.AddScoped<Setup.Services.IEmployeeRoleDetailsService, Setup.Services.Setup.EmployeeRoleDetailsService>();
         services.AddScoped<Setup.Services.IVendorEmployeeService, Setup.Services.Setup.VendorEmployeeService>();
         services.AddScoped<Setup.Services.IVendorContactService, Setup.Services.Setup.VendorContactService>();
+
+        // Each screen registers its own services in Setup/Registration/{Screen}ScreenRegistration.cs.
+        services.AddEmployeeScreen();
+        services.AddEmployeeSalesQuotaScreen();
+        services.AddLaborCodeScreen();
+        services.AddProductScreen();
+        services.AddSiteScreen();
+        services.AddTruckScreen();
+        services.AddZipCodeAssignmentScreen();
+        services.AddShiftTemplateScreen();
 
         return services;
     }

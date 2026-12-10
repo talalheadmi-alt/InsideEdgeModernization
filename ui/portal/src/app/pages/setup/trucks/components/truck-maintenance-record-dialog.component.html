@@ -1,0 +1,77 @@
+<app-dialog-shell [title]="title" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  <div class="space-y-5">
+    @if (conflict()) {
+      <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="maintenance-record-conflict" />
+    }
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="maintenance-record-error" />
+    }
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+      <app-form-field label="Maint Date" fieldId="maintenance-date" [required]="true" [error]="errorOf('maintenanceDate', 'Maint Date')">
+        @if (readOnly) {
+          <input app-input type="text" id="maintenance-date" readonly [value]="dateText()" />
+        } @else {
+          <app-date-input formControlName="maintenanceDate" inputId="maintenance-date" [maxDate]="today" [error]="!!errorOf('maintenanceDate', 'Maint Date')" />
+        }
+      </app-form-field>
+      <app-form-field label="Mileage" fieldId="maintenance-mileage" [error]="errorOf('mileage', 'Mileage')">
+        <input
+          app-input
+          type="text"
+          inputmode="numeric"
+          id="maintenance-mileage"
+          formControlName="mileage"
+          maxlength="10"
+          className="text-end"
+          [readOnly]="readOnly"
+          [error]="!!errorOf('mileage', 'Mileage')"
+          (input)="onMileage($event)"
+        />
+      </app-form-field>
+      <app-form-field label="Serviced By" fieldId="maintenance-serviced-by" [error]="errorOf('servicedBy', 'Serviced By')">
+        <input app-input type="text" id="maintenance-serviced-by" formControlName="servicedBy" class="uppercase" maxlength="15" [readOnly]="readOnly" (input)="onText($event, 'servicedBy')" />
+      </app-form-field>
+      <app-form-field label="Maint Amt" fieldId="maintenance-amount" hint="Empty is 0.00." [error]="errorOf('maintenanceAmount', 'Maint Amt')">
+        <input
+          app-input
+          type="text"
+          inputmode="decimal"
+          id="maintenance-amount"
+          formControlName="maintenanceAmount"
+          maxlength="9"
+          className="text-end"
+          placeholder="0.00"
+          [readOnly]="readOnly"
+          [error]="!!errorOf('maintenanceAmount', 'Maint Amt')"
+          (input)="onAmount($event)"
+        />
+      </app-form-field>
+      <app-form-field label="PO Number" fieldId="maintenance-po" [error]="errorOf('purchaseOrderNumber', 'PO Number')">
+        <input app-input type="text" id="maintenance-po" formControlName="purchaseOrderNumber" class="uppercase" maxlength="20" [readOnly]="readOnly" (input)="onText($event, 'purchaseOrderNumber')" />
+      </app-form-field>
+      <div class="hidden sm:block" aria-hidden="true"></div>
+      <app-form-field label="Driver" fieldId="maintenance-driver" [error]="errorOf('driverEmployeeId', 'Driver')">
+        <app-lookup-select formControlName="driverEmployeeId" inputId="maintenance-driver" placeholder="Search by last name, first name or ID" [source]="employeeSource" />
+      </app-form-field>
+      <app-form-field label="Approved By" fieldId="maintenance-approved-by" [error]="errorOf('approvedByEmployeeId', 'Approved By')">
+        <app-lookup-select formControlName="approvedByEmployeeId" inputId="maintenance-approved-by" placeholder="Search by last name, first name or ID" [source]="employeeSource" />
+      </app-form-field>
+      <app-form-field class="sm:col-span-2" label="Comments" fieldId="maintenance-comments" hint="500 characters max." [error]="errorOf('comments', 'Comments')">
+        <textarea app-textarea id="maintenance-comments" rows="4" formControlName="comments" maxlength="500" [readOnly]="readOnly" (input)="onComments($event)"></textarea>
+      </app-form-field>
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="maintenance-record-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving()" data-testid="maintenance-record-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

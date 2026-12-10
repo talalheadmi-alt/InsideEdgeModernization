@@ -265,6 +265,54 @@ export const SETUP_DEDICATED_ROUTES: Routes = [
     data: { setupRoute: 'vendors' },
     title: 'Vendors',
   },
+  {
+    matcher: setupScreenMatcher('employees'),
+    loadComponent: () => import('./employees/employees-list.component').then((m) => m.EmployeesListComponent),
+    data: { setupRoute: 'employees' },
+    title: 'Employees',
+  },
+  {
+    matcher: setupScreenMatcher('employee-sales-quota'),
+    loadComponent: () => import('./employee-sales-quota/components/employee-sales-quota-list.component').then((m) => m.EmployeeSalesQuotaListComponent),
+    data: { setupRoute: 'employee-sales-quota' },
+    title: 'Employee Sales Quota',
+  },
+  {
+    matcher: setupScreenMatcher('labor-codes'),
+    loadComponent: () => import('./labor-codes/components/labor-codes-list.component').then((m) => m.LaborCodesListComponent),
+    data: { setupRoute: 'labor-codes' },
+    title: 'Labor Codes',
+  },
+  {
+    matcher: setupScreenMatcher('products'),
+    loadComponent: () => import('./products/components/products-list.component').then((m) => m.ProductsListComponent),
+    data: { setupRoute: 'products' },
+    title: 'Products',
+  },
+  {
+    matcher: setupScreenMatcher('sites'),
+    loadComponent: () => import('./sites/sites-list.component').then((m) => m.SitesListComponent),
+    data: { setupRoute: 'sites' },
+    title: 'Sites',
+  },
+  {
+    matcher: setupScreenMatcher('trucks'),
+    loadComponent: () => import('./trucks/components/trucks-list.component').then((m) => m.TrucksListComponent),
+    data: { setupRoute: 'trucks' },
+    title: 'Trucks',
+  },
+  {
+    matcher: setupScreenMatcher('zip-code-assignment'),
+    loadComponent: () => import('./zip-code-assignment/components/zip-code-assignment-list.component').then((m) => m.ZipCodeAssignmentListComponent),
+    data: { setupRoute: 'zip-code-assignment' },
+    title: 'Zip Code Assignment',
+  },
+  {
+    matcher: setupScreenMatcher('shift-templates'),
+    loadComponent: () => import('./shift-templates/components/shift-templates-list.component').then((m) => m.ShiftTemplatesListComponent),
+    data: { setupRoute: 'shift-templates' },
+    title: 'Shift Template',
+  },
 ];
 
 export const SETUP_ROUTES: Routes = [

@@ -1,0 +1,12 @@
+# Trucks screen (legacy Trucks\Trucks.cs, Trucks\TruckMaintain.cs and TruckComponent.cs). Comments name the legacy message.
+TruckNumberRange|Enter an assigned truck number from 1 to 32767.|Legacy 562 ASSIGNTRUCKNUM_RANGEVALIDATE (smallint column; 0 counts as empty)
+TruckNumberExists|Truck number {0} already exists.|Legacy 547 ERROR_TRUCK_EXIST (checked for a new truck; the number cannot change afterwards)
+TruckCapNumberRange|Enter a cap number from 0 to 32767.|Legacy 563 CAPNUM_RANGEVALIDATE
+TruckMileageRange|Enter a mileage from 0 to 2147483647.|Legacy 565 MILEAGE_RANGEVALIDATE (Trucks and Truck Maintenance)
+TruckYearRange|Enter a year from 1 to {0}.|Legacy 561 ERROR_YEAR: the year can be at most two years after the current year
+TruckRegistrationDateRange|Enter a registration expiry date from 01/01/1900 to 06/06/2079.|Range of the legacy Reg Exp Date picker (smalldatetime column)
+TruckNotSaved|The truck record was not saved.|Legacy 540 TRK_NOT_SAVE (usp_Trucks_Save returned no success message)
+TruckSearchByInvalid|Search by employeeId, employeeLastName, truckNumber or vin.|Legacy Search By modes Employee ID, Employee Last Name, Assigned Truck Num and VIN
+TruckSortInvalid|The trucks cannot be sorted by '{0}'.|Sort field of the truck list
+TruckMaintenanceDateInFuture|The maintenance date cannot be later than today.|Legacy 551 DateLessThan (Truck Maintenance)
+TruckMaintenanceAmountRange|Enter a maintenance amount from 0.00 to 999999.99.|Legacy Maint Amt currency cell: 6 whole digits and 2 decimals

@@ -1,0 +1,179 @@
+<app-dialog-shell [title]="title()" [description]="readOnly() ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="product-loading">
+      <app-spinner size="lg" label="Loading the product" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="product-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="product-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="product-error" />
+      }
+      @if (mode() === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            @if (mode() === 'create') {
+              <app-form-field label="Product ID" fieldId="product-id" [required]="true" [error]="errorOf('productId', 'Product ID')">
+                <input
+                  app-input
+                  type="text"
+                  id="product-id"
+                  formControlName="productId"
+                  class="uppercase"
+                  [attr.maxlength]="limits.productId"
+                  [error]="!!errorOf('productId', 'Product ID')"
+                  (input)="onText($event, 'productId')"
+                  data-testid="product-id"
+                />
+              </app-form-field>
+              <app-form-field label="Manufacturer" fieldId="product-manufacturer" [required]="true" [error]="errorOf('manufId', 'Manufacturer')">
+                <app-lookup-select
+                  formControlName="manufId"
+                  inputId="product-manufacturer"
+                  placeholder="Search by name or ID"
+                  [source]="manufacturerSource"
+                  [error]="!!errorOf('manufId', 'Manufacturer')"
+                />
+              </app-form-field>
+            } @else {
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Product ID</p>
+                <p class="min-h-6 text-sm font-medium text-gray-800 dark:text-white/90" data-testid="product-id-text">{{ record()?.productId }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Manufacturer</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="product-manufacturer-text">{{ record()?.manufId }} - {{ record()?.manufName }}</p>
+              </div>
+            }
+            <app-form-field class="sm:col-span-2" label="Product Desc" fieldId="product-desc" [required]="true" [error]="errorOf('productDesc', 'Product Desc')">
+              <textarea
+                app-textarea
+                id="product-desc"
+                rows="2"
+                formControlName="productDesc"
+                [readonly]="readOnly()"
+                className="uppercase"
+                [attr.maxlength]="limits.productDesc"
+                [error]="!!errorOf('productDesc', 'Product Desc')"
+                (input)="onText($event, 'productDesc')"
+                data-testid="product-desc"
+              ></textarea>
+            </app-form-field>
+            <app-form-field label="Product Class Cd" fieldId="product-class" [error]="errorOf('prodClassCd', 'Product Class Cd')">
+              <app-select-field [options]="classOptions()" [value]="form.controls.prodClassCd.value" [disabled]="readOnly()" ariaLabel="Product Class Cd" placeholder="Select a product class" (valueChange)="setSelect('prodClassCd', $event)" />
+            </app-form-field>
+            <app-form-field label="Manufacturer List Price" fieldId="product-price" [required]="true" [error]="errorOf('mfgListPrice', 'Manufacturer List Price')">
+              <input
+                app-input
+                type="text"
+                inputmode="decimal"
+                id="product-price"
+                formControlName="mfgListPrice"
+                [readonly]="readOnly()"
+                className="text-end"
+                maxlength="13"
+                placeholder="0.00"
+                [error]="!!errorOf('mfgListPrice', 'Manufacturer List Price')"
+                data-testid="product-price"
+              />
+            </app-form-field>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Cost</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="product-last-cost">{{ lastCost() }}</p>
+            </div>
+            <app-form-field label="Stocking Code" fieldId="product-stocking" [required]="true" [error]="errorOf('stockingCd', 'Stocking Code')">
+              <app-select-field [options]="stockingOptions()" [value]="form.controls.stockingCd.value" [disabled]="readOnly()" ariaLabel="Stocking Code" placeholder="Select a stocking code" (valueChange)="setSelect('stockingCd', $event)" />
+            </app-form-field>
+            <app-form-field label="Tax Code" fieldId="product-tax" [required]="true" [error]="errorOf('taxCdType', 'Tax Code')">
+              <app-select-field [options]="taxOptions()" [value]="form.controls.taxCdType.value" [disabled]="readOnly()" ariaLabel="Tax Code" placeholder="Select a tax code" (valueChange)="setSelect('taxCdType', $event)" />
+            </app-form-field>
+            <app-form-field label="Maintenance Tax Code" fieldId="product-maint-tax" [required]="mode() !== 'create'" [error]="errorOf('maintTaxCdType', 'Maintenance Tax Code')">
+              <app-select-field [options]="maintTaxOptions()" [value]="form.controls.maintTaxCdType.value" [disabled]="readOnly()" ariaLabel="Maintenance Tax Code" placeholder="Select a maintenance tax code" (valueChange)="setSelect('maintTaxCdType', $event)" />
+            </app-form-field>
+            <app-form-field label="Inventory Tracking" fieldId="product-inventory" [required]="true" [error]="errorOf('prodInvTypeCd', 'Inventory Tracking')">
+              <app-select-field [options]="inventoryOptions()" [value]="form.controls.prodInvTypeCd.value" [disabled]="readOnly()" ariaLabel="Inventory Tracking" placeholder="Select the inventory tracking" (valueChange)="setSelect('prodInvTypeCd', $event)" />
+            </app-form-field>
+            <app-form-field class="sm:col-span-2" label="Comments" fieldId="product-comments" [error]="errorOf('comments', 'Comments')">
+              <textarea
+                app-textarea
+                id="product-comments"
+                rows="3"
+                formControlName="comments"
+                [readonly]="readOnly()"
+                [attr.maxlength]="limits.comments"
+                (input)="onText($event, 'comments')"
+                data-testid="product-comments"
+              ></textarea>
+            </app-form-field>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 rounded-xl border border-gray-200 p-4 sm:grid-cols-2 dark:border-gray-800">
+            <app-flag-switch formControlName="activeInd" label="Active" />
+            <div>
+              <app-flag-switch formControlName="serialInd" label="Serial Ind" />
+              @if (!readOnly() && !canChangeSerial()) {
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400" data-testid="product-serial-locked">You do not have permission to change Serial Ind.</p>
+              }
+            </div>
+            <app-flag-switch formControlName="countableInd" label="Countable Ind" />
+            <div>
+              <app-flag-switch formControlName="bundledProdInd" label="Bundled Product" />
+              @if (!readOnly() && bundledLocked()) {
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400" data-testid="product-bundled-locked">The product has component parts, so it stays bundled.</p>
+              }
+            </div>
+            <app-flag-switch formControlName="prod360ConsumableInd" label="ARS Consumable Ind" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Entered By</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="product-entered-by">{{ enteredBy() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Entered Dt</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="product-entered-dt">{{ enteredDate() }}</p>
+            </div>
+            @if (record()) {
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="product-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Update Dt</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="product-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            }
+          </div>
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    @if (canDelete()) {
+      <button app-button variant="outline" type="button" className="sm:me-auto" (click)="deleteProduct()" [disabled]="saving()" data-testid="product-delete">Delete Product</button>
+    }
+    @if (canOpenComponents()) {
+      <button app-button variant="outline" type="button" (click)="openComponents()" data-testid="product-open-components">Components</button>
+    }
+    @if (canOpenComments()) {
+      <button app-button variant="outline" type="button" (click)="openComments()" data-testid="product-open-comments">Internal Comments</button>
+    }
+    @if (record()) {
+      <button app-button variant="outline" type="button" (click)="openHistory()" data-testid="product-open-history">Product History</button>
+    }
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="product-cancel">Close</button>
+    @if (!readOnly()) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode() !== 'create')" data-testid="product-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

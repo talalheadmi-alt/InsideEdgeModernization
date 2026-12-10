@@ -1,0 +1,50 @@
+<app-dialog-shell [title]="title" description="One row per ticked recurrence, with the times, hours and costs of the Shift Parameter." (closeRequest)="cancel()">
+  <div class="space-y-5">
+    @if (formError()) {
+      <app-alert variant="error" [message]="formError()!" data-testid="dates-error" />
+    }
+    <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); ok()" class="space-y-5">
+      <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+        <app-form-field label="Template Start Dt" fieldId="dates-start" [required]="true" [error]="errorOf('startDate')">
+          <app-date-input inputId="dates-start" formControlName="startDate" [minDate]="today" [error]="!!errorOf('startDate')" />
+        </app-form-field>
+        <app-form-field label="Template End Dt" fieldId="dates-end" [required]="true" [error]="errorOf('endDate')">
+          <app-date-input inputId="dates-end" formControlName="endDate" [error]="!!errorOf('endDate')" />
+        </app-form-field>
+      </div>
+      @if (data.currentTemplate) {
+        <p class="text-sm font-semibold text-error-600 dark:text-error-400" data-testid="dates-note">{{ note }}</p>
+      }
+      <fieldset class="space-y-2">
+        <legend class="text-sm font-medium text-gray-700 dark:text-gray-400">Recurrence</legend>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          @for (recurrence of data.recurrences; track recurrence.code) {
+            <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <input
+                type="checkbox"
+                class="size-4 rounded border-gray-300 dark:border-gray-700"
+                [checked]="isPicked(recurrence.code)"
+                [disabled]="saving()"
+                (change)="toggle(recurrence.code, $any($event.target).checked)"
+                [attr.data-testid]="'dates-recurrence-' + recurrence.code.trim()"
+              />
+              {{ recurrence.code.trim() }} - {{ recurrence.description }}
+            </label>
+          }
+        </div>
+        @if (recurrenceError()) {
+          <p role="alert" class="text-sm text-error-500 dark:text-error-400" data-testid="dates-recurrence-error">{{ recurrenceError() }}</p>
+        }
+      </fieldset>
+    </form>
+  </div>
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="cancel()" [disabled]="saving()" data-testid="dates-cancel">Cancel</button>
+    <button app-button type="button" (click)="ok()" [disabled]="saving()" data-testid="dates-ok">
+      @if (saving()) {
+        <app-spinner size="sm" label="Saving" />
+      }
+      OK
+    </button>
+  </div>
+</app-dialog-shell>

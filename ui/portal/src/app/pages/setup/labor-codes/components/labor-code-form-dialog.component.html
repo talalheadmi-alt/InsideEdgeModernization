@@ -1,0 +1,180 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="labor-code-loading">
+      <app-spinner size="lg" label="Loading the labor code" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="labor-code-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="labor-code-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="labor-code-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4">
+            <app-form-field label="Labor CD" fieldId="labor-code-cd" [required]="mode === 'create'" [hint]="mode === 'create' ? 'Letters, digits, spaces and - . _ only.' : ''" [error]="errorOf('laborCd', 'Labor Code')">
+              <input
+                app-input
+                type="text"
+                id="labor-code-cd"
+                formControlName="laborCd"
+                class="uppercase"
+                maxlength="24"
+                autocomplete="off"
+                [readonly]="mode !== 'create'"
+                [error]="!!errorOf('laborCd', 'Labor Code')"
+                (input)="toUpper($event, 'laborCd')"
+                data-testid="labor-code-cd"
+              />
+            </app-form-field>
+            <app-form-field label="Labor Description" fieldId="labor-code-desc" [required]="true" [error]="errorOf('laborDesc', 'Labor Description')">
+              <textarea
+                app-textarea
+                id="labor-code-desc"
+                formControlName="laborDesc"
+                rows="2"
+                maxlength="80"
+                className="uppercase"
+                [error]="!!errorOf('laborDesc', 'Labor Description')"
+                (input)="toUpper($event, 'laborDesc')"
+                data-testid="labor-code-desc"
+              ></textarea>
+            </app-form-field>
+          </div>
+
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="List Price" fieldId="labor-code-price" hint="Blank is saved as 0." [error]="errorOf('listPrice', 'List Price')">
+              <input
+                app-input
+                type="text"
+                inputmode="decimal"
+                id="labor-code-price"
+                formControlName="listPrice"
+                maxlength="13"
+                className="text-end"
+                placeholder="0.00"
+                [error]="!!errorOf('listPrice', 'List Price')"
+                data-testid="labor-code-price"
+              />
+            </app-form-field>
+            <app-form-field label="Labor Type Code" fieldId="labor-code-type" [required]="true" [error]="errorOf('laborTypeCd', 'Labor Type Code')">
+              <app-select-field
+                [options]="typeOptions()"
+                [value]="form.controls.laborTypeCd.value"
+                [disabled]="readOnly"
+                ariaLabel="Labor Type Code"
+                placeholder="Select a labor type"
+                (valueChange)="setSelect('laborTypeCd', $event)"
+              />
+            </app-form-field>
+            <app-form-field label="ETC" fieldId="labor-code-etc" hint="Blank is saved as 0." [error]="errorOf('etc', 'ETC')">
+              <input
+                app-input
+                type="text"
+                inputmode="decimal"
+                id="labor-code-etc"
+                formControlName="etc"
+                maxlength="8"
+                className="text-end"
+                placeholder="0.00"
+                [error]="!!errorOf('etc', 'ETC')"
+                data-testid="labor-code-etc"
+              />
+            </app-form-field>
+            <app-form-field label="Labor Class Code" fieldId="labor-code-class" [required]="true" [error]="errorOf('laborClassCd', 'Labor Class Code')">
+              <app-select-field
+                [options]="classOptions()"
+                [value]="form.controls.laborClassCd.value"
+                [disabled]="readOnly"
+                ariaLabel="Labor Class Code"
+                placeholder="Select a labor class"
+                (valueChange)="setSelect('laborClassCd', $event)"
+              />
+            </app-form-field>
+            <div class="flex flex-col justify-center gap-3">
+              <app-flag-switch formControlName="commonInd" label="Common Labor Code" data-testid="labor-code-common" />
+              <app-flag-switch formControlName="activeInd" label="Active" data-testid="labor-code-active" />
+            </div>
+            <app-form-field label="Tax Code" fieldId="labor-code-tax" [required]="true" [error]="errorOf('taxCdType', 'Tax Code')">
+              <app-select-field
+                [options]="taxOptions()"
+                [value]="form.controls.taxCdType.value"
+                [disabled]="readOnly"
+                ariaLabel="Tax Code"
+                placeholder="Select a tax code"
+                (valueChange)="setSelect('taxCdType', $event)"
+              />
+            </app-form-field>
+            <div class="flex items-center">
+              <app-flag-switch formControlName="restrictedInd" label="Restricted Indicator" data-testid="labor-code-restricted" />
+            </div>
+            <app-form-field label="Number of Trips" fieldId="labor-code-trips" hint="Blank is saved as 0." [error]="errorOf('numOfTrips', 'Number of Trips')">
+              <input
+                app-input
+                type="text"
+                inputmode="numeric"
+                id="labor-code-trips"
+                formControlName="numOfTrips"
+                maxlength="2"
+                className="text-end"
+                placeholder="0"
+                [error]="!!errorOf('numOfTrips', 'Number of Trips')"
+                data-testid="labor-code-trips"
+              />
+            </app-form-field>
+          </div>
+
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="labor-code-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Dt</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="labor-code-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+
+          <div>
+            <div class="mb-1.5 flex items-center justify-between gap-3">
+              <p class="text-sm font-medium text-gray-700 dark:text-gray-400">Comments</p>
+              <button app-button variant="outline" size="sm" type="button" (click)="openComments()" data-testid="labor-code-open-comments">Comments</button>
+            </div>
+            <textarea
+              app-textarea
+              rows="3"
+              readonly
+              aria-label="Comments"
+              [value]="form.controls.comments.value"
+              [error]="!!errorOf('comments', 'Comments')"
+              data-testid="labor-code-comments"
+            ></textarea>
+            @if (errorOf('comments', 'Comments'); as commentsError) {
+              <p role="alert" class="mt-1.5 text-sm text-error-500 dark:text-error-400">{{ commentsError }}</p>
+            }
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400" data-testid="labor-code-note">{{ note }}</p>
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="labor-code-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="labor-code-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>
