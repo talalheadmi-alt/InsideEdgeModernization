@@ -192,6 +192,15 @@ GET /api/inventory-tracking-codes
 GET /api/inventory-tracking-codes/{}
 GET /api/labor-classes
 GET /api/labor-classes/{}
+GET /api/labor-codes
+GET /api/labor-codes/by-code
+GET /api/labor-codes/lookups/labor-classes
+GET /api/labor-codes/lookups/labor-types
+GET /api/labor-codes/lookups/tax-codes
+GET /api/labor-codes/options
+GET /api/labor-codes/rates
+GET /api/labor-codes/rates/lookups/clients
+GET /api/labor-codes/rates/lookups/contracts
 GET /api/labor-ticket-types
 GET /api/labor-ticket-types/{}
 GET /api/labor-types
@@ -365,6 +374,8 @@ POST /api/equipment-mountings
 POST /api/holidays
 POST /api/inventory-tracking-codes
 POST /api/labor-classes
+POST /api/labor-codes
+POST /api/labor-codes/rates/copy
 POST /api/labor-ticket-types
 POST /api/labor-types
 POST /api/line-number-options
@@ -450,6 +461,8 @@ PUT /api/equipment-mountings/{}
 PUT /api/holidays/{:datetime}
 PUT /api/inventory-tracking-codes/{}
 PUT /api/labor-classes/{}
+PUT /api/labor-codes/by-code
+PUT /api/labor-codes/rates
 PUT /api/labor-ticket-types/{}
 PUT /api/labor-types/{}
 PUT /api/line-number-options/{}

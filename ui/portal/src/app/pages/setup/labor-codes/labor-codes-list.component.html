@@ -1,0 +1,123 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 xl:flex xl:min-h-0 xl:flex-1 xl:flex-col dark:border-gray-800 dark:bg-gray-900">
+  <div class="mb-4 flex shrink-0 flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex w-full flex-col gap-3 sm:flex-row lg:max-w-2xl">
+      <div class="w-full sm:w-48">
+        <app-select-field
+          [options]="searchModes"
+          [value]="state().searchBy"
+          ariaLabel="Search By"
+          placeholder="Search By"
+          (valueChange)="onSearchByChange($event)"
+          data-testid="labor-codes-search-by"
+        />
+      </div>
+      @if (state().searchBy === 'class') {
+        <div class="w-full sm:flex-1">
+          <app-select-field
+            [options]="classOptions()"
+            [value]="state().laborClassCd"
+            ariaLabel="Labor Class Code"
+            placeholder="Select a labor class"
+            (valueChange)="onClassChange($event)"
+            data-testid="labor-codes-class"
+          />
+        </div>
+      } @else {
+        <div class="relative w-full sm:flex-1">
+          <span class="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" aria-hidden="true">
+            <svg class="size-5" viewBox="0 0 20 20" fill="none">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M3.04 9.37a6.33 6.33 0 1112.67 0 6.33 6.33 0 01-12.67 0zm6.33-7.83a7.83 7.83 0 104.98 13.88l2.82 2.82a.75.75 0 101.06-1.06l-2.82-2.82A7.83 7.83 0 009.37 1.54z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <input
+            app-input
+            type="search"
+            className="ps-11"
+            [placeholder]="searchPlaceholder()"
+            aria-label="Search labor codes"
+            [attr.maxlength]="searchMaxLength()"
+            [value]="searchText()"
+            (input)="onSearch($event)"
+            data-testid="labor-codes-search"
+          />
+        </div>
+      }
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-400">
+        <app-switch size="sm" [checked]="state().activeOnly" (checkedChange)="onActiveOnlyChange($event)" ariaLabel="Active only" />
+        Active only
+      </label>
+      @if (canOpenRates()) {
+        <button app-button variant="outline" size="sm" type="button" (click)="openRates()" data-testid="labor-codes-rates">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.33 4.17h13.34M3.33 10h13.34M3.33 15.83h13.34M7.5 2.5v15M12.5 2.5v15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          Labor Rates
+        </button>
+      }
+      <button app-button variant="outline" size="sm" type="button" (click)="refresh()" [disabled]="loading()" data-testid="labor-codes-refresh">
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M16.25 10a6.25 6.25 0 11-1.83-4.42M16.25 3.75v3.33h-3.33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Refresh
+      </button>
+      @if (canUpdate()) {
+        <button app-button size="sm" type="button" (click)="create()" data-testid="labor-codes-add">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          New Labor Code
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (error()) {
+    <app-alert class="mb-4 shrink-0" variant="error" [message]="error()!" data-testid="labor-codes-error">
+      <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="refresh()">Try again</button>
+    </app-alert>
+  }
+
+  <app-data-table
+    class="min-h-0 xl:flex-1"
+    [columns]="columns"
+    [rows]="rows()"
+    [loading]="loading()"
+    [sort]="sort()"
+    [rowKey]="rowKey"
+    [rowClass]="rowClass"
+    [emptyText]="state().search || state().laborClassCd ? 'No labor codes match your search.' : 'No labor codes yet.'"
+    (sortChange)="onSortChange($event)"
+  >
+    <ng-template appDataTableCell="laborTypeDesc" let-value let-row="row">
+      {{ row['laborTypeCd'] }}@if (value) {<span> - {{ value }}</span>}
+    </ng-template>
+    <ng-template appDataTableCell="laborClassDesc" let-value let-row="row">
+      {{ row['laborClassCd'] ?? '' }}@if (value) {<span> - {{ value }}</span>}
+    </ng-template>
+    <ng-template #rowActions let-row>
+      <div class="flex items-center justify-end gap-2">
+        <app-row-actions-menu [items]="actionsFor()" (action)="onRowAction($event, row)" />
+      </div>
+    </ng-template>
+  </app-data-table>
+
+  @if (result(); as page) {
+    <app-pagination
+      class="mt-4 shrink-0"
+      [page]="page.page"
+      [pageSize]="page.pageSize"
+      [totalCount]="page.totalCount"
+      [pageSizeOptions]="pageSizeOptions"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    />
+  }
+</div>
