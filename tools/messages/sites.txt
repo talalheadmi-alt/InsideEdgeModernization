@@ -1,0 +1,22 @@
+# Sites screen (legacy menu "Sites", SitesMaint.cs and ContactScreen in SiteContact mode). Name|Text|Comment
+SiteSearchModeInvalid|Search by Site ID, Assigned Client, Location Code, Site Code, Site Country, Site Name, Site Phone #, Site Zip Code or Store Number.|Sites: the search mode is not one of the legacy Search By options.
+SiteSearchValueRequired|Enter or select the value to search by.|Sites: the search text or the search dropdown is empty.
+SiteSearchTooShort|Enter at least {0} characters to search by {1}.|Sites: legacy SearchDetails needs 2 characters for Site Name, Site Code, Location Code and Site Zip Code and 1 for Store Number and Site Phone # (legacy message 1006). {0} is the count, {1} the search option (string.Format).
+SiteIdInvalid|Enter a Site ID between 1 and 2147483647.|Sites: the Site ID search is not a positive whole number (legacy message 1012).
+SiteAngleBrackets|Do not use the characters < or >.|Sites: legacy InvalidChars of Site Name, Address 1, Address 2 and Client Site Name, and RemoveSpecialChar CommentFields of the Site Comments popup.
+SiteCodeCharactersInvalid|Use only letters, digits, spaces and the characters - . _|Sites: legacy InvalidChars of Store # and Site Code.
+SiteLocationCodeSpaces|The Location Code cannot contain spaces.|Sites: legacy InvalidChars of Location Code (a space).
+SiteFlagInvalid|Use Y or N.|Sites: Active and Locked are Y or N.
+SiteZipDigits|A zip code of this country has 5 or 9 digits.|Sites: United States and US territory zip codes (legacy AddressControl message 1094).
+SiteZipNotFound|Enter a valid zip code.|Sites: the zip code is not in zipcode_us or zipcode_canada (legacy AddressControl message 9002).
+SiteCityNotInZip|Select one of the cities of the zip code.|Sites: the city is not a city of the zip code (legacy CITY_REQUIRED for "--SELECT CITY--").
+SiteStatusNotAllowed|Select an active site status of the assigned client.|Sites: the status is not in the usp_get_client_site_status list of the client (all active SITE statuses without a client list).
+SiteTypeNotAllowed|Select an active site type of the assigned client.|Sites: the type is not in the usp_get_client_site_type list of the client (all active site types without a client list).
+SiteBusinessNotAllowed|Select an active client banner of the assigned client.|Sites: the site business is not an active usp_get_client_site_businesses row of the client.
+SiteClientNotActive|Select an active Cherwell client.|Sites: client_uid is not an active row of chw_approved_clients.
+SiteLocationCodeDuplicate|Location Code {0} is already used by site {1} - {2}.|Sites: legacy IsDuplicateLocationCode (legacy message 1016). {0} is the code, {1} the site id, {2} the site name (string.Format).
+SiteLockPermission|Only users with the Edit Locked Sites permission can lock or unlock a site.|Sites: legacy chkLockSite is enabled only with the sub-form permission "Edit Locked Sites" = Update.
+SiteLocked|This site is locked. Only users with the Edit Locked Sites permission can change it.|Sites: legacy DisableGroupbox makes a locked site read-only.
+SiteContactsLocked|This site is locked. Unlock it before changing its contacts.|Sites: legacy GetFormMode is V for a locked site, so its Contacts popup is read-only.
+SiteContactInUse|The contact is used by other records and cannot be deleted.|Site contacts: a foreign key refused the delete (legacy FOREIGNKEYCONSTRAINT).
+SiteCommentsLocked|This site is locked. Unlock it before changing its comments.|Site comments: legacy GetFormMode is V for a locked site, so its Site Comments popup is read-only.

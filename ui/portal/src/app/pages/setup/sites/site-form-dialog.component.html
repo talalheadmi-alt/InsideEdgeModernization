@@ -1,0 +1,204 @@
+<app-dialog-shell [title]="title()" [description]="readOnly() ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="site-loading">
+      <app-spinner size="lg" label="Loading the site" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="site-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="site-reload">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="site-error" />
+      }
+      @if (locked()) {
+        <app-alert variant="warning" title="Locked site" [message]="lockedOnly() ? lockedUnlockMessage : lockedReadOnlyMessage" data-testid="site-locked" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="flex flex-wrap items-center gap-6">
+            <app-flag-switch formControlName="activeInd" label="Active" data-testid="site-active" />
+            <app-flag-switch formControlName="siteLockedInd" label="Locked" data-testid="site-locked-switch" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <div class="space-y-4">
+              <app-form-field label="Site Name" fieldId="site-name" [required]="true" [error]="errorOf('siteName', 'Site Name')">
+                <input app-input type="text" id="site-name" formControlName="siteName" class="uppercase" maxlength="50" [readonly]="fieldsLocked()" [error]="!!errorOf('siteName', 'Site Name')" (input)="toUpper($event, 'siteName')" />
+              </app-form-field>
+              <app-form-field label="Address 1" fieldId="site-addr1" [required]="true" [error]="errorOf('siteAddr1', 'Address 1')">
+                <input app-input type="text" id="site-addr1" formControlName="siteAddr1" class="uppercase" maxlength="100" [readonly]="fieldsLocked()" [error]="!!errorOf('siteAddr1', 'Address 1')" (input)="toUpper($event, 'siteAddr1')" />
+              </app-form-field>
+              <app-form-field label="Address 2" fieldId="site-addr2" [error]="errorOf('siteAddr2', 'Address 2')">
+                <input app-input type="text" id="site-addr2" formControlName="siteAddr2" class="uppercase" maxlength="100" [readonly]="fieldsLocked()" [error]="!!errorOf('siteAddr2', 'Address 2')" (input)="toUpper($event, 'siteAddr2')" />
+              </app-form-field>
+              <app-form-field label="Country" fieldId="site-country" [required]="true" [error]="errorOf('siteCountry', 'Country')">
+                <app-select-field [options]="countryOptions()" [value]="form.controls.siteCountry.value || undefined" [disabled]="fieldsLocked()" ariaLabel="Country" placeholder="Select a country" (valueChange)="setCountry($event)" />
+              </app-form-field>
+              <app-form-field label="Zip Code" fieldId="site-zip" [required]="true" [hint]="zipMask() ? 'Format: ' + zipMask() : ''" [error]="errorOf('siteZip', 'Zip Code')">
+                <input
+                  app-input
+                  type="text"
+                  id="site-zip"
+                  formControlName="siteZip"
+                  class="uppercase"
+                  maxlength="12"
+                  [placeholder]="zipMask()"
+                  [readonly]="fieldsLocked()"
+                  [error]="!!errorOf('siteZip', 'Zip Code')"
+                  (blur)="onZipBlur()"
+                  data-testid="site-zip"
+                />
+              </app-form-field>
+              <app-form-field label="City" fieldId="site-city" [error]="errorOf('siteCity', 'City')">
+                @if (cityOptions().length > 1) {
+                  <app-select-field
+                    [options]="cityOptions()"
+                    [value]="form.controls.siteCity.value || undefined"
+                    [disabled]="fieldsLocked()"
+                    ariaLabel="City"
+                    placeholder="--SELECT CITY--"
+                    (valueChange)="setCity($event)"
+                  />
+                } @else {
+                  <input
+                    app-input
+                    type="text"
+                    id="site-city"
+                    formControlName="siteCity"
+                    class="uppercase"
+                    maxlength="35"
+                    [readonly]="fieldsLocked() || zipLookupCountry()"
+                    [error]="!!errorOf('siteCity', 'City')"
+                    (input)="toUpper($event, 'siteCity')"
+                    data-testid="site-city"
+                  />
+                }
+              </app-form-field>
+              <app-form-field label="State" fieldId="site-state" [hint]="zipLookupCountry() ? 'Filled in from the zip code.' : ''" [error]="errorOf('siteState', 'State')">
+                <input app-input type="text" id="site-state" formControlName="siteState" class="uppercase" maxlength="3" [readonly]="fieldsLocked() || zipLookupCountry()" [error]="!!errorOf('siteState', 'State')" (input)="toUpper($event, 'siteState')" data-testid="site-state" />
+              </app-form-field>
+              <app-form-field label="Client Banner" fieldId="site-business" [error]="errorOf('siteBusinessId', 'Client Banner')">
+                <app-select-field [options]="businessOptions()" [value]="form.controls.siteBusinessId.value" [disabled]="fieldsLocked() || !hasClient()" ariaLabel="Client Banner" placeholder="NONE" (valueChange)="setSelect('siteBusinessId', $event)" />
+              </app-form-field>
+              <app-form-field label="Client Site Name" fieldId="site-nickname" [error]="errorOf('nickname', 'Client Site Name')">
+                <input app-input type="text" id="site-nickname" formControlName="nickname" class="uppercase" maxlength="50" [readonly]="fieldsLocked()" [error]="!!errorOf('nickname', 'Client Site Name')" (input)="toUpper($event, 'nickname')" />
+              </app-form-field>
+            </div>
+
+            <div class="space-y-4">
+              <app-form-field label="Phone" fieldId="site-phone" [hint]="'Format: ' + phoneMask()" [error]="errorOf('sitePhoneNum', 'Phone')">
+                <input app-input type="tel" id="site-phone" formControlName="sitePhoneNum" maxlength="25" [placeholder]="phoneMask()" [readonly]="fieldsLocked()" [error]="!!errorOf('sitePhoneNum', 'Phone')" />
+              </app-form-field>
+              <app-form-field label="Store #" fieldId="site-store" [error]="errorOf('storeNum', 'Store #')">
+                <input app-input type="text" id="site-store" formControlName="storeNum" class="uppercase" maxlength="15" [readonly]="fieldsLocked()" [error]="!!errorOf('storeNum', 'Store #')" (input)="toUpper($event, 'storeNum')" />
+              </app-form-field>
+              <app-form-field label="Site Code" fieldId="site-code" [error]="errorOf('custSiteCd', 'Site Code')">
+                <input app-input type="text" id="site-code" formControlName="custSiteCd" class="uppercase" maxlength="20" [readonly]="fieldsLocked()" [error]="!!errorOf('custSiteCd', 'Site Code')" (input)="toUpper($event, 'custSiteCd')" />
+              </app-form-field>
+              <app-form-field label="Site Status" fieldId="site-status" [required]="true" [error]="errorOf('statusCd', 'Site Status')">
+                <app-select-field [options]="statusOptions()" [value]="form.controls.statusCd.value || undefined" [disabled]="fieldsLocked() || loadingCodes()" ariaLabel="Site Status" placeholder="Select a site status" (valueChange)="setSelect('statusCd', $event)" />
+              </app-form-field>
+              <app-form-field label="Site Type" fieldId="site-type" [required]="true" [error]="errorOf('siteTypeCd', 'Site Type')">
+                <app-select-field [options]="typeOptions()" [value]="form.controls.siteTypeCd.value || undefined" [disabled]="fieldsLocked() || loadingCodes()" ariaLabel="Site Type" placeholder="Select a site type" (valueChange)="setSelect('siteTypeCd', $event)" />
+              </app-form-field>
+              <app-form-field label="Assigned Client" fieldId="site-client" [error]="errorOf('clientUid', 'Assigned Client')">
+                <app-select-field [options]="clientOptions()" [value]="form.controls.clientUid.value" [disabled]="fieldsLocked()" ariaLabel="Assigned Client" placeholder="NONE" (valueChange)="setClient($event)" />
+              </app-form-field>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Client Code</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-client-code">{{ hasClient() ? clientUid() : '' }}</p>
+              </div>
+              <app-form-field label="Location Code" fieldId="site-location" [hint]="hasClient() ? '' : 'Needs an assigned client.'" [error]="errorOf('caLocationCd', 'Location Code')">
+                <input
+                  app-input
+                  type="text"
+                  id="site-location"
+                  formControlName="caLocationCd"
+                  class="uppercase"
+                  maxlength="50"
+                  [readonly]="fieldsLocked() || !hasClient()"
+                  [error]="!!errorOf('caLocationCd', 'Location Code')"
+                  (input)="toUpper($event, 'caLocationCd')"
+                  data-testid="site-location"
+                />
+              </app-form-field>
+              <app-form-field label="Incident Emails" fieldId="site-incident-emails" hint="Separate addresses with commas." [error]="errorOf('incidentEmails', 'Incident Emails')">
+                <textarea
+                  app-textarea
+                  id="site-incident-emails"
+                  formControlName="incidentEmails"
+                  rows="2"
+                  [readonly]="fieldsLocked() || !hasClient()"
+                  [error]="!!errorOf('incidentEmails', 'Incident Emails')"
+                  data-testid="site-incident-emails"
+                ></textarea>
+              </app-form-field>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 border-t border-gray-100 pt-5 sm:grid-cols-2 lg:grid-cols-4 dark:border-gray-800">
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Entered By</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-entered-by">{{ enteredBy() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Entered Date</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-entered-date">{{ enteredDate() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-updated-by">{{ lastUpdatedBy() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-updated-at">{{ lastUpdated() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Latitude</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ latitude() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Longitude</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90">{{ longitude() }}</p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Region</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-region">
+                @if (lookingUpZip()) {
+                  <app-spinner size="sm" label="Looking up the zip code" />
+                } @else {
+                  {{ regionText() }}
+                }
+              </p>
+            </div>
+            <div>
+              <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Zone</p>
+              <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-zone">{{ zoneText() }}</p>
+            </div>
+          </div>
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    @if (record()) {
+      <button app-button variant="outline" type="button" (click)="openContacts()" data-testid="site-open-contacts">Contacts</button>
+      <button app-button variant="outline" type="button" (click)="openComments()" data-testid="site-open-comments">Comments</button>
+      <button app-button variant="outline" type="button" (click)="openHistory()" data-testid="site-open-history">Site History</button>
+    }
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="site-cancel">
+      {{ readOnly() ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly()) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || loadingCodes() || (!record() && mode !== 'create')" data-testid="site-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

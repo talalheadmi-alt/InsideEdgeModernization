@@ -1,0 +1,124 @@
+<app-dialog-shell [title]="title()" [description]="readOnly ? '' : 'Fields marked * are required.'" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="site-contact-loading">
+      <app-spinner size="lg" label="Loading the contact" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="site-contact-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Reload</button>
+        </app-alert>
+      }
+      @if (formError()) {
+        <app-alert variant="error" [message]="formError()!" data-testid="site-contact-error" />
+      }
+      @if (mode === 'create' || record()) {
+        <form [formGroup]="form" novalidate (submit)="$event.preventDefault(); save()" class="space-y-6">
+          <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <app-form-field label="First Name" fieldId="site-contact-first" [required]="true" [error]="errorOf('contactFirstName', 'First Name')">
+              <input app-input type="text" id="site-contact-first" formControlName="contactFirstName" class="uppercase" maxlength="30" [readonly]="readOnly" [error]="!!errorOf('contactFirstName', 'First Name')" (input)="toUpper($event, 'contactFirstName')" />
+            </app-form-field>
+            <app-form-field label="Last Name" fieldId="site-contact-last" [required]="true" [error]="errorOf('contactLastName', 'Last Name')">
+              <input app-input type="text" id="site-contact-last" formControlName="contactLastName" class="uppercase" maxlength="30" [readonly]="readOnly" [error]="!!errorOf('contactLastName', 'Last Name')" (input)="toUpper($event, 'contactLastName')" />
+            </app-form-field>
+            <app-form-field label="Contact Type" fieldId="site-contact-type" [required]="true" [error]="errorOf('contactTypeCd', 'Contact Type')">
+              <app-select-field [options]="typeOptions()" [value]="form.controls.contactTypeCd.value || undefined" [disabled]="readOnly" ariaLabel="Contact Type" placeholder="Select a contact type" (valueChange)="setType($event)" />
+            </app-form-field>
+            <app-form-field label="Title" fieldId="site-contact-title" [error]="errorOf('titleDesc', 'Title')">
+              <input app-input type="text" id="site-contact-title" formControlName="titleDesc" class="uppercase" maxlength="50" [readonly]="readOnly" (input)="toUpper($event, 'titleDesc')" />
+            </app-form-field>
+            <app-form-field label="Vendor User ID" fieldId="site-contact-user" [error]="errorOf('vndrUserId', 'Vendor User ID')">
+              <input app-input type="text" id="site-contact-user" formControlName="vndrUserId" class="uppercase" maxlength="20" [readonly]="readOnly" (input)="toUpper($event, 'vndrUserId')" />
+            </app-form-field>
+            <app-form-field label="Email Address" fieldId="site-contact-email" hint="Separate addresses with commas." [error]="errorOf('contactEmailAddr', 'Email Address')">
+              <input app-input type="text" id="site-contact-email" formControlName="contactEmailAddr" maxlength="50" [readonly]="readOnly" [error]="!!errorOf('contactEmailAddr', 'Email Address')" />
+            </app-form-field>
+            <app-form-field label="Address 1" fieldId="site-contact-addr1" [error]="errorOf('contactAddr1', 'Address 1')">
+              <input app-input type="text" id="site-contact-addr1" formControlName="contactAddr1" class="uppercase" maxlength="100" [readonly]="readOnly" (input)="toUpper($event, 'contactAddr1')" />
+            </app-form-field>
+            <app-form-field label="Address 2" fieldId="site-contact-addr2" [error]="errorOf('contactAddr2', 'Address 2')">
+              <input app-input type="text" id="site-contact-addr2" formControlName="contactAddr2" class="uppercase" maxlength="100" [readonly]="readOnly" (input)="toUpper($event, 'contactAddr2')" />
+            </app-form-field>
+            <app-form-field label="Country" fieldId="site-contact-country" [required]="true" [error]="errorOf('contactCountry', 'Country')">
+              <app-select-field [options]="countryOptions()" [value]="form.controls.contactCountry.value || undefined" [disabled]="readOnly" ariaLabel="Country" placeholder="Select a country" (valueChange)="setCountry($event)" />
+            </app-form-field>
+            <app-form-field label="Zip Code" fieldId="site-contact-zip" [hint]="zipMask() ? 'Format: ' + zipMask() : ''" [error]="errorOf('contactZip', 'Zip Code')">
+              <input app-input type="text" id="site-contact-zip" formControlName="contactZip" class="uppercase" maxlength="12" [placeholder]="zipMask()" [readonly]="readOnly" [error]="!!errorOf('contactZip', 'Zip Code')" (blur)="onZipBlur()" data-testid="site-contact-zip" />
+            </app-form-field>
+            <app-form-field label="City" fieldId="site-contact-city" [error]="errorOf('contactCity', 'City')">
+              @if (cityOptions().length > 1) {
+                <app-select-field [options]="cityOptions()" [value]="form.controls.contactCity.value || undefined" [disabled]="readOnly" ariaLabel="City" placeholder="--SELECT CITY--" (valueChange)="setCity($event)" />
+              } @else {
+                <input app-input type="text" id="site-contact-city" formControlName="contactCity" class="uppercase" maxlength="35" [readonly]="readOnly || zipLookupCountry()" (input)="toUpper($event, 'contactCity')" />
+              }
+            </app-form-field>
+            <app-form-field label="State" fieldId="site-contact-state" [error]="errorOf('contactState', 'State')">
+              <input app-input type="text" id="site-contact-state" formControlName="contactState" class="uppercase" maxlength="3" [readonly]="readOnly || zipLookupCountry()" (input)="toUpper($event, 'contactState')" />
+            </app-form-field>
+          </div>
+          <app-flag-switch formControlName="activeInd" label="Active?" />
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-medium text-gray-800 dark:text-white/90">Site Contact Phone Numbers</h4>
+              @if (!readOnly) {
+                <button app-button variant="outline" size="sm" type="button" (click)="addPhone()" [disabled]="phones.length >= phoneTypes.length" data-testid="site-contact-add-phone">
+                  Add Phone Number
+                </button>
+              }
+            </div>
+            @if (phonesError()) {
+              <p class="text-sm text-error-500" data-testid="site-contact-phone-types">{{ phonesError() }}</p>
+            }
+            <div class="rounded-xl border border-gray-200 dark:border-gray-800" formArrayName="phones">
+              @for (phone of phones.controls; track phone; let i = $index) {
+                <div class="grid grid-cols-1 gap-3 border-b border-gray-100 p-3 last:border-b-0 sm:grid-cols-[10rem_1fr_8rem_auto] sm:items-start dark:border-gray-800" [formGroupName]="i">
+                  <app-select-field [options]="phoneTypeOptions" [value]="phone.controls.contactPhoneTypeInd.value" [disabled]="readOnly" ariaLabel="Phone Type" placeholder="Phone Type" (valueChange)="setPhoneType(i, $event)" />
+                  <div>
+                    <input app-input type="tel" formControlName="contactPhoneNum" maxlength="25" aria-label="Phone Number" [placeholder]="phoneMask()" [readonly]="readOnly" [error]="!!phoneError(i)" />
+                    @if (phoneError(i)) {
+                      <p class="mt-1.5 text-theme-xs text-error-500">{{ phoneError(i) }}</p>
+                    }
+                  </div>
+                  <input app-input type="text" inputmode="numeric" formControlName="contactPhoneExt" maxlength="10" aria-label="Phone Extension" placeholder="Phone Extension" [readonly]="readOnly" (input)="onExtensionInput($event, i)" />
+                  @if (!readOnly) {
+                    <button app-button variant="outline" size="sm" type="button" (click)="removePhone(i)" data-testid="site-contact-remove-phone">Delete Phone Number</button>
+                  }
+                </div>
+              } @empty {
+                <p class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="site-contact-no-phones">No phone numbers.</p>
+              }
+            </div>
+          </div>
+
+          @if (mode !== 'create') {
+            <div class="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated By</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-contact-updated-by">{{ lastUpdatedBy() }}</p>
+              </div>
+              <div>
+                <p class="mb-1.5 text-sm font-medium text-gray-500 dark:text-gray-400">Last Updated Date</p>
+                <p class="min-h-6 text-sm text-gray-800 dark:text-white/90" data-testid="site-contact-updated-at">{{ lastUpdated() }}</p>
+              </div>
+            </div>
+          }
+        </form>
+      }
+    </div>
+  }
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="site-contact-cancel">
+      {{ readOnly ? 'Close' : 'Cancel' }}
+    </button>
+    @if (!readOnly) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || (!record() && mode !== 'create')" data-testid="site-contact-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

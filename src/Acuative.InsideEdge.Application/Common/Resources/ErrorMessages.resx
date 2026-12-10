@@ -446,4 +446,88 @@
     <value>Select an active contact type.</value>
     <comment>Vendor contacts: contact_type_cd is not an active vendor contact type.</comment>
   </data>
+  <data name="SiteSearchModeInvalid" xml:space="preserve">
+    <value>Search by Site ID, Assigned Client, Location Code, Site Code, Site Country, Site Name, Site Phone #, Site Zip Code or Store Number.</value>
+    <comment>Sites: the search mode is not one of the legacy Search By options.</comment>
+  </data>
+  <data name="SiteSearchValueRequired" xml:space="preserve">
+    <value>Enter or select the value to search by.</value>
+    <comment>Sites: the search text or the search dropdown is empty.</comment>
+  </data>
+  <data name="SiteSearchTooShort" xml:space="preserve">
+    <value>Enter at least {0} characters to search by {1}.</value>
+    <comment>Sites: legacy SearchDetails needs 2 characters for Site Name, Site Code, Location Code and Site Zip Code and 1 for Store Number and Site Phone # (legacy message 1006). {0} is the count, {1} the search option (string.Format).</comment>
+  </data>
+  <data name="SiteIdInvalid" xml:space="preserve">
+    <value>Enter a Site ID between 1 and 2147483647.</value>
+    <comment>Sites: the Site ID search is not a positive whole number (legacy message 1012).</comment>
+  </data>
+  <data name="SiteAngleBrackets" xml:space="preserve">
+    <value>Do not use the characters &lt; or &gt;.</value>
+    <comment>Sites: legacy InvalidChars of Site Name, Address 1, Address 2 and Client Site Name.</comment>
+  </data>
+  <data name="SiteCodeCharactersInvalid" xml:space="preserve">
+    <value>Use only letters, digits, spaces and the characters - . _</value>
+    <comment>Sites: legacy InvalidChars of Store # and Site Code.</comment>
+  </data>
+  <data name="SiteLocationCodeSpaces" xml:space="preserve">
+    <value>The Location Code cannot contain spaces.</value>
+    <comment>Sites: legacy InvalidChars of Location Code (a space).</comment>
+  </data>
+  <data name="SiteFlagInvalid" xml:space="preserve">
+    <value>Use Y or N.</value>
+    <comment>Sites: Active and Locked are Y or N.</comment>
+  </data>
+  <data name="SiteZipDigits" xml:space="preserve">
+    <value>A zip code of this country has 5 or 9 digits.</value>
+    <comment>Sites: United States and US territory zip codes (legacy AddressControl message 1094).</comment>
+  </data>
+  <data name="SiteZipNotFound" xml:space="preserve">
+    <value>Enter a valid zip code.</value>
+    <comment>Sites: the zip code is not in zipcode_us or zipcode_canada (legacy AddressControl message 9002).</comment>
+  </data>
+  <data name="SiteCityNotInZip" xml:space="preserve">
+    <value>Select one of the cities of the zip code.</value>
+    <comment>Sites: the city is not a city of the zip code (legacy CITY_REQUIRED for "--SELECT CITY--").</comment>
+  </data>
+  <data name="SiteStatusNotAllowed" xml:space="preserve">
+    <value>Select an active site status of the assigned client.</value>
+    <comment>Sites: the status is not in the usp_get_client_site_status list of the client (all active SITE statuses without a client list).</comment>
+  </data>
+  <data name="SiteTypeNotAllowed" xml:space="preserve">
+    <value>Select an active site type of the assigned client.</value>
+    <comment>Sites: the type is not in the usp_get_client_site_type list of the client (all active site types without a client list).</comment>
+  </data>
+  <data name="SiteBusinessNotAllowed" xml:space="preserve">
+    <value>Select an active client banner of the assigned client.</value>
+    <comment>Sites: the site business is not an active usp_get_client_site_businesses row of the client.</comment>
+  </data>
+  <data name="SiteClientNotActive" xml:space="preserve">
+    <value>Select an active Cherwell client.</value>
+    <comment>Sites: client_uid is not an active row of chw_approved_clients.</comment>
+  </data>
+  <data name="SiteLocationCodeDuplicate" xml:space="preserve">
+    <value>Location Code {0} is already used by site {1} - {2}.</value>
+    <comment>Sites: legacy IsDuplicateLocationCode (legacy message 1016). {0} is the code, {1} the site id, {2} the site name (string.Format).</comment>
+  </data>
+  <data name="SiteLockPermission" xml:space="preserve">
+    <value>Only users with the Edit Locked Sites permission can lock or unlock a site.</value>
+    <comment>Sites: legacy chkLockSite is enabled only with the sub-form permission "Edit Locked Sites" = Update.</comment>
+  </data>
+  <data name="SiteLocked" xml:space="preserve">
+    <value>This site is locked. Only users with the Edit Locked Sites permission can change it.</value>
+    <comment>Sites: legacy DisableGroupbox makes a locked site read-only.</comment>
+  </data>
+  <data name="SiteContactsLocked" xml:space="preserve">
+    <value>This site is locked. Unlock it before changing its contacts.</value>
+    <comment>Sites: legacy GetFormMode is V for a locked site, so its Contacts popup is read-only.</comment>
+  </data>
+  <data name="SiteContactInUse" xml:space="preserve">
+    <value>The contact is used by other records and cannot be deleted.</value>
+    <comment>Site contacts: a foreign key refused the delete (legacy FOREIGNKEYCONSTRAINT).</comment>
+  </data>
+  <data name="SiteCommentsLocked" xml:space="preserve">
+    <value>This site is locked. Unlock it before changing its comments.</value>
+    <comment>Site comments: legacy GetFormMode is V for a locked site, so its Site Comments popup is read-only.</comment>
+  </data>
 </root>
