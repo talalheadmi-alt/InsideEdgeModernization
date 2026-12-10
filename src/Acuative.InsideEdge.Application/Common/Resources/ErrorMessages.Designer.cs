@@ -2209,5 +2209,167 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("SiteCommentsLocked", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An employee named {0} {1} already exists. Open the existing employee, or confirm that this is a different person..
+        /// </summary>
+        public static string EmployeeSameName {
+            get {
+                return ResourceManager.GetString("EmployeeSameName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to LAN ID {0} is already used by the active employee {1}..
+        /// </summary>
+        public static string EmployeeLanIdInUse {
+            get {
+                return ResourceManager.GetString("EmployeeLanIdInUse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The LAN ID can contain letters, digits, spaces, hyphens (-), periods (.) and underscores (_) only..
+        /// </summary>
+        public static string EmployeeLanIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeLanIdInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        /// </summary>
+        public static string EmployeeAngleBrackets {
+            get {
+                return ResourceManager.GetString("EmployeeAngleBrackets", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The Payroll ID can contain letters, digits and spaces only..
+        /// </summary>
+        public static string EmployeePayrollIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeePayrollIdInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter valid email addresses separated by commas..
+        /// </summary>
+        public static string EmployeeEmailInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeEmailInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a date from 01/01/1900 to 06/06/2079..
+        /// </summary>
+        public static string EmployeeDateOutOfRange {
+            get {
+                return ResourceManager.GetString("EmployeeDateOutOfRange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The Term Date cannot be earlier than the Hire Date..
+        /// </summary>
+        public static string EmployeeTermBeforeHire {
+            get {
+                return ResourceManager.GetString("EmployeeTermBeforeHire", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an employment type that fits the employee type and the Consultant setting..
+        /// </summary>
+        public static string EmployeeEmploymentTypeMismatch {
+            get {
+                return ResourceManager.GetString("EmployeeEmploymentTypeMismatch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vehicle can be the GPS source only of an employee with an assigned truck..
+        /// </summary>
+        public static string EmployeeGpsVehicleNeedsTruck {
+            get {
+                return ResourceManager.GetString("EmployeeGpsVehicleNeedsTruck", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select a Reason Code: {0} changed..
+        /// </summary>
+        public static string EmployeeReasonRequired {
+            get {
+                return ResourceManager.GetString("EmployeeReasonRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The selected Reason Code requires Reason Comments..
+        /// </summary>
+        public static string EmployeeReasonCommentsRequired {
+            get {
+                return ResourceManager.GetString("EmployeeReasonCommentsRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No temporary password was sent: only an active employee with an email address can receive one..
+        /// </summary>
+        public static string EmployeePasswordNotSent {
+            get {
+                return ResourceManager.GetString("EmployeePasswordNotSent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The employee already has skill {0}..
+        /// </summary>
+        public static string EmployeeSkillDuplicate {
+            get {
+                return ResourceManager.GetString("EmployeeSkillDuplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The employee already has this credit card..
+        /// </summary>
+        public static string EmployeeCreditCardDuplicate {
+            get {
+                return ResourceManager.GetString("EmployeeCreditCardDuplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The Expiration Date must be later than today..
+        /// </summary>
+        public static string EmployeeCreditCardExpired {
+            get {
+                return ResourceManager.GetString("EmployeeCreditCardExpired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sort by one of the columns of the employee list..
+        /// </summary>
+        public static string EmployeeSortInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeSortInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid Employee ID..
+        /// </summary>
+        public static string EmployeeIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeIdInvalid", resourceCulture);
+            }
+        }
     }
 }
