@@ -23,10 +23,10 @@ Fix the landing hero video so it autoplays on first load. Tasks run in order: ex
     - _Requirements: 2.2_
   - [x] 3.2 In `landing.component.ts`, call `play()` on the video inside `afterNextRender` when motion is not paused, swallowing rejection
     - _Requirements: 2.1, 2.3, 3.4_
-  - [-] 3.3 Confirm the exploration test now passes and preservation tests still pass
+  - [ ] 3.3 Confirm the exploration test now passes and preservation tests still pass
     - _Requirements: 2.1, 2.2, 2.3, 3.1, 3.2, 3.3_
 
-- [~] 4. Checkpoint
+- [ ] 4. Checkpoint
   - Run `npm test` in `ui/portal` and check the landing page in a browser with a hard reload
 
 ## Notes
