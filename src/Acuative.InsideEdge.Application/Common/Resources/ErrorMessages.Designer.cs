@@ -931,5 +931,212 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ContactTypeNotActive", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This labor code already exists..
+        /// </summary>
+        public static string LaborCodeExists {
+            get {
+                return ResourceManager.GetString("LaborCodeExists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A labor code can contain only letters, digits, spaces, hyphens (-), periods (.) and underscores (_)..
+        /// </summary>
+        public static string LaborCodeInvalidCharacters {
+            get {
+                return ResourceManager.GetString("LaborCodeInvalidCharacters", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to A labor description cannot contain the characters &lt; or &gt;..
+        /// </summary>
+        public static string LaborCodeDescriptionInvalidCharacters {
+            get {
+                return ResourceManager.GetString("LaborCodeDescriptionInvalidCharacters", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active labor type..
+        /// </summary>
+        public static string LaborCodeTypeNotActive {
+            get {
+                return ResourceManager.GetString("LaborCodeTypeNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active labor class..
+        /// </summary>
+        public static string LaborCodeClassNotActive {
+            get {
+                return ResourceManager.GetString("LaborCodeClassNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active tax code..
+        /// </summary>
+        public static string LaborCodeTaxCodeNotActive {
+            get {
+                return ResourceManager.GetString("LaborCodeTaxCodeNotActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid List Price: 0 or more, with at most 7 digits before and 2 after the decimal point..
+        /// </summary>
+        public static string LaborCodeListPriceInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeListPriceInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid ETC: 0 or more, with at most 3 digits before and 2 after the decimal point..
+        /// </summary>
+        public static string LaborCodeEtcInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeEtcInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid Number of Trips: a whole number from 0 to 99..
+        /// </summary>
+        public static string LaborCodeTripsInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeTripsInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to You do not have permission to view labor rates (Client Profile, labor rates)..
+        /// </summary>
+        public static string LaborCodeRatesViewForbidden {
+            get {
+                return ResourceManager.GetString("LaborCodeRatesViewForbidden", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to You do not have permission to change labor rates (Client Profile, labor rates)..
+        /// </summary>
+        public static string LaborCodeRatesUpdateForbidden {
+            get {
+                return ResourceManager.GetString("LaborCodeRatesUpdateForbidden", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to This contract is finalized, so its labor rates cannot be changed..
+        /// </summary>
+        public static string LaborCodeRateContractFinalized {
+            get {
+                return ResourceManager.GetString("LaborCodeRateContractFinalized", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to There are no labor rate changes to save..
+        /// </summary>
+        public static string LaborCodeRateNoChanges {
+            get {
+                return ResourceManager.GetString("LaborCodeRateNoChanges", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to At most 192 labor rates (24 hours on 8 days) can be saved at once..
+        /// </summary>
+        public static string LaborCodeRateTooMany {
+            get {
+                return ResourceManager.GetString("LaborCodeRateTooMany", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The day must be 1 (Sunday) to 8 (Holiday)..
+        /// </summary>
+        public static string LaborCodeRateDayInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeRateDayInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The hour must be 1 (12-1AM) to 24 (11-12AM)..
+        /// </summary>
+        public static string LaborCodeRateHourInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeRateHourInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Each day and hour can be sent only once..
+        /// </summary>
+        public static string LaborCodeRateDuplicate {
+            get {
+                return ResourceManager.GetString("LaborCodeRateDuplicate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter Rate/Min and Hrs from 0 to 999.99 with at most 2 decimals..
+        /// </summary>
+        public static string LaborCodeRateValueInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeRateValueInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the client to copy the labor rates from..
+        /// </summary>
+        public static string LaborCodeRateCopyClientRequired {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopyClientRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the contract to copy the labor rates from..
+        /// </summary>
+        public static string LaborCodeRateCopyContractRequired {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopyContractRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select a different contract to copy the labor rates from..
+        /// </summary>
+        public static string LaborCodeRateCopySameContract {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopySameContract", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The contract to copy from was not found. You can copy the standard labor rates instead..
+        /// </summary>
+        public static string LaborCodeRateCopySourceNotFound {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopySourceNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The contract to copy from has no labor rates..
+        /// </summary>
+        public static string LaborCodeRateCopySourceEmpty {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopySourceEmpty", resourceCulture);
+            }
+        }
     }
 }

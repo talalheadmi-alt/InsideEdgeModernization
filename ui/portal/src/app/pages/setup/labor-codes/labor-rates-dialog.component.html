@@ -1,0 +1,303 @@
+<app-dialog-shell
+  [title]="title()"
+  description="Find a client, then pick one of its contracts. A contract has one Rate/Min and Hrs per hour of each day (Sunday to Saturday and Holiday)."
+  (closeRequest)="close()"
+>
+  <div class="space-y-4">
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:items-end">
+      <div>
+        <label for="labor-rates-client-search" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Client</label>
+        <div class="flex gap-2">
+          <input
+            app-input
+            type="search"
+            id="labor-rates-client-search"
+            placeholder="Client Id or name"
+            maxlength="40"
+            autocomplete="off"
+            [value]="clientSearch()"
+            (input)="onClientSearch($event)"
+            (keydown.enter)="$event.preventDefault(); findClients()"
+            data-testid="labor-rates-client-search"
+          />
+          <button app-button variant="outline" type="button" (click)="findClients()" [disabled]="searchingClients() || !clientSearch().trim()" data-testid="labor-rates-find-client">
+            @if (searchingClients()) {
+              <app-spinner size="sm" label="Searching" />
+            }
+            Find
+          </button>
+        </div>
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Client Id</p>
+        <app-select-field
+          [options]="clientOptions()"
+          [value]="clientId() === null ? '' : '' + clientId()"
+          [disabled]="!clientOptions().length || saving()"
+          ariaLabel="Client Id"
+          placeholder="Find a client first"
+          (valueChange)="selectClient($event)"
+        />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Contract Cd</p>
+        <app-select-field
+          [options]="contractOptions()"
+          [value]="contractCd()"
+          [disabled]="!contractOptions().length || saving()"
+          ariaLabel="Contract Cd"
+          placeholder="Select a contract"
+          (valueChange)="selectContract($event)"
+        />
+      </div>
+    </div>
+
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="labor-rates-error" />
+    }
+    @if (conflict()) {
+      <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="labor-rates-conflict">
+        <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="reload()" data-testid="labor-rates-reload">Reload</button>
+      </app-alert>
+    }
+
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12 text-brand-500" data-testid="labor-rates-loading">
+        <app-spinner size="lg" label="Loading the labor rates" />
+      </div>
+    } @else if (sheet(); as current) {
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-gray-700 dark:text-gray-300" data-testid="labor-rates-contract">
+        <span><span class="text-gray-500 dark:text-gray-400">Client Id:</span> {{ current.clientId }}{{ current.clientName ? ' - ' + current.clientName : '' }}</span>
+        <span><span class="text-gray-500 dark:text-gray-400">Contract Cd:</span> {{ current.contractCd }}{{ current.contractName ? ' - ' + current.contractName : '' }}</span>
+        @if (dirty()) {
+          <span class="font-medium text-orange-600 dark:text-orange-400" data-testid="labor-rates-changed">{{ changedCount() }} hour row(s) changed</span>
+        }
+      </div>
+      @if (current.isFinalized) {
+        <app-alert variant="info" message="This contract is finalized, so its labor rates are shown read-only." data-testid="labor-rates-finalized" />
+      } @else if (!canUpdatePermission) {
+        <app-alert variant="info" message="You can view these labor rates. Changing them needs Update on the Client Profile labor rates permission." data-testid="labor-rates-view-only" />
+      }
+
+      @if (canEdit()) {
+        <div class="flex flex-wrap gap-2 border-b border-gray-100 dark:border-gray-800" role="tablist" aria-label="Labor rates">
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="tab() === 'rates'"
+            class="-mb-px border-b-2 px-3 py-2 text-sm font-medium"
+            [class]="tab() === 'rates' ? 'border-brand-500 text-brand-600 dark:text-brand-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            (click)="setTab('rates')"
+            data-testid="labor-rates-tab-rates"
+          >
+            Labor Rates
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="tab() === 'options'"
+            class="-mb-px border-b-2 px-3 py-2 text-sm font-medium"
+            [class]="tab() === 'options' ? 'border-brand-500 text-brand-600 dark:text-brand-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            (click)="setTab('options')"
+            data-testid="labor-rates-tab-options"
+          >
+            Options (Auto-fill, etc)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="tab() === 'copy'"
+            class="-mb-px border-b-2 px-3 py-2 text-sm font-medium"
+            [class]="tab() === 'copy' ? 'border-brand-500 text-brand-600 dark:text-brand-400' : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'"
+            (click)="setTab('copy')"
+            data-testid="labor-rates-tab-copy"
+          >
+            Copy another Contract's Labor Rates
+          </button>
+        </div>
+      }
+
+      @if (tab() === 'options' && canEdit()) {
+        <div class="space-y-5" data-testid="labor-rates-options">
+          <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Carry Features (data automatically filled in for you)</p>
+          <label class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
+            <app-switch size="sm" [checked]="options().mondayToWeekdays" (checkedChange)="setOption('mondayToWeekdays', $event)" ariaLabel="Carry Monday to the weekdays" />
+            <span>Rates made in 'Monday' Column will carry over to remaining weekdays.</span>
+          </label>
+          <div class="space-y-3 ps-14">
+            <div class="flex flex-wrap items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <span>Rate for hours of day between</span>
+              <div class="w-24">
+                <app-select-field [options]="hourOptions" [value]="timeValue('dayFrom', 'hour')" ariaLabel="Same day from hour" (valueChange)="setTime('dayFrom', 'hour', $event)" />
+              </div>
+              <div class="w-20">
+                <app-select-field [options]="meridiemOptions" [value]="timeValue('dayFrom', 'meridiem')" ariaLabel="Same day from AM or PM" (valueChange)="setTime('dayFrom', 'meridiem', $event)" />
+              </div>
+              <span>and</span>
+              <div class="w-24">
+                <app-select-field [options]="hourOptions" [value]="timeValue('dayTo', 'hour')" ariaLabel="Same day to hour" (valueChange)="setTime('dayTo', 'hour', $event)" />
+              </div>
+              <div class="w-20">
+                <app-select-field [options]="meridiemOptions" [value]="timeValue('dayTo', 'meridiem')" ariaLabel="Same day to AM or PM" (valueChange)="setTime('dayTo', 'meridiem', $event)" />
+              </div>
+              <span>should have the same rate (Same Day).</span>
+            </div>
+            @if (dayRangeError()) {
+              <p role="alert" class="text-sm text-error-500 dark:text-error-400" data-testid="labor-rates-day-range-error">{{ dayRangeError() }}</p>
+            }
+            <div class="flex flex-wrap items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <span>Rate for hours of day between</span>
+              <div class="w-24">
+                <app-select-field [options]="hourOptions" [value]="timeValue('overnightFrom', 'hour')" ariaLabel="Overnight from hour" (valueChange)="setTime('overnightFrom', 'hour', $event)" />
+              </div>
+              <div class="w-20">
+                <app-select-field [options]="meridiemOptions" [value]="timeValue('overnightFrom', 'meridiem')" ariaLabel="Overnight from AM or PM" (valueChange)="setTime('overnightFrom', 'meridiem', $event)" />
+              </div>
+              <span>and</span>
+              <div class="w-24">
+                <app-select-field [options]="hourOptions" [value]="timeValue('overnightTo', 'hour')" ariaLabel="Overnight to hour" (valueChange)="setTime('overnightTo', 'hour', $event)" />
+              </div>
+              <div class="w-20">
+                <app-select-field [options]="meridiemOptions" [value]="timeValue('overnightTo', 'meridiem')" ariaLabel="Overnight to AM or PM" (valueChange)="setTime('overnightTo', 'meridiem', $event)" />
+              </div>
+              <span>should have the same rate (Overnight).</span>
+            </div>
+            @if (overnightRangeError()) {
+              <p role="alert" class="text-sm text-error-500 dark:text-error-400" data-testid="labor-rates-overnight-range-error">{{ overnightRangeError() }}</p>
+            }
+          </div>
+          <label class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
+            <app-switch size="sm" [checked]="options().sundayToSaturday" (checkedChange)="setOption('sundayToSaturday', $event)" ariaLabel="Use Sunday for Saturday" />
+            <span>Rates made in 'Sunday' Column will be used for Saturday as well.</span>
+          </label>
+          <label class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
+            <app-switch size="sm" [checked]="options().sundayToHoliday" (checkedChange)="setOption('sundayToHoliday', $event)" ariaLabel="Use Sunday for Holiday" />
+            <span>Rates made in 'Sunday' Column will be used for Holiday as well.</span>
+          </label>
+        </div>
+      } @else if (tab() === 'copy' && canEdit()) {
+        <div class="space-y-4" data-testid="labor-rates-copy">
+          <p class="text-sm text-gray-600 dark:text-gray-400">
+            The labor rates of contract {{ current.contractCd }} are replaced with the rates of the contract below. When that contract is not found, you can fill in
+            the standard labor rates instead.
+          </p>
+          <div class="flex flex-wrap items-end gap-3">
+            <div class="w-full sm:w-56">
+              <label for="labor-rates-copy-contract" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Use Contract Cd</label>
+              <input
+                app-input
+                type="text"
+                id="labor-rates-copy-contract"
+                className="uppercase"
+                maxlength="18"
+                autocomplete="off"
+                [value]="copyContractCd()"
+                (input)="onCopyContract($event)"
+                data-testid="labor-rates-copy-contract"
+              />
+            </div>
+            <div class="w-full sm:w-44">
+              <label for="labor-rates-copy-client" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">for Client Id</label>
+              <input
+                app-input
+                type="text"
+                inputmode="numeric"
+                id="labor-rates-copy-client"
+                maxlength="10"
+                autocomplete="off"
+                [value]="copyClientId()"
+                (input)="onCopyClient($event)"
+                data-testid="labor-rates-copy-client"
+              />
+            </div>
+            <button app-button type="button" (click)="copy()" [disabled]="saving()" data-testid="labor-rates-copy-run">
+              @if (saving()) {
+                <app-spinner size="sm" label="Copying" />
+              }
+              Do It!
+            </button>
+            <span class="pb-2.5 text-sm text-gray-600 dark:text-gray-400">to fill in Labor Rates for Current Contract</span>
+          </div>
+          @if (copyError()) {
+            <app-alert variant="error" [message]="copyError()!" data-testid="labor-rates-copy-error" />
+          }
+        </div>
+      } @else {
+        @if (cellError()) {
+          <app-alert variant="error" [message]="cellError()!" data-testid="labor-rates-cell-error" />
+        }
+        @if (!current.rates.length) {
+          <p class="text-sm text-gray-500 dark:text-gray-400" data-testid="labor-rates-empty">
+            This contract has no labor rates yet.{{ canEdit() ? ' Enter them below or copy them from another contract.' : '' }}
+          </p>
+        }
+        <div class="custom-scrollbar max-h-[55dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+          <table class="min-w-full border-separate border-spacing-0 text-sm" data-testid="labor-rates-grid">
+            <thead class="sticky top-0 z-10 bg-white dark:bg-gray-900">
+              <tr>
+                <th rowspan="2" scope="col" class="sticky start-0 z-20 border-b border-gray-100 bg-white px-3 py-2 text-start text-xs font-medium text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400">
+                  Time
+                </th>
+                @for (day of days; track day; let d = $index) {
+                  <th colspan="2" scope="colgroup" class="border-b border-gray-100 px-2 pt-2 text-center text-xs font-semibold dark:border-gray-800" [class]="dayHeaderClass(d)">
+                    {{ day }}
+                  </th>
+                }
+              </tr>
+              <tr>
+                @for (day of days; track day) {
+                  <th scope="col" class="border-b border-gray-100 px-1 pb-2 text-end text-xs font-medium text-gray-500 dark:border-gray-800 dark:text-gray-400">Rate/Min</th>
+                  <th scope="col" class="border-b border-gray-100 px-1 pb-2 text-end text-xs font-medium text-gray-500 dark:border-gray-800 dark:text-gray-400">Hrs</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (hour of hours; track hour; let h = $index) {
+                <tr>
+                  <th scope="row" class="sticky start-0 z-[5] border-b border-gray-100 bg-white px-3 py-1 text-start text-xs font-medium whitespace-nowrap text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300">
+                    {{ hour }}
+                  </th>
+                  @for (day of days; track day; let d = $index) {
+                    @for (part of parts; track part) {
+                      <td class="border-b border-gray-100 px-1 py-1 dark:border-gray-800">
+                        <input
+                          type="text"
+                          inputmode="decimal"
+                          autocomplete="off"
+                          [class]="cellClass(h, d, part)"
+                          [value]="display(h, d, part)"
+                          [readOnly]="!canEdit()"
+                          [attr.aria-label]="cellLabel(h, d, part)"
+                          (change)="commitCell($event, h, d, part)"
+                          (keydown.enter)="commitOnEnter($event)"
+                          [attr.data-testid]="'rate-cell-' + h + '-' + d + '-' + part"
+                        />
+                      </td>
+                    }
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    } @else if (clientId() !== null && !error()) {
+      <p class="text-sm text-gray-500 dark:text-gray-400" data-testid="labor-rates-pick-contract">Select a contract to see its labor rates.</p>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    @if (canEdit() && dirty()) {
+      <button app-button variant="outline" type="button" (click)="discard()" [disabled]="saving()" data-testid="labor-rates-discard">Discard Changes</button>
+    }
+    <button app-button variant="outline" type="button" (click)="close()" [disabled]="saving()" data-testid="labor-rates-close">Close</button>
+    @if (canEdit()) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || !dirty()" data-testid="labor-rates-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save Changes
+      </button>
+    }
+  </div>
+</app-dialog-shell>

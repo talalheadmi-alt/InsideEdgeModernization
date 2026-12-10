@@ -8,5 +8,10 @@ namespace Acuative.InsideEdge.Application.Setup.Registration;
 /// </summary>
 internal static class LaborCodeScreenRegistration
 {
-    public static IServiceCollection AddLaborCodeScreen(this IServiceCollection services) => services;
+    public static IServiceCollection AddLaborCodeScreen(this IServiceCollection services)
+    {
+        // LaborCodeService is an IGenericService and is registered automatically; the labor rates are not.
+        services.AddScoped<Services.ILaborRateService, Services.Setup.LaborRateService>();
+        return services;
+    }
 }
