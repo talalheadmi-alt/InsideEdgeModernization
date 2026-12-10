@@ -1628,8 +1628,8 @@ html[data-density='compact'] { font-size: 14.5px; }
 html[data-density='spacious'] { font-size: 17px; }
 
 /*
-  Landing <-> sign-in page transition, started by core/navigation/page-transition.ts.
-  page-forward (landing to sign-in) moves toward the viewer, page-back moves away.
+  Page transitions between the landing page, sign-in and the portal, started by core/navigation/page-transition.ts.
+  page-forward (landing to sign-in, sign-in to the portal) moves toward the viewer, page-back (sign-in to landing) moves away.
   Browsers without view transition types play their default cross-fade instead.
   plus-lighter is set explicitly because a custom animation-name drops the browser's own blending.
 */
