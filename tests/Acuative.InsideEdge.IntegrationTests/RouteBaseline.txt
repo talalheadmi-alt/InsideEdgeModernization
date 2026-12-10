@@ -45,6 +45,8 @@ DELETE /api/packages/{}
 DELETE /api/product-classes/{}
 DELETE /api/product-market-value-factors/{:int}
 DELETE /api/product-types/{}/{}
+DELETE /api/products/{:int}
+DELETE /api/products/{:int}/comments/{}
 DELETE /api/reason-codes/{}/{}
 DELETE /api/roles/{:int}
 DELETE /api/service-types/{}
@@ -223,6 +225,19 @@ GET /api/product-market-value-factors
 GET /api/product-market-value-factors/{:int}
 GET /api/product-types
 GET /api/product-types/{}/{}
+GET /api/products
+GET /api/products/lookups/component-parts
+GET /api/products/lookups/inventory-types
+GET /api/products/lookups/manufacturers
+GET /api/products/lookups/memo-codes
+GET /api/products/lookups/product-classes
+GET /api/products/lookups/stocking-codes
+GET /api/products/lookups/tax-codes
+GET /api/products/options
+GET /api/products/{:int}
+GET /api/products/{:int}/comments
+GET /api/products/{:int}/components
+GET /api/products/{:int}/history
 GET /api/reason-codes
 GET /api/reason-codes/{}/{}
 GET /api/role-employee-association/lookups/employee-titles
@@ -363,6 +378,8 @@ POST /api/payroll-schedules
 POST /api/product-classes
 POST /api/product-market-value-factors
 POST /api/product-types
+POST /api/products
+POST /api/products/{:int}/comments
 POST /api/reason-codes
 POST /api/roles
 POST /api/service-types
@@ -447,6 +464,8 @@ PUT /api/payroll-schedules/{:datetime}/{:datetime}
 PUT /api/product-classes/{}
 PUT /api/product-market-value-factors/{:int}
 PUT /api/product-types/{}/{}
+PUT /api/products/{:int}
+PUT /api/products/{:int}/components
 PUT /api/reason-codes/{}/{}
 PUT /api/role-employee-association/{:int}/employees
 PUT /api/role-permissions/{:int}

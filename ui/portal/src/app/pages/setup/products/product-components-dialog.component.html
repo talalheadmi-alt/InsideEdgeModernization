@@ -1,0 +1,184 @@
+<app-dialog-shell [title]="title()" [description]="canUpdate ? 'Component parts are active products. Every part needs a quantity.' : ''" (closeRequest)="requestClose()">
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12 text-brand-500" data-testid="product-components-loading">
+      <app-spinner size="lg" label="Loading the component parts" />
+    </div>
+  } @else {
+    <div class="space-y-5">
+      @if (conflict()) {
+        <app-alert variant="warning" title="Changed by another user" [message]="conflictMessage" data-testid="product-components-conflict">
+          <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()" data-testid="product-components-reload">Reload</button>
+        </app-alert>
+      }
+      @if (hasAssemblyTransfers()) {
+        <app-alert variant="warning" [message]="assemblyMessage" data-testid="product-components-assembly" />
+      }
+      @if (error()) {
+        <app-alert variant="error" [message]="error()!" data-testid="product-components-error" />
+      }
+      @if (errors().length) {
+        <div role="alert" class="rounded-xl border border-error-500 bg-error-50 p-4 text-sm text-error-700 dark:border-error-500/30 dark:bg-error-500/15 dark:text-error-400" data-testid="product-components-errors">
+          <ul class="list-disc space-y-1 ps-5">
+            @for (message of errors(); track $index) {
+              <li>{{ message }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (product(); as current) {
+        <div class="grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
+          <div>
+            <p class="mb-1 text-sm font-medium text-gray-500 dark:text-gray-400">Product ID</p>
+            <p class="text-sm text-gray-800 dark:text-white/90" data-testid="product-components-id">{{ current.productId }}</p>
+          </div>
+          <div>
+            <p class="mb-1 text-sm font-medium text-gray-500 dark:text-gray-400">Product Desc</p>
+            <p class="text-sm text-gray-800 dark:text-white/90">{{ current.productDesc }}</p>
+          </div>
+          <div>
+            <p class="mb-1 text-sm font-medium text-gray-500 dark:text-gray-400">Manufacturer</p>
+            <p class="text-sm text-gray-800 dark:text-white/90">{{ current.manufName }}</p>
+          </div>
+          <div>
+            <p class="mb-1 text-sm font-medium text-gray-500 dark:text-gray-400">MFG List Price</p>
+            <p class="text-sm text-gray-800 dark:text-white/90">{{ listPrice() }}</p>
+          </div>
+        </div>
+        <div>
+          <label for="product-components-comments" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Comments</label>
+          <textarea
+            app-textarea
+            id="product-components-comments"
+            rows="2"
+            [attr.maxlength]="commentsMax"
+            [value]="comments()"
+            [disabled]="!canUpdate || saving()"
+            (input)="onComments($event)"
+            data-testid="product-components-comments"
+          ></textarea>
+        </div>
+      }
+
+      <div>
+        <p class="mb-2 text-sm font-medium text-gray-700 dark:text-gray-400">Component Parts</p>
+        <div class="custom-scrollbar max-h-[40dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+          <table class="min-w-full">
+            <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">#</th>
+                <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Product Id</th>
+                <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Product Desc</th>
+                <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Manufacturer</th>
+                <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">MFG List Price</th>
+                <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Quantity</th>
+                @if (canUpdate) {
+                  <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"><span class="sr-only">Actions</span></th>
+                }
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+              @for (line of lines(); track line.id; let i = $index) {
+                <tr data-testid="product-component-row">
+                  <td class="px-4 py-2 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">{{ i + 1 }}</td>
+                  <td class="px-4 py-2 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ line.productId }}</td>
+                  <td class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">{{ line.productDesc }}</td>
+                  <td class="px-4 py-2 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ line.manufShortName }}</td>
+                  <td class="px-4 py-2 text-end text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">
+                    {{ money(line.mfgListPrice) }}
+                    @if (line.mfgListPrice === 0) {
+                      <span class="block text-xs text-warning-600 dark:text-warning-500">No list price</span>
+                    }
+                  </td>
+                  <td class="w-32 px-4 py-2 text-end">
+                    @if (canUpdate) {
+                      <input
+                        app-input
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="6"
+                        className="text-end"
+                        [value]="line.qty"
+                        [disabled]="saving()"
+                        [attr.aria-label]="'Quantity of ' + line.productId"
+                        (input)="onQuantity(line, $event)"
+                        data-testid="product-component-qty"
+                      />
+                    } @else {
+                      <span class="text-sm text-gray-700 dark:text-gray-300">{{ line.qty }}</span>
+                    }
+                  </td>
+                  @if (canUpdate) {
+                    <td class="px-4 py-2 text-end whitespace-nowrap">
+                      <button app-button variant="outline" size="sm" type="button" (click)="remove(line)" [disabled]="saving()" data-testid="product-component-remove">Remove</button>
+                    </td>
+                  }
+                </tr>
+              } @empty {
+                <tr>
+                  <td [attr.colspan]="canUpdate ? 7 : 6" class="px-5 py-8 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="product-components-empty">
+                    This product has no component parts.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      @if (canUpdate) {
+        <div class="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-800">
+          <label for="product-components-search" class="block text-sm font-medium text-gray-700 dark:text-gray-400">Add Component Part</label>
+          <input
+            app-input
+            type="search"
+            id="product-components-search"
+            class="uppercase"
+            placeholder="First letters of the Product ID (2 at least)"
+            [attr.maxlength]="36"
+            [value]="searchText()"
+            (input)="onSearch($event)"
+            data-testid="product-components-search"
+          />
+          @if (searching()) {
+            <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"><app-spinner size="sm" label="Searching" /> Searching...</div>
+          } @else if (searchText().trim().length >= 2 && !candidates().length) {
+            <p class="text-sm text-gray-500 dark:text-gray-400" data-testid="product-components-no-match">No active product ID starts with this text.</p>
+          }
+          @if (candidates().length) {
+            <div class="custom-scrollbar max-h-56 overflow-auto rounded-lg border border-gray-100 dark:border-gray-800">
+              <table class="min-w-full">
+                <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+                  @for (candidate of candidates(); track candidate.productId + '|' + candidate.manufId) {
+                    <tr>
+                      <td class="px-3 py-2 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ candidate.productId }}</td>
+                      <td class="px-3 py-2 text-sm text-gray-700 dark:text-gray-300">{{ candidate.productDesc }}</td>
+                      <td class="px-3 py-2 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ candidate.manufName }}</td>
+                      <td class="px-3 py-2 text-end text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ money(candidate.mfgListPrice) }}</td>
+                      <td class="px-3 py-2 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ candidate.serialInd === 'Y' ? 'Serial' : '' }}</td>
+                      <td class="px-3 py-2 text-end whitespace-nowrap">
+                        <button app-button variant="outline" size="sm" type="button" (click)="add(candidate)" [disabled]="!canAdd(candidate)" data-testid="product-component-add">Add</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="requestClose()" [disabled]="saving()" data-testid="product-components-close">Close</button>
+    @if (canUpdate) {
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || !product()" data-testid="product-components-save">
+        @if (saving()) {
+          <app-spinner size="sm" label="Saving" />
+        }
+        Save
+      </button>
+    }
+  </div>
+</app-dialog-shell>

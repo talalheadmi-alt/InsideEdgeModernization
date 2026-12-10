@@ -1,0 +1,33 @@
+# Products screen (legacy menu "Product Maintain", Product\ProductMaintainance.cs, BundledProduct.cs, ProductComments.cs).
+ProductIdTooShort|Product ID must have at least 2 characters.|Legacy 10 "Product ID or Desc should not be less than 2 char" (new product).
+ProductDescTooShort|Product Desc must have at least 2 characters.|Legacy 10 "Product ID or Desc should not be less than 2 char" (new product).
+ProductIdInvalidCharacters|Product ID cannot contain the characters " & ' < or >.|Legacy txtProductId removes these characters (CommonUtility.ECharType.ProductIdAdd).
+ProductListPriceNegative|Manufacturer List Price cannot be negative.|Legacy 20517 (ctxtManufListPrice_Leave).
+ProductManufacturerNotActive|The manufacturer does not exist or is not active.|Legacy Manufacturer dropdown: active manufacturers (STR_GETMANUFACTURER_SQL).
+ProductStockingCodeNotActive|The stocking code does not exist or is not active.|Legacy Stocking Code dropdown: active stocking statuses (STR_GETSTOCKING_CD_SQL).
+ProductInventoryTypeNotFound|The inventory tracking type does not exist.|Legacy Inventory Tracking dropdown (STR_GETINVENTORY_TYPE_SQL).
+ProductClassNotFound|The product class code does not exist.|Legacy Product Class Cd dropdown (STR_GETPRODUCT_CLASSCD_SQL).
+ProductTaxCodeNotActive|The tax code is not an active tax code.|Legacy Tax Code dropdown: active tax_code rows (LaborComponent.GetTaxType).
+ProductMaintenanceTaxCodeNotActive|The maintenance tax code is not an active tax code.|Legacy Maintenance Tax Code dropdown: active tax_code rows (LaborComponent.GetTaxType).
+ProductSerialIndicatorNoPermission|You do not have permission to change Serial Ind.|Legacy 8016 and the field permission "chkSerialInd" of the menu.
+ProductSerialIndicatorInUse|Serial Ind cannot be changed: the product is on an RMA, in vendor or warehouse stock, or on an open order with serial numbers.|Legacy 20516 (usp_check_product in chkSerialInd_Click).
+ProductBundledHasComponents|Bundled Product cannot be cleared while the product has component parts.|Legacy chkBundled is disabled while usp_get_bundled_Product returns component parts.
+ProductDeleteHasComponents|The product was not deleted: it has component parts. Remove them first.|Legacy 2036 (GetBundledComponentParts before the delete).
+ProductDeleteInUse|The product was not deleted: it is on an RMA, in vendor or warehouse stock, on an open order, or used by other records.|Legacy 2036 (usp_check_product before the delete; foreign keys of the product).
+ProductSearchIdTooShort|Enter at least 2 characters of the Product ID.|Legacy 3039 (search by Product ID).
+ProductSearchDescTooShort|Enter at least 3 characters of the Product Desc.|Legacy 2027 (search by Product Desc).
+ProductSearchPhraseTooLong|Enter at most 10 characters of the contained phrase.|Legacy search text box MaxLength 10 (Contained Phrase).
+ProductSearchModeInvalid|Search by productId, productDesc, prodClassCd or containedPhrase.|The four modes of the legacy search control.
+ProductNotBundled|Only a bundled product has component parts.|Legacy Components button: shown for bundled products only.
+ProductComponentProductRequired|Component part {0}: select a product ID.|Legacy 2040 (BundledProduct btnSav_Click). {0} is the line number.
+ProductComponentQuantityRequired|Component part {0}: enter the quantity.|Legacy 2041 (BundledProduct btnSav_Click). {0} is the line number.
+ProductComponentQuantityPositive|Component part {0}: the quantity must be greater than 0.|Legacy 2024 (BundledProduct btnSav_Click). {0} is the line number.
+ProductComponentQuantityTooLarge|Component part {0}: the quantity can have at most 6 digits.|Legacy quantity cell MaxLength 6. {0} is the line number.
+ProductComponentManufacturerRequired|Component part {0}: select the manufacturer.|Legacy 20519 (BundledProduct btnSav_Click). {0} is the line number.
+ProductComponentIsBundle|Component part {0}: a bundled product cannot be its own component part.|Legacy 20515 (BundledProduct CheckBundledProd). {0} is the line number.
+ProductComponentDuplicate|Component part {0}: the product is already a component part of this bundle.|Legacy 11 (BundledProduct CheckDuplicate). {0} is the line number.
+ProductComponentNotActive|Component part {0}: the product ID is not an active product of the manufacturer.|Legacy 2026 (BundledProduct: component products are active products). {0} is the line number.
+ProductCommentMemoCodeRequired|Select a memo code.|Legacy 2032 (ProductComments btn_Save_Click).
+ProductCommentMemoCodeInvalid|The memo code must be PROD-PCK or PROD-STA.|Legacy memo codes of the Internal Comments popup (STR_GET_MEMOCODE_SQL).
+ProductCommentRequired|Enter a comment.|Legacy 17 (ProductComments btn_Save_Click).
+ProductSaveFailed|The product was not saved. Try again.|Legacy 119 (general error): usp_i_u_product returned neither 1 (saved) nor 2 (already exists). 
