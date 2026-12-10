@@ -1,0 +1,51 @@
+<app-dialog-shell [title]="title" description="Each change of the employee the truck is assigned to.">
+  <div class="space-y-4">
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="truck-history-error">
+        <button app-button variant="outline" size="sm" type="button" className="mt-3" (click)="load()">Try again</button>
+      </app-alert>
+    }
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12 text-brand-500" data-testid="truck-history-loading">
+        <app-spinner size="lg" label="Loading the truck history" />
+      </div>
+    } @else {
+      <div class="custom-scrollbar max-h-[55dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Truck Id</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Assign Dt</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">From Employee Id</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">To Employee Id</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Last Updated By</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Last Updated Dt</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (row of rows(); track row.assignDate) {
+              <tr data-testid="truck-history-row">
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.truckId }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ dateTime(row.assignDate) }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.fromEmployeeName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.toEmployeeName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ row.lastUpdateUserName }}</td>
+                <td class="px-5 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ dateTime(row.lastUpdateDate) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="truck-history-empty">
+                  This truck has no assignment history.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="truck-history-close">Close</button>
+  </div>
+</app-dialog-shell>
