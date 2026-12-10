@@ -1,0 +1,59 @@
+<app-dialog-shell [title]="title" [description]="employee()?.phoneMask ? 'Phone format of the country: ' + employee()!.phoneMask : ''">
+  <div class="space-y-4">
+    @if (error()) {
+      <app-alert variant="error" [message]="error()!" data-testid="tab-phones-error" />
+    }
+    @if (canUpdate) {
+      <div class="flex justify-end">
+        <button app-button size="sm" type="button" (click)="add()" [disabled]="loading() || busy() || !employee()" data-testid="tab-phones-add">
+          <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4.17v11.66M4.17 10h11.66" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          Add
+        </button>
+      </div>
+    }
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12 text-brand-500" data-testid="tab-phones-loading">
+        <app-spinner size="lg" label="Loading the phone numbers" />
+      </div>
+    } @else {
+      <div class="custom-scrollbar max-h-[55dvh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-full">
+          <thead class="sticky top-0 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Phone Number</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Extension</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Type</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Carrier</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400">Priority</th>
+              <th scope="col" class="px-4 py-3 text-end text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-white/5">
+            @for (phone of phones(); track phone.phoneId) {
+              <tr data-testid="tab-phone-row">
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ number(phone) }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ phone.extension }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ phone.typeDescription || phone.typeCode }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ phone.carrierName }}</td>
+                <td class="px-4 py-3 text-sm whitespace-nowrap text-gray-700 dark:text-gray-300">{{ phone.priority }}</td>
+                <td class="px-4 py-3 text-end text-sm whitespace-nowrap">
+                  <app-row-actions-menu [items]="actions()" (action)="onAction($event, phone)" />
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400" data-testid="tab-phones-empty">This employee has no phone numbers.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div dialogFooter class="contents">
+    <button app-button variant="outline" type="button" (click)="dialogRef.close()" data-testid="tab-phones-close">Close</button>
+  </div>
+</app-dialog-shell>
