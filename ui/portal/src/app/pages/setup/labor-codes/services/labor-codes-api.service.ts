@@ -1,9 +1,8 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../core/config/api.config';
+import { PagedEntityApiService } from '../../../../core/http/entity-api.service';
 import { handledErrors } from '../../../../core/http/http-context';
-import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   LaborCodeCreateRequest,
   LaborCodeDto,
@@ -27,34 +26,30 @@ import {
  * '/', so one code is sent as the laborCd query value.
  */
 @Injectable({ providedIn: 'root' })
-export class LaborCodesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly url = `${inject(API_BASE_URL)}/labor-codes`;
-
-  list(query: LaborCodeListQuery): Observable<PagedResult<LaborCodeListItem>> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize).set('searchBy', query.searchBy);
-    if (query.searchBy === 'class') {
-      if (query.laborClassCd?.trim()) params = params.set('laborClassCd', query.laborClassCd.trim());
-    } else if (query.search?.trim()) {
-      params = params.set('search', query.search.trim());
-    }
-    if (query.activeOnly) params = params.set('activeOnly', true);
-    if (query.sortBy) {
-      params = params.set('sortBy', query.sortBy);
-      if (query.desc) params = params.set('desc', true);
-    }
-    return this.http.get<PagedResult<LaborCodeListItem>>(this.url, { params });
+export class LaborCodesApiService extends PagedEntityApiService<{
+  dto: LaborCodeDto;
+  key: string;
+  create: LaborCodeCreateRequest;
+  update: LaborCodeUpdateRequest;
+  listItem: LaborCodeListItem;
+  query: LaborCodeListQuery;
+}> {
+  constructor() {
+    super('labor-codes');
   }
 
-  get(laborCd: string): Observable<LaborCodeDto> {
+  /** Search By Class sends the class code; every other Search By sends the text. */
+  protected override listParams(query: LaborCodeListQuery): HttpParams {
+    const byClass = query.searchBy === 'class';
+    const params = super.listParams({ ...query, search: byClass ? undefined : query.search }).set('searchBy', query.searchBy);
+    return byClass && query.laborClassCd?.trim() ? params.set('laborClassCd', query.laborClassCd.trim()) : params;
+  }
+
+  override get(laborCd: string): Observable<LaborCodeDto> {
     return this.http.get<LaborCodeDto>(`${this.url}/by-code`, { params: new HttpParams().set('laborCd', laborCd), context: handledErrors() });
   }
 
-  create(body: LaborCodeCreateRequest): Observable<LaborCodeDto> {
-    return this.http.post<LaborCodeDto>(this.url, body, { context: handledErrors() });
-  }
-
-  update(laborCd: string, body: LaborCodeUpdateRequest): Observable<LaborCodeDto> {
+  override update(laborCd: string, body: LaborCodeUpdateRequest): Observable<LaborCodeDto> {
     return this.http.put<LaborCodeDto>(`${this.url}/by-code`, body, { params: new HttpParams().set('laborCd', laborCd), context: handledErrors() });
   }
 

@@ -1,0 +1,78 @@
+## contract
+0: SELECT TOP(1) [c].[client_id], RTRIM([c0].[client_name]), RTRIM([c].[contract_cd]), [c].[contract_name], CASE WHEN [c].[finalized_ind] = 'Y' AND [c].[finalized_ind] IS NOT NULL THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[client_contract] AS [c] INNER JOIN [dbo].[client] AS [c0] ON [c].[client_id] = [c0].[client_id] WHERE [c].[client_id] = @clientId AND [c].[contract_cd] = @code
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  @code Input VarChar size=18 precision=0 scale=0 = "C-1"
+=> completes
+
+## rates
+0: SELECT CAST([c].[day_id] AS int) AS [DayId], CAST([c].[hour_id] AS int) AS [HourId], [c].[straight_time_rate] AS [StraightTimeRate], [c].[minimum_billing_hours] AS [MinimumBillingHours], [c].[last_update_userid] AS [LastUpdateUserId], [c].[last_update_dt] AS [LastUpdateDt], [c].[curr_timestamp] AS [RowVersion] FROM [dbo].[cc_labor_rates] AS [c] WHERE [c].[client_id] = @clientId AND [c].[contract_cd] = @code ORDER BY [c].[hour_id], [c].[day_id]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  @code Input VarChar size=18 precision=0 scale=0 = "C-1"
+=> completes
+
+## clients: by id
+0: SELECT TOP(@p) [c].[client_id], RTRIM([c].[client_name]), RTRIM([c].[active_ind]) FROM [dbo].[client] AS [c] WHERE EXISTS (SELECT 1 FROM [dbo].[client_contract] AS [c0] WHERE [c0].[client_id] = [c].[client_id]) AND [c].[client_id] = @clientId ORDER BY CASE WHEN [c].[client_id] = @clientId THEN 0 ELSE 1 END, [c].[client_name], [c].[client_id]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Int size=0 precision=0 scale=0 = Int32 20
+=> completes
+
+## clients: by name with LIKE characters
+0: SELECT TOP(@p) [c].[client_id], RTRIM([c].[client_name]), RTRIM([c].[active_ind]) FROM [dbo].[client] AS [c] WHERE EXISTS (SELECT 1 FROM [dbo].[client_contract] AS [c0] WHERE [c0].[client_id] = [c].[client_id]) AND [c].[client_name] LIKE @pattern ESCAPE '\' ORDER BY (SELECT 1), [c].[client_name], [c].[client_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @pattern Input VarChar size=30 precision=0 scale=0 = "O'Br\\_\\%\\[x\\\\%"
+=> completes
+
+## clients: neither
+0: SELECT TOP(@p) [c].[client_id], RTRIM([c].[client_name]), RTRIM([c].[active_ind]) FROM [dbo].[client] AS [c] WHERE 0 = 1 ORDER BY (SELECT 1), [c].[client_name], [c].[client_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 10
+=> completes
+
+## contracts
+0: SELECT RTRIM([c].[contract_cd]), [c].[contract_name], RTRIM(COALESCE([c].[finalized_ind], 'N')), [c].[end_dt], (SELECT COUNT(*) FROM [dbo].[cc_labor_rates] AS [c0] WHERE [c0].[client_id] = [c].[client_id] AND [c0].[contract_cd] = [c].[contract_cd]) FROM [dbo].[client_contract] AS [c] WHERE [c].[client_id] = @clientId ORDER BY [c].[contract_cd]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## save: updated and inserted cells
+Text: IF EXISTS (SELECT 1 FROM [dbo].[cc_labor_rates] WITH (UPDLOCK, HOLDLOCK) WHERE [day_id] = @dayId AND [hour_id] = @hourId AND [client_id] = @clientId AND [contract_cd] = @contractCd) BEGIN UPDATE [dbo].[cc_labor_rates] SET [straight_time_rate] = @rate, [minimum_billing_hours] = @hours, [last_update_userid] = @userId, [last_update_dt] = GETDATE() WHERE [day_id] = @dayId AND [hour_id] = @hourId AND [client_id] = @clientId AND [contract_cd] = @contractCd AND [curr_timestamp] = @rowVersion; SELECT CASE WHEN @@ROWCOUNT > 0 THEN 1 ELSE 0 END; END ELSE BEGIN INSERT INTO [dbo].[cc_labor_rates] ([day_id], [hour_id], [client_id], [contract_cd], [straight_time_rate], [minimum_billing_hours], [last_update_userid], [last_update_dt]) VALUES (@dayId, @hourId, @clientId, @contractCd, @rate, @hours, @userId, GETDATE()); SELECT 2; END
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  dayId Input TinyInt size=1 precision=0 scale=0 = Byte 1
+  hourId Input TinyInt size=1 precision=0 scale=0 = Byte 8
+  hours Input Decimal size=0 precision=5 scale=2 = Decimal 2
+  rate Input Decimal size=0 precision=5 scale=2 = Decimal 95.5
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+Text: IF EXISTS (SELECT 1 FROM [dbo].[cc_labor_rates] WITH (UPDLOCK, HOLDLOCK) WHERE [day_id] = @dayId AND [hour_id] = @hourId AND [client_id] = @clientId AND [contract_cd] = @contractCd) BEGIN UPDATE [dbo].[cc_labor_rates] SET [straight_time_rate] = @rate, [minimum_billing_hours] = @hours, [last_update_userid] = @userId, [last_update_dt] = GETDATE() WHERE [day_id] = @dayId AND [hour_id] = @hourId AND [client_id] = @clientId AND [contract_cd] = @contractCd AND [curr_timestamp] = @rowVersion; SELECT CASE WHEN @@ROWCOUNT > 0 THEN 1 ELSE 0 END; END ELSE BEGIN INSERT INTO [dbo].[cc_labor_rates] ([day_id], [hour_id], [client_id], [contract_cd], [straight_time_rate], [minimum_billing_hours], [last_update_userid], [last_update_dt]) VALUES (@dayId, @hourId, @clientId, @contractCd, @rate, @hours, @userId, GETDATE()); SELECT 2; END
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  dayId Input TinyInt size=1 precision=0 scale=0 = Byte 7
+  hourId Input TinyInt size=1 precision=0 scale=0 = Byte 23
+  hours Input Decimal size=0 precision=5 scale=2 = Decimal 4.25
+  rate Input Decimal size=0 precision=5 scale=2 = Decimal 140
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = DBNull
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes
+
+## save: a cell changed by another user
+Text: IF EXISTS (SELECT 1 FROM [dbo].[cc_labor_rates] WITH (UPDLOCK, HOLDLOCK) WHERE [day_id] = @dayId AND [hour_id] = @hourId AND [client_id] = @clientId AND [contract_cd] = @contractCd) BEGIN UPDATE [dbo].[cc_labor_rates] SET [straight_time_rate] = @rate, [minimum_billing_hours] = @hours, [last_update_userid] = @userId, [last_update_dt] = GETDATE() WHERE [day_id] = @dayId AND [hour_id] = @hourId AND [client_id] = @clientId AND [contract_cd] = @contractCd AND [curr_timestamp] = @rowVersion; SELECT CASE WHEN @@ROWCOUNT > 0 THEN 1 ELSE 0 END; END ELSE BEGIN INSERT INTO [dbo].[cc_labor_rates] ([day_id], [hour_id], [client_id], [contract_cd], [straight_time_rate], [minimum_billing_hours], [last_update_userid], [last_update_dt]) VALUES (@dayId, @hourId, @clientId, @contractCd, @rate, @hours, @userId, GETDATE()); SELECT 2; END
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  dayId Input TinyInt size=1 precision=0 scale=0 = Byte 1
+  hourId Input TinyInt size=1 precision=0 scale=0 = Byte 8
+  hours Input Decimal size=0 precision=5 scale=2 = Decimal 2
+  rate Input Decimal size=0 precision=5 scale=2 = Decimal 95.5
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> throws ConcurrencyConflictException
+
+## save: no cells
+=> completes
+
+## copy
+Text: DECLARE @count int = (SELECT COUNT(*) FROM [dbo].[cc_labor_rates] WHERE [client_id] = @fromClientId AND [contract_cd] = @fromContractCd); IF @count > 0 BEGIN DELETE FROM [dbo].[cc_labor_rates] WHERE [client_id] = @clientId AND [contract_cd] = @contractCd; INSERT INTO [dbo].[cc_labor_rates] ([day_id], [hour_id], [client_id], [contract_cd], [straight_time_rate], [minimum_billing_hours], [last_update_userid], [last_update_dt]) SELECT [day_id], [hour_id], @clientId, @contractCd, [straight_time_rate], [minimum_billing_hours], @userId, GETDATE() FROM [dbo].[cc_labor_rates] WHERE [client_id] = @fromClientId AND [contract_cd] = @fromContractCd; END SELECT @count;
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  fromClientId Input Int size=0 precision=0 scale=0 = Int32 13
+  fromContractCd Input VarChar size=18 precision=0 scale=0 = "C-2"
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes

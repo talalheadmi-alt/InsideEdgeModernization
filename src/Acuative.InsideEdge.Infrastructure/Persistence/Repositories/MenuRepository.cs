@@ -2,7 +2,7 @@ using Acuative.InsideEdge.Application.Identity.Menus;
 using Acuative.InsideEdge.Application.Interfaces.Caching;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Domain.Common;
-using Acuative.InsideEdge.Infrastructure.Persistence.Legacy;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
@@ -21,7 +21,7 @@ public sealed class MenuRepository(AppDbContext context, ICacheService cache) : 
 
     private async Task<IReadOnlyList<MenuEntry>> LoadAsync(CancellationToken ct)
     {
-        var rows = await context.Set<LegacyMenu>()
+        var rows = await context.Set<Menu>()
             .AsNoTracking()
             .Select(m => new { m.MenuId, m.ParentMenuId, m.MenuName, m.DisplayMenuName, m.ActiveInd, m.DisplayInd })
             .ToListAsync(ct);

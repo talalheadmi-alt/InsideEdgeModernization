@@ -1,9 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../core/config/api.config';
-import { handledErrors } from '../../../../core/http/http-context';
-import { PagedResult } from '../../../../core/setup/setup.models';
+import { PagedEntityApiService } from '../../../../core/http/entity-api.service';
 import {
   CountryLookup,
   EmployeeLookup,
@@ -18,35 +16,19 @@ import {
 
 /** HTTP calls of the Warehouse screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })
-export class WarehousesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly url = `${inject(API_BASE_URL)}/warehouses`;
-
-  list(query: WarehouseListQuery): Observable<PagedResult<WarehouseDto>> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
-    if (query.search?.trim()) params = params.set('search', query.search.trim());
-    if (query.sortBy) {
-      params = params.set('sortBy', query.sortBy);
-      if (query.desc) params = params.set('desc', true);
-    }
-    if (query.activeOnly) params = params.set('activeOnly', true);
-    return this.http.get<PagedResult<WarehouseDto>>(this.url, { params });
-  }
-
-  get(whseId: number): Observable<WarehouseDto> {
-    return this.http.get<WarehouseDto>(`${this.url}/${encodeURIComponent(whseId)}`, { context: handledErrors() });
-  }
-
-  create(body: WarehouseCreateRequest): Observable<WarehouseDto> {
-    return this.http.post<WarehouseDto>(this.url, body, { context: handledErrors() });
-  }
-
-  update(whseId: number, body: WarehouseUpdateRequest): Observable<WarehouseDto> {
-    return this.http.put<WarehouseDto>(`${this.url}/${encodeURIComponent(whseId)}`, body, { context: handledErrors() });
+export class WarehousesApiService extends PagedEntityApiService<{
+  dto: WarehouseDto;
+  key: number;
+  create: WarehouseCreateRequest;
+  update: WarehouseUpdateRequest;
+  query: WarehouseListQuery;
+}> {
+  constructor() {
+    super('warehouses');
   }
 
   subWarehouses(whseId: number): Observable<SubWarehouseDto[]> {
-    return this.http.get<SubWarehouseDto[]>(`${this.url}/${encodeURIComponent(whseId)}/sub-warehouses`);
+    return this.http.get<SubWarehouseDto[]>(`${this.itemUrl(whseId)}/sub-warehouses`);
   }
 
   parentWarehouses(): Observable<ParentWarehouseLookup[]> {

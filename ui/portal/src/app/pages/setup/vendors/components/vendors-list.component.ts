@@ -16,6 +16,7 @@ import { PaginationComponent } from '../../../../shared/components/ui/pagination
 import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
 import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
+import { DEACTIVATE_ACTION, RecordDeactivationService, inactiveCopy, isActiveFlag } from '../../state/record-deactivation';
 import { VendorContactsDialogComponent, VendorContactsDialogData } from './vendor-contacts-dialog.component';
 import { VendorEmployeesDialogComponent, VendorEmployeesDialogData } from './vendor-employees-dialog.component';
 import { VendorFindByEmployeeDialogComponent, VendorFindByEmployeeResult } from './vendor-find-by-employee-dialog.component';
@@ -101,6 +102,7 @@ export class VendorsListComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(VendorsApiService);
+  private readonly deactivation = inject(RecordDeactivationService);
   private readonly dialogs = inject(DialogService);
   private readonly navigation = inject(NavigationService);
   private readonly permissions = inject(MenuPermissionService);
@@ -229,6 +231,7 @@ export class VendorsListComponent {
     if (options.employeePermission !== 'None' && String(row['vndrTypeCd'] ?? '').trim().toUpperCase() !== PRODUCT_ONLY_TYPE) {
       items.push({ id: 'employees', label: 'Vendor Employees', icon: 'view', testId: 'row-employees' });
     }
+    if (this.canUpdate() && isActiveFlag(row['activeInd'])) items.push(DEACTIVATE_ACTION);
     return items;
   }
 
@@ -238,6 +241,18 @@ export class VendorsListComponent {
     if (id === 'open') this.openForm(this.canUpdate() ? 'edit' : 'view', vndrId);
     else if (id === 'contacts') this.openContacts(vndrId, vndrName);
     else if (id === 'employees') this.openEmployees(vndrId, vndrName);
+    else if (id === 'deactivate') this.deactivate(vndrId, vndrName);
+  }
+
+  private deactivate(vndrId: number, vndrName: string): void {
+    this.deactivation
+      .deactivate({
+        name: `Vendor ${vndrName}`.trim(),
+        load: () => this.api.get(vndrId),
+        save: (record) => this.api.update(vndrId, inactiveCopy(record, 'activeInd')),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
   }
 
   create(): void {

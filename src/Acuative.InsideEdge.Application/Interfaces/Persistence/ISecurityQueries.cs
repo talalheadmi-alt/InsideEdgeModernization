@@ -1,4 +1,5 @@
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.Application.Interfaces.Persistence;
 
@@ -6,6 +7,12 @@ namespace Acuative.InsideEdge.Application.Interfaces.Persistence;
 public interface ISecurityQueries
 {
     Task<IReadOnlyList<RoleDto>> GetRolesAsync(CancellationToken ct = default);
+
+    /// <summary>
+    /// One page of the roles ordered by name. <paramref name="search"/> matches the Role Id exactly or is contained in
+    /// the name or description.
+    /// </summary>
+    Task<PagedResult<RoleDto>> GetRolePageAsync(string? search, int page, int pageSize, CancellationToken ct = default);
 
     Task<RoleDto?> FindRoleAsync(int roleId, CancellationToken ct = default);
 
@@ -17,6 +24,12 @@ public interface ISecurityQueries
 
     Task<IReadOnlyList<MenuMasterDto>> GetMenusAsync(CancellationToken ct = default);
 
+    /// <summary>
+    /// One page of the menus ordered by name. <paramref name="search"/> matches the Menu Id exactly or is contained in
+    /// the name, display name or parent name.
+    /// </summary>
+    Task<PagedResult<MenuMasterDto>> GetMenuPageAsync(string? search, int page, int pageSize, CancellationToken ct = default);
+
     Task<MenuMasterDto?> FindMenuAsync(int menuId, CancellationToken ct = default);
 
     /// <summary>Every menu with its id and parent, ordered by menu_name (legacy GetParentList / GetMenuList).</summary>
@@ -27,6 +40,14 @@ public interface ISecurityQueries
 
     /// <summary>Operations whose menu exists (legacy ShowAllOperations joins the menu).</summary>
     Task<IReadOnlyList<OperationDto>> GetOperationsAsync(CancellationToken ct = default);
+
+    /// <summary>
+    /// One page of the operations ordered like <see cref="GetOperationsAsync"/>. <paramref name="search"/> matches the
+    /// Oper Id exactly or is contained in the operation or menu name; the menus' own operations (oper_name = menu_name)
+    /// are left out unless <paramref name="includeMenuOperations"/>.
+    /// </summary>
+    Task<PagedResult<OperationDto>> GetOperationPageAsync(
+        string? search, bool includeMenuOperations, int page, int pageSize, CancellationToken ct = default);
 
     Task<OperationDto?> FindOperationAsync(int operId, CancellationToken ct = default);
 

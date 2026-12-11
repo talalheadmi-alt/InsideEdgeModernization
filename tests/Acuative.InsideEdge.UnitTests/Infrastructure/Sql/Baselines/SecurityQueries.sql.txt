@@ -1,0 +1,369 @@
+## roles
+0: SELECT CAST([r].[role_id] AS int) AS [RoleId], RTRIM([r].[role_name]) AS [RoleName], [r].[role_desc] AS [RoleDesc], [r].[comments] AS [Comments], [r].[active_ind] AS [ActiveInd], [r].[last_update_userid] AS [LastUpdateUserId], [r].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [r].[last_update_userid]) AS [LastUpdateUserName], [r].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[role_emp] AS [r0] WHERE [r0].[role_id] = [r].[role_id]) AS [EmployeeCount] FROM [dbo].[role] AS [r] ORDER BY [r].[role_name]
+=> completes
+
+## role page
+0: SELECT COUNT(*) FROM [dbo].[role] AS [r]
+0: SELECT CAST([r].[role_id] AS int) AS [RoleId], RTRIM([r].[role_name]) AS [RoleName], [r].[role_desc] AS [RoleDesc], [r].[comments] AS [Comments], [r].[active_ind] AS [ActiveInd], [r].[last_update_userid] AS [LastUpdateUserId], [r].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [r].[last_update_userid]) AS [LastUpdateUserName], [r].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[role_emp] AS [r0] WHERE [r0].[role_id] = [r].[role_id]) AS [EmployeeCount] FROM [dbo].[role] AS [r] ORDER BY [r].[role_name], [r].[role_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## role page: search
+0: SELECT COUNT(*) FROM [dbo].[role] AS [r] WHERE [r].[role_id] = @id OR [r].[role_name] LIKE @_8__locals1_search_contains ESCAPE '\' OR ([r].[role_desc] IS NOT NULL AND [r].[role_desc] LIKE @_8__locals1_search_contains0 ESCAPE '\')
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%ADM%"
+  @_8__locals1_search_contains0 Input VarChar size=100 precision=0 scale=0 = "%ADM%"
+  @id Input SmallInt size=0 precision=0 scale=0 = Int32 -1
+0: SELECT CAST([r].[role_id] AS int) AS [RoleId], RTRIM([r].[role_name]) AS [RoleName], [r].[role_desc] AS [RoleDesc], [r].[comments] AS [Comments], [r].[active_ind] AS [ActiveInd], [r].[last_update_userid] AS [LastUpdateUserId], [r].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [r].[last_update_userid]) AS [LastUpdateUserName], [r].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[role_emp] AS [r0] WHERE [r0].[role_id] = [r].[role_id]) AS [EmployeeCount] FROM [dbo].[role] AS [r] WHERE [r].[role_id] = @id OR [r].[role_name] LIKE @_8__locals1_search_contains ESCAPE '\' OR ([r].[role_desc] IS NOT NULL AND [r].[role_desc] LIKE @_8__locals1_search_contains0 ESCAPE '\') ORDER BY [r].[role_name], [r].[role_id] OFFSET @p ROWS FETCH NEXT @p6 ROWS ONLY
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%ADM%"
+  @_8__locals1_search_contains0 Input VarChar size=100 precision=0 scale=0 = "%ADM%"
+  @id Input SmallInt size=0 precision=0 scale=0 = Int32 -1
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## role page: id search past smallint
+0: SELECT COUNT(*) FROM [dbo].[role] AS [r] WHERE [r].[role_id] = @id OR [r].[role_name] LIKE @_8__locals1_search_contains ESCAPE '\' OR ([r].[role_desc] IS NOT NULL AND [r].[role_desc] LIKE @_8__locals1_search_contains0 ESCAPE '\')
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%99999%"
+  @_8__locals1_search_contains0 Input VarChar size=100 precision=0 scale=0 = "%99999%"
+  @id Input SmallInt size=0 precision=0 scale=0 = Int32 -1
+0: SELECT CAST([r].[role_id] AS int) AS [RoleId], RTRIM([r].[role_name]) AS [RoleName], [r].[role_desc] AS [RoleDesc], [r].[comments] AS [Comments], [r].[active_ind] AS [ActiveInd], [r].[last_update_userid] AS [LastUpdateUserId], [r].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [r].[last_update_userid]) AS [LastUpdateUserName], [r].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[role_emp] AS [r0] WHERE [r0].[role_id] = [r].[role_id]) AS [EmployeeCount] FROM [dbo].[role] AS [r] WHERE [r].[role_id] = @id OR [r].[role_name] LIKE @_8__locals1_search_contains ESCAPE '\' OR ([r].[role_desc] IS NOT NULL AND [r].[role_desc] LIKE @_8__locals1_search_contains0 ESCAPE '\') ORDER BY [r].[role_name], [r].[role_id] OFFSET @p ROWS FETCH NEXT @p6 ROWS ONLY
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%99999%"
+  @_8__locals1_search_contains0 Input VarChar size=100 precision=0 scale=0 = "%99999%"
+  @id Input SmallInt size=0 precision=0 scale=0 = Int32 -1
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## role
+0: SELECT TOP(1) CAST([r].[role_id] AS int) AS [RoleId], RTRIM([r].[role_name]) AS [RoleName], [r].[role_desc] AS [RoleDesc], [r].[comments] AS [Comments], [r].[active_ind] AS [ActiveInd], [r].[last_update_userid] AS [LastUpdateUserId], [r].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [r].[last_update_userid]) AS [LastUpdateUserName], [r].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[role_emp] AS [r0] WHERE [r0].[role_id] = [r].[role_id]) AS [EmployeeCount] FROM [dbo].[role] AS [r] WHERE [r].[role_id] = @SmallintKey
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+=> completes
+
+## role: id outside smallint
+0: SELECT TOP(1) CAST([r].[role_id] AS int) AS [RoleId], RTRIM([r].[role_name]) AS [RoleName], [r].[role_desc] AS [RoleDesc], [r].[comments] AS [Comments], [r].[active_ind] AS [ActiveInd], [r].[last_update_userid] AS [LastUpdateUserId], [r].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [r].[last_update_userid]) AS [LastUpdateUserName], [r].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[role_emp] AS [r0] WHERE [r0].[role_id] = [r].[role_id]) AS [EmployeeCount] FROM [dbo].[role] AS [r] WHERE 0 = 1
+=> completes
+
+## role name exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[role] AS [r] WHERE [r].[role_name] = @name) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @name Input VarChar size=50 precision=0 scale=0 = "ADMIN"
+=> completes
+
+## role name exists: one excluded
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[role] AS [r] WHERE [r].[role_name] = @name AND [r].[role_id] <> @SmallintKey) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+  @name Input VarChar size=50 precision=0 scale=0 = "ADMIN"
+=> completes
+
+## role name exists: name past 50 characters
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[role] AS [r] WHERE [r].[role_name] = @name) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @name Input VarChar size=50 precision=0 scale=0 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+=> completes
+
+## role options
+0: SELECT CAST([r].[role_id] AS int) AS [RoleId], RTRIM([r].[role_name]) AS [RoleName], [r].[role_desc] AS [RoleDesc], [r].[active_ind] AS [ActiveInd] FROM [dbo].[role] AS [r] ORDER BY [r].[role_name]
+=> completes
+
+## update role
+0: SET NOCOUNT OFF; UPDATE [r] SET [r].[role_name] = @p, [r].[role_desc] = @p3, [r].[active_ind] = @p4, [r].[comments] = @p5, [r].[last_update_userid] = @p6, [r].[last_update_dt] = GETDATE() FROM [dbo].[role] AS [r] WHERE [r].[role_id] = @SmallintKey AND [r].[curr_timestamp] = @rowVersion
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+  @p Input VarChar size=50 precision=0 scale=0 = "ADMIN"
+  @p3 Input VarChar size=100 precision=0 scale=0 = "Administrators"
+  @p4 Input Char size=1 precision=0 scale=0 = "Y"
+  @p5 Input VarChar size=1000 precision=0 scale=0 = "Comment"
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 99
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> completes
+
+## delete role
+0: SET NOCOUNT OFF; DELETE FROM [r] FROM [dbo].[role_oper_perm] AS [r] WHERE [r].[role_id] = @SmallintKey
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+0: SET NOCOUNT OFF; DELETE FROM [r] FROM [dbo].[role_emp] AS [r] WHERE [r].[role_id] = @SmallintKey
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+0: SET NOCOUNT OFF; DELETE FROM [r] FROM [dbo].[role] AS [r] WHERE [r].[role_id] = @SmallintKey
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+=> completes
+
+## menus
+0: SELECT CAST([m].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], [m].[menu_desc] AS [MenuDesc], RTRIM([m].[display_menu_name]) AS [DisplayMenuName], CAST([m].[parent_menu_id] AS int) AS [ParentMenuId], RTRIM([m0].[menu_name]) AS [ParentMenuName], [m].[active_ind] AS [ActiveInd], [m].[display_ind] AS [DisplayInd], [m].[last_update_userid] AS [LastUpdateUserId], [m].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [m].[last_update_userid]) AS [LastUpdateUserName], [m].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[menu] AS [m1] WHERE [m1].[parent_menu_id] = [m].[menu_id] AND [m1].[menu_id] <> [m].[menu_id]) AS [ChildCount] FROM [dbo].[menu] AS [m] LEFT JOIN [dbo].[menu] AS [m0] ON [m].[parent_menu_id] = [m0].[menu_id] ORDER BY [m].[menu_name]
+=> completes
+
+## menu page
+0: SELECT COUNT(*) FROM [dbo].[menu] AS [m]
+0: SELECT CAST([m].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], [m].[menu_desc] AS [MenuDesc], RTRIM([m].[display_menu_name]) AS [DisplayMenuName], CAST([m].[parent_menu_id] AS int) AS [ParentMenuId], RTRIM([m0].[menu_name]) AS [ParentMenuName], [m].[active_ind] AS [ActiveInd], [m].[display_ind] AS [DisplayInd], [m].[last_update_userid] AS [LastUpdateUserId], [m].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [m].[last_update_userid]) AS [LastUpdateUserName], [m].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[menu] AS [m1] WHERE [m1].[parent_menu_id] = [m].[menu_id] AND [m1].[menu_id] <> [m].[menu_id]) AS [ChildCount] FROM [dbo].[menu] AS [m] LEFT JOIN [dbo].[menu] AS [m0] ON [m].[parent_menu_id] = [m0].[menu_id] ORDER BY RTRIM([m].[menu_name]), CAST([m].[menu_id] AS int) OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## menu page: search
+0: SELECT COUNT(*) FROM [dbo].[menu] AS [m] LEFT JOIN [dbo].[menu] AS [m0] ON [m].[parent_menu_id] = [m0].[menu_id] WHERE [m].[menu_id] = @id OR RTRIM([m].[menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\' OR RTRIM([m].[display_menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\' OR ([m0].[menu_name] IS NOT NULL AND RTRIM([m0].[menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\')
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%12%"
+  @id Input SmallInt size=0 precision=0 scale=0 = Int32 12
+0: SELECT CAST([m].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], [m].[menu_desc] AS [MenuDesc], RTRIM([m].[display_menu_name]) AS [DisplayMenuName], CAST([m].[parent_menu_id] AS int) AS [ParentMenuId], RTRIM([m0].[menu_name]) AS [ParentMenuName], [m].[active_ind] AS [ActiveInd], [m].[display_ind] AS [DisplayInd], [m].[last_update_userid] AS [LastUpdateUserId], [m].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [m].[last_update_userid]) AS [LastUpdateUserName], [m].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[menu] AS [m1] WHERE [m1].[parent_menu_id] = [m].[menu_id] AND [m1].[menu_id] <> [m].[menu_id]) AS [ChildCount] FROM [dbo].[menu] AS [m] LEFT JOIN [dbo].[menu] AS [m0] ON [m].[parent_menu_id] = [m0].[menu_id] WHERE [m].[menu_id] = @id OR RTRIM([m].[menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\' OR RTRIM([m].[display_menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\' OR ([m0].[menu_name] IS NOT NULL AND RTRIM([m0].[menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\') ORDER BY RTRIM([m].[menu_name]), CAST([m].[menu_id] AS int) OFFSET @p ROWS FETCH NEXT @p7 ROWS ONLY
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%12%"
+  @id Input SmallInt size=0 precision=0 scale=0 = Int32 12
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p7 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## menu
+0: SELECT TOP(1) CAST([m].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], [m].[menu_desc] AS [MenuDesc], RTRIM([m].[display_menu_name]) AS [DisplayMenuName], CAST([m].[parent_menu_id] AS int) AS [ParentMenuId], RTRIM([m0].[menu_name]) AS [ParentMenuName], [m].[active_ind] AS [ActiveInd], [m].[display_ind] AS [DisplayInd], [m].[last_update_userid] AS [LastUpdateUserId], [m].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [m].[last_update_userid]) AS [LastUpdateUserName], [m].[curr_timestamp] AS [RowVersion], (SELECT COUNT(*) FROM [dbo].[menu] AS [m1] WHERE [m1].[parent_menu_id] = [m].[menu_id] AND [m1].[menu_id] <> [m].[menu_id]) AS [ChildCount] FROM [dbo].[menu] AS [m] LEFT JOIN [dbo].[menu] AS [m0] ON [m].[parent_menu_id] = [m0].[menu_id] WHERE [m].[menu_id] = @SmallintKey
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 12
+=> completes
+
+## menu options
+0: SELECT CAST([m].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], CAST([m].[parent_menu_id] AS int) AS [ParentMenuId] FROM [dbo].[menu] AS [m] ORDER BY [m].[menu_name]
+=> completes
+
+## menu name exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[menu] AS [m] WHERE [m].[menu_name] = @name) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @name Input VarChar size=50 precision=0 scale=0 = "frmClient"
+=> completes
+
+## menu name exists: one excluded
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[menu] AS [m] WHERE [m].[menu_name] = @name AND [m].[menu_id] <> @SmallintKey) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 12
+  @name Input VarChar size=50 precision=0 scale=0 = "frmClient"
+=> completes
+
+## insert menu
+StoredProcedure: dbo.usp_security_i_u_menu_operation
+  active_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = DBNull
+  display_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  display_menu_name Input VarChar size=50 precision=0 scale=0 = "Client"
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  menu_desc Input VarChar size=100 precision=0 scale=0 = "Clients"
+  menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 0
+  menu_name Input VarChar size=50 precision=0 scale=0 = "frmClient"
+  mode Input VarChar size=1 precision=0 scale=0 = "I"
+  oper_id Input Int size=0 precision=0 scale=0 = Int32 0
+  oper_name Input VarChar size=50 precision=0 scale=0 = ""
+  parent_menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  table_type Input VarChar size=1 precision=0 scale=0 = "M"
+0: SELECT TOP(1) CAST([m].[menu_id] AS int) FROM [dbo].[menu] AS [m] WHERE [m].[menu_name] = @name
+  @name Input VarChar size=50 precision=0 scale=0 = "frmClient"
+=> completes
+
+## update menu
+Text: SELECT COUNT(*) FROM [dbo].[menu] WITH (UPDLOCK, HOLDLOCK) WHERE [menu_id] = @key AND [curr_timestamp] = @rowVersion;
+  key Input Int size=0 precision=0 scale=0 = Int32 12
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+StoredProcedure: dbo.usp_security_i_u_menu_operation
+  active_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+  display_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  display_menu_name Input VarChar size=50 precision=0 scale=0 = "Client"
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  menu_desc Input VarChar size=100 precision=0 scale=0 = "Clients"
+  menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 12
+  menu_name Input VarChar size=50 precision=0 scale=0 = "frmClient"
+  mode Input VarChar size=1 precision=0 scale=0 = "U"
+  oper_id Input Int size=0 precision=0 scale=0 = Int32 0
+  oper_name Input VarChar size=50 precision=0 scale=0 = ""
+  parent_menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  table_type Input VarChar size=1 precision=0 scale=0 = "M"
+=> completes
+
+## delete menu
+StoredProcedure: dbo.usp_security_i_u_menu_operation
+  active_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = DBNull
+  display_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  display_menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  menu_desc Input VarChar size=100 precision=0 scale=0 = DBNull
+  menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 12
+  menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  mode Input VarChar size=1 precision=0 scale=0 = "D"
+  oper_id Input Int size=0 precision=0 scale=0 = Int32 0
+  oper_name Input VarChar size=50 precision=0 scale=0 = ""
+  parent_menu_id Input SmallInt size=0 precision=0 scale=0 = DBNull
+  table_type Input VarChar size=1 precision=0 scale=0 = "M"
+=> completes
+
+## operations
+0: SELECT [o].[oper_id] AS [OperId], CAST([o].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], RTRIM([o].[oper_name]) AS [OperName], [o].[active_ind] AS [ActiveInd], [o].[last_update_userid] AS [LastUpdateUserId], [o].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [o].[last_update_userid]) AS [LastUpdateUserName], [o].[curr_timestamp] AS [RowVersion], CASE WHEN [o].[oper_name] = [m].[menu_name] THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END AS [IsMenuOperation] FROM [dbo].[operation] AS [o] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] ORDER BY [m].[menu_name], [o].[oper_name]
+=> completes
+
+## operation page
+0: SELECT COUNT(*) FROM [dbo].[operation] AS [o] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] WHERE [o].[oper_name] <> [m].[menu_name]
+0: SELECT [o].[oper_id] AS [OperId], CAST([o].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], RTRIM([o].[oper_name]) AS [OperName], [o].[active_ind] AS [ActiveInd], [o].[last_update_userid] AS [LastUpdateUserId], [o].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [o].[last_update_userid]) AS [LastUpdateUserName], [o].[curr_timestamp] AS [RowVersion], CASE WHEN [o].[oper_name] = [m].[menu_name] THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END AS [IsMenuOperation] FROM [dbo].[operation] AS [o] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] WHERE [o].[oper_name] <> [m].[menu_name] ORDER BY RTRIM([m].[menu_name]), RTRIM([o].[oper_name]), [o].[oper_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## operation page: search with menu operations
+0: SELECT COUNT(*) FROM [dbo].[operation] AS [o] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] WHERE [o].[oper_id] = @id OR RTRIM([o].[oper_name]) LIKE @_8__locals1_search_contains ESCAPE '\' OR RTRIM([m].[menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\'
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%btn%"
+  @id Input Int size=0 precision=0 scale=0 = Int32 -1
+0: SELECT [o].[oper_id] AS [OperId], CAST([o].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], RTRIM([o].[oper_name]) AS [OperName], [o].[active_ind] AS [ActiveInd], [o].[last_update_userid] AS [LastUpdateUserId], [o].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [o].[last_update_userid]) AS [LastUpdateUserName], [o].[curr_timestamp] AS [RowVersion], CASE WHEN [o].[oper_name] = [m].[menu_name] THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END AS [IsMenuOperation] FROM [dbo].[operation] AS [o] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] WHERE [o].[oper_id] = @id OR RTRIM([o].[oper_name]) LIKE @_8__locals1_search_contains ESCAPE '\' OR RTRIM([m].[menu_name]) LIKE @_8__locals1_search_contains ESCAPE '\' ORDER BY RTRIM([m].[menu_name]), RTRIM([o].[oper_name]), [o].[oper_id] OFFSET @p ROWS FETCH NEXT @p5 ROWS ONLY
+  @_8__locals1_search_contains Input VarChar size=50 precision=0 scale=0 = "%btn%"
+  @id Input Int size=0 precision=0 scale=0 = Int32 -1
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p5 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## operation
+0: SELECT TOP(1) [o].[oper_id] AS [OperId], CAST([o].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], RTRIM([o].[oper_name]) AS [OperName], [o].[active_ind] AS [ActiveInd], [o].[last_update_userid] AS [LastUpdateUserId], [o].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [o].[last_update_userid]) AS [LastUpdateUserName], [o].[curr_timestamp] AS [RowVersion], CASE WHEN [o].[oper_name] = [m].[menu_name] THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END AS [IsMenuOperation] FROM [dbo].[operation] AS [o] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] WHERE [o].[oper_id] = @id
+  @id Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## operation name exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[operation] AS [o] WHERE [o].[oper_name] = @name) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @name Input VarChar size=50 precision=0 scale=0 = "btnSave"
+=> completes
+
+## operation name exists: one excluded
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[operation] AS [o] WHERE [o].[oper_name] = @name AND [o].[oper_id] <> @excludeOperId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @excludeOperId Input Int size=0 precision=0 scale=0 = Int32 15
+  @name Input VarChar size=50 precision=0 scale=0 = "btnSave"
+=> completes
+
+## insert operation
+StoredProcedure: dbo.usp_security_i_u_menu_operation
+  active_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = DBNull
+  display_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  display_menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  menu_desc Input VarChar size=100 precision=0 scale=0 = DBNull
+  menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  mode Input VarChar size=1 precision=0 scale=0 = "I"
+  oper_id Input Int size=0 precision=0 scale=0 = Int32 0
+  oper_name Input VarChar size=50 precision=0 scale=0 = "btnSave"
+  parent_menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 0
+  table_type Input VarChar size=1 precision=0 scale=0 = "O"
+0: SELECT TOP(1) [o].[oper_id] FROM [dbo].[operation] AS [o] WHERE [o].[oper_name] = @name
+  @name Input VarChar size=50 precision=0 scale=0 = "btnSave"
+=> completes
+
+## update operation
+Text: SELECT COUNT(*) FROM [dbo].[operation] WITH (UPDLOCK, HOLDLOCK) WHERE [oper_id] = @key AND [curr_timestamp] = @rowVersion;
+  key Input Int size=0 precision=0 scale=0 = Int32 15
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+StoredProcedure: dbo.usp_security_i_u_menu_operation
+  active_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+  display_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  display_menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  menu_desc Input VarChar size=100 precision=0 scale=0 = DBNull
+  menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  mode Input VarChar size=1 precision=0 scale=0 = "U"
+  oper_id Input Int size=0 precision=0 scale=0 = Int32 15
+  oper_name Input VarChar size=50 precision=0 scale=0 = "btnSave"
+  parent_menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 0
+  table_type Input VarChar size=1 precision=0 scale=0 = "O"
+=> completes
+
+## delete operation
+StoredProcedure: dbo.usp_security_i_u_menu_operation
+  active_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = DBNull
+  display_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  display_menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  menu_desc Input VarChar size=100 precision=0 scale=0 = DBNull
+  menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 0
+  menu_name Input VarChar size=50 precision=0 scale=0 = ""
+  mode Input VarChar size=1 precision=0 scale=0 = "D"
+  oper_id Input Int size=0 precision=0 scale=0 = Int32 15
+  oper_name Input VarChar size=50 precision=0 scale=0 = ""
+  parent_menu_id Input SmallInt size=0 precision=0 scale=0 = Int16 0
+  table_type Input VarChar size=1 precision=0 scale=0 = "O"
+=> completes
+
+## role permissions
+0: SELECT [r].[oper_id] AS [OperId], CAST([o].[menu_id] AS int) AS [MenuId], RTRIM([m].[menu_name]) AS [MenuName], RTRIM([m].[display_menu_name]) AS [DisplayMenuName], CAST([m].[parent_menu_id] AS int) AS [ParentMenuId], RTRIM([o].[oper_name]) AS [OperName], RTRIM([r].[permission_ind]) AS [Permission], [r].[curr_timestamp] AS [RowVersion] FROM [dbo].[role_oper_perm] AS [r] INNER JOIN [dbo].[operation] AS [o] ON [r].[oper_id] = [o].[oper_id] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] WHERE [r].[role_id] = @SmallintKey ORDER BY [m].[menu_name], [o].[oper_name]
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+=> completes
+
+## update permission
+0: SET NOCOUNT OFF; UPDATE [r] SET [r].[permission_ind] = @p, [r].[last_update_userid] = @p4, [r].[last_update_dt] = GETDATE() FROM [dbo].[role_oper_perm] AS [r] WHERE [r].[role_id] = @SmallintKey AND [r].[oper_id] = @operId AND [r].[curr_timestamp] = @rowVersion
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+  @operId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Char size=1 precision=0 scale=0 = "U"
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 99
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> completes
+
+## role members
+0: SELECT [s].[EmployeeId], [s].[FirstName], [s].[LastName], [s].[EmployeeTypeCode], [s].[EmployeeTitleCode], [s].[ActiveIndicator] FROM (SELECT DISTINCT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e0].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e].[emp_title_cd]) AS [EmployeeTitleCode], [e].[active_ind] AS [ActiveIndicator] FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE EXISTS (SELECT 1 FROM [dbo].[role_emp] AS [r] WHERE [r].[emp_id] = [e].[emp_id] AND [r].[role_id] = @SmallintKey)) AS [s] ORDER BY [s].[LastName], [s].[FirstName], [s].[EmployeeId]
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+=> completes
+
+## role candidates: no filter
+0: SELECT [s].[EmployeeId], [s].[FirstName], [s].[LastName], [s].[EmployeeTypeCode], [s].[EmployeeTitleCode], [s].[ActiveIndicator] FROM (SELECT DISTINCT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e0].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e].[emp_title_cd]) AS [EmployeeTitleCode], [e].[active_ind] AS [ActiveIndicator] FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE [e].[active_ind] = 'Y' AND NOT EXISTS (SELECT 1 FROM [dbo].[role_emp] AS [r] WHERE [r].[role_id] = @SmallintKey AND [r].[emp_id] = [e].[emp_id])) AS [s] ORDER BY [s].[LastName], [s].[FirstName], [s].[EmployeeId]
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+=> completes
+
+## role candidates: by type
+0: SELECT [s].[EmployeeId], [s].[FirstName], [s].[LastName], [s].[EmployeeTypeCode], [s].[EmployeeTitleCode], [s].[ActiveIndicator] FROM (SELECT DISTINCT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e0].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e].[emp_title_cd]) AS [EmployeeTitleCode], [e].[active_ind] AS [ActiveIndicator] FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE [e].[active_ind] = 'Y' AND NOT EXISTS (SELECT 1 FROM [dbo].[role_emp] AS [r] WHERE [r].[role_id] = @SmallintKey AND [r].[emp_id] = [e].[emp_id]) AND [e0].[emp_type_cd] = @typeCode) AS [s] ORDER BY [s].[LastName], [s].[FirstName], [s].[EmployeeId]
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+  @typeCode Input Char size=4 precision=0 scale=0 = "TECH"
+=> completes
+
+## role candidates: by title
+0: SELECT [s].[EmployeeId], [s].[FirstName], [s].[LastName], [s].[EmployeeTypeCode], [s].[EmployeeTitleCode], [s].[ActiveIndicator] FROM (SELECT DISTINCT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e0].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e].[emp_title_cd]) AS [EmployeeTitleCode], [e].[active_ind] AS [ActiveIndicator] FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE [e].[active_ind] = 'Y' AND NOT EXISTS (SELECT 1 FROM [dbo].[role_emp] AS [r] WHERE [r].[role_id] = @SmallintKey AND [r].[emp_id] = [e].[emp_id]) AND [e].[emp_title_cd] = @filterCode) AS [s] ORDER BY [s].[LastName], [s].[FirstName], [s].[EmployeeId]
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+  @filterCode Input VarChar size=5 precision=0 scale=0 = "MGR"
+=> completes
+
+## role candidates: by type without a code
+=> completes
+
+## role candidates: role outside smallint
+0: SELECT [s].[EmployeeId], [s].[FirstName], [s].[LastName], [s].[EmployeeTypeCode], [s].[EmployeeTitleCode], [s].[ActiveIndicator] FROM (SELECT DISTINCT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e0].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e].[emp_title_cd]) AS [EmployeeTitleCode], [e].[active_ind] AS [ActiveIndicator] FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE [e].[active_ind] = 'Y') AS [s] ORDER BY [s].[LastName], [s].[FirstName], [s].[EmployeeId]
+=> completes
+
+## employee titles
+0: SELECT RTRIM([e].[emp_title_cd]), RTRIM([e].[emp_title_desc]) FROM [dbo].[emp_title] AS [e] ORDER BY [e].[emp_title_desc]
+=> completes
+
+## active employee ids
+0: SELECT [e].[emp_id] FROM [dbo].[employee] AS [e] WHERE [e].[active_ind] = 'Y' AND [e].[emp_id] IN (@ids1, @ids2)
+  @ids1 Input Int size=0 precision=0 scale=0 = Int32 15
+  @ids2 Input Int size=0 precision=0 scale=0 = Int32 16
+=> completes
+
+## active employee ids: none asked
+0: SELECT [e].[emp_id] FROM [dbo].[employee] AS [e] WHERE 0 = 1
+=> completes
+
+## employee
+0: SELECT TOP(1) [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) AS [EmployeeName], [e].[active_ind] AS [ActiveIndicator] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## employee roles
+0: SELECT [s].[RoleId], [s].[RoleName], [s].[RoleDescription] AS [RoleDesc], [s].[ActiveIndicator] AS [ActiveInd] FROM (SELECT DISTINCT CAST([r0].[role_id] AS int) AS [RoleId], RTRIM([r0].[role_name]) AS [RoleName], [r0].[role_desc] AS [RoleDescription], [r0].[active_ind] AS [ActiveIndicator] FROM [dbo].[role_emp] AS [r] INNER JOIN [dbo].[role] AS [r0] ON [r].[role_id] = [r0].[role_id] WHERE [r].[emp_id] = @employeeId) AS [s] ORDER BY [s].[RoleName]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## role menu tree
+0: SELECT CAST([m].[menu_id] AS int) AS [MenuId], CAST([m].[parent_menu_id] AS int) AS [ParentMenuId], RTRIM([m].[menu_name]) AS [MenuName], RTRIM([m].[display_menu_name]) AS [DisplayMenuName], RTRIM([r].[permission_ind]) AS [Permission] FROM [dbo].[role_oper_perm] AS [r] INNER JOIN [dbo].[operation] AS [o] ON [r].[oper_id] = [o].[oper_id] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] AND [o].[oper_name] = [m].[menu_name] WHERE [r].[role_id] = @SmallintKey ORDER BY [m].[menu_name]
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+=> completes
+
+## role employee ids
+0: SELECT [r].[emp_id] FROM [dbo].[role_emp] AS [r] WHERE [r].[role_id] = @SmallintKey
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+=> completes
+
+## add employee role: already a member
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[role_emp] AS [r] WHERE [r].[role_id] = @SmallintKey AND [r].[emp_id] = @employeeId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## remove employee role
+0: SET NOCOUNT OFF; DELETE FROM [r] FROM [dbo].[role_emp] AS [r] WHERE [r].[role_id] = @SmallintKey AND [r].[emp_id] = @employeeId
+  @SmallintKey Input SmallInt size=0 precision=0 scale=0 = Int16 4
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## form permission
+0: SELECT MIN(CASE WHEN [r0].[permission_ind] = 'U' THEN 0 WHEN [r0].[permission_ind] = 'V' THEN 1 ELSE 2 END) FROM [dbo].[role_emp] AS [r] INNER JOIN [dbo].[role_oper_perm] AS [r0] ON [r].[role_id] = [r0].[role_id] INNER JOIN [dbo].[operation] AS [o] ON [r0].[oper_id] = [o].[oper_id] INNER JOIN [dbo].[menu] AS [m] ON [o].[menu_id] = [m].[menu_id] WHERE [r].[emp_id] = @employeeId AND [m].[menu_name] = @menu AND [o].[oper_name] = @menu
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @menu Input VarChar size=50 precision=0 scale=0 = "frmClient"
+=> completes

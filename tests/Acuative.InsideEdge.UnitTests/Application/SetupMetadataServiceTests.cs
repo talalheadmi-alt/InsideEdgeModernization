@@ -11,7 +11,9 @@ namespace Acuative.InsideEdge.UnitTests.Application;
 public sealed class SetupMetadataServiceTests
 {
     [Theory]
-    [InlineData("countries", PermissionLevel.Update, true, true, true)]
+    [InlineData("countries", PermissionLevel.Update, true, true, false)]
+    [InlineData("automated-reports/code-off", PermissionLevel.Update, true, true, true)]
+    [InlineData("automated-reports/code-off", PermissionLevel.View, false, false, false)]
     [InlineData("countries", PermissionLevel.View, false, false, false)]
     [InlineData("holidays", PermissionLevel.Update, true, true, false)]
     [InlineData("ship-via", PermissionLevel.Update, true, false, false)]

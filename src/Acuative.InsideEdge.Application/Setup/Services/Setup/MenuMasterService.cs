@@ -6,6 +6,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.Application.Setup.Services.Setup;
@@ -32,7 +33,12 @@ public sealed class MenuMasterService(
     public const string Screen = "Menu Master";
     private const string ExistsLabel = "Menu/Operation";
 
-    public Task<IReadOnlyList<MenuMasterDto>> GetAllAsync(CancellationToken ct = default) => queries.GetMenusAsync(ct);
+    public Task<PagedResult<MenuMasterDto>> GetPageAsync(PageRequest request, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var page = request.Normalize();
+        return queries.GetMenuPageAsync(page.Search, page.Page, page.PageSize, ct);
+    }
 
     public async Task<Result<MenuMasterDto>> GetAsync(int menuId, CancellationToken ct = default)
     {

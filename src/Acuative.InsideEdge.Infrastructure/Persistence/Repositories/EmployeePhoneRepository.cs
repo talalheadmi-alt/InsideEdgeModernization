@@ -1,6 +1,6 @@
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Infrastructure.Persistence.Legacy;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
@@ -15,7 +15,7 @@ public sealed class EmployeePhoneRepository(AppDbContext context) : IEmployeePho
     {
         ArgumentNullException.ThrowIfNull(values);
 
-        var row = new LegacyEmployeePhone
+        var row = new EmployeePhone
         {
             EmployeeId = employeeId,
             Number = values.Number,
@@ -24,7 +24,7 @@ public sealed class EmployeePhoneRepository(AppDbContext context) : IEmployeePho
             CarrierId = values.CarrierId,
             Priority = values.Priority
         };
-        await context.Set<LegacyEmployeePhone>().AddAsync(row, ct);
+        await context.Set<EmployeePhone>().AddAsync(row, ct);
         return new StagedEmployeePhone(() => row.PhoneId);
     }
 
@@ -33,7 +33,7 @@ public sealed class EmployeePhoneRepository(AppDbContext context) : IEmployeePho
         ArgumentNullException.ThrowIfNull(values);
         ArgumentNullException.ThrowIfNull(rowVersion);
 
-        var row = await context.Set<LegacyEmployeePhone>().FirstOrDefaultAsync(p => p.PhoneId == phoneId && p.EmployeeId == employeeId, ct);
+        var row = await context.Set<EmployeePhone>().FirstOrDefaultAsync(p => p.PhoneId == phoneId && p.EmployeeId == employeeId, ct);
         if (row is null)
         {
             return false;
@@ -51,13 +51,13 @@ public sealed class EmployeePhoneRepository(AppDbContext context) : IEmployeePho
 
     public async Task<bool> StageDeleteAsync(int employeeId, int phoneId, CancellationToken ct = default)
     {
-        var row = await context.Set<LegacyEmployeePhone>().FirstOrDefaultAsync(p => p.PhoneId == phoneId && p.EmployeeId == employeeId, ct);
+        var row = await context.Set<EmployeePhone>().FirstOrDefaultAsync(p => p.PhoneId == phoneId && p.EmployeeId == employeeId, ct);
         if (row is null)
         {
             return false;
         }
 
-        context.Set<LegacyEmployeePhone>().Remove(row);
+        context.Set<EmployeePhone>().Remove(row);
         return true;
     }
 }

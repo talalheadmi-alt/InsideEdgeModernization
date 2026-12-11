@@ -1,4 +1,4 @@
-<app-dialog-shell [title]="title()" [description]="mode === 'create' ? 'Fields marked * are required.' : ''">
+<app-dialog-shell [title]="title()" [description]="mode === 'create' ? 'Fields marked * are required.' : ''" (closeRequest)="close()">
   @if (loading()) {
     <div class="flex items-center justify-center py-12 text-brand-500" data-testid="record-loading">
       <app-spinner size="lg" label="Loading the record" />
@@ -38,7 +38,7 @@
       {{ mode === 'view' ? 'Close' : 'Cancel' }}
     </button>
     @if (mode !== 'view') {
-      <button app-button type="button" (click)="save()" [disabled]="saving() || loading()" data-testid="record-save">
+      <button app-button type="button" (click)="save()" [disabled]="saving() || loading() || !form().dirty" data-testid="record-save">
         @if (saving()) {
           <app-spinner size="sm" label="Saving" />
         }

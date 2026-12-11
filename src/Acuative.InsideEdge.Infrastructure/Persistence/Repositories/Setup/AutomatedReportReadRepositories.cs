@@ -39,8 +39,8 @@ public sealed class CcRptClientInventoryReadRepository(AppDbContext context, IDa
             return;
         }
 
-        var users = await EmployeeNames.LoadAsync(Dapper, rows.Select(r => r.LastUpdateUserId), ct);
-        var clients = await ClientNames.LoadAsync(Dapper, rows.Select(r => r.ClientId), ct);
+        var users = await EmployeeNames.LoadAsync(Context, rows.Select(r => r.LastUpdateUserId), ct);
+        var clients = await ClientNames.LoadAsync(Context, rows.Select(r => r.ClientId), ct);
         foreach (var row in rows)
         {
             row.ClientName = clients.GetValueOrDefault(row.ClientId);
@@ -82,8 +82,8 @@ public sealed class CcRptClientReceivingReadRepository(AppDbContext context, IDa
             return;
         }
 
-        var users = await EmployeeNames.LoadAsync(Dapper, rows.Select(r => r.LastUpdateUserId), ct);
-        var clients = await ClientNames.LoadAsync(Dapper, rows.Select(r => r.ClientId), ct);
+        var users = await EmployeeNames.LoadAsync(Context, rows.Select(r => r.LastUpdateUserId), ct);
+        var clients = await ClientNames.LoadAsync(Context, rows.Select(r => r.ClientId), ct);
         foreach (var row in rows)
         {
             row.ClientName = clients.GetValueOrDefault(row.ClientId);

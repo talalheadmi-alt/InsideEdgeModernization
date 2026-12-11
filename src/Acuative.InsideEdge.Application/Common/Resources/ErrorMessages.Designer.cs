@@ -29,7 +29,7 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal ErrorMessages() {
+        public ErrorMessages() {
         }
         
         /// <summary>
@@ -61,6 +61,69 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        /// </summary>
+        public static string AngleBracketsNotAllowed {
+            get {
+                return ResourceManager.GetString("AngleBracketsNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please Enter Display Member in row {0}.
+        /// </summary>
+        public static string BusinessDataDisplayRequired {
+            get {
+                return ResourceManager.GetString("BusinessDataDisplayRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid node name (letters, digits, &apos;_&apos;, &apos;-&apos; or &apos;.&apos;, starting with a letter or &apos;_&apos;)..
+        /// </summary>
+        public static string BusinessDataRootNameInvalid {
+            get {
+                return ResourceManager.GetString("BusinessDataRootNameInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please Enter Value Member in row {0}.
+        /// </summary>
+        public static string BusinessDataValueRequired {
+            get {
+                return ResourceManager.GetString("BusinessDataValueRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The client does not exist..
+        /// </summary>
+        public static string ClientNotFound {
+            get {
+                return ResourceManager.GetString("ClientNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active contact type..
+        /// </summary>
+        public static string ContactTypeNotActive {
+            get {
+                return ResourceManager.GetString("ContactTypeNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The country does not exist or is not active..
+        /// </summary>
+        public static string CountryNotActive {
+            get {
+                return ResourceManager.GetString("CountryNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The country does not exist..
         /// </summary>
         public static string CountryNotFound {
@@ -79,11 +142,605 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Use digits only..
+        /// </summary>
+        public static string DigitsOnly {
+            get {
+                return ResourceManager.GetString("DigitsOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        /// </summary>
+        public static string EmployeeAngleBrackets {
+            get {
+                return ResourceManager.GetString("EmployeeAngleBrackets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The employee already has this credit card..
+        /// </summary>
+        public static string EmployeeCreditCardDuplicate {
+            get {
+                return ResourceManager.GetString("EmployeeCreditCardDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Expiration Date must be later than today..
+        /// </summary>
+        public static string EmployeeCreditCardExpired {
+            get {
+                return ResourceManager.GetString("EmployeeCreditCardExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a date from 01/01/1900 to 06/06/2079..
+        /// </summary>
+        public static string EmployeeDateOutOfRange {
+            get {
+                return ResourceManager.GetString("EmployeeDateOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter valid email addresses separated by commas..
+        /// </summary>
+        public static string EmployeeEmailInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeEmailInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an employment type that fits the employee type and the Consultant setting..
+        /// </summary>
+        public static string EmployeeEmploymentTypeMismatch {
+            get {
+                return ResourceManager.GetString("EmployeeEmploymentTypeMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vehicle can be the GPS source only of an employee with an assigned truck..
+        /// </summary>
+        public static string EmployeeGpsVehicleNeedsTruck {
+            get {
+                return ResourceManager.GetString("EmployeeGpsVehicleNeedsTruck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid Employee ID..
+        /// </summary>
+        public static string EmployeeIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeIdInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} does not exist or is not active..
+        /// </summary>
+        public static string EmployeeInactive {
+            get {
+                return ResourceManager.GetString("EmployeeInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LAN ID {0} is already used by the active employee {1}..
+        /// </summary>
+        public static string EmployeeLanIdInUse {
+            get {
+                return ResourceManager.GetString("EmployeeLanIdInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The LAN ID can contain letters, digits, spaces, hyphens (-), periods (.) and underscores (_) only..
+        /// </summary>
+        public static string EmployeeLanIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeLanIdInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The employee does not exist..
+        /// </summary>
+        public static string EmployeeNotFound {
+            get {
+                return ResourceManager.GetString("EmployeeNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No temporary password was sent: only an active employee with an email address can receive one..
+        /// </summary>
+        public static string EmployeePasswordNotSent {
+            get {
+                return ResourceManager.GetString("EmployeePasswordNotSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Payroll ID can contain letters, digits and spaces only..
+        /// </summary>
+        public static string EmployeePayrollIdInvalid {
+            get {
+                return ResourceManager.GetString("EmployeePayrollIdInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected Reason Code requires Reason Comments..
+        /// </summary>
+        public static string EmployeeReasonCommentsRequired {
+            get {
+                return ResourceManager.GetString("EmployeeReasonCommentsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a Reason Code: {0} changed..
+        /// </summary>
+        public static string EmployeeReasonRequired {
+            get {
+                return ResourceManager.GetString("EmployeeReasonRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a different employee to copy the roles to..
+        /// </summary>
+        public static string EmployeeRoleCopySame {
+            get {
+                return ResourceManager.GetString("EmployeeRoleCopySame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This Employee have not been assigned a role yet..
+        /// </summary>
+        public static string EmployeeRoleNotAssigned {
+            get {
+                return ResourceManager.GetString("EmployeeRoleNotAssigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter Value for Employee to be updated..
+        /// </summary>
+        public static string EmployeeRoleTargetRequired {
+            get {
+                return ResourceManager.GetString("EmployeeRoleTargetRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An employee named {0} {1} already exists. Open the existing employee, or confirm that this is a different person..
+        /// </summary>
+        public static string EmployeeSameName {
+            get {
+                return ResourceManager.GetString("EmployeeSameName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The employee already has skill {0}..
+        /// </summary>
+        public static string EmployeeSkillDuplicate {
+            get {
+                return ResourceManager.GetString("EmployeeSkillDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sort by one of the columns of the employee list..
+        /// </summary>
+        public static string EmployeeSortInvalid {
+            get {
+                return ResourceManager.GetString("EmployeeSortInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Term Date cannot be earlier than the Hire Date..
+        /// </summary>
+        public static string EmployeeTermBeforeHire {
+            get {
+                return ResourceManager.GetString("EmployeeTermBeforeHire", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End Date should be greater than Start Date..
+        /// </summary>
+        public static string EndDateBeforeStartDate {
+            get {
+                return ResourceManager.GetString("EndDateBeforeStartDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The federal tax ID can only contain digits (format 99-9999999)..
+        /// </summary>
+        public static string FederalTaxIdInvalid {
+            get {
+                return ResourceManager.GetString("FederalTaxIdInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use 0 or 1..
+        /// </summary>
+        public static string FlagZeroOrOne {
+            get {
+                return ResourceManager.GetString("FlagZeroOrOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a four-digit GL Acct Type Cd..
+        /// </summary>
+        public static string GlAccountTypeCodeInvalid {
+            get {
+                return ResourceManager.GetString("GlAccountTypeCodeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid email address: {0}..
+        /// </summary>
+        public static string InvalidEmailAddress {
+            get {
+                return ResourceManager.GetString("InvalidEmailAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please Enter Valid Time..
+        /// </summary>
+        public static string InvalidTime {
+            get {
+                return ResourceManager.GetString("InvalidTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid web address..
+        /// </summary>
+        public static string InvalidWebAddress {
+            get {
+                return ResourceManager.GetString("InvalidWebAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active labor class..
+        /// </summary>
+        public static string LaborCodeClassNotActive {
+            get {
+                return ResourceManager.GetString("LaborCodeClassNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A labor description cannot contain the characters &lt; or &gt;..
+        /// </summary>
+        public static string LaborCodeDescriptionInvalidCharacters {
+            get {
+                return ResourceManager.GetString("LaborCodeDescriptionInvalidCharacters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid ETC: 0 or more, with at most 3 digits before and 2 after the decimal point..
+        /// </summary>
+        public static string LaborCodeEtcInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeEtcInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This labor code already exists..
+        /// </summary>
+        public static string LaborCodeExists {
+            get {
+                return ResourceManager.GetString("LaborCodeExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A labor code can contain only letters, digits, spaces, hyphens (-), periods (.) and underscores (_)..
+        /// </summary>
+        public static string LaborCodeInvalidCharacters {
+            get {
+                return ResourceManager.GetString("LaborCodeInvalidCharacters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid List Price: 0 or more, with at most 7 digits before and 2 after the decimal point..
+        /// </summary>
+        public static string LaborCodeListPriceInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeListPriceInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This contract is finalized, so its labor rates cannot be changed..
+        /// </summary>
+        public static string LaborCodeRateContractFinalized {
+            get {
+                return ResourceManager.GetString("LaborCodeRateContractFinalized", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the client to copy the labor rates from..
+        /// </summary>
+        public static string LaborCodeRateCopyClientRequired {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopyClientRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the contract to copy the labor rates from..
+        /// </summary>
+        public static string LaborCodeRateCopyContractRequired {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopyContractRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a different contract to copy the labor rates from..
+        /// </summary>
+        public static string LaborCodeRateCopySameContract {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopySameContract", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The contract to copy from has no labor rates..
+        /// </summary>
+        public static string LaborCodeRateCopySourceEmpty {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopySourceEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The contract to copy from was not found. You can copy the standard labor rates instead..
+        /// </summary>
+        public static string LaborCodeRateCopySourceNotFound {
+            get {
+                return ResourceManager.GetString("LaborCodeRateCopySourceNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The day must be 1 (Sunday) to 8 (Holiday)..
+        /// </summary>
+        public static string LaborCodeRateDayInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeRateDayInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each day and hour can be sent only once..
+        /// </summary>
+        public static string LaborCodeRateDuplicate {
+            get {
+                return ResourceManager.GetString("LaborCodeRateDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The hour must be 1 (12-1AM) to 24 (11-12AM)..
+        /// </summary>
+        public static string LaborCodeRateHourInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeRateHourInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no labor rate changes to save..
+        /// </summary>
+        public static string LaborCodeRateNoChanges {
+            get {
+                return ResourceManager.GetString("LaborCodeRateNoChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You do not have permission to change labor rates (Client Profile, labor rates)..
+        /// </summary>
+        public static string LaborCodeRatesUpdateForbidden {
+            get {
+                return ResourceManager.GetString("LaborCodeRatesUpdateForbidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You do not have permission to view labor rates (Client Profile, labor rates)..
+        /// </summary>
+        public static string LaborCodeRatesViewForbidden {
+            get {
+                return ResourceManager.GetString("LaborCodeRatesViewForbidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At most 192 labor rates (24 hours on 8 days) can be saved at once..
+        /// </summary>
+        public static string LaborCodeRateTooMany {
+            get {
+                return ResourceManager.GetString("LaborCodeRateTooMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter Rate/Min and Hrs from 0 to 999.99 with at most 2 decimals..
+        /// </summary>
+        public static string LaborCodeRateValueInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeRateValueInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active tax code..
+        /// </summary>
+        public static string LaborCodeTaxCodeNotActive {
+            get {
+                return ResourceManager.GetString("LaborCodeTaxCodeNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid Number of Trips: a whole number from 0 to 99..
+        /// </summary>
+        public static string LaborCodeTripsInvalid {
+            get {
+                return ResourceManager.GetString("LaborCodeTripsInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active labor type..
+        /// </summary>
+        public static string LaborCodeTypeNotActive {
+            get {
+                return ResourceManager.GetString("LaborCodeTypeNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter a valid Employee Id..
+        /// </summary>
+        public static string LoginActivityEmployeeInvalid {
+            get {
+                return ResourceManager.GetString("LoginActivityEmployeeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid End Date.
+        /// </summary>
+        public static string LoginActivityEndDateInvalid {
+            get {
+                return ResourceManager.GetString("LoginActivityEndDateInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose an employee or a date range of at most {0} days..
+        /// </summary>
+        public static string LoginActivityRangeTooLong {
+            get {
+                return ResourceManager.GetString("LoginActivityRangeTooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Date cannot be greater than End Date..
+        /// </summary>
+        public static string LoginActivityStartAfterEnd {
+            get {
+                return ResourceManager.GetString("LoginActivityStartAfterEnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Start Date.
+        /// </summary>
+        public static string LoginActivityStartDateInvalid {
+            get {
+                return ResourceManager.GetString("LoginActivityStartDateInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a value from the list..
+        /// </summary>
+        public static string LookupValueInvalid {
+            get {
+                return ResourceManager.GetString("LookupValueInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a two-digit GL manufacturer code..
+        /// </summary>
+        public static string ManufacturerGlCodeInvalid {
+            get {
+                return ResourceManager.GetString("ManufacturerGlCodeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use at most {MaxLength} characters..
         /// </summary>
         public static string MaximumLengthValidator {
             get {
                 return ResourceManager.GetString("MaximumLengthValidator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This menu has {0} sub-menus. Move or delete them first..
+        /// </summary>
+        public static string MenuHasChildren {
+            get {
+                return ResourceManager.GetString("MenuHasChildren", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The web portal checks permissions by this menu name, so it cannot be renamed..
+        /// </summary>
+        public static string MenuNameUsedByPortal {
+            get {
+                return ResourceManager.GetString("MenuNameUsedByPortal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The menu does not exist..
+        /// </summary>
+        public static string MenuNotFound {
+            get {
+                return ResourceManager.GetString("MenuNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A menu cannot be its own parent or sit under one of its own sub-menus..
+        /// </summary>
+        public static string MenuParentCycle {
+            get {
+                return ResourceManager.GetString("MenuParentCycle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The parent menu does not exist..
+        /// </summary>
+        public static string MenuParentNotFound {
+            get {
+                return ResourceManager.GetString("MenuParentNotFound", resourceCulture);
             }
         }
         
@@ -102,6 +759,393 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         public static string NotNullValidator {
             get {
                 return ResourceManager.GetString("NotNullValidator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a number of 0 or more..
+        /// </summary>
+        public static string NumberNotNegative {
+            get {
+                return ResourceManager.GetString("NumberNotNegative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a number between {0} and {1}..
+        /// </summary>
+        public static string NumberOutOfRange {
+            get {
+                return ResourceManager.GetString("NumberOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This operation is the menu&apos;s own permission. Rename, move or delete the menu in Menu Master; here only Active can change..
+        /// </summary>
+        public static string OperationIsMenuOperation {
+            get {
+                return ResourceManager.GetString("OperationIsMenuOperation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The temporary password was set, but the email could not be sent. Try again..
+        /// </summary>
+        public static string PasswordResetEmailFailed {
+            get {
+                return ResourceManager.GetString("PasswordResetEmailFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee Id is not valid, or the employee does not have valid email address in the system..
+        /// </summary>
+        public static string PasswordResetEmployeeInvalid {
+            get {
+                return ResourceManager.GetString("PasswordResetEmployeeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee does not have a valid email address in the system. Unable to reset the password..
+        /// </summary>
+        public static string PasswordResetNoEmail {
+            get {
+                return ResourceManager.GetString("PasswordResetNoEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The carrier does not exist..
+        /// </summary>
+        public static string PhoneCarrierNotFound {
+            get {
+                return ResourceManager.GetString("PhoneCarrierNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid phone number. The format for this country is {0}..
+        /// </summary>
+        public static string PhoneNumberInvalid {
+            get {
+                return ResourceManager.GetString("PhoneNumberInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a priority between 0 and 255..
+        /// </summary>
+        public static string PhonePriorityRange {
+            get {
+                return ResourceManager.GetString("PhonePriorityRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More than one record cannot be saved with the same Phone Type..
+        /// </summary>
+        public static string PhoneTypeDuplicate {
+            get {
+                return ResourceManager.GetString("PhoneTypeDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active phone type..
+        /// </summary>
+        public static string PhoneTypeInvalid {
+            get {
+                return ResourceManager.GetString("PhoneTypeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bundled Product cannot be cleared while the product has component parts..
+        /// </summary>
+        public static string ProductBundledHasComponents {
+            get {
+                return ResourceManager.GetString("ProductBundledHasComponents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The product class code does not exist..
+        /// </summary>
+        public static string ProductClassNotFound {
+            get {
+                return ResourceManager.GetString("ProductClassNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The memo code must be PROD-PCK or PROD-STA..
+        /// </summary>
+        public static string ProductCommentMemoCodeInvalid {
+            get {
+                return ResourceManager.GetString("ProductCommentMemoCodeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a memo code..
+        /// </summary>
+        public static string ProductCommentMemoCodeRequired {
+            get {
+                return ResourceManager.GetString("ProductCommentMemoCodeRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a comment..
+        /// </summary>
+        public static string ProductCommentRequired {
+            get {
+                return ResourceManager.GetString("ProductCommentRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the product is already a component part of this bundle..
+        /// </summary>
+        public static string ProductComponentDuplicate {
+            get {
+                return ResourceManager.GetString("ProductComponentDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: a bundled product cannot be its own component part..
+        /// </summary>
+        public static string ProductComponentIsBundle {
+            get {
+                return ResourceManager.GetString("ProductComponentIsBundle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: select the manufacturer..
+        /// </summary>
+        public static string ProductComponentManufacturerRequired {
+            get {
+                return ResourceManager.GetString("ProductComponentManufacturerRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the product ID is not an active product of the manufacturer..
+        /// </summary>
+        public static string ProductComponentNotActive {
+            get {
+                return ResourceManager.GetString("ProductComponentNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: select a product ID..
+        /// </summary>
+        public static string ProductComponentProductRequired {
+            get {
+                return ResourceManager.GetString("ProductComponentProductRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the quantity must be greater than 0..
+        /// </summary>
+        public static string ProductComponentQuantityPositive {
+            get {
+                return ResourceManager.GetString("ProductComponentQuantityPositive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: enter the quantity..
+        /// </summary>
+        public static string ProductComponentQuantityRequired {
+            get {
+                return ResourceManager.GetString("ProductComponentQuantityRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Component part {0}: the quantity can have at most 6 digits..
+        /// </summary>
+        public static string ProductComponentQuantityTooLarge {
+            get {
+                return ResourceManager.GetString("ProductComponentQuantityTooLarge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The product was not deleted: it has component parts. Remove them first..
+        /// </summary>
+        public static string ProductDeleteHasComponents {
+            get {
+                return ResourceManager.GetString("ProductDeleteHasComponents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The product was not deleted: it is on an RMA, in vendor or warehouse stock, on an open order, or used by other records..
+        /// </summary>
+        public static string ProductDeleteInUse {
+            get {
+                return ResourceManager.GetString("ProductDeleteInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Product Desc must have at least 2 characters..
+        /// </summary>
+        public static string ProductDescTooShort {
+            get {
+                return ResourceManager.GetString("ProductDescTooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Product ID cannot contain the characters &quot; &amp; &apos; &lt; or &gt;..
+        /// </summary>
+        public static string ProductIdInvalidCharacters {
+            get {
+                return ResourceManager.GetString("ProductIdInvalidCharacters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Product ID must have at least 2 characters..
+        /// </summary>
+        public static string ProductIdTooShort {
+            get {
+                return ResourceManager.GetString("ProductIdTooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The inventory tracking type does not exist..
+        /// </summary>
+        public static string ProductInventoryTypeNotFound {
+            get {
+                return ResourceManager.GetString("ProductInventoryTypeNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manufacturer List Price cannot be negative..
+        /// </summary>
+        public static string ProductListPriceNegative {
+            get {
+                return ResourceManager.GetString("ProductListPriceNegative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The maintenance tax code is not an active tax code..
+        /// </summary>
+        public static string ProductMaintenanceTaxCodeNotActive {
+            get {
+                return ResourceManager.GetString("ProductMaintenanceTaxCodeNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The manufacturer does not exist or is not active..
+        /// </summary>
+        public static string ProductManufacturerNotActive {
+            get {
+                return ResourceManager.GetString("ProductManufacturerNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only a bundled product has component parts..
+        /// </summary>
+        public static string ProductNotBundled {
+            get {
+                return ResourceManager.GetString("ProductNotBundled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The product was not saved. Try again..
+        /// </summary>
+        public static string ProductSaveFailed {
+            get {
+                return ResourceManager.GetString("ProductSaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at least 3 characters of the Product Desc..
+        /// </summary>
+        public static string ProductSearchDescTooShort {
+            get {
+                return ResourceManager.GetString("ProductSearchDescTooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at least 2 characters of the Product ID..
+        /// </summary>
+        public static string ProductSearchIdTooShort {
+            get {
+                return ResourceManager.GetString("ProductSearchIdTooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search by productId, productDesc, prodClassCd or containedPhrase..
+        /// </summary>
+        public static string ProductSearchModeInvalid {
+            get {
+                return ResourceManager.GetString("ProductSearchModeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at most 10 characters of the contained phrase..
+        /// </summary>
+        public static string ProductSearchPhraseTooLong {
+            get {
+                return ResourceManager.GetString("ProductSearchPhraseTooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Serial Ind cannot be changed: the product is on an RMA, in vendor or warehouse stock, or on an open order with serial numbers..
+        /// </summary>
+        public static string ProductSerialIndicatorInUse {
+            get {
+                return ResourceManager.GetString("ProductSerialIndicatorInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You do not have permission to change Serial Ind..
+        /// </summary>
+        public static string ProductSerialIndicatorNoPermission {
+            get {
+                return ResourceManager.GetString("ProductSerialIndicatorNoPermission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The stocking code does not exist or is not active..
+        /// </summary>
+        public static string ProductStockingCodeNotActive {
+            get {
+                return ResourceManager.GetString("ProductStockingCodeNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tax code is not an active tax code..
+        /// </summary>
+        public static string ProductTaxCodeNotActive {
+            get {
+                return ResourceManager.GetString("ProductTaxCodeNotActive", resourceCulture);
             }
         }
         
@@ -160,6 +1204,897 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Contract {0} does not belong to the client..
+        /// </summary>
+        public static string ReportContractNotOfClient {
+            get {
+                return ResourceManager.GetString("ReportContractNotOfClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contract is required..
+        /// </summary>
+        public static string ReportContractRequired {
+            get {
+                return ResourceManager.GetString("ReportContractRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select only one contract. Picking several contracts needs the permission to use multiple contracts..
+        /// </summary>
+        public static string ReportSingleContract {
+            get {
+                return ResourceManager.GetString("ReportSingleContract", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sub-client {0} does not belong to the client..
+        /// </summary>
+        public static string ReportSubclientNotOfClient {
+            get {
+                return ResourceManager.GetString("ReportSubclientNotOfClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} cannot be added and removed in the same save..
+        /// </summary>
+        public static string RoleEmployeeAddAndRemove {
+            get {
+                return ResourceManager.GetString("RoleEmployeeAddAndRemove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: Quota Amount must be a number with at most 11 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaAmountInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaAmountInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: enter a valid {1} from 01/01/1900 to 06/06/2079..
+        /// </summary>
+        public static string SalesQuotaDateOutOfRange {
+            get {
+                return ResourceManager.GetString("SalesQuotaDateOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: $ Per % Point must be a number with at most 8 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaDollarsPerPointInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaDollarsPerPointInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: another quota row already has the Effective Date {1}..
+        /// </summary>
+        public static string SalesQuotaEffectiveDateDuplicate {
+            get {
+                return ResourceManager.GetString("SalesQuotaEffectiveDateDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: the Effective Date must be the first day of a month..
+        /// </summary>
+        public static string SalesQuotaEffectiveDateFirstOfMonth {
+            get {
+                return ResourceManager.GetString("SalesQuotaEffectiveDateFirstOfMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The employee is not active, so the sales commission setup cannot be changed..
+        /// </summary>
+        public static string SalesQuotaEmployeeInactive {
+            get {
+                return ResourceManager.GetString("SalesQuotaEmployeeInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter a valid Employee ID..
+        /// </summary>
+        public static string SalesQuotaEmployeeInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaEmployeeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select Comm on Account or Comm not Paid..
+        /// </summary>
+        public static string SalesQuotaIndicatorInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaIndicatorInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: Max Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaMaximumPercentageInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaMaximumPercentageInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: Min Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
+        /// </summary>
+        public static string SalesQuotaMinimumPercentageInvalid {
+            get {
+                return ResourceManager.GetString("SalesQuotaMinimumPercentageInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Commission is not paid to this employee (Comm not Paid), so the quota amounts and the percentages cannot be changed..
+        /// </summary>
+        public static string SalesQuotaNotPaidReadOnly {
+            get {
+                return ResourceManager.GetString("SalesQuotaNotPaidReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All quota percentage rows must have the same Effective Date..
+        /// </summary>
+        public static string SalesQuotaPercentageDateMismatch {
+            get {
+                return ResourceManager.GetString("SalesQuotaPercentageDateMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: duplicate data cannot be inserted in the Quota Percentage. Another row has the same Min Percentage Value, Max Percentage Value and $ Per % Point..
+        /// </summary>
+        public static string SalesQuotaPercentageDuplicate {
+            get {
+                return ResourceManager.GetString("SalesQuotaPercentageDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This employee already has quota percentages. Change the existing rows instead of adding new ones..
+        /// </summary>
+        public static string SalesQuotaPercentagesExist {
+            get {
+                return ResourceManager.GetString("SalesQuotaPercentagesExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Row {0}: {1} is required..
+        /// </summary>
+        public static string SalesQuotaRowRequired {
+            get {
+                return ResourceManager.GetString("SalesQuotaRowRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can not add duplicate record..
+        /// </summary>
+        public static string SecurityDuplicateRecord {
+            get {
+                return ResourceManager.GetString("SecurityDuplicateRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operation {0} is listed more than once..
+        /// </summary>
+        public static string SecurityPermissionDuplicate {
+            get {
+                return ResourceManager.GetString("SecurityPermissionDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use U (update), V (view) or N (none)..
+        /// </summary>
+        public static string SecurityPermissionInvalid {
+            get {
+                return ResourceManager.GetString("SecurityPermissionInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operation {0} has no permission row for this role..
+        /// </summary>
+        public static string SecurityPermissionRowMissing {
+            get {
+                return ResourceManager.GetString("SecurityPermissionRowMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This {0} Already Exists..
+        /// </summary>
+        public static string SecurityRecordExists {
+            get {
+                return ResourceManager.GetString("SecurityRecordExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This change would remove your own Update permission on {0}, so nobody could undo it from your account. Ask another administrator to make it..
+        /// </summary>
+        public static string SecuritySelfLockout {
+            get {
+                return ResourceManager.GetString("SecuritySelfLockout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Serial attribute {0} does not exist or is not active..
+        /// </summary>
+        public static string SerialAttributeInvalid {
+            get {
+                return ResourceManager.GetString("SerialAttributeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select at most 3 serial attributes..
+        /// </summary>
+        public static string SerialAttributesTooMany {
+            get {
+                return ResourceManager.GetString("SerialAttributesTooMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Sched Start Dt, Recurrence, Start Time and End Time of the current template cannot be changed..
+        /// </summary>
+        public static string ShiftTemplateCurrentRowLocked {
+            get {
+                return ResourceManager.GetString("ShiftTemplateCurrentRowLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a date between 01/01/1900 and 06/06/2079..
+        /// </summary>
+        public static string ShiftTemplateDateOutOfRange {
+            get {
+                return ResourceManager.GetString("ShiftTemplateDateOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scheduled End Date should be greater than Scheduled Start Date.
+        /// </summary>
+        public static string ShiftTemplateEndDateBeforeStart {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndDateBeforeStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Scheduled End Date.
+        /// </summary>
+        public static string ShiftTemplateEndDateInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndDateInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End Time should be greater than Start Time.
+        /// </summary>
+        public static string ShiftTemplateEndTimeBeforeStart {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndTimeBeforeStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid End Time.
+        /// </summary>
+        public static string ShiftTemplateEndTimeInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateEndTimeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter End Date &gt; Start Date.
+        /// </summary>
+        public static string ShiftTemplateNewEndNotAfterStart {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewEndNotAfterStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter End Date.
+        /// </summary>
+        public static string ShiftTemplateNewEndRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewEndRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter Start Date &gt;= Today.
+        /// </summary>
+        public static string ShiftTemplateNewStartBeforeToday {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewStartBeforeToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter Start Date.
+        /// </summary>
+        public static string ShiftTemplateNewStartRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNewStartRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select at least one recurrence..
+        /// </summary>
+        public static string ShiftTemplateNoRecurrenceSelected {
+            get {
+                return ResourceManager.GetString("ShiftTemplateNoRecurrenceSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This technician already has a Shift Parameter..
+        /// </summary>
+        public static string ShiftTemplateParameterExists {
+            get {
+                return ResourceManager.GetString("ShiftTemplateParameterExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please add and save Shift Parameter before adding new template.
+        /// </summary>
+        public static string ShiftTemplateParameterRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateParameterRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A template row that ended before today cannot be changed..
+        /// </summary>
+        public static string ShiftTemplatePastRowLocked {
+            get {
+                return ResourceManager.GetString("ShiftTemplatePastRowLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active recurrence from the list..
+        /// </summary>
+        public static string ShiftTemplateRecurrenceInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateRecurrenceInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate recurrence row not allowed for given time period.
+        /// </summary>
+        public static string ShiftTemplateRecurrenceOverlap {
+            get {
+                return ResourceManager.GetString("ShiftTemplateRecurrenceOverlap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recurrence cannot be empty.
+        /// </summary>
+        public static string ShiftTemplateRecurrenceRequired {
+            get {
+                return ResourceManager.GetString("ShiftTemplateRecurrenceRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scheduled Start Date cannot be less than today.
+        /// </summary>
+        public static string ShiftTemplateStartDateBeforeToday {
+            get {
+                return ResourceManager.GetString("ShiftTemplateStartDateBeforeToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Scheduled Start Date.
+        /// </summary>
+        public static string ShiftTemplateStartDateInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateStartDateInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Start Time.
+        /// </summary>
+        public static string ShiftTemplateStartTimeInvalid {
+            get {
+                return ResourceManager.GetString("ShiftTemplateStartTimeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} should be greater or equal to 0.
+        /// </summary>
+        public static string ShiftTemplateValueNegative {
+            get {
+                return ResourceManager.GetString("ShiftTemplateValueNegative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} should be {1} or less..
+        /// </summary>
+        public static string ShiftTemplateValueTooHigh {
+            get {
+                return ResourceManager.GetString("ShiftTemplateValueTooHigh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The contract does not belong to the client..
+        /// </summary>
+        public static string ShipMarkupContractInvalid {
+            get {
+                return ResourceManager.GetString("ShipMarkupContractInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The shipping method does not exist..
+        /// </summary>
+        public static string ShipMethodNotFound {
+            get {
+                return ResourceManager.GetString("ShipMethodNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        /// </summary>
+        public static string SiteAngleBrackets {
+            get {
+                return ResourceManager.GetString("SiteAngleBrackets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active client banner of the assigned client..
+        /// </summary>
+        public static string SiteBusinessNotAllowed {
+            get {
+                return ResourceManager.GetString("SiteBusinessNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select one of the cities of the zip code..
+        /// </summary>
+        public static string SiteCityNotInZip {
+            get {
+                return ResourceManager.GetString("SiteCityNotInZip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active Cherwell client..
+        /// </summary>
+        public static string SiteClientNotActive {
+            get {
+                return ResourceManager.GetString("SiteClientNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use only letters, digits, spaces and the characters - . _.
+        /// </summary>
+        public static string SiteCodeCharactersInvalid {
+            get {
+                return ResourceManager.GetString("SiteCodeCharactersInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This site is locked. Unlock it before changing its comments..
+        /// </summary>
+        public static string SiteCommentsLocked {
+            get {
+                return ResourceManager.GetString("SiteCommentsLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The contact is used by other records and cannot be deleted..
+        /// </summary>
+        public static string SiteContactInUse {
+            get {
+                return ResourceManager.GetString("SiteContactInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This site is locked. Unlock it before changing its contacts..
+        /// </summary>
+        public static string SiteContactsLocked {
+            get {
+                return ResourceManager.GetString("SiteContactsLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Y or N..
+        /// </summary>
+        public static string SiteFlagInvalid {
+            get {
+                return ResourceManager.GetString("SiteFlagInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a Site ID between 1 and 2147483647..
+        /// </summary>
+        public static string SiteIdInvalid {
+            get {
+                return ResourceManager.GetString("SiteIdInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location Code {0} is already used by site {1} - {2}..
+        /// </summary>
+        public static string SiteLocationCodeDuplicate {
+            get {
+                return ResourceManager.GetString("SiteLocationCodeDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Location Code cannot contain spaces..
+        /// </summary>
+        public static string SiteLocationCodeSpaces {
+            get {
+                return ResourceManager.GetString("SiteLocationCodeSpaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This site is locked. Only users with the Edit Locked Sites permission can change it..
+        /// </summary>
+        public static string SiteLocked {
+            get {
+                return ResourceManager.GetString("SiteLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only users with the Edit Locked Sites permission can lock or unlock a site..
+        /// </summary>
+        public static string SiteLockPermission {
+            get {
+                return ResourceManager.GetString("SiteLockPermission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is not an active {1}..
+        /// </summary>
+        public static string SiteLookupCodeInvalid {
+            get {
+                return ResourceManager.GetString("SiteLookupCodeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The default {0} must be one of the selected codes..
+        /// </summary>
+        public static string SiteLookupDefaultNotSelected {
+            get {
+                return ResourceManager.GetString("SiteLookupDefaultNotSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a default {0}..
+        /// </summary>
+        public static string SiteLookupDefaultRequired {
+            get {
+                return ResourceManager.GetString("SiteLookupDefaultRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search by Site ID, Assigned Client, Location Code, Site Code, Site Country, Site Name, Site Phone #, Site Zip Code or Store Number..
+        /// </summary>
+        public static string SiteSearchModeInvalid {
+            get {
+                return ResourceManager.GetString("SiteSearchModeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter at least {0} characters to search by {1}..
+        /// </summary>
+        public static string SiteSearchTooShort {
+            get {
+                return ResourceManager.GetString("SiteSearchTooShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter or select the value to search by..
+        /// </summary>
+        public static string SiteSearchValueRequired {
+            get {
+                return ResourceManager.GetString("SiteSearchValueRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Site Status.
+        /// </summary>
+        public static string SiteStatusLabel {
+            get {
+                return ResourceManager.GetString("SiteStatusLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active site status of the assigned client..
+        /// </summary>
+        public static string SiteStatusNotAllowed {
+            get {
+                return ResourceManager.GetString("SiteStatusNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Site Type.
+        /// </summary>
+        public static string SiteTypeLabel {
+            get {
+                return ResourceManager.GetString("SiteTypeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an active site type of the assigned client..
+        /// </summary>
+        public static string SiteTypeNotAllowed {
+            get {
+                return ResourceManager.GetString("SiteTypeNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A zip code of this country has 5 or 9 digits..
+        /// </summary>
+        public static string SiteZipDigits {
+            get {
+                return ResourceManager.GetString("SiteZipDigits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid zip code..
+        /// </summary>
+        public static string SiteZipNotFound {
+            get {
+                return ResourceManager.GetString("SiteZipNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} already has the skill {1}..
+        /// </summary>
+        public static string SkillAlreadyAssigned {
+            get {
+                return ResourceManager.GetString("SkillAlreadyAssigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} and skill {1} are listed more than once..
+        /// </summary>
+        public static string SkillChangeDuplicate {
+            get {
+                return ResourceManager.GetString("SkillChangeDuplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use A (add), U (update) or D (delete)..
+        /// </summary>
+        public static string SkillChangeModeInvalid {
+            get {
+                return ResourceManager.GetString("SkillChangeModeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no changes to save..
+        /// </summary>
+        public static string SkillChangesRequired {
+            get {
+                return ResourceManager.GetString("SkillChangesRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is not an active employee skill..
+        /// </summary>
+        public static string SkillCodeInvalid {
+            get {
+                return ResourceManager.GetString("SkillCodeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a date between 01/01/1900 and 06/06/2079..
+        /// </summary>
+        public static string SkillDateOutOfRange {
+            get {
+                return ResourceManager.GetString("SkillDateOutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} does not exist or is not active..
+        /// </summary>
+        public static string SkillEmployeeInactive {
+            get {
+                return ResourceManager.GetString("SkillEmployeeInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End Date should be greater than Start Date..
+        /// </summary>
+        public static string SkillEndDateBeforeStart {
+            get {
+                return ResourceManager.GetString("SkillEndDateBeforeStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a proficiency of 0.5, 1.0, 1.5, 2.0, 2.5 or 3.0..
+        /// </summary>
+        public static string SkillProficiencyInvalid {
+            get {
+                return ResourceManager.GetString("SkillProficiencyInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The terms code does not exist or is not active..
+        /// </summary>
+        public static string TermsNotActive {
+            get {
+                return ResourceManager.GetString("TermsNotActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a cap number from 0 to 32767..
+        /// </summary>
+        public static string TruckCapNumberRange {
+            get {
+                return ResourceManager.GetString("TruckCapNumberRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a maintenance amount from 0.00 to 999999.99..
+        /// </summary>
+        public static string TruckMaintenanceAmountRange {
+            get {
+                return ResourceManager.GetString("TruckMaintenanceAmountRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The maintenance date cannot be later than today..
+        /// </summary>
+        public static string TruckMaintenanceDateInFuture {
+            get {
+                return ResourceManager.GetString("TruckMaintenanceDateInFuture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a mileage from 0 to 2147483647..
+        /// </summary>
+        public static string TruckMileageRange {
+            get {
+                return ResourceManager.GetString("TruckMileageRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The truck record was not saved..
+        /// </summary>
+        public static string TruckNotSaved {
+            get {
+                return ResourceManager.GetString("TruckNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Truck number {0} already exists..
+        /// </summary>
+        public static string TruckNumberExists {
+            get {
+                return ResourceManager.GetString("TruckNumberExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter an assigned truck number from 1 to 32767..
+        /// </summary>
+        public static string TruckNumberRange {
+            get {
+                return ResourceManager.GetString("TruckNumberRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a registration expiry date from 01/01/1900 to 06/06/2079..
+        /// </summary>
+        public static string TruckRegistrationDateRange {
+            get {
+                return ResourceManager.GetString("TruckRegistrationDateRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search by employeeId, employeeLastName, truckNumber or vin..
+        /// </summary>
+        public static string TruckSearchByInvalid {
+            get {
+                return ResourceManager.GetString("TruckSearchByInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The trucks cannot be sorted by &apos;{0}&apos;..
+        /// </summary>
+        public static string TruckSortInvalid {
+            get {
+                return ResourceManager.GetString("TruckSortInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a year from 1 to {0}..
+        /// </summary>
+        public static string TruckYearRange {
+            get {
+                return ResourceManager.GetString("TruckYearRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to One or more fields are invalid..
         /// </summary>
         public static string ValidationFailed {
@@ -169,38 +2104,74 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use Y or N..
+        ///   Looks up a localized string similar to Select a {PropertyName} from the list..
         /// </summary>
-        public static string YesNoFlagValidator {
+        public static string ValueNotInList {
             get {
-                return ResourceManager.GetString("YesNoFlagValidator", resourceCulture);
+                return ResourceManager.GetString("ValueNotInList", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        ///   Looks up a localized string similar to This contact is used on a purchase order and cannot be deleted..
         /// </summary>
-        public static string AngleBracketsNotAllowed {
+        public static string VendorContactInUse {
             get {
-                return ResourceManager.GetString("AngleBracketsNotAllowed", resourceCulture);
+                return ResourceManager.GetString("VendorContactInUse", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The country does not exist or is not active..
+        ///   Looks up a localized string similar to Employee {0} is already assigned to this vendor..
         /// </summary>
-        public static string CountryNotActive {
+        public static string VendorEmployeeAlreadyAssigned {
             get {
-                return ResourceManager.GetString("CountryNotActive", resourceCulture);
+                return ResourceManager.GetString("VendorEmployeeAlreadyAssigned", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The employee does not exist..
+        ///   Looks up a localized string similar to Employee {0} is already assigned to vendor {1}..
         /// </summary>
-        public static string EmployeeNotFound {
+        public static string VendorEmployeeAssignedElsewhere {
             get {
-                return ResourceManager.GetString("EmployeeNotFound", resourceCulture);
+                return ResourceManager.GetString("VendorEmployeeAssignedElsewhere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employee {0} is not an active consultant technician (employee type TECH or TS)..
+        /// </summary>
+        public static string VendorEmployeeNotEligible {
+            get {
+                return ResourceManager.GetString("VendorEmployeeNotEligible", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employees are assigned to this vendor, so its type cannot be changed to Product Only..
+        /// </summary>
+        public static string VendorProductOnlyHasEmployees {
+            get {
+                return ResourceManager.GetString("VendorProductOnlyHasEmployees", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Employees cannot be assigned to a Product Only vendor..
+        /// </summary>
+        public static string VendorProductOnlyNoEmployees {
+            get {
+                return ResourceManager.GetString("VendorProductOnlyNoEmployees", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The vendor type does not exist or is not active..
+        /// </summary>
+        public static string VendorTypeNotActive {
+            get {
+                return ResourceManager.GetString("VendorTypeNotActive", resourceCulture);
             }
         }
         
@@ -311,1707 +2282,16 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("WhseBinWarehouseInvalid", resourceCulture);
             }
         }
+        
         /// <summary>
-        ///   Looks up a localized string similar to Use digits only..
+        ///   Looks up a localized string similar to Use Y or N..
         /// </summary>
-        public static string DigitsOnly {
+        public static string YesNoFlagValidator {
             get {
-                return ResourceManager.GetString("DigitsOnly", resourceCulture);
+                return ResourceManager.GetString("YesNoFlagValidator", resourceCulture);
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a two-digit GL manufacturer code..
-        /// </summary>
-        public static string ManufacturerGlCodeInvalid {
-            get {
-                return ResourceManager.GetString("ManufacturerGlCodeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The client does not exist..
-        /// </summary>
-        public static string ClientNotFound {
-            get {
-                return ResourceManager.GetString("ClientNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Contract is required..
-        /// </summary>
-        public static string ReportContractRequired {
-            get {
-                return ResourceManager.GetString("ReportContractRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select only one contract. Picking several contracts needs the permission to use multiple contracts..
-        /// </summary>
-        public static string ReportSingleContract {
-            get {
-                return ResourceManager.GetString("ReportSingleContract", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Contract {0} does not belong to the client..
-        /// </summary>
-        public static string ReportContractNotOfClient {
-            get {
-                return ResourceManager.GetString("ReportContractNotOfClient", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sub-client {0} does not belong to the client..
-        /// </summary>
-        public static string ReportSubclientNotOfClient {
-            get {
-                return ResourceManager.GetString("ReportSubclientNotOfClient", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select a value from the list..
-        /// </summary>
-        public static string LookupValueInvalid {
-            get {
-                return ResourceManager.GetString("LookupValueInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use 0 or 1..
-        /// </summary>
-        public static string FlagZeroOrOne {
-            get {
-                return ResourceManager.GetString("FlagZeroOrOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select at most 3 serial attributes..
-        /// </summary>
-        public static string SerialAttributesTooMany {
-            get {
-                return ResourceManager.GetString("SerialAttributesTooMany", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Serial attribute {0} does not exist or is not active..
-        /// </summary>
-        public static string SerialAttributeInvalid {
-            get {
-                return ResourceManager.GetString("SerialAttributeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid email address: {0}..
-        /// </summary>
-        public static string InvalidEmailAddress {
-            get {
-                return ResourceManager.GetString("InvalidEmailAddress", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The shipping method does not exist..
-        /// </summary>
-        public static string ShipMethodNotFound {
-            get {
-                return ResourceManager.GetString("ShipMethodNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The contract does not belong to the client..
-        /// </summary>
-        public static string ShipMarkupContractInvalid {
-            get {
-                return ResourceManager.GetString("ShipMarkupContractInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Site Status.
-        /// </summary>
-        public static string SiteStatusLabel {
-            get {
-                return ResourceManager.GetString("SiteStatusLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Site Type.
-        /// </summary>
-        public static string SiteTypeLabel {
-            get {
-                return ResourceManager.GetString("SiteTypeLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} is not an active {1}..
-        /// </summary>
-        public static string SiteLookupCodeInvalid {
-            get {
-                return ResourceManager.GetString("SiteLookupCodeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select a default {0}..
-        /// </summary>
-        public static string SiteLookupDefaultRequired {
-            get {
-                return ResourceManager.GetString("SiteLookupDefaultRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The default {0} must be one of the selected codes..
-        /// </summary>
-        public static string SiteLookupDefaultNotSelected {
-            get {
-                return ResourceManager.GetString("SiteLookupDefaultNotSelected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select an active phone type..
-        /// </summary>
-        public static string PhoneTypeInvalid {
-            get {
-                return ResourceManager.GetString("PhoneTypeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a valid phone number. The format for this country is {0}..
-        /// </summary>
-        public static string PhoneNumberInvalid {
-            get {
-                return ResourceManager.GetString("PhoneNumberInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to More than one record cannot be saved with the same Phone Type..
-        /// </summary>
-        public static string PhoneTypeDuplicate {
-            get {
-                return ResourceManager.GetString("PhoneTypeDuplicate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The carrier does not exist..
-        /// </summary>
-        public static string PhoneCarrierNotFound {
-            get {
-                return ResourceManager.GetString("PhoneCarrierNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a priority between 0 and 255..
-        /// </summary>
-        public static string PhonePriorityRange {
-            get {
-                return ResourceManager.GetString("PhonePriorityRange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to There are no changes to save..
-        /// </summary>
-        public static string SkillChangesRequired {
-            get {
-                return ResourceManager.GetString("SkillChangesRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use A (add), U (update) or D (delete)..
-        /// </summary>
-        public static string SkillChangeModeInvalid {
-            get {
-                return ResourceManager.GetString("SkillChangeModeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} is not an active employee skill..
-        /// </summary>
-        public static string SkillCodeInvalid {
-            get {
-                return ResourceManager.GetString("SkillCodeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Select a proficiency of 0.5, 1.0, 1.5, 2.0, 2.5 or 3.0..
-        /// </summary>
-        public static string SkillProficiencyInvalid {
-            get {
-                return ResourceManager.GetString("SkillProficiencyInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to End Date should be greater than Start Date..
-        /// </summary>
-        public static string SkillEndDateBeforeStart {
-            get {
-                return ResourceManager.GetString("SkillEndDateBeforeStart", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a date between 01/01/1900 and 06/06/2079..
-        /// </summary>
-        public static string SkillDateOutOfRange {
-            get {
-                return ResourceManager.GetString("SkillDateOutOfRange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} already has the skill {1}..
-        /// </summary>
-        public static string SkillAlreadyAssigned {
-            get {
-                return ResourceManager.GetString("SkillAlreadyAssigned", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} does not exist or is not active..
-        /// </summary>
-        public static string SkillEmployeeInactive {
-            get {
-                return ResourceManager.GetString("SkillEmployeeInactive", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} and skill {1} are listed more than once..
-        /// </summary>
-        public static string SkillChangeDuplicate {
-            get {
-                return ResourceManager.GetString("SkillChangeDuplicate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Please enter a valid Employee Id..
-        /// </summary>
-        public static string LoginActivityEmployeeInvalid {
-            get {
-                return ResourceManager.GetString("LoginActivityEmployeeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid Start Date.
-        /// </summary>
-        public static string LoginActivityStartDateInvalid {
-            get {
-                return ResourceManager.GetString("LoginActivityStartDateInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid End Date.
-        /// </summary>
-        public static string LoginActivityEndDateInvalid {
-            get {
-                return ResourceManager.GetString("LoginActivityEndDateInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Start Date cannot be greater than End Date..
-        /// </summary>
-        public static string LoginActivityStartAfterEnd {
-            get {
-                return ResourceManager.GetString("LoginActivityStartAfterEnd", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Choose an employee or a date range of at most {0} days..
-        /// </summary>
-        public static string LoginActivityRangeTooLong {
-            get {
-                return ResourceManager.GetString("LoginActivityRangeTooLong", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Employee Id is not valid, or the employee does not have valid email address in the system..
-        /// </summary>
-        public static string PasswordResetEmployeeInvalid {
-            get {
-                return ResourceManager.GetString("PasswordResetEmployeeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Employee does not have a valid email address in the system. Unable to reset the password..
-        /// </summary>
-        public static string PasswordResetNoEmail {
-            get {
-                return ResourceManager.GetString("PasswordResetNoEmail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The temporary password was set, but the email could not be sent. Try again..
-        /// </summary>
-        public static string PasswordResetEmailFailed {
-            get {
-                return ResourceManager.GetString("PasswordResetEmailFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This {0} Already Exists..
-        /// </summary>
-        public static string SecurityRecordExists {
-            get {
-                return ResourceManager.GetString("SecurityRecordExists", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Can not add duplicate record..
-        /// </summary>
-        public static string SecurityDuplicateRecord {
-            get {
-                return ResourceManager.GetString("SecurityDuplicateRecord", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use U (update), V (view) or N (none)..
-        /// </summary>
-        public static string SecurityPermissionInvalid {
-            get {
-                return ResourceManager.GetString("SecurityPermissionInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Operation {0} has no permission row for this role..
-        /// </summary>
-        public static string SecurityPermissionRowMissing {
-            get {
-                return ResourceManager.GetString("SecurityPermissionRowMissing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Operation {0} is listed more than once..
-        /// </summary>
-        public static string SecurityPermissionDuplicate {
-            get {
-                return ResourceManager.GetString("SecurityPermissionDuplicate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This change would remove your own Update permission on {0}....
-        /// </summary>
-        public static string SecuritySelfLockout {
-            get {
-                return ResourceManager.GetString("SecuritySelfLockout", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The parent menu does not exist..
-        /// </summary>
-        public static string MenuParentNotFound {
-            get {
-                return ResourceManager.GetString("MenuParentNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A menu cannot be its own parent or sit under one of its own sub-menus..
-        /// </summary>
-        public static string MenuParentCycle {
-            get {
-                return ResourceManager.GetString("MenuParentCycle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This menu has {0} sub-menus. Move or delete them first..
-        /// </summary>
-        public static string MenuHasChildren {
-            get {
-                return ResourceManager.GetString("MenuHasChildren", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The web portal checks permissions by this menu name, so it cannot be renamed..
-        /// </summary>
-        public static string MenuNameUsedByPortal {
-            get {
-                return ResourceManager.GetString("MenuNameUsedByPortal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The menu does not exist..
-        /// </summary>
-        public static string MenuNotFound {
-            get {
-                return ResourceManager.GetString("MenuNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This operation is the menu&apos;s own permission....
-        /// </summary>
-        public static string OperationIsMenuOperation {
-            get {
-                return ResourceManager.GetString("OperationIsMenuOperation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} does not exist or is not active..
-        /// </summary>
-        public static string EmployeeInactive {
-            get {
-                return ResourceManager.GetString("EmployeeInactive", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} cannot be added and removed in the same save..
-        /// </summary>
-        public static string RoleEmployeeAddAndRemove {
-            get {
-                return ResourceManager.GetString("RoleEmployeeAddAndRemove", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This Employee have not been assigned a role yet..
-        /// </summary>
-        public static string EmployeeRoleNotAssigned {
-            get {
-                return ResourceManager.GetString("EmployeeRoleNotAssigned", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter Value for Employee to be updated..
-        /// </summary>
-        public static string EmployeeRoleTargetRequired {
-            get {
-                return ResourceManager.GetString("EmployeeRoleTargetRequired", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Choose a different employee to copy the roles to..
-        /// </summary>
-        public static string EmployeeRoleCopySame {
-            get {
-                return ResourceManager.GetString("EmployeeRoleCopySame", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a valid zip code. The format for this country is {0}..
-        /// </summary>
-        public static string ZipCodeInvalid {
-            get {
-                return ResourceManager.GetString("ZipCodeInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The vendor type does not exist or is not active..
-        /// </summary>
-        public static string VendorTypeNotActive {
-            get {
-                return ResourceManager.GetString("VendorTypeNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The terms code does not exist or is not active..
-        /// </summary>
-        public static string TermsNotActive {
-            get {
-                return ResourceManager.GetString("TermsNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Employees are assigned to this vendor, so its type cannot be changed to Product Only..
-        /// </summary>
-        public static string VendorProductOnlyHasEmployees {
-            get {
-                return ResourceManager.GetString("VendorProductOnlyHasEmployees", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Employees cannot be assigned to a Product Only vendor..
-        /// </summary>
-        public static string VendorProductOnlyNoEmployees {
-            get {
-                return ResourceManager.GetString("VendorProductOnlyNoEmployees", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The federal tax ID can only contain digits (format 99-9999999)..
-        /// </summary>
-        public static string FederalTaxIdInvalid {
-            get {
-                return ResourceManager.GetString("FederalTaxIdInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} is not an active consultant technician (employee type TECH or TS)..
-        /// </summary>
-        public static string VendorEmployeeNotEligible {
-            get {
-                return ResourceManager.GetString("VendorEmployeeNotEligible", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} is already assigned to vendor {1}..
-        /// </summary>
-        public static string VendorEmployeeAssignedElsewhere {
-            get {
-                return ResourceManager.GetString("VendorEmployeeAssignedElsewhere", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} is already assigned to this vendor..
-        /// </summary>
-        public static string VendorEmployeeAlreadyAssigned {
-            get {
-                return ResourceManager.GetString("VendorEmployeeAlreadyAssigned", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This contact is used on a purchase order and cannot be deleted..
-        /// </summary>
-        public static string VendorContactInUse {
-            get {
-                return ResourceManager.GetString("VendorContactInUse", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select an active contact type..
-        /// </summary>
-        public static string ContactTypeNotActive {
-            get {
-                return ResourceManager.GetString("ContactTypeNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please enter a valid Employee ID..
-        /// </summary>
-        public static string SalesQuotaEmployeeInvalid {
-            get {
-                return ResourceManager.GetString("SalesQuotaEmployeeInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: {1} is required..
-        /// </summary>
-        public static string SalesQuotaRowRequired {
-            get {
-                return ResourceManager.GetString("SalesQuotaRowRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: the Effective Date must be the first day of a month..
-        /// </summary>
-        public static string SalesQuotaEffectiveDateFirstOfMonth {
-            get {
-                return ResourceManager.GetString("SalesQuotaEffectiveDateFirstOfMonth", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: enter a valid {1} from 01/01/1900 to 06/06/2079..
-        /// </summary>
-        public static string SalesQuotaDateOutOfRange {
-            get {
-                return ResourceManager.GetString("SalesQuotaDateOutOfRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: another quota row already has the Effective Date {1}..
-        /// </summary>
-        public static string SalesQuotaEffectiveDateDuplicate {
-            get {
-                return ResourceManager.GetString("SalesQuotaEffectiveDateDuplicate", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: Quota Amount must be a number with at most 11 digits before and 2 digits after the decimal point..
-        /// </summary>
-        public static string SalesQuotaAmountInvalid {
-            get {
-                return ResourceManager.GetString("SalesQuotaAmountInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: Min Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
-        /// </summary>
-        public static string SalesQuotaMinimumPercentageInvalid {
-            get {
-                return ResourceManager.GetString("SalesQuotaMinimumPercentageInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: Max Percentage Value must be a number with at most 8 digits before and 2 digits after the decimal point..
-        /// </summary>
-        public static string SalesQuotaMaximumPercentageInvalid {
-            get {
-                return ResourceManager.GetString("SalesQuotaMaximumPercentageInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: $ Per % Point must be a number with at most 8 digits before and 2 digits after the decimal point..
-        /// </summary>
-        public static string SalesQuotaDollarsPerPointInvalid {
-            get {
-                return ResourceManager.GetString("SalesQuotaDollarsPerPointInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Row {0}: duplicate data cannot be inserted in the Quota Percentage. Another row has the same Min Percentage Value, Max Percentage Value and $ Per % Point..
-        /// </summary>
-        public static string SalesQuotaPercentageDuplicate {
-            get {
-                return ResourceManager.GetString("SalesQuotaPercentageDuplicate", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to All quota percentage rows must have the same Effective Date..
-        /// </summary>
-        public static string SalesQuotaPercentageDateMismatch {
-            get {
-                return ResourceManager.GetString("SalesQuotaPercentageDateMismatch", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This employee already has quota percentages. Change the existing rows instead of adding new ones..
-        /// </summary>
-        public static string SalesQuotaPercentagesExist {
-            get {
-                return ResourceManager.GetString("SalesQuotaPercentagesExist", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The employee is not active, so the sales commission setup cannot be changed..
-        /// </summary>
-        public static string SalesQuotaEmployeeInactive {
-            get {
-                return ResourceManager.GetString("SalesQuotaEmployeeInactive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Commission is not paid to this employee (Comm not Paid), so the quota amounts and the percentages cannot be changed..
-        /// </summary>
-        public static string SalesQuotaNotPaidReadOnly {
-            get {
-                return ResourceManager.GetString("SalesQuotaNotPaidReadOnly", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select Comm on Account or Comm not Paid..
-        /// </summary>
-        public static string SalesQuotaIndicatorInvalid {
-            get {
-                return ResourceManager.GetString("SalesQuotaIndicatorInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid Start Time.
-        /// </summary>
-        public static string ShiftTemplateStartTimeInvalid {
-            get {
-                return ResourceManager.GetString("ShiftTemplateStartTimeInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid End Time.
-        /// </summary>
-        public static string ShiftTemplateEndTimeInvalid {
-            get {
-                return ResourceManager.GetString("ShiftTemplateEndTimeInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to End Time should be greater than Start Time.
-        /// </summary>
-        public static string ShiftTemplateEndTimeBeforeStart {
-            get {
-                return ResourceManager.GetString("ShiftTemplateEndTimeBeforeStart", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} should be greater or equal to 0.
-        /// </summary>
-        public static string ShiftTemplateValueNegative {
-            get {
-                return ResourceManager.GetString("ShiftTemplateValueNegative", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} should be {1} or less..
-        /// </summary>
-        public static string ShiftTemplateValueTooHigh {
-            get {
-                return ResourceManager.GetString("ShiftTemplateValueTooHigh", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid Scheduled Start Date.
-        /// </summary>
-        public static string ShiftTemplateStartDateInvalid {
-            get {
-                return ResourceManager.GetString("ShiftTemplateStartDateInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid Scheduled End Date.
-        /// </summary>
-        public static string ShiftTemplateEndDateInvalid {
-            get {
-                return ResourceManager.GetString("ShiftTemplateEndDateInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Scheduled End Date should be greater than Scheduled Start Date.
-        /// </summary>
-        public static string ShiftTemplateEndDateBeforeStart {
-            get {
-                return ResourceManager.GetString("ShiftTemplateEndDateBeforeStart", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Scheduled Start Date cannot be less than today.
-        /// </summary>
-        public static string ShiftTemplateStartDateBeforeToday {
-            get {
-                return ResourceManager.GetString("ShiftTemplateStartDateBeforeToday", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a date between 01/01/1900 and 06/06/2079..
-        /// </summary>
-        public static string ShiftTemplateDateOutOfRange {
-            get {
-                return ResourceManager.GetString("ShiftTemplateDateOutOfRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Recurrence cannot be empty.
-        /// </summary>
-        public static string ShiftTemplateRecurrenceRequired {
-            get {
-                return ResourceManager.GetString("ShiftTemplateRecurrenceRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select an active recurrence from the list..
-        /// </summary>
-        public static string ShiftTemplateRecurrenceInvalid {
-            get {
-                return ResourceManager.GetString("ShiftTemplateRecurrenceInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Duplicate recurrence row not allowed for given time period.
-        /// </summary>
-        public static string ShiftTemplateRecurrenceOverlap {
-            get {
-                return ResourceManager.GetString("ShiftTemplateRecurrenceOverlap", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please add and save Shift Parameter before adding new template.
-        /// </summary>
-        public static string ShiftTemplateParameterRequired {
-            get {
-                return ResourceManager.GetString("ShiftTemplateParameterRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This technician already has a Shift Parameter..
-        /// </summary>
-        public static string ShiftTemplateParameterExists {
-            get {
-                return ResourceManager.GetString("ShiftTemplateParameterExists", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to A template row that ended before today cannot be changed..
-        /// </summary>
-        public static string ShiftTemplatePastRowLocked {
-            get {
-                return ResourceManager.GetString("ShiftTemplatePastRowLocked", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The Sched Start Dt, Recurrence, Start Time and End Time of the current template cannot be changed..
-        /// </summary>
-        public static string ShiftTemplateCurrentRowLocked {
-            get {
-                return ResourceManager.GetString("ShiftTemplateCurrentRowLocked", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please enter Start Date.
-        /// </summary>
-        public static string ShiftTemplateNewStartRequired {
-            get {
-                return ResourceManager.GetString("ShiftTemplateNewStartRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please enter Start Date &gt;= Today.
-        /// </summary>
-        public static string ShiftTemplateNewStartBeforeToday {
-            get {
-                return ResourceManager.GetString("ShiftTemplateNewStartBeforeToday", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please enter End Date.
-        /// </summary>
-        public static string ShiftTemplateNewEndRequired {
-            get {
-                return ResourceManager.GetString("ShiftTemplateNewEndRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please enter End Date &gt; Start Date.
-        /// </summary>
-        public static string ShiftTemplateNewEndNotAfterStart {
-            get {
-                return ResourceManager.GetString("ShiftTemplateNewEndNotAfterStart", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select at least one recurrence..
-        /// </summary>
-        public static string ShiftTemplateNoRecurrenceSelected {
-            get {
-                return ResourceManager.GetString("ShiftTemplateNoRecurrenceSelected", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter an assigned truck number from 1 to 32767..
-        /// </summary>
-        public static string TruckNumberRange {
-            get {
-                return ResourceManager.GetString("TruckNumberRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Truck number {0} already exists..
-        /// </summary>
-        public static string TruckNumberExists {
-            get {
-                return ResourceManager.GetString("TruckNumberExists", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a cap number from 0 to 32767..
-        /// </summary>
-        public static string TruckCapNumberRange {
-            get {
-                return ResourceManager.GetString("TruckCapNumberRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a mileage from 0 to 2147483647..
-        /// </summary>
-        public static string TruckMileageRange {
-            get {
-                return ResourceManager.GetString("TruckMileageRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a year from 1 to {0}..
-        /// </summary>
-        public static string TruckYearRange {
-            get {
-                return ResourceManager.GetString("TruckYearRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a registration expiry date from 01/01/1900 to 06/06/2079..
-        /// </summary>
-        public static string TruckRegistrationDateRange {
-            get {
-                return ResourceManager.GetString("TruckRegistrationDateRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The truck record was not saved..
-        /// </summary>
-        public static string TruckNotSaved {
-            get {
-                return ResourceManager.GetString("TruckNotSaved", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Search by employeeId, employeeLastName, truckNumber or vin..
-        /// </summary>
-        public static string TruckSearchByInvalid {
-            get {
-                return ResourceManager.GetString("TruckSearchByInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The trucks cannot be sorted by '{0}'..
-        /// </summary>
-        public static string TruckSortInvalid {
-            get {
-                return ResourceManager.GetString("TruckSortInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The maintenance date cannot be later than today..
-        /// </summary>
-        public static string TruckMaintenanceDateInFuture {
-            get {
-                return ResourceManager.GetString("TruckMaintenanceDateInFuture", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a maintenance amount from 0.00 to 999999.99..
-        /// </summary>
-        public static string TruckMaintenanceAmountRange {
-            get {
-                return ResourceManager.GetString("TruckMaintenanceAmountRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Product ID must have at least 2 characters..
-        /// </summary>
-        public static string ProductIdTooShort {
-            get {
-                return ResourceManager.GetString("ProductIdTooShort", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Product Desc must have at least 2 characters..
-        /// </summary>
-        public static string ProductDescTooShort {
-            get {
-                return ResourceManager.GetString("ProductDescTooShort", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Product ID cannot contain the characters " &amp; ' &lt; or &gt;..
-        /// </summary>
-        public static string ProductIdInvalidCharacters {
-            get {
-                return ResourceManager.GetString("ProductIdInvalidCharacters", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Manufacturer List Price cannot be negative..
-        /// </summary>
-        public static string ProductListPriceNegative {
-            get {
-                return ResourceManager.GetString("ProductListPriceNegative", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The manufacturer does not exist or is not active..
-        /// </summary>
-        public static string ProductManufacturerNotActive {
-            get {
-                return ResourceManager.GetString("ProductManufacturerNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The stocking code does not exist or is not active..
-        /// </summary>
-        public static string ProductStockingCodeNotActive {
-            get {
-                return ResourceManager.GetString("ProductStockingCodeNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The inventory tracking type does not exist..
-        /// </summary>
-        public static string ProductInventoryTypeNotFound {
-            get {
-                return ResourceManager.GetString("ProductInventoryTypeNotFound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The product class code does not exist..
-        /// </summary>
-        public static string ProductClassNotFound {
-            get {
-                return ResourceManager.GetString("ProductClassNotFound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The tax code is not an active tax code..
-        /// </summary>
-        public static string ProductTaxCodeNotActive {
-            get {
-                return ResourceManager.GetString("ProductTaxCodeNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The maintenance tax code is not an active tax code..
-        /// </summary>
-        public static string ProductMaintenanceTaxCodeNotActive {
-            get {
-                return ResourceManager.GetString("ProductMaintenanceTaxCodeNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to You do not have permission to change Serial Ind..
-        /// </summary>
-        public static string ProductSerialIndicatorNoPermission {
-            get {
-                return ResourceManager.GetString("ProductSerialIndicatorNoPermission", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Serial Ind cannot be changed: the product is on an RMA, in vendor or warehouse stock, or on an open order with serial numbers..
-        /// </summary>
-        public static string ProductSerialIndicatorInUse {
-            get {
-                return ResourceManager.GetString("ProductSerialIndicatorInUse", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Bundled Product cannot be cleared while the product has component parts..
-        /// </summary>
-        public static string ProductBundledHasComponents {
-            get {
-                return ResourceManager.GetString("ProductBundledHasComponents", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The product was not deleted: it has component parts. Remove them first..
-        /// </summary>
-        public static string ProductDeleteHasComponents {
-            get {
-                return ResourceManager.GetString("ProductDeleteHasComponents", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The product was not deleted: it is on an RMA, in vendor or warehouse stock, on an open order, or used by other records..
-        /// </summary>
-        public static string ProductDeleteInUse {
-            get {
-                return ResourceManager.GetString("ProductDeleteInUse", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter at least 2 characters of the Product ID..
-        /// </summary>
-        public static string ProductSearchIdTooShort {
-            get {
-                return ResourceManager.GetString("ProductSearchIdTooShort", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter at least 3 characters of the Product Desc..
-        /// </summary>
-        public static string ProductSearchDescTooShort {
-            get {
-                return ResourceManager.GetString("ProductSearchDescTooShort", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter at most 10 characters of the contained phrase..
-        /// </summary>
-        public static string ProductSearchPhraseTooLong {
-            get {
-                return ResourceManager.GetString("ProductSearchPhraseTooLong", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Search by productId, productDesc, prodClassCd or containedPhrase..
-        /// </summary>
-        public static string ProductSearchModeInvalid {
-            get {
-                return ResourceManager.GetString("ProductSearchModeInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Only a bundled product has component parts..
-        /// </summary>
-        public static string ProductNotBundled {
-            get {
-                return ResourceManager.GetString("ProductNotBundled", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: select a product ID..
-        /// </summary>
-        public static string ProductComponentProductRequired {
-            get {
-                return ResourceManager.GetString("ProductComponentProductRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: enter the quantity..
-        /// </summary>
-        public static string ProductComponentQuantityRequired {
-            get {
-                return ResourceManager.GetString("ProductComponentQuantityRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: the quantity must be greater than 0..
-        /// </summary>
-        public static string ProductComponentQuantityPositive {
-            get {
-                return ResourceManager.GetString("ProductComponentQuantityPositive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: the quantity can have at most 6 digits..
-        /// </summary>
-        public static string ProductComponentQuantityTooLarge {
-            get {
-                return ResourceManager.GetString("ProductComponentQuantityTooLarge", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: select the manufacturer..
-        /// </summary>
-        public static string ProductComponentManufacturerRequired {
-            get {
-                return ResourceManager.GetString("ProductComponentManufacturerRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: a bundled product cannot be its own component part..
-        /// </summary>
-        public static string ProductComponentIsBundle {
-            get {
-                return ResourceManager.GetString("ProductComponentIsBundle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: the product is already a component part of this bundle..
-        /// </summary>
-        public static string ProductComponentDuplicate {
-            get {
-                return ResourceManager.GetString("ProductComponentDuplicate", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Component part {0}: the product ID is not an active product of the manufacturer..
-        /// </summary>
-        public static string ProductComponentNotActive {
-            get {
-                return ResourceManager.GetString("ProductComponentNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select a memo code..
-        /// </summary>
-        public static string ProductCommentMemoCodeRequired {
-            get {
-                return ResourceManager.GetString("ProductCommentMemoCodeRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The memo code must be PROD-PCK or PROD-STA..
-        /// </summary>
-        public static string ProductCommentMemoCodeInvalid {
-            get {
-                return ResourceManager.GetString("ProductCommentMemoCodeInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a comment..
-        /// </summary>
-        public static string ProductCommentRequired {
-            get {
-                return ResourceManager.GetString("ProductCommentRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The product was not saved. Try again..
-        /// </summary>
-        public static string ProductSaveFailed {
-            get {
-                return ResourceManager.GetString("ProductSaveFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This labor code already exists..
-        /// </summary>
-        public static string LaborCodeExists {
-            get {
-                return ResourceManager.GetString("LaborCodeExists", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to A labor code can contain only letters, digits, spaces, hyphens (-), periods (.) and underscores (_)..
-        /// </summary>
-        public static string LaborCodeInvalidCharacters {
-            get {
-                return ResourceManager.GetString("LaborCodeInvalidCharacters", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to A labor description cannot contain the characters &lt; or &gt;..
-        /// </summary>
-        public static string LaborCodeDescriptionInvalidCharacters {
-            get {
-                return ResourceManager.GetString("LaborCodeDescriptionInvalidCharacters", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select an active labor type..
-        /// </summary>
-        public static string LaborCodeTypeNotActive {
-            get {
-                return ResourceManager.GetString("LaborCodeTypeNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select an active labor class..
-        /// </summary>
-        public static string LaborCodeClassNotActive {
-            get {
-                return ResourceManager.GetString("LaborCodeClassNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select an active tax code..
-        /// </summary>
-        public static string LaborCodeTaxCodeNotActive {
-            get {
-                return ResourceManager.GetString("LaborCodeTaxCodeNotActive", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a valid List Price: 0 or more, with at most 7 digits before and 2 after the decimal point..
-        /// </summary>
-        public static string LaborCodeListPriceInvalid {
-            get {
-                return ResourceManager.GetString("LaborCodeListPriceInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a valid ETC: 0 or more, with at most 3 digits before and 2 after the decimal point..
-        /// </summary>
-        public static string LaborCodeEtcInvalid {
-            get {
-                return ResourceManager.GetString("LaborCodeEtcInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a valid Number of Trips: a whole number from 0 to 99..
-        /// </summary>
-        public static string LaborCodeTripsInvalid {
-            get {
-                return ResourceManager.GetString("LaborCodeTripsInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to You do not have permission to view labor rates (Client Profile, labor rates)..
-        /// </summary>
-        public static string LaborCodeRatesViewForbidden {
-            get {
-                return ResourceManager.GetString("LaborCodeRatesViewForbidden", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to You do not have permission to change labor rates (Client Profile, labor rates)..
-        /// </summary>
-        public static string LaborCodeRatesUpdateForbidden {
-            get {
-                return ResourceManager.GetString("LaborCodeRatesUpdateForbidden", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This contract is finalized, so its labor rates cannot be changed..
-        /// </summary>
-        public static string LaborCodeRateContractFinalized {
-            get {
-                return ResourceManager.GetString("LaborCodeRateContractFinalized", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to There are no labor rate changes to save..
-        /// </summary>
-        public static string LaborCodeRateNoChanges {
-            get {
-                return ResourceManager.GetString("LaborCodeRateNoChanges", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to At most 192 labor rates (24 hours on 8 days) can be saved at once..
-        /// </summary>
-        public static string LaborCodeRateTooMany {
-            get {
-                return ResourceManager.GetString("LaborCodeRateTooMany", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The day must be 1 (Sunday) to 8 (Holiday)..
-        /// </summary>
-        public static string LaborCodeRateDayInvalid {
-            get {
-                return ResourceManager.GetString("LaborCodeRateDayInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The hour must be 1 (12-1AM) to 24 (11-12AM)..
-        /// </summary>
-        public static string LaborCodeRateHourInvalid {
-            get {
-                return ResourceManager.GetString("LaborCodeRateHourInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Each day and hour can be sent only once..
-        /// </summary>
-        public static string LaborCodeRateDuplicate {
-            get {
-                return ResourceManager.GetString("LaborCodeRateDuplicate", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter Rate/Min and Hrs from 0 to 999.99 with at most 2 decimals..
-        /// </summary>
-        public static string LaborCodeRateValueInvalid {
-            get {
-                return ResourceManager.GetString("LaborCodeRateValueInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter the client to copy the labor rates from..
-        /// </summary>
-        public static string LaborCodeRateCopyClientRequired {
-            get {
-                return ResourceManager.GetString("LaborCodeRateCopyClientRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter the contract to copy the labor rates from..
-        /// </summary>
-        public static string LaborCodeRateCopyContractRequired {
-            get {
-                return ResourceManager.GetString("LaborCodeRateCopyContractRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select a different contract to copy the labor rates from..
-        /// </summary>
-        public static string LaborCodeRateCopySameContract {
-            get {
-                return ResourceManager.GetString("LaborCodeRateCopySameContract", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The contract to copy from was not found. You can copy the standard labor rates instead..
-        /// </summary>
-        public static string LaborCodeRateCopySourceNotFound {
-            get {
-                return ResourceManager.GetString("LaborCodeRateCopySourceNotFound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The contract to copy from has no labor rates..
-        /// </summary>
-        public static string LaborCodeRateCopySourceEmpty {
-            get {
-                return ResourceManager.GetString("LaborCodeRateCopySourceEmpty", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Country must be USA (US) or Canada (CA)..
-        /// </summary>
-        public static string ZipAssignmentCountryInvalid {
-            get {
-                return ResourceManager.GetString("ZipAssignmentCountryInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose an Assignment Option of the country: By State, By Area Code, By County, By City or By ZipCode Block for USA; By Province, By Area Code, By Municipality or By ZipCode Block for Canada..
-        /// </summary>
-        public static string ZipAssignmentOptionInvalid {
-            get {
-                return ResourceManager.GetString("ZipAssignmentOptionInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please select {0}..
-        /// </summary>
-        public static string ZipAssignmentPleaseSelect {
-            get {
-                return ResourceManager.GetString("ZipAssignmentPleaseSelect", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select one {0} for this Assignment Option..
-        /// </summary>
-        public static string ZipAssignmentSelectOne {
-            get {
-                return ResourceManager.GetString("ZipAssignmentSelectOne", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select at most {0} values of {1}..
-        /// </summary>
-        public static string ZipAssignmentTooManyValues {
-            get {
-                return ResourceManager.GetString("ZipAssignmentTooManyValues", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0} must match the zip code format {1}..
-        /// </summary>
-        public static string ZipAssignmentZipCodeFormat {
-            get {
-                return ResourceManager.GetString("ZipAssignmentZipCodeFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Zipcode From cannot be greater than Zipcode Thru..
-        /// </summary>
-        public static string ZipAssignmentZipCodeRange {
-            get {
-                return ResourceManager.GetString("ZipAssignmentZipCodeRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} is not an active technician. Please enter a valid Employee Id..
-        /// </summary>
-        public static string ZipAssignmentTechnicianInvalid {
-            get {
-                return ResourceManager.GetString("ZipAssignmentTechnicianInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select the zip codes to assign: tick Reassign(Y/N) or use Select All..
-        /// </summary>
-        public static string ZipAssignmentNothingSelected {
-            get {
-                return ResourceManager.GetString("ZipAssignmentNothingSelected", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select at most {0} zip codes, or use Select All to assign every zip code of the search..
-        /// </summary>
-        public static string ZipAssignmentTooManySelected {
-            get {
-                return ResourceManager.GetString("ZipAssignmentTooManySelected", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Zip code {0} ({1}) is not a zip code of {2}..
-        /// </summary>
-        public static string ZipAssignmentZipCodeNotFound {
-            get {
-                return ResourceManager.GetString("ZipAssignmentZipCodeNotFound", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Employee {0} has no assigned zip codes to reassign..
-        /// </summary>
-        public static string ZipAssignmentCannotReassign {
-            get {
-                return ResourceManager.GetString("ZipAssignmentCannotReassign", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to There are no assigned zip codes to erase for this selection..
-        /// </summary>
-        public static string ZipAssignmentNothingToErase {
-            get {
-                return ResourceManager.GetString("ZipAssignmentNothingToErase", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose a technician other than employee {0} to reassign the zip codes to..
-        /// </summary>
-        public static string ZipAssignmentSameTechnician {
-            get {
-                return ResourceManager.GetString("ZipAssignmentSameTechnician", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose a Column of the list..
-        /// </summary>
-        public static string ZipAssignmentFilterColumnInvalid {
-            get {
-                return ResourceManager.GetString("ZipAssignmentFilterColumnInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose an Operator of the list..
-        /// </summary>
-        public static string ZipAssignmentFilterOperatorInvalid {
-            get {
-                return ResourceManager.GetString("ZipAssignmentFilterOperatorInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Zone must be a whole number..
-        /// </summary>
-        public static string ZipAssignmentZoneNumeric {
-            get {
-                return ResourceManager.GetString("ZipAssignmentZoneNumeric", resourceCulture);
-            }
-        }
-
         /// <summary>
         ///   Looks up a localized string similar to Select a technician in the Assign column of the zip codes to save..
         /// </summary>
@@ -2020,382 +2300,166 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
                 return ResourceManager.GetString("ZipAssignmentAssignRequired", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Search by Site ID, Assigned Client, Location Code, Site Code, Site Country, Site Name, Site Phone #, Site Zip Code or Store Number..
+        ///   Looks up a localized string similar to Employee {0} has no assigned zip codes to reassign..
         /// </summary>
-        public static string SiteSearchModeInvalid {
+        public static string ZipAssignmentCannotReassign {
             get {
-                return ResourceManager.GetString("SiteSearchModeInvalid", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentCannotReassign", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Enter or select the value to search by..
+        ///   Looks up a localized string similar to Country must be USA (US) or Canada (CA)..
         /// </summary>
-        public static string SiteSearchValueRequired {
+        public static string ZipAssignmentCountryInvalid {
             get {
-                return ResourceManager.GetString("SiteSearchValueRequired", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentCountryInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Enter at least {0} characters to search by {1}..
+        ///   Looks up a localized string similar to Choose a Column of the list..
         /// </summary>
-        public static string SiteSearchTooShort {
+        public static string ZipAssignmentFilterColumnInvalid {
             get {
-                return ResourceManager.GetString("SiteSearchTooShort", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentFilterColumnInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Enter a Site ID between 1 and 2147483647..
+        ///   Looks up a localized string similar to Choose an Operator of the list..
         /// </summary>
-        public static string SiteIdInvalid {
+        public static string ZipAssignmentFilterOperatorInvalid {
             get {
-                return ResourceManager.GetString("SiteIdInvalid", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentFilterOperatorInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
+        ///   Looks up a localized string similar to Select the zip codes to assign: tick Reassign(Y/N) or use Select All..
         /// </summary>
-        public static string SiteAngleBrackets {
+        public static string ZipAssignmentNothingSelected {
             get {
-                return ResourceManager.GetString("SiteAngleBrackets", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentNothingSelected", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Use only letters, digits, spaces and the characters - . _.
+        ///   Looks up a localized string similar to There are no assigned zip codes to erase for this selection..
         /// </summary>
-        public static string SiteCodeCharactersInvalid {
+        public static string ZipAssignmentNothingToErase {
             get {
-                return ResourceManager.GetString("SiteCodeCharactersInvalid", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentNothingToErase", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to The Location Code cannot contain spaces..
+        ///   Looks up a localized string similar to Choose an Assignment Option of the country: By State, By Area Code, By County, By City or By ZipCode Block for USA; By Province, By Area Code, By Municipality or By ZipCode Block for Canada..
         /// </summary>
-        public static string SiteLocationCodeSpaces {
+        public static string ZipAssignmentOptionInvalid {
             get {
-                return ResourceManager.GetString("SiteLocationCodeSpaces", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentOptionInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Use Y or N..
+        ///   Looks up a localized string similar to Please select {0}..
         /// </summary>
-        public static string SiteFlagInvalid {
+        public static string ZipAssignmentPleaseSelect {
             get {
-                return ResourceManager.GetString("SiteFlagInvalid", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentPleaseSelect", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to A zip code of this country has 5 or 9 digits..
+        ///   Looks up a localized string similar to Choose a technician other than employee {0} to reassign the zip codes to..
         /// </summary>
-        public static string SiteZipDigits {
+        public static string ZipAssignmentSameTechnician {
             get {
-                return ResourceManager.GetString("SiteZipDigits", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentSameTechnician", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Enter a valid zip code..
+        ///   Looks up a localized string similar to Select one {0} for this Assignment Option..
         /// </summary>
-        public static string SiteZipNotFound {
+        public static string ZipAssignmentSelectOne {
             get {
-                return ResourceManager.GetString("SiteZipNotFound", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentSelectOne", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Select one of the cities of the zip code..
+        ///   Looks up a localized string similar to Employee {0} is not an active technician. Please enter a valid Employee Id..
         /// </summary>
-        public static string SiteCityNotInZip {
+        public static string ZipAssignmentTechnicianInvalid {
             get {
-                return ResourceManager.GetString("SiteCityNotInZip", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentTechnicianInvalid", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Select an active site status of the assigned client..
+        ///   Looks up a localized string similar to Select at most {0} zip codes, or use Select All to assign every zip code of the search..
         /// </summary>
-        public static string SiteStatusNotAllowed {
+        public static string ZipAssignmentTooManySelected {
             get {
-                return ResourceManager.GetString("SiteStatusNotAllowed", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentTooManySelected", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Select an active site type of the assigned client..
+        ///   Looks up a localized string similar to Select at most {0} values of {1}..
         /// </summary>
-        public static string SiteTypeNotAllowed {
+        public static string ZipAssignmentTooManyValues {
             get {
-                return ResourceManager.GetString("SiteTypeNotAllowed", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentTooManyValues", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Select an active client banner of the assigned client..
+        ///   Looks up a localized string similar to {0} must match the zip code format {1}..
         /// </summary>
-        public static string SiteBusinessNotAllowed {
+        public static string ZipAssignmentZipCodeFormat {
             get {
-                return ResourceManager.GetString("SiteBusinessNotAllowed", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentZipCodeFormat", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Select an active Cherwell client..
+        ///   Looks up a localized string similar to Zip code {0} ({1}) is not a zip code of {2}..
         /// </summary>
-        public static string SiteClientNotActive {
+        public static string ZipAssignmentZipCodeNotFound {
             get {
-                return ResourceManager.GetString("SiteClientNotActive", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentZipCodeNotFound", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Location Code {0} is already used by site {1} - {2}..
+        ///   Looks up a localized string similar to Zipcode From cannot be greater than Zipcode Thru..
         /// </summary>
-        public static string SiteLocationCodeDuplicate {
+        public static string ZipAssignmentZipCodeRange {
             get {
-                return ResourceManager.GetString("SiteLocationCodeDuplicate", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentZipCodeRange", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Only users with the Edit Locked Sites permission can lock or unlock a site..
+        ///   Looks up a localized string similar to Zone must be a whole number..
         /// </summary>
-        public static string SiteLockPermission {
+        public static string ZipAssignmentZoneNumeric {
             get {
-                return ResourceManager.GetString("SiteLockPermission", resourceCulture);
+                return ResourceManager.GetString("ZipAssignmentZoneNumeric", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to This site is locked. Only users with the Edit Locked Sites permission can change it..
+        ///   Looks up a localized string similar to Enter a valid zip code. The format for this country is {0}..
         /// </summary>
-        public static string SiteLocked {
+        public static string ZipCodeInvalid {
             get {
-                return ResourceManager.GetString("SiteLocked", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This site is locked. Unlock it before changing its contacts..
-        /// </summary>
-        public static string SiteContactsLocked {
-            get {
-                return ResourceManager.GetString("SiteContactsLocked", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The contact is used by other records and cannot be deleted..
-        /// </summary>
-        public static string SiteContactInUse {
-            get {
-                return ResourceManager.GetString("SiteContactInUse", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to This site is locked. Unlock it before changing its comments..
-        /// </summary>
-        public static string SiteCommentsLocked {
-            get {
-                return ResourceManager.GetString("SiteCommentsLocked", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to An employee named {0} {1} already exists. Open the existing employee, or confirm that this is a different person..
-        /// </summary>
-        public static string EmployeeSameName {
-            get {
-                return ResourceManager.GetString("EmployeeSameName", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to LAN ID {0} is already used by the active employee {1}..
-        /// </summary>
-        public static string EmployeeLanIdInUse {
-            get {
-                return ResourceManager.GetString("EmployeeLanIdInUse", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The LAN ID can contain letters, digits, spaces, hyphens (-), periods (.) and underscores (_) only..
-        /// </summary>
-        public static string EmployeeLanIdInvalid {
-            get {
-                return ResourceManager.GetString("EmployeeLanIdInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Do not use the characters &lt; or &gt;..
-        /// </summary>
-        public static string EmployeeAngleBrackets {
-            get {
-                return ResourceManager.GetString("EmployeeAngleBrackets", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The Payroll ID can contain letters, digits and spaces only..
-        /// </summary>
-        public static string EmployeePayrollIdInvalid {
-            get {
-                return ResourceManager.GetString("EmployeePayrollIdInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter valid email addresses separated by commas..
-        /// </summary>
-        public static string EmployeeEmailInvalid {
-            get {
-                return ResourceManager.GetString("EmployeeEmailInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a date from 01/01/1900 to 06/06/2079..
-        /// </summary>
-        public static string EmployeeDateOutOfRange {
-            get {
-                return ResourceManager.GetString("EmployeeDateOutOfRange", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The Term Date cannot be earlier than the Hire Date..
-        /// </summary>
-        public static string EmployeeTermBeforeHire {
-            get {
-                return ResourceManager.GetString("EmployeeTermBeforeHire", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select an employment type that fits the employee type and the Consultant setting..
-        /// </summary>
-        public static string EmployeeEmploymentTypeMismatch {
-            get {
-                return ResourceManager.GetString("EmployeeEmploymentTypeMismatch", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Vehicle can be the GPS source only of an employee with an assigned truck..
-        /// </summary>
-        public static string EmployeeGpsVehicleNeedsTruck {
-            get {
-                return ResourceManager.GetString("EmployeeGpsVehicleNeedsTruck", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Select a Reason Code: {0} changed..
-        /// </summary>
-        public static string EmployeeReasonRequired {
-            get {
-                return ResourceManager.GetString("EmployeeReasonRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The selected Reason Code requires Reason Comments..
-        /// </summary>
-        public static string EmployeeReasonCommentsRequired {
-            get {
-                return ResourceManager.GetString("EmployeeReasonCommentsRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to No temporary password was sent: only an active employee with an email address can receive one..
-        /// </summary>
-        public static string EmployeePasswordNotSent {
-            get {
-                return ResourceManager.GetString("EmployeePasswordNotSent", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The employee already has skill {0}..
-        /// </summary>
-        public static string EmployeeSkillDuplicate {
-            get {
-                return ResourceManager.GetString("EmployeeSkillDuplicate", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The employee already has this credit card..
-        /// </summary>
-        public static string EmployeeCreditCardDuplicate {
-            get {
-                return ResourceManager.GetString("EmployeeCreditCardDuplicate", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The Expiration Date must be later than today..
-        /// </summary>
-        public static string EmployeeCreditCardExpired {
-            get {
-                return ResourceManager.GetString("EmployeeCreditCardExpired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sort by one of the columns of the employee list..
-        /// </summary>
-        public static string EmployeeSortInvalid {
-            get {
-                return ResourceManager.GetString("EmployeeSortInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a valid Employee ID..
-        /// </summary>
-        public static string EmployeeIdInvalid {
-            get {
-                return ResourceManager.GetString("EmployeeIdInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please Enter Display Member in row {0}.
-        /// </summary>
-        public static string BusinessDataDisplayRequired {
-            get {
-                return ResourceManager.GetString("BusinessDataDisplayRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Please Enter Value Member in row {0}.
-        /// </summary>
-        public static string BusinessDataValueRequired {
-            get {
-                return ResourceManager.GetString("BusinessDataValueRequired", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enter a valid node name (letters, digits, '_', '-' or '.', starting with a letter or '_')..
-        /// </summary>
-        public static string BusinessDataRootNameInvalid {
-            get {
-                return ResourceManager.GetString("BusinessDataRootNameInvalid", resourceCulture);
+                return ResourceManager.GetString("ZipCodeInvalid", resourceCulture);
             }
         }
     }

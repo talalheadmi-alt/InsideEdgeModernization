@@ -1,6 +1,7 @@
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Common.Validation;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
+using Acuative.InsideEdge.Application.Setup.Metadata;
 using Acuative.InsideEdge.Domain.Common;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
@@ -28,6 +29,15 @@ public abstract class GenericService<TEntity, TDto, TCreate, TUpdate>(
     protected IReadRepository<TEntity> Reader { get; } = reader;
 
     protected IGenericRepository<TEntity> Repository => UnitOfWork.Repository<TEntity>();
+
+    /// <summary>
+    /// The store of the BusinessData.xml lists, for tables with legacy combo columns (<see cref="Setup.Lookups.SetupLookups.ListFields"/>).
+    /// Null (no list check) unless the entity service overrides it.
+    /// </summary>
+    protected virtual IBusinessDataStore? BusinessData => null;
+
+    /// <summary>The setup route of <typeparamref name="TEntity"/> (null for other tables): its legacy grid rules apply.</summary>
+    private static readonly string? LegacyRoute = LegacyGridRules.RouteOf(typeof(TEntity));
 
     public virtual async Task<Result<PagedResult<TDto>>> GetPageAsync(PageRequest request, CancellationToken ct = default)
     {
@@ -57,6 +67,11 @@ public abstract class GenericService<TEntity, TDto, TCreate, TUpdate>(
             return invalid;
         }
 
+        if (await CheckLegacyRulesAsync(request, ct) is { } legacyInvalid)
+        {
+            return legacyInvalid;
+        }
+
         if (await ValidateCreateAsync(request, ct) is { } rejected)
         {
             return rejected;
@@ -78,6 +93,11 @@ public abstract class GenericService<TEntity, TDto, TCreate, TUpdate>(
         }
 
         var entity = repository.CreateFrom(request);
+        if (LegacyRoute is not null)
+        {
+            LegacyGridRules.Normalize(LegacyRoute, entity, before: null);
+        }
+
         if (await OnCreatingAsync(entity, request, ct) is { } stopped)
         {
             return stopped;
@@ -104,6 +124,11 @@ public abstract class GenericService<TEntity, TDto, TCreate, TUpdate>(
             return invalid;
         }
 
+        if (await CheckLegacyRulesAsync(request, ct) is { } legacyInvalid)
+        {
+            return legacyInvalid;
+        }
+
         if (typeof(IRowVersioned).IsAssignableFrom(typeof(TEntity)) && RowVersionOf(request) is not { Length: > 0 })
         {
             return GenericErrors.RowVersionRequired;
@@ -121,7 +146,13 @@ public abstract class GenericService<TEntity, TDto, TCreate, TUpdate>(
             return rejected;
         }
 
+        var before = LegacyRoute is null ? null : LegacyGridRules.Snapshot(entity);
         repository.UpdateFrom(entity, request);
+        if (LegacyRoute is not null)
+        {
+            LegacyGridRules.Normalize(LegacyRoute, entity, before);
+        }
+
         if (await OnUpdatingAsync(entity, request, ct) is { } stopped)
         {
             return stopped;
@@ -183,6 +214,17 @@ public abstract class GenericService<TEntity, TDto, TCreate, TUpdate>(
     protected virtual Task<Error?> OnUpdatingAsync(TEntity entity, TUpdate request, CancellationToken ct) => Task.FromResult<Error?>(null);
 
     protected virtual Task<Error?> OnDeletingAsync(TEntity entity, CancellationToken ct) => Task.FromResult<Error?>(null);
+
+    private async Task<Error?> CheckLegacyRulesAsync(object request, CancellationToken ct)
+    {
+        if (LegacyRoute is null)
+        {
+            return null;
+        }
+
+        return LegacyGridRules.CheckColumns(LegacyRoute, request)
+            ?? (BusinessData is { } store ? await LegacyGridRules.CheckListsAsync(store, LegacyRoute, request, ct) : null);
+    }
 
     protected async Task<Result<TDto>> ReadBackAsync(object[] keyValues, CancellationToken ct)
     {

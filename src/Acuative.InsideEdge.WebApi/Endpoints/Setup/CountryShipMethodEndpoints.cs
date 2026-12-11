@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class CountryShipMethodEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{shipMethodId:int}", DeleteAsync)
-            .WithName("DeleteCountryShipMethod")
-            .WithSummary("Deactivate a Country Shipping Methods record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.CountryShipMethod, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<CountryShipMethodDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class CountryShipMethodEndpoints : IEndpointGroup
     private static async Task<Results<Ok<CountryShipMethodDto>, ProblemHttpResult>> UpdateAsync(
         int shipMethodId, UpdateCountryShipMethodRequest request, ICountryShipMethodService service, CancellationToken ct) =>
         (await service.UpdateAsync([shipMethodId], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        int shipMethodId, [FromHeader(Name = "If-Match")] string? ifMatch, ICountryShipMethodService service, CancellationToken ct) =>
-        (await service.DeleteAsync([shipMethodId], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

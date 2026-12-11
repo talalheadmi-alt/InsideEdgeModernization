@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class ShipToLocationEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{shipToLocationCd}", DeleteAsync)
-            .WithName("DeleteShipToLocation")
-            .WithSummary("Deactivate a Ship To Locations record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.ShipToLocation, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<ShipToLocationDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class ShipToLocationEndpoints : IEndpointGroup
     private static async Task<Results<Ok<ShipToLocationDto>, ProblemHttpResult>> UpdateAsync(
         string shipToLocationCd, UpdateShipToLocationRequest request, IShipToLocationService service, CancellationToken ct) =>
         (await service.UpdateAsync([shipToLocationCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string shipToLocationCd, [FromHeader(Name = "If-Match")] string? ifMatch, IShipToLocationService service, CancellationToken ct) =>
-        (await service.DeleteAsync([shipToLocationCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

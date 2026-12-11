@@ -1,103 +1,169 @@
+using System.Linq.Expressions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Acuative.InsideEdge.SharedKernel.Paging;
-using Dapper;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
-/// <summary>Parameterized read-only SQL of the Employee Phone Numbers screen (legacy SQL_GET_ALL_EMP_BY_TYPE_ZONE, STR_EMPPHONE_SQL and lookups).</summary>
-public sealed class EmployeePhoneQueries(IDapperContext dapper) : IEmployeePhoneQueries
+/// <summary>
+/// The reads of the Employee Phone Numbers screen (legacy SQL_GET_ALL_EMP_BY_TYPE_ZONE, STR_EMPPHONE_SQL and lookups),
+/// as LINQ queries.
+/// </summary>
+public sealed class EmployeePhoneQueries(AppDbContext context) : IEmployeePhoneQueries
 {
-    private const string EmployeeColumns =
-        "e.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) AS LastName, RTRIM(e.[emp_first_name]) AS FirstName, RTRIM(e.[emp_city]) AS City, " +
-        "RTRIM(e.[emp_state]) AS State, RTRIM(e.[emp_zip]) AS Zip, RTRIM(e.[emp_country]) AS Country, RTRIM(e.[office_cd]) AS OfficeCode, " +
-        "CAST(e.[zone] AS int) AS Region, e.[consultant_ind] AS ConsultantIndicator, e.[active_ind] AS ActiveIndicator, " +
-        "NULLIF(RTRIM(c.[phone_mask]), '') AS PhoneMask, NULLIF(RTRIM(c.[us_territory_ind]), '') AS UsTerritoryIndicator";
-
-    private const string PhoneSelect =
-        "SELECT ep.[emp_phone_num_id] AS PhoneId, ep.[emp_id] AS EmployeeId, RTRIM(ept.[emp_phone_type_cd]) AS TypeCode, " +
-        "RTRIM(ept.[emp_phone_type_desc]) AS TypeDescription, RTRIM(ep.[emp_phone_num]) AS Number, NULLIF(RTRIM(ep.[emp_phone_ext]), '') AS Extension, " +
-        "ep.[carrier_id] AS CarrierId, RTRIM(c.[carrier_name]) AS CarrierName, CAST(ep.[priority] AS int) AS Priority, " +
-        "ep.[last_update_userid] AS LastUpdateUserId, ep.[last_update_dt] AS LastUpdateDate, ep.[curr_timestamp] AS RowVersion " +
-        "FROM [dbo].[emp_phone_num] ep " +
-        "INNER JOIN [dbo].[emp_phone_type] ept ON ept.[emp_phone_type_cd] = ep.[emp_phone_type_cd] " +
-        "LEFT JOIN [dbo].[carrier] c ON c.[carrier_id] = ep.[carrier_id] ";
+    /// <summary>The size of emp_type_cd: a longer type filter is cut to it, as the former char(4) parameter was.</summary>
+    private const int TypeCodeLength = 4;
 
     public async Task<PagedResult<EmployeePhoneEmployeeDto>> GetEmployeesAsync(
         EmployeePhoneEmployeeFilter filter, int page, int pageSize, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        // Like the legacy query: employees with an employee type and a country; the type filter looks at any of the employee's types.
-        const string from =
-            "FROM [dbo].[employee] e INNER JOIN [dbo].[country] c ON c.[country] = e.[emp_country] " +
-            "WHERE (@employeeId IS NULL OR e.[emp_id] = @employeeId) AND (@region IS NULL OR e.[zone] = @region) " +
-            "AND (@activeOnly = 0 OR e.[active_ind] = 'Y') " +
-            "AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] eet INNER JOIN [dbo].[emp_type] et ON et.[emp_type_cd] = eet.[emp_type_cd] " +
-            "WHERE eet.[emp_id] = e.[emp_id] AND (@typeCode IS NULL OR eet.[emp_type_cd] = @typeCode)) ";
+        var typeCode = filter.EmployeeTypeCode is { Length: > TypeCodeLength } code ? code[..TypeCodeLength] : filter.EmployeeTypeCode;
 
-        var parameters = new
+        // Employees with an employee type and a country; the type filter looks at any of the employee's types.
+        var employees =
+            from employee in context.Set<Employee>()
+            join country in context.Set<Country>() on employee.Country equals country.CountryCode
+            where (from employeeType in context.Set<EmployeeEmployeeType>()
+                   join type in context.Set<EmpType>() on employeeType.EmployeeTypeCode equals type.EmpTypeCd
+                   where employeeType.EmployeeId == employee.EmployeeId && (typeCode == null || employeeType.EmployeeTypeCode == typeCode)
+                   select employeeType).Any()
+            select new EmployeeRow { Employee = employee, Country = country };
+        if (filter.EmployeeId is int employeeId)
         {
-            employeeId = filter.EmployeeId,
-            region = filter.Region,
-            activeOnly = filter.ActiveOnly ? 1 : 0,
-            typeCode = new DbString { Value = filter.EmployeeTypeCode, IsAnsi = true, Length = 4 },
-            skip = (page - 1) * pageSize,
-            take = pageSize
-        };
+            employees = employees.Where(r => r.Employee.EmployeeId == employeeId);
+        }
 
-        var total = await dapper.ExecuteScalarAsync<int>($"SELECT COUNT(*) {from};", parameters, ct: ct);
-        var rows = await dapper.QueryAsync<EmployeeRow>(
-            $"SELECT {EmployeeColumns} {from} ORDER BY e.[emp_last_name], e.[emp_first_name], e.[emp_id] OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;",
-            parameters,
-            ct: ct);
+        if (filter.Region is int region)
+        {
+            // zone is smallint: a region outside its range matches no employee, as the former int comparison did.
+            employees = region is >= short.MinValue and <= short.MaxValue
+                ? employees.Where(r => r.Employee.Zone == (short)region)
+                : employees.Where(r => false);
+        }
+
+        if (filter.ActiveOnly)
+        {
+            employees = employees.Where(r => r.Employee.ActiveInd == "Y");
+        }
+
+        var total = await employees.CountAsync(ct);
+        var rows = await employees
+            .OrderBy(r => r.Employee.LastName)
+            .ThenBy(r => r.Employee.FirstName)
+            .ThenBy(r => r.Employee.EmployeeId)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(ToEmployeeDto)
+            .ToListAsync(ct);
 
         var types = await GetTypeDescriptionsAsync(rows.Select(r => r.EmployeeId).ToList(), ct);
-        var items = rows.Select(r => r.ToDto(types.GetValueOrDefault(r.EmployeeId) ?? string.Empty)).ToList();
+        var items = rows.Select(r => r with { EmployeeTypes = types.GetValueOrDefault(r.EmployeeId) ?? string.Empty }).ToList();
         return new PagedResult<EmployeePhoneEmployeeDto>(items, page, pageSize, total);
     }
 
     public async Task<EmployeePhoneEmployeeDto?> FindEmployeeAsync(int employeeId, CancellationToken ct = default)
     {
-        var row = (await dapper.QueryAsync<EmployeeRow>(
-            $"SELECT {EmployeeColumns} FROM [dbo].[employee] e LEFT JOIN [dbo].[country] c ON c.[country] = e.[emp_country] WHERE e.[emp_id] = @employeeId;",
-            new { employeeId },
-            ct: ct)).FirstOrDefault();
+        // One employee, with or without a country.
+        var row = await (
+            from employee in context.Set<Employee>()
+            join country in context.Set<Country>() on employee.Country equals country.CountryCode into countries
+            from country in countries.DefaultIfEmpty()
+            where employee.EmployeeId == employeeId
+            select new EmployeeRow { Employee = employee, Country = country })
+            .Select(ToEmployeeDto)
+            .FirstOrDefaultAsync(ct);
         if (row is null)
         {
             return null;
         }
 
         var types = await GetTypeDescriptionsAsync([employeeId], ct);
-        return row.ToDto(types.GetValueOrDefault(employeeId) ?? string.Empty);
+        return row with { EmployeeTypes = types.GetValueOrDefault(employeeId) ?? string.Empty };
     }
 
-    public Task<IReadOnlyList<EmployeePhoneDto>> GetPhonesAsync(int employeeId, CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeePhoneDto>(
-            PhoneSelect + "WHERE ep.[emp_id] = @employeeId ORDER BY ISNULL(ep.[priority], 255), ept.[emp_phone_type_desc];",
-            new { employeeId },
-            ct: ct);
+    /// <summary>The phone numbers of an employee, by priority (none last) and type (legacy STR_EMPPHONE_SQL).</summary>
+    public async Task<IReadOnlyList<EmployeePhoneDto>> GetPhonesAsync(int employeeId, CancellationToken ct = default) =>
+        await PhoneRows()
+            .Where(r => r.Phone.EmployeeId == employeeId)
+            .OrderBy(r => r.Phone.Priority ?? 255)
+            .ThenBy(r => r.Type.EmpPhoneTypeDesc)
+            .Select(ToPhoneDto)
+            .ToListAsync(ct);
 
-    public async Task<EmployeePhoneDto?> FindPhoneAsync(int phoneId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<EmployeePhoneDto>(PhoneSelect + "WHERE ep.[emp_phone_num_id] = @phoneId;", new { phoneId }, ct: ct)).FirstOrDefault();
+    public Task<EmployeePhoneDto?> FindPhoneAsync(int phoneId, CancellationToken ct = default) =>
+        PhoneRows().Where(r => r.Phone.PhoneId == phoneId).Select(ToPhoneDto).FirstOrDefaultAsync(ct);
 
-    public Task<IReadOnlyList<EmployeePhoneTypeOption>> GetPhoneTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeePhoneTypeOption>(
-            "SELECT RTRIM([emp_phone_type_cd]) AS Code, RTRIM([emp_phone_type_desc]) AS Description FROM [dbo].[emp_phone_type] WHERE [active_ind] = 'Y' ORDER BY [emp_phone_type_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeePhoneTypeOption>> GetPhoneTypesAsync(CancellationToken ct = default) =>
+        await context.Set<EmpPhoneType>()
+            .Where(t => t.ActiveInd == "Y")
+            .OrderBy(t => t.EmpPhoneTypeDesc)
+            .Select(t => new EmployeePhoneTypeOption(t.EmpPhoneTypeCd.TrimEnd(), t.EmpPhoneTypeDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<PhoneCarrierOption>> GetCarriersAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<PhoneCarrierOption>(
-            "SELECT [carrier_id] AS CarrierId, RTRIM([carrier_name]) AS CarrierName, NULLIF(RTRIM([text_msg_addr]), '') AS TextMessageAddress FROM [dbo].[carrier] ORDER BY [carrier_name];",
-            ct: ct);
+    /// <summary>Every carrier by name; a blank text message address reads as null.</summary>
+    public async Task<IReadOnlyList<PhoneCarrierOption>> GetCarriersAsync(CancellationToken ct = default) =>
+        await context.Set<Carrier>()
+            .OrderBy(c => c.CarrierName)
+            .Select(c => new PhoneCarrierOption(
+                c.CarrierId,
+                c.CarrierName.TrimEnd(),
+                c.TextMsgAddr!.TrimEnd() == "" ? null : c.TextMsgAddr.TrimEnd()))
+            .ToListAsync(ct);
 
-    public async Task<bool> HasPhoneOfTypeAsync(int employeeId, string typeCode, int? excludePhoneId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>(
-            "SELECT COUNT(1) FROM [dbo].[emp_phone_num] WHERE [emp_id] = @employeeId AND [emp_phone_type_cd] = @typeCode " +
-            "AND (@excludePhoneId IS NULL OR [emp_phone_num_id] <> @excludePhoneId);",
-            new { employeeId, typeCode = new DbString { Value = typeCode, IsAnsi = true, Length = 3 }, excludePhoneId },
-            ct: ct) > 0;
+    public Task<bool> HasPhoneOfTypeAsync(int employeeId, string typeCode, int? excludePhoneId, CancellationToken ct = default) =>
+        context.Set<EmployeePhone>().AnyAsync(
+            p => p.EmployeeId == employeeId && p.TypeCode == typeCode && (excludePhoneId == null || p.PhoneId != excludePhoneId),
+            ct);
 
+    /// <summary>A phone number as the screen shows it: trimmed, a blank extension as null.</summary>
+    private static readonly Expression<Func<PhoneRow, EmployeePhoneDto>> ToPhoneDto = r => new EmployeePhoneDto(
+        r.Phone.PhoneId,
+        r.Phone.EmployeeId,
+        r.Type.EmpPhoneTypeCd.TrimEnd(),
+        r.Type.EmpPhoneTypeDesc.TrimEnd(),
+        r.Phone.Number.TrimEnd(),
+        r.Phone.Extension!.TrimEnd() == "" ? null : r.Phone.Extension.TrimEnd(),
+        r.Phone.CarrierId,
+        r.Carrier!.CarrierName.TrimEnd(),
+        r.Phone.Priority,
+        r.Phone.LastUpdateUserId,
+        r.Phone.LastUpdateDt,
+        r.Phone.RowVersion);
+
+    /// <summary>The phone numbers with their type (an unknown type hides the number) and their carrier, if any.</summary>
+    private IQueryable<PhoneRow> PhoneRows() =>
+        from phone in context.Set<EmployeePhone>()
+        join type in context.Set<EmpPhoneType>() on phone.TypeCode equals type.EmpPhoneTypeCd
+        join carrier in context.Set<Carrier>() on phone.CarrierId equals (int?)carrier.CarrierId into carriers
+        from carrier in carriers.DefaultIfEmpty()
+        select new PhoneRow { Phone = phone, Type = type, Carrier = carrier };
+
+    /// <summary>
+    /// An employee as the screen shows it: trimmed, a blank phone mask or US territory flag as null. The employee types
+    /// are filled in afterwards.
+    /// </summary>
+    private static readonly Expression<Func<EmployeeRow, EmployeePhoneEmployeeDto>> ToEmployeeDto = r => new EmployeePhoneEmployeeDto(
+        r.Employee.EmployeeId,
+        r.Employee.LastName.TrimEnd(),
+        r.Employee.FirstName.TrimEnd(),
+        r.Employee.City!.TrimEnd(),
+        r.Employee.State!.TrimEnd(),
+        r.Employee.Zip!.TrimEnd(),
+        r.Employee.Country!.TrimEnd(),
+        r.Employee.OfficeCode!.TrimEnd(),
+        (int?)r.Employee.Zone,
+        r.Employee.ConsultantIndicator,
+        r.Employee.ActiveInd,
+        string.Empty,
+        r.Country!.PhoneMask!.TrimEnd() == "" ? null : r.Country.PhoneMask.TrimEnd(),
+        r.Country!.UsTerritoryInd!.TrimEnd() == "" ? null : r.Country.UsTerritoryInd.TrimEnd());
+
+    /// <summary>The employee type descriptions of some employees, joined with ", " in description order.</summary>
     private async Task<Dictionary<int, string>> GetTypeDescriptionsAsync(IReadOnlyCollection<int> employeeIds, CancellationToken ct)
     {
         if (employeeIds.Count == 0)
@@ -105,51 +171,29 @@ public sealed class EmployeePhoneQueries(IDapperContext dapper) : IEmployeePhone
             return [];
         }
 
-        var rows = await dapper.QueryAsync<TypeRow>(
-            "SELECT eet.[emp_id] AS EmployeeId, RTRIM(et.[emp_type_desc]) AS Description FROM [dbo].[emp_emp_type] eet " +
-            "INNER JOIN [dbo].[emp_type] et ON et.[emp_type_cd] = eet.[emp_type_cd] WHERE eet.[emp_id] IN @employeeIds ORDER BY et.[emp_type_desc];",
-            new { employeeIds },
-            ct: ct);
+        var rows = await (
+            from employeeType in context.Set<EmployeeEmployeeType>()
+            join type in context.Set<EmpType>() on employeeType.EmployeeTypeCode equals type.EmpTypeCd
+            where employeeIds.Contains(employeeType.EmployeeId)
+            orderby type.EmpTypeDesc
+            select new { employeeType.EmployeeId, Description = type.EmpTypeDesc.TrimEnd() })
+            .ToListAsync(ct);
         return rows.GroupBy(r => r.EmployeeId).ToDictionary(g => g.Key, g => string.Join(", ", g.Select(r => r.Description)));
-    }
-
-    private sealed class TypeRow
-    {
-        public int EmployeeId { get; set; }
-
-        public string Description { get; set; } = string.Empty;
     }
 
     private sealed class EmployeeRow
     {
-        public int EmployeeId { get; set; }
+        public Employee Employee { get; init; } = null!;
 
-        public string LastName { get; set; } = string.Empty;
+        public Country? Country { get; init; }
+    }
 
-        public string FirstName { get; set; } = string.Empty;
+    private sealed class PhoneRow
+    {
+        public EmployeePhone Phone { get; init; } = null!;
 
-        public string? City { get; set; }
+        public EmpPhoneType Type { get; init; } = null!;
 
-        public string? State { get; set; }
-
-        public string? Zip { get; set; }
-
-        public string? Country { get; set; }
-
-        public string? OfficeCode { get; set; }
-
-        public int? Region { get; set; }
-
-        public string ConsultantIndicator { get; set; } = string.Empty;
-
-        public string ActiveIndicator { get; set; } = string.Empty;
-
-        public string? PhoneMask { get; set; }
-
-        public string? UsTerritoryIndicator { get; set; }
-
-        public EmployeePhoneEmployeeDto ToDto(string employeeTypes) => new(
-            EmployeeId, LastName, FirstName, City, State, Zip, Country, OfficeCode, Region, ConsultantIndicator, ActiveIndicator,
-            employeeTypes, PhoneMask, UsTerritoryIndicator);
+        public Carrier? Carrier { get; init; }
     }
 }

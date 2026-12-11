@@ -38,10 +38,10 @@ public sealed class VendorReadRepository(AppDbContext context, IDapperContext da
             return;
         }
 
-        var queries = new VendorQueries(Dapper);
+        var queries = new VendorQueries(Context);
         var types = await queries.GetVendorTypeNamesAsync(ct);
         var terms = await queries.GetTermsNamesAsync(ct);
-        var names = await EmployeeNames.LoadAsync(Dapper, rows.Select(r => r.LastUpdateUserId), ct);
+        var names = await EmployeeNames.LoadAsync(Context, rows.Select(r => r.LastUpdateUserId), ct);
         foreach (var row in rows)
         {
             row.VndrTypeDesc = types.GetValueOrDefault(row.VndrTypeCd.Trim());

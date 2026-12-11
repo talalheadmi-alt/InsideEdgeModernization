@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class DepartmentEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{deptId}", DeleteAsync)
-            .WithName("DeleteDepartment")
-            .WithSummary("Deactivate a Department Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.Department, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<DepartmentDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class DepartmentEndpoints : IEndpointGroup
     private static async Task<Results<Ok<DepartmentDto>, ProblemHttpResult>> UpdateAsync(
         string deptId, UpdateDepartmentRequest request, IDepartmentService service, CancellationToken ct) =>
         (await service.UpdateAsync([deptId], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string deptId, [FromHeader(Name = "If-Match")] string? ifMatch, IDepartmentService service, CancellationToken ct) =>
-        (await service.DeleteAsync([deptId], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

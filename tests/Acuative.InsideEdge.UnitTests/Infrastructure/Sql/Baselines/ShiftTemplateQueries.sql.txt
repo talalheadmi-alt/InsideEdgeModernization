@@ -1,0 +1,348 @@
+## technicians: defaults
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: one employee, page 2 of 25
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) AND [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) AND [e].[emp_id] = @employeeId ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## technicians: sorted by EmployeeId
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by EmployeeId descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_id] DESC OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by FullName
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by FullName descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_last_name] DESC, [e].[emp_first_name] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by City
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_city], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by City descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_city] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by State
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_state], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by State descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_state] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by Zip
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_zip], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by Zip descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_zip] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by Country
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_country], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by Country descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_country] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by ActiveIndicator
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[active_ind], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by ActiveIndicator descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[active_ind] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by ConsultantIndicator
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[consultant_ind], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by ConsultantIndicator descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[consultant_ind] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by Zone
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[zone], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by Zone descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[zone] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by TitleDescription
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e3].[emp_title_desc], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by TitleDescription descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e3].[emp_title_desc] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by notAColumn
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technicians: sorted by notAColumn descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id]))
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## technician
+0: SELECT TOP(1) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), [dbo].[f_concat]([e].[emp_last_name], N', ', [e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), [e].[active_ind], [e].[consultant_ind], CAST([e].[zone] AS int), RTRIM([e3].[emp_title_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_title] AS [e3] ON [e].[emp_title_cd] = [e3].[emp_title_cd] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) AND [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## technicians among: none asked
+=> completes
+
+## technicians among
+0: SELECT [e].[emp_id] FROM [dbo].[employee] AS [e] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND (([e].[active_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_employment_type] AS [e1] WHERE [e1].[emp_employment_type_cd] = [e].[emp_employment_type_cd] AND [e1].[employment_type_360_valid_ind] = 'Y')) OR EXISTS (SELECT 1 FROM [dbo].[emp_shift_template] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id])) AND [e].[emp_id] IN (@employeeIds1, @employeeIds2)
+  @employeeIds1 Input Int size=0 precision=0 scale=0 = Int32 15
+  @employeeIds2 Input Int size=0 precision=0 scale=0 = Int32 16
+=> completes
+
+## 360 valid indicator
+0: SELECT TOP(2) [e].[emp_360_valid_ind] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## parameter
+0: SELECT TOP(1) [e].[emp_id], [e].[travel_from_hrs], [e].[travel_to_hrs], [e].[travel_max_hrs], [e].[alt_travel_to_hrs], RTRIM([e].[start_time]), RTRIM([e].[end_time]), [e].[snap_time_hrs], [e].[ot_hrs], [e].[cost_km], [e].[cost_hrs], [e].[cost_ot], [e].[last_update_userid], [e].[last_update_dt], NULLIF([dbo].[f_concat]([e0].[emp_last_name], N', ', [e0].[emp_first_name]), ''), [e].[curr_timestamp] FROM [dbo].[emp_shift_param] AS [e] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[last_update_userid] = [e0].[emp_id] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## templates
+0: SELECT [e].[emp_shift_id], [e].[emp_id], [e].[sched_start_dt], [e].[sched_end_dt], RTRIM([e].[recurrence]), RTRIM([e].[start_time]), RTRIM([e].[end_time]), [e].[travel_to_hrs], [e].[travel_from_hrs], [e].[travel_max_hrs], [e].[snap_time_hrs], [e].[cost_km], [e].[cost_hrs], [e].[cost_ot], [e].[alt_travel_to_hrs], [e].[ot_hrs], [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_shift_template] AS [e] WHERE [e].[emp_id] = @employeeId ORDER BY [e].[sched_start_dt], [e].[emp_shift_id]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## recurrences
+0: SELECT RTRIM([e].[recurrence]), RTRIM([e].[recurrence_desc]) FROM [dbo].[emp_shift_recurrence] AS [e] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[recurrence]
+=> completes
+
+## parameter insert
+0: SELECT TOP(1) GETDATE() FROM [dbo].[employee] AS [e]
+0: SET IMPLICIT_TRANSACTIONS OFF; SET NOCOUNT ON; INSERT INTO [dbo].[emp_shift_param] ([emp_id], [alt_travel_to_hrs], [cost_hrs], [cost_km], [cost_ot], [end_time], [last_update_dt], [last_update_userid], [ot_hrs], [snap_time_hrs], [start_time], [travel_from_hrs], [travel_max_hrs], [travel_to_hrs]) OUTPUT INSERTED.[curr_timestamp] VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13);
+  @p0 Input Int size=0 precision=0 scale=0 = Int32 15
+  @p1 Input Decimal size=0 precision=7 scale=2 = Decimal 0.5
+  @p10 Input Char size=5 precision=0 scale=0 = "08:00"
+  @p11 Input Decimal size=0 precision=7 scale=2 = Decimal 1.5
+  @p12 Input Decimal size=0 precision=7 scale=2 = Decimal 3.25
+  @p13 Input Decimal size=0 precision=7 scale=2 = Decimal 2
+  @p2 Input Decimal size=0 precision=7 scale=2 = Decimal 45
+  @p3 Input Decimal size=0 precision=7 scale=2 = Decimal 0.62
+  @p4 Input Decimal size=0 precision=7 scale=2 = Decimal 67.5
+  @p5 Input Char size=5 precision=0 scale=0 = "17:00"
+  @p6 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-09-24T15:19:15.0000000 Unspecified
+  @p7 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p8 Input Decimal size=0 precision=7 scale=2 = Decimal 1
+  @p9 Input Decimal size=0 precision=7 scale=2 = Decimal 0.25
+=> completes
+
+## parameter update
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[travel_to_hrs] = @p, [e].[travel_from_hrs] = @p3, [e].[travel_max_hrs] = @p4, [e].[start_time] = @p5, [e].[end_time] = @p6, [e].[snap_time_hrs] = @p7, [e].[cost_km] = @p8, [e].[cost_hrs] = @p9, [e].[cost_ot] = @p10, [e].[last_update_userid] = @p11, [e].[last_update_dt] = GETDATE(), [e].[ot_hrs] = @p12, [e].[alt_travel_to_hrs] = @p13 FROM [dbo].[emp_shift_param] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Decimal size=0 precision=7 scale=2 = Decimal 2
+  @p10 Input Decimal size=0 precision=7 scale=2 = Decimal 67.5
+  @p11 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p12 Input Decimal size=0 precision=7 scale=2 = Decimal 1
+  @p13 Input Decimal size=0 precision=7 scale=2 = Decimal 0.5
+  @p3 Input Decimal size=0 precision=7 scale=2 = Decimal 1.5
+  @p4 Input Decimal size=0 precision=7 scale=2 = Decimal 3.25
+  @p5 Input Char size=5 precision=0 scale=0 = "08:00"
+  @p6 Input Char size=5 precision=0 scale=0 = "17:00"
+  @p7 Input Decimal size=0 precision=7 scale=2 = Decimal 0.25
+  @p8 Input Decimal size=0 precision=7 scale=2 = Decimal 0.62
+  @p9 Input Decimal size=0 precision=7 scale=2 = Decimal 45
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+=> completes
+
+## parameter update: changed by another user
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[travel_to_hrs] = @p, [e].[travel_from_hrs] = @p3, [e].[travel_max_hrs] = @p4, [e].[start_time] = @p5, [e].[end_time] = @p6, [e].[snap_time_hrs] = @p7, [e].[cost_km] = @p8, [e].[cost_hrs] = @p9, [e].[cost_ot] = @p10, [e].[last_update_userid] = @p11, [e].[last_update_dt] = GETDATE(), [e].[ot_hrs] = @p12, [e].[alt_travel_to_hrs] = @p13 FROM [dbo].[emp_shift_param] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Decimal size=0 precision=7 scale=2 = Decimal 2
+  @p10 Input Decimal size=0 precision=7 scale=2 = Decimal 67.5
+  @p11 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p12 Input Decimal size=0 precision=7 scale=2 = Decimal 1
+  @p13 Input Decimal size=0 precision=7 scale=2 = Decimal 0.5
+  @p3 Input Decimal size=0 precision=7 scale=2 = Decimal 1.5
+  @p4 Input Decimal size=0 precision=7 scale=2 = Decimal 3.25
+  @p5 Input Char size=5 precision=0 scale=0 = "08:00"
+  @p6 Input Char size=5 precision=0 scale=0 = "17:00"
+  @p7 Input Decimal size=0 precision=7 scale=2 = Decimal 0.25
+  @p8 Input Decimal size=0 precision=7 scale=2 = Decimal 0.62
+  @p9 Input Decimal size=0 precision=7 scale=2 = Decimal 45
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+=> throws ConcurrencyConflictException
+
+## 360 valid indicator update
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[emp_360_valid_ind] = @p, [e].[last_update_userid] = @p3, [e].[last_update_dt] = GETDATE() FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_360_valid_ind] <> @value
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Char size=1 precision=0 scale=0 = "Y"
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 99
+  @value Input Char size=1 precision=0 scale=0 = "Y"
+=> completes
+
+## template insert
+0: SELECT TOP(1) GETDATE() FROM [dbo].[employee] AS [e]
+0: SET IMPLICIT_TRANSACTIONS OFF; SET NOCOUNT ON; INSERT INTO [dbo].[emp_shift_template] ([alt_travel_to_hrs], [cost_hrs], [cost_km], [cost_ot], [emp_id], [end_time], [last_update_dt], [last_update_userid], [ot_hrs], [recurrence], [sched_end_dt], [sched_start_dt], [snap_time_hrs], [start_time], [travel_from_hrs], [travel_max_hrs], [travel_to_hrs]) OUTPUT INSERTED.[emp_shift_id], INSERTED.[curr_timestamp] VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16);
+  @p0 Input Decimal size=0 precision=7 scale=2 = Decimal 0.5
+  @p1 Input Decimal size=0 precision=7 scale=2 = Decimal 45
+  @p10 Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-12-31T00:00:00.0000000 Unspecified
+  @p11 Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-05-04T00:00:00.0000000 Unspecified
+  @p12 Input Decimal size=0 precision=7 scale=2 = Decimal 0.25
+  @p13 Input Char size=5 precision=0 scale=0 = "07:30"
+  @p14 Input Decimal size=0 precision=7 scale=2 = Decimal 1.5
+  @p15 Input Decimal size=0 precision=7 scale=2 = Decimal 3
+  @p16 Input Decimal size=0 precision=7 scale=2 = Decimal 2
+  @p2 Input Decimal size=0 precision=7 scale=2 = Decimal 0.62
+  @p3 Input Decimal size=0 precision=7 scale=2 = Decimal 67.5
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 15
+  @p5 Input Char size=5 precision=0 scale=0 = "16:30"
+  @p6 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-09-24T15:19:15.0000000 Unspecified
+  @p7 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p8 Input Decimal size=0 precision=7 scale=2 = Decimal 1
+  @p9 Input VarChar size=5 precision=0 scale=0 = "WKLY"
+=> completes
+
+## template update
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[sched_start_dt] = @p, [e].[sched_end_dt] = @p4, [e].[recurrence] = @p5, [e].[start_time] = @p6, [e].[end_time] = @p7, [e].[travel_to_hrs] = @p8, [e].[travel_from_hrs] = @p9, [e].[travel_max_hrs] = @p10, [e].[snap_time_hrs] = @p11, [e].[cost_km] = @p12, [e].[cost_hrs] = @p13, [e].[cost_ot] = @p14, [e].[last_update_userid] = @p15, [e].[last_update_dt] = GETDATE(), [e].[ot_hrs] = @p16, [e].[alt_travel_to_hrs] = @p17 FROM [dbo].[emp_shift_template] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_shift_id] = @templateId AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-05-04T00:00:00.0000000 Unspecified
+  @p10 Input Decimal size=0 precision=7 scale=2 = Decimal 3
+  @p11 Input Decimal size=0 precision=7 scale=2 = Decimal 0.25
+  @p12 Input Decimal size=0 precision=7 scale=2 = Decimal 0.62
+  @p13 Input Decimal size=0 precision=7 scale=2 = Decimal 45
+  @p14 Input Decimal size=0 precision=7 scale=2 = Decimal 67.5
+  @p15 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p16 Input Decimal size=0 precision=7 scale=2 = Decimal 1
+  @p17 Input Decimal size=0 precision=7 scale=2 = Decimal 0.5
+  @p4 Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-12-31T00:00:00.0000000 Unspecified
+  @p5 Input VarChar size=5 precision=0 scale=0 = "WKLY"
+  @p6 Input Char size=5 precision=0 scale=0 = "07:30"
+  @p7 Input Char size=5 precision=0 scale=0 = "16:30"
+  @p8 Input Decimal size=0 precision=7 scale=2 = Decimal 2
+  @p9 Input Decimal size=0 precision=7 scale=2 = Decimal 1.5
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  @templateId Input Int size=0 precision=0 scale=0 = Int32 7
+=> completes
+
+## template update: changed by another user
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[sched_start_dt] = @p, [e].[sched_end_dt] = @p4, [e].[recurrence] = @p5, [e].[start_time] = @p6, [e].[end_time] = @p7, [e].[travel_to_hrs] = @p8, [e].[travel_from_hrs] = @p9, [e].[travel_max_hrs] = @p10, [e].[snap_time_hrs] = @p11, [e].[cost_km] = @p12, [e].[cost_hrs] = @p13, [e].[cost_ot] = @p14, [e].[last_update_userid] = @p15, [e].[last_update_dt] = GETDATE(), [e].[ot_hrs] = @p16, [e].[alt_travel_to_hrs] = @p17 FROM [dbo].[emp_shift_template] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_shift_id] = @templateId AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-05-04T00:00:00.0000000 Unspecified
+  @p10 Input Decimal size=0 precision=7 scale=2 = Decimal 3
+  @p11 Input Decimal size=0 precision=7 scale=2 = Decimal 0.25
+  @p12 Input Decimal size=0 precision=7 scale=2 = Decimal 0.62
+  @p13 Input Decimal size=0 precision=7 scale=2 = Decimal 45
+  @p14 Input Decimal size=0 precision=7 scale=2 = Decimal 67.5
+  @p15 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p16 Input Decimal size=0 precision=7 scale=2 = Decimal 1
+  @p17 Input Decimal size=0 precision=7 scale=2 = Decimal 0.5
+  @p4 Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-12-31T00:00:00.0000000 Unspecified
+  @p5 Input VarChar size=5 precision=0 scale=0 = "WKLY"
+  @p6 Input Char size=5 precision=0 scale=0 = "07:30"
+  @p7 Input Char size=5 precision=0 scale=0 = "16:30"
+  @p8 Input Decimal size=0 precision=7 scale=2 = Decimal 2
+  @p9 Input Decimal size=0 precision=7 scale=2 = Decimal 1.5
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  @templateId Input Int size=0 precision=0 scale=0 = Int32 7
+=> throws ConcurrencyConflictException
+
+## template end
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[sched_end_dt] = @p, [e].[last_update_userid] = @p4, [e].[last_update_dt] = GETDATE() FROM [dbo].[emp_shift_template] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_shift_id] = @templateId AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-06-30T00:00:00.0000000 Unspecified
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 99
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  @templateId Input Int size=0 precision=0 scale=0 = Int32 7
+=> completes
+
+## template end: changed by another user
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[sched_end_dt] = @p, [e].[last_update_userid] = @p4, [e].[last_update_dt] = GETDATE() FROM [dbo].[emp_shift_template] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_shift_id] = @templateId AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2026-06-30T00:00:00.0000000 Unspecified
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 99
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  @templateId Input Int size=0 precision=0 scale=0 = Int32 7
+=> throws ConcurrencyConflictException

@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class EmpTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{empTypeCd}", DeleteAsync)
-            .WithName("DeleteEmpType")
-            .WithSummary("Deactivate a Employee Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.EmpType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<EmpTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class EmpTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<EmpTypeDto>, ProblemHttpResult>> UpdateAsync(
         string empTypeCd, UpdateEmpTypeRequest request, IEmpTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([empTypeCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string empTypeCd, [FromHeader(Name = "If-Match")] string? ifMatch, IEmpTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([empTypeCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

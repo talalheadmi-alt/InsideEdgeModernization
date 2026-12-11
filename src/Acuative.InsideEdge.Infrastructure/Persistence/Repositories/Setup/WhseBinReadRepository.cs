@@ -38,7 +38,7 @@ public sealed class WhseBinReadRepository(AppDbContext context, IDapperContext d
             return;
         }
 
-        var names = await EmployeeNames.LoadAsync(Dapper, rows.Select(r => r.LastUpdateUserId), ct);
+        var names = await EmployeeNames.LoadAsync(Context, rows.Select(r => r.LastUpdateUserId), ct);
         foreach (var row in rows)
         {
             row.LastUpdateUserName = EmployeeNames.AuditName(row.LastUpdateUserId, names);

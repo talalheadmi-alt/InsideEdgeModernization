@@ -1,4 +1,5 @@
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.Application.Setup.Services;
@@ -6,7 +7,8 @@ namespace Acuative.InsideEdge.Application.Setup.Services;
 /// <summary>Role Master (legacy menu "Role Master"): add, change and delete roles.</summary>
 public interface IRoleService
 {
-    Task<IReadOnlyList<RoleDto>> GetAllAsync(CancellationToken ct = default);
+    /// <summary>One page of the roles ordered by name, filtered by the search (Role Id, name or description).</summary>
+    Task<PagedResult<RoleDto>> GetPageAsync(PageRequest request, CancellationToken ct = default);
 
     Task<Result<RoleDto>> GetAsync(int roleId, CancellationToken ct = default);
 
@@ -21,7 +23,8 @@ public interface IRoleService
 /// <summary>Menu Master (legacy menu "Menu Master"): add, change and delete menu items.</summary>
 public interface IMenuMasterService
 {
-    Task<IReadOnlyList<MenuMasterDto>> GetAllAsync(CancellationToken ct = default);
+    /// <summary>One page of the menus ordered by name, filtered by the search (Menu Id, name, display or parent name).</summary>
+    Task<PagedResult<MenuMasterDto>> GetPageAsync(PageRequest request, CancellationToken ct = default);
 
     Task<Result<MenuMasterDto>> GetAsync(int menuId, CancellationToken ct = default);
 
@@ -37,7 +40,11 @@ public interface IMenuMasterService
 /// <summary>Operations Master (legacy menu "Operations Master"): the operations (sub-form permissions) of the menus.</summary>
 public interface IOperationMasterService
 {
-    Task<IReadOnlyList<OperationDto>> GetAllAsync(CancellationToken ct = default);
+    /// <summary>
+    /// One page of the operations ordered by menu and operation name, filtered by the search (Oper Id, operation or menu
+    /// name); the menus' own operations only when <paramref name="includeMenuOperations"/>.
+    /// </summary>
+    Task<PagedResult<OperationDto>> GetPageAsync(PageRequest request, bool includeMenuOperations, CancellationToken ct = default);
 
     Task<Result<OperationDto>> GetAsync(int operId, CancellationToken ct = default);
 

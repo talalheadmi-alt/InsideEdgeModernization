@@ -14,6 +14,44 @@ table auth.refresh_token
   column revoked_reason | varchar(100) | NULL
   column row_version | rowversion | NOT NULL
   column token_hash | char(64) | NOT NULL
+table dbo.app_attribute
+  column active_ind | char(1) | NOT NULL
+  column attribute_desc | varchar(80) | NULL
+  column attribute_id | int | NOT NULL | PK 2
+  column attribute_name | varchar(50) | NOT NULL
+  column curr_timestamp | rowversion | NULL
+  column data_type_id | int | NOT NULL
+  column data_validation_id | int | NOT NULL
+  column default_value | sql_variant | NULL
+  column is_client_visible | char(1) | NULL
+  column is_editable | char(1) | NULL
+  column is_reportable | char(1) | NULL
+  column is_screen_visible | char(1) | NULL
+  column last_update_dt | datetime | NULL
+  column last_update_userid | int | NULL
+  column seq_num | int | NULL
+  column template_id | int | NOT NULL | PK 1
+table dbo.app_attribute_template
+  column active_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column seq_num | int | NULL
+  column table_name | varchar(50) | NULL
+  column template_id | int | NOT NULL | PK 1
+  column template_name | varchar(50) | NOT NULL
+table dbo.app_lookup
+  column active_ind | char(1) | NOT NULL
+  column column_ref | varchar(50) | NULL
+  column comments | varchar(250) | NULL
+  column curr_timestamp | rowversion | NULL
+  column group_name | varchar(20) | NOT NULL
+  column last_update_dt | datetime | NULL
+  column last_update_userid | int | NULL
+  column lookup_desc | varchar(50) | NULL
+  column lookup_id | int | NOT NULL | PK 1
+  column lookup_val | varchar(50) | NULL
+  column seq_num | int | NOT NULL
 table dbo.app_resource
   column app_id | smallint | NOT NULL
   column curr_timestamp | rowversion | NOT NULL
@@ -33,6 +71,15 @@ table dbo.bin
   column rack | char(1) | NOT NULL | PK 1
   column shelf | char(1) | NOT NULL | PK 3
   column upright | tinyint | NOT NULL | PK 2
+table dbo.bundled_prod
+  column bundled_manuf_id | int | NOT NULL | PK 2
+  column bundled_prod_id | varchar(36) | NOT NULL | PK 1
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column manuf_id | int | NOT NULL | PK 4
+  column product_id | varchar(36) | NOT NULL | PK 3
+  column qty | int | NOT NULL
 table dbo.carrier
   column carrier_addr_1 | varchar(100) | NULL
   column carrier_addr_2 | varchar(100) | NULL
@@ -56,6 +103,16 @@ table dbo.carrier_pic_cd
   column last_update_userid | int | NOT NULL
   column pic_cd | char(7) | NOT NULL | PK 2
   column pic_cd_desc | varchar(25) | NULL
+table dbo.cc_labor_rates
+  column client_id | int | NOT NULL | PK 3
+  column contract_cd | varchar(18) | NOT NULL | PK 4
+  column curr_timestamp | rowversion | NOT NULL
+  column day_id | tinyint | NOT NULL | PK 1
+  column hour_id | tinyint | NOT NULL | PK 2
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column minimum_billing_hours | decimal(5,2) | NOT NULL
+  column straight_time_rate | decimal(5,2) | NOT NULL
 table dbo.cc_rpt_client_inv_levels
   column bcc_email | varchar(250) | NULL
   column client_id | int | NOT NULL
@@ -173,6 +230,43 @@ table dbo.cc_ship_method
   column last_update_userid | int | NOT NULL
   column markup_pct | decimal(5,2) | NOT NULL
   column ship_cd | char(3) | NOT NULL | PK 3
+table dbo.chw_approved_clients
+  column active_ind | char(1) | NOT NULL
+  column ca_device_sync | bit | NOT NULL
+  column ca_landscape_id | varchar(20) | NULL
+  column ca_landscape_name | varchar(50) | NULL
+  column ca_location_level | int | NULL
+  column ca_module_sync | bit | NOT NULL
+  column ca_site_health_sync | bit | NOT NULL
+  column can_submit_service_requests | bit | NOT NULL
+  column change_approval_required | bit | NOT NULL
+  column change_owner | varchar(100) | NULL
+  column chw_sync | bit | NOT NULL
+  column circuit_sync | bit | NOT NULL
+  column client_id | int | NOT NULL
+  column client_name | varchar(30) | NULL
+  column client_uid | varchar(28) | NOT NULL
+  column contract_cd | varchar(18) | NULL
+  column created_dt | datetime2 | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column file_uploads_enabled | bit | NULL
+  column fileshare_path | varchar(500) | NULL
+  column fisma_sync | bit | NOT NULL
+  column fisma_sync_group | varchar(40) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column location_prefix | varchar(5) | NOT NULL
+  column noi_enabled_default | bit | NOT NULL
+  column notes | varchar(200) | NULL
+  column primary_logo_url | varchar(300) | NULL
+  column rec_id | int | NOT NULL | PK 1
+  column secondary_logo_url | varchar(300) | NULL
+  column show_acuative_logo | bit | NOT NULL
+  column show_billing_data | bit | NOT NULL
+  column show_in_circuits_portal | bit | NOT NULL
+  column show_in_client_portal | bit | NOT NULL
+  column site_label | varchar(50) | NOT NULL
+  column sites_by_client | bit | NOT NULL
 table dbo.circuit_interface_type
   column active_ind | char(1) | NOT NULL
   column connector_type_cd | char(8) | NOT NULL | PK 1
@@ -187,6 +281,60 @@ table dbo.circuit_signaling_type
   column last_update_userid | int | NOT NULL
   column signaling_type_cd | char(1) | NOT NULL | PK 1
   column signaling_type_desc | varchar(35) | NOT NULL
+table dbo.client
+  column acct_type_cd | char(3) | NULL
+  column active_ind | char(1) | NOT NULL
+  column bill_to_addr_1_1 | varchar(100) | NULL
+  column bill_to_addr_1_2 | varchar(100) | NULL
+  column bill_to_addr_2_1 | varchar(100) | NULL
+  column bill_to_addr_2_2 | varchar(100) | NULL
+  column bill_to_attn_to_1 | varchar(50) | NULL
+  column bill_to_attn_to_2 | varchar(50) | NULL
+  column bill_to_cc_email_1 | varchar(50) | NULL
+  column bill_to_cc_email_2 | varchar(50) | NULL
+  column bill_to_city_1 | varchar(35) | NULL
+  column bill_to_city_2 | varchar(35) | NULL
+  column bill_to_country_1 | char(3) | NULL
+  column bill_to_country_2 | char(3) | NULL
+  column bill_to_email_1 | varchar(50) | NULL
+  column bill_to_email_2 | varchar(50) | NULL
+  column bill_to_fax_num_1 | char(20) | NULL
+  column bill_to_fax_num_2 | char(20) | NULL
+  column bill_to_name_1 | varchar(30) | NULL
+  column bill_to_name_2 | varchar(30) | NULL
+  column bill_to_phone_ext_1 | char(10) | NULL
+  column bill_to_phone_ext_2 | char(10) | NULL
+  column bill_to_phone_num_1 | char(20) | NULL
+  column bill_to_phone_num_2 | char(20) | NULL
+  column bill_to_state_1 | char(3) | NULL
+  column bill_to_state_2 | char(3) | NULL
+  column bill_to_zip_1 | char(9) | NULL
+  column bill_to_zip_2 | char(9) | NULL
+  column bus_type_cd | char(5) | NULL
+  column client_addr_1 | varchar(100) | NULL
+  column client_addr_2 | varchar(100) | NULL
+  column client_city | varchar(35) | NULL
+  column client_country | char(3) | NOT NULL
+  column client_id | int | NOT NULL | PK 1
+  column client_name | varchar(30) | NOT NULL
+  column client_phone_ext | char(10) | NULL
+  column client_phone_num | char(20) | NOT NULL
+  column client_state | char(3) | NULL
+  column client_web_addr | varchar(50) | NULL
+  column client_zip | char(9) | NULL
+  column credit_application_ind | char(1) | NULL
+  column credit_limit_amt | decimal(13,2) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column est_annual_revenue_amt | decimal(13,2) | NOT NULL
+  column fed_tax_id | varchar(9) | NULL
+  column fn_client_id | int | NULL
+  column geographic_scope | char(30) | NULL
+  column initial_dt | smalldatetime | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column num_of_sites | int | NULL
+  column reseller_ind | char(1) | NOT NULL
+  column tax_exempt_form_ind | char(1) | NULL
 table dbo.client_acct_type
   column acct_type_cd | char(3) | NOT NULL | PK 1
   column acct_type_desc | varchar(50) | NOT NULL
@@ -219,6 +367,76 @@ table dbo.client_bus_type
   column curr_timestamp | rowversion | NOT NULL
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
+table dbo.client_contract
+  column acctng_cust_cd | int | NULL
+  column auto_renewable_ind | char(1) | NULL
+  column bill_to_addr_1_1 | varchar(100) | NULL
+  column bill_to_addr_1_2 | varchar(100) | NULL
+  column bill_to_addr_2_1 | varchar(100) | NULL
+  column bill_to_addr_2_2 | varchar(100) | NULL
+  column bill_to_attn_to_1 | varchar(50) | NULL
+  column bill_to_attn_to_2 | varchar(50) | NULL
+  column bill_to_cc_email_1 | varchar(50) | NULL
+  column bill_to_cc_email_2 | varchar(50) | NULL
+  column bill_to_city_1 | varchar(35) | NULL
+  column bill_to_city_2 | varchar(35) | NULL
+  column bill_to_country_1 | char(3) | NULL
+  column bill_to_country_2 | char(3) | NULL
+  column bill_to_email_1 | varchar(50) | NULL
+  column bill_to_email_2 | varchar(50) | NULL
+  column bill_to_fax_num_1 | char(20) | NULL
+  column bill_to_fax_num_2 | char(20) | NULL
+  column bill_to_name_1 | varchar(30) | NULL
+  column bill_to_name_2 | varchar(30) | NULL
+  column bill_to_phone_ext_1 | char(10) | NULL
+  column bill_to_phone_ext_2 | char(10) | NULL
+  column bill_to_phone_num_1 | char(20) | NULL
+  column bill_to_phone_num_2 | char(20) | NULL
+  column bill_to_state_1 | char(3) | NULL
+  column bill_to_state_2 | char(3) | NULL
+  column bill_to_zip_1 | char(9) | NULL
+  column bill_to_zip_2 | char(9) | NULL
+  column billing_increment | smallint | NULL
+  column ca_tax_exempt_cd | varchar(26) | NULL
+  column ca_tax_exempt_ind | char(1) | NULL
+  column cc_360_valid_ind | char(1) | NOT NULL
+  column client_id | int | NOT NULL | PK 1
+  column client_uid | varchar(28) | NULL
+  column contract_amt | decimal(13,2) | NOT NULL
+  column contract_cd | varchar(18) | NOT NULL | PK 2
+  column contract_name | varchar(50) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column dispatch_service_ind | char(1) | NOT NULL
+  column effective_dt | smalldatetime | NOT NULL
+  column end_dt | smalldatetime | NOT NULL
+  column entered_by | int | NOT NULL
+  column export_file_ind | char(1) | NOT NULL
+  column finalized_ind | char(1) | NULL
+  column idty_contract_id | int | NOT NULL
+  column invoice_summary_ind | char(1) | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column maint_ind | char(1) | NULL
+  column product_supplier | char(1) | NULL
+  column remedy_ind | char(1) | NOT NULL
+  column reseller_ind | char(1) | NULL
+  column service_desc | varchar(255) | NULL
+  column service_dlvr_level_cd | char(3) | NULL
+  column show_prob_res_ind | char(1) | NOT NULL
+  column show_serial_ind | char(1) | NOT NULL
+  column subclient_id | int | NULL
+  column tech_represents | char(15) | NULL
+  column terms_cd | char(10) | NULL
+  column usa_tax_exempt_cd | varchar(26) | NULL
+  column usa_tax_exempt_ind | char(1) | NULL
+table dbo.client_site_business
+  column active_ind | char(1) | NOT NULL
+  column client_id | int | NOT NULL | PK 1
+  column client_uid | varchar(28) | NOT NULL | PK 2
+  column contract_cd | varchar(18) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column site_business_id | int | NOT NULL | PK 3
 table dbo.client_site_status
   column active_ind | char(1) | NOT NULL
   column client_id | int | NOT NULL | PK 1
@@ -263,6 +481,35 @@ table dbo.confirmed_apptmt
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
   column start_time_minutes | int | NULL
+table dbo.contact
+  column active_ind | varchar(1) | NULL
+  column contact_addr_1 | varchar(100) | NULL
+  column contact_addr_2 | varchar(100) | NULL
+  column contact_city | varchar(35) | NULL
+  column contact_country | char(3) | NOT NULL
+  column contact_email_addr | varchar(50) | NULL
+  column contact_email_addr_external | varchar(50) | NULL
+  column contact_first_name | varchar(30) | NULL
+  column contact_id | int | NOT NULL | PK 1
+  column contact_last_name | varchar(30) | NULL
+  column contact_name | varchar(30) | NULL
+  column contact_state | char(3) | NULL
+  column contact_type_cd | char(3) | NOT NULL
+  column contact_zip | char(9) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column title_desc | varchar(50) | NULL
+  column vndr_user_id | varchar(20) | NULL
+table dbo.contact_phone_num
+  column contact_id | int | NOT NULL
+  column contact_phone_ext | char(10) | NULL
+  column contact_phone_num | char(20) | NOT NULL
+  column contact_phone_num_id | int | NOT NULL | PK 1
+  column contact_phone_type_ind | char(3) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
 table dbo.contact_type
   column active_ind | char(1) | NOT NULL
   column contact_type_cd | char(3) | NOT NULL | PK 1
@@ -347,6 +594,13 @@ table dbo.department
   column dept_id | char(6) | NOT NULL | PK 1
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
+table dbo.dispatch_zone
+  column active_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column dispatch_zone | smallint | NOT NULL | PK 1
+  column dispatch_zone_desc | varchar(50) | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
 table dbo.email
   column active_ind | char(1) | NOT NULL
   column comments | varchar(1000) | NULL
@@ -362,6 +616,36 @@ table dbo.email
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
   column mime_type | varchar(64) | NULL
+table dbo.emp_chg
+  column comments | varchar(255) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL | PK 1
+  column last_changed_by | int | NULL
+  column last_changed_dt | datetime | NOT NULL | PK 2
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column new_active_ind | char(1) | NULL
+  column new_consultant_ind | char(1) | NULL
+  column new_emp_employment_type_cd | char(3) | NULL
+  column new_emp_type_cd | char(4) | NULL
+  column new_hire_dt | smalldatetime | NULL
+  column new_term_dt | smalldatetime | NULL
+  column old_active_ind | char(1) | NULL
+  column old_consultant_ind | char(1) | NULL
+  column old_emp_employment_type_cd | char(3) | NULL
+  column old_emp_type_cd | char(4) | NULL
+  column old_hire_dt | smalldatetime | NULL
+  column old_term_dt | smalldatetime | NULL
+  column reason_cd | char(8) | NULL
+  column reason_cd_type | char(3) | NULL
+table dbo.emp_credit
+  column credit_card_num | char(15) | NOT NULL | PK 2
+  column credit_card_type_cd | char(10) | NOT NULL | PK 1
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL | PK 3
+  column expire_dt | smalldatetime | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
 table dbo.emp_emp_skill_set
   column curr_timestamp | rowversion | NOT NULL
   column emp_id | int | NOT NULL | PK 2
@@ -371,14 +655,39 @@ table dbo.emp_emp_skill_set
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
   column start_dt | smalldatetime | NULL
+table dbo.emp_emp_type
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL | PK 2
+  column emp_type_cd | char(4) | NOT NULL | PK 1
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+table dbo.emp_employment_type
+  column active_ind | char(1) | NOT NULL
+  column consultant_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_employment_type_cd | char(3) | NOT NULL | PK 1
+  column emp_employment_type_desc | varchar(35) | NOT NULL
+  column employment_type_360_valid_ind | char(1) | NOT NULL
+  column employment_type_ind | char(6) | NULL
+  column ffa_account_type | varchar(10) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column payroll_email_ind | char(1) | NOT NULL
+  column validate_overlap_ind | char(1) | NOT NULL
+  column validate_parts_ind | char(1) | NOT NULL
+  column validate_skills_ind | char(1) | NOT NULL
 table dbo.emp_login_activity
   column activity_error | char(1) | NULL
   column activity_id | int | NOT NULL | PK 1
   column changed_pw | char(1) | NULL
+  column comments | varchar(500) | NULL
   column emp_id | int | NOT NULL
   column forgot_pw | char(1) | NULL
   column ip_address | varchar(50) | NULL
   column last_login_dt | datetime | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column reset_pw_by_admin | char(1) | NULL
   column successful_login | char(1) | NULL
 table dbo.emp_phone_num
   column carrier_id | int | NULL
@@ -398,6 +707,103 @@ table dbo.emp_phone_type
   column emp_phone_type_desc | varchar(20) | NOT NULL
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
+table dbo.emp_quota_percentages
+  column curr_timestamp | rowversion | NOT NULL
+  column dollar_per_percentage_point | decimal(10,2) | NOT NULL | PK 3
+  column effective_dt | datetime | NULL
+  column emp_id | int | NOT NULL | PK 4
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column max_pct_value | decimal(10,2) | NOT NULL | PK 2
+  column min_pct_value | decimal(10,2) | NOT NULL | PK 1
+table dbo.emp_quota_setup
+  column curr_timestamp | rowversion | NOT NULL
+  column effective_dt | datetime | NOT NULL | PK 1
+  column emp_id | int | NOT NULL | PK 2
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column maint_growth_mult | decimal(6,2) | NOT NULL
+  column maint_new_client_mult | decimal(6,2) | NOT NULL
+  column maint_old_client_mult | decimal(6,2) | NOT NULL
+  column maint_vnet_mult | decimal(6,2) | NOT NULL
+  column maint_vnet_plus_mult | decimal(6,2) | NOT NULL
+  column quota_amt | decimal(13,2) | NOT NULL
+  column service_growth_mult | decimal(6,2) | NOT NULL
+  column service_new_client_mult | decimal(6,2) | NOT NULL
+  column service_old_client_mult | decimal(6,2) | NOT NULL
+table dbo.emp_rma_seg
+  column client_id | int | NOT NULL | PK 4
+  column client_owned_ind | char(1) | NOT NULL
+  column comments | varchar(255) | NULL
+  column contract_cd | varchar(18) | NOT NULL | PK 5
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_rma_num | int | NOT NULL | PK 1
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column manuf_id | int | NOT NULL | PK 3
+  column ops_tkt_num | int | NULL
+  column product_id | varchar(36) | NOT NULL | PK 2
+  column qty_rtnd_bn | int | NOT NULL
+  column qty_rtnd_bs | int | NOT NULL
+  column qty_rtnd_gn | int | NOT NULL
+  column qty_rtnd_gr | int | NOT NULL
+  column qty_rtnd_gs | int | NOT NULL
+  column qty_to_rtn_bn | int | NOT NULL
+  column qty_to_rtn_bs | int | NOT NULL
+  column qty_to_rtn_gn | int | NOT NULL
+  column qty_to_rtn_gr | int | NOT NULL
+  column qty_to_rtn_gs | int | NOT NULL
+  column reconciled_dt | smalldatetime | NULL
+  column status_cd | char(3) | NOT NULL
+  column status_type_ind | char(5) | NOT NULL
+  column unit_cost_bn | decimal(9,2) | NOT NULL
+  column unit_cost_bs | decimal(9,2) | NOT NULL
+  column unit_cost_gn | decimal(9,2) | NOT NULL
+  column unit_cost_gr | decimal(9,2) | NOT NULL
+  column unit_cost_gs | decimal(9,2) | NOT NULL
+table dbo.emp_shift_param
+  column alt_travel_to_hrs | decimal(7,2) | NOT NULL
+  column cost_hrs | decimal(7,2) | NOT NULL
+  column cost_km | decimal(7,2) | NOT NULL
+  column cost_ot | decimal(7,2) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL | PK 1
+  column end_time | char(5) | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column ot_hrs | decimal(7,2) | NOT NULL
+  column snap_time_hrs | decimal(7,2) | NOT NULL
+  column start_time | char(5) | NOT NULL
+  column travel_from_hrs | decimal(7,2) | NOT NULL
+  column travel_max_hrs | decimal(7,2) | NOT NULL
+  column travel_to_hrs | decimal(7,2) | NOT NULL
+table dbo.emp_shift_recurrence
+  column active_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column recurrence | char(5) | NOT NULL | PK 1
+  column recurrence_desc | varchar(50) | NOT NULL
+table dbo.emp_shift_template
+  column alt_travel_to_hrs | decimal(7,2) | NOT NULL
+  column cost_hrs | decimal(7,2) | NOT NULL
+  column cost_km | decimal(7,2) | NOT NULL
+  column cost_ot | decimal(7,2) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL
+  column emp_shift_id | int | NOT NULL | PK 1
+  column end_time | char(5) | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column ot_hrs | decimal(7,2) | NOT NULL
+  column recurrence | char(5) | NOT NULL
+  column sched_end_dt | smalldatetime | NULL
+  column sched_start_dt | smalldatetime | NOT NULL
+  column snap_time_hrs | decimal(7,2) | NOT NULL
+  column start_time | char(5) | NOT NULL
+  column travel_from_hrs | decimal(7,2) | NOT NULL
+  column travel_max_hrs | decimal(7,2) | NOT NULL
+  column travel_to_hrs | decimal(7,2) | NOT NULL
 table dbo.emp_skill_set
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL
@@ -421,14 +827,31 @@ table dbo.emp_type
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
   column zone_req_ind | char(1) | NOT NULL
+table dbo.emp_zip
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL | PK 2
+  column fips | char(5) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column state | char(3) | NOT NULL
+  column zip | char(9) | NOT NULL | PK 1
 table dbo.employee
   column active_ind | char(1) | NOT NULL
+  column comm_payable_ind | char(1) | NOT NULL
+  column comments | varchar(255) | NULL
+  column company | varchar(35) | NULL
+  column consultant_ind | char(1) | NOT NULL
+  column created_dt | datetime2(0) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
   column dept_id | char(6) | NULL
+  column dispatch_zone | smallint | NULL
+  column emp_360_valid_ind | char(1) | NOT NULL
   column emp_addr_1 | varchar(100) | NULL
   column emp_addr_2 | varchar(100) | NULL
   column emp_city | varchar(35) | NULL
   column emp_country | char(3) | NULL
   column emp_email_addr | varchar(50) | NULL
+  column emp_employment_type_cd | char(3) | NULL
   column emp_first_name | varchar(30) | NOT NULL
   column emp_id | int | NOT NULL | PK 1
   column emp_lan_id | varchar(50) | NULL
@@ -436,12 +859,42 @@ table dbo.employee
   column emp_state | char(3) | NULL
   column emp_title_cd | char(5) | NULL
   column emp_zip | char(9) | NULL
+  column gps_source_cd | char(2) | NOT NULL
+  column hire_dt | smalldatetime | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column office_cd | char(3) | NULL
+  column payroll_email_addr | varchar(50) | NULL
+  column payroll_id_num | varchar(35) | NULL
+  column reports_to | int | NULL
+  column ship_to_hold_loc_ind | char(1) | NOT NULL
+  column term_dt | smalldatetime | NULL
+  column truck_id | int | NULL
+  column zone | smallint | NULL
 table dbo.equip_mounting
   column curr_timestamp | rowversion | NOT NULL
   column equip_mounting_cd | char(10) | NOT NULL | PK 1
   column equip_mounting_desc | varchar(35) | NOT NULL
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
+table dbo.fips
+  column county | varchar(25) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column day_light_saving_ind | char(1) | NOT NULL
+  column fips | char(5) | NOT NULL | PK 1
+  column hours_past_gmt | smallint | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column sales_zone | smallint | NOT NULL
+  column state | char(2) | NULL
+  column zone | smallint | NOT NULL
+table dbo.gps_source
+  column active_ind | char(1) | NOT NULL
+  column gps_source_cd | char(2) | NOT NULL | PK 1
+  column gui_sequence | smallint | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column source_desc | varchar(25) | NOT NULL
 table dbo.holiday
   column curr_timestamp | rowversion | NOT NULL
   column holiday_dt | smalldatetime | NOT NULL | PK 1
@@ -510,8 +963,12 @@ table dbo.manufacturer
   column manuf_zip | char(9) | NULL
 table dbo.menu
   column active_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
   column display_ind | char(1) | NOT NULL
   column display_menu_name | varchar(50) | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column menu_desc | varchar(100) | NULL
   column menu_id | smallint | NOT NULL | PK 1
   column menu_name | varchar(50) | NOT NULL
   column parent_menu_id | smallint | NULL
@@ -552,6 +1009,9 @@ table dbo.office
   column vndr_po_acctng_cd | varchar(3) | NULL
 table dbo.operation
   column active_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
   column menu_id | smallint | NULL
   column oper_id | int | NOT NULL | PK 1
   column oper_name | varchar(50) | NOT NULL
@@ -562,6 +1022,84 @@ table dbo.order_labor_type
   column last_update_userid | int | NOT NULL
   column order_labor_type_cd | char(3) | NOT NULL | PK 1
   column order_labor_type_desc | varchar(35) | NOT NULL
+table dbo.order_prod_seg_ser
+  column client_owned_ind | char(1) | NOT NULL | PK 5
+  column created_dt | datetime2 | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column left_on_site_ind | char(1) | NULL
+  column manuf_id | int | NOT NULL | PK 4
+  column ops_tkt_num | int | NOT NULL | PK 1
+  column prod_type_cd | char(2) | NOT NULL | PK 2
+  column product_id | varchar(36) | NOT NULL | PK 3
+  column purchase_dt | smalldatetime | NULL
+  column rental_years | smallint | NOT NULL | PK 6
+  column serial_num | char(50) | NOT NULL | PK 7
+  column status_cd | char(3) | NULL
+  column status_type_ind | char(5) | NOT NULL
+  column unit_cost | decimal(9,2) | NOT NULL
+table dbo.order_product
+  column airbill_num | char(24) | NULL
+  column billing_appr_ind | char(1) | NULL
+  column cc_project_id | int | NULL
+  column cc_wf_id | int | NULL
+  column cc_wf_step_id | int | NULL
+  column client_id | int | NULL
+  column comments | varchar(2000) | NULL
+  column contract_cd | varchar(18) | NULL
+  column created_dt | datetime2 | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column cust_po_num | char(18) | NULL
+  column due_dt | smalldatetime | NULL
+  column entered_by | int | NOT NULL
+  column entered_dt | smalldatetime | NOT NULL
+  column escalation_ind | char(1) | NULL
+  column freight_charge | decimal(9,2) | NOT NULL
+  column freight_cost | decimal(9,2) | NULL
+  column freight_tax_amt | decimal(9,2) | NULL
+  column gl_account_num_freight_rev | char(10) | NULL
+  column hold_ind | char(1) | NOT NULL
+  column invoice_num | int | NULL
+  column invoice_option | smallint | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column master_ops_tkt_num | int | NULL
+  column num_of_boxes | smallint | NULL
+  column ols_tkt_num | int | NULL
+  column ops_tkt_num | int | NOT NULL | PK 1
+  column order_num | int | NOT NULL
+  column prev_ops_tkt_num | int | NULL
+  column sales_tax | decimal(11,2) | NOT NULL
+  column service_request_id | int | NULL
+  column service_type_cd | char(3) | NOT NULL
+  column ship_cd | char(3) | NULL
+  column ship_dt | smalldatetime | NULL
+  column ship_to_addr_1 | varchar(100) | NULL
+  column ship_to_addr_2 | varchar(100) | NULL
+  column ship_to_city | varchar(35) | NULL
+  column ship_to_contact | varchar(50) | NULL
+  column ship_to_contact_email_1 | varchar(50) | NULL
+  column ship_to_contact_email_2 | varchar(50) | NULL
+  column ship_to_country | char(3) | NULL
+  column ship_to_location_cd | char(1) | NOT NULL
+  column ship_to_name | varchar(50) | NULL
+  column ship_to_phone_num | char(20) | NULL
+  column ship_to_state | char(3) | NULL
+  column ship_to_zip | char(9) | NULL
+  column shipped_by | int | NULL
+  column staging_comments | varchar(255) | NULL
+  column staging_dt | smalldatetime | NULL
+  column staging_ind | char(1) | NULL
+  column staging_status_cd | char(3) | NULL
+  column staging_status_type_ind | char(5) | NULL
+  column status_cd | char(3) | NOT NULL
+  column status_type_ind | char(5) | NOT NULL
+  column taxable_amt | decimal(13,2) | NOT NULL
+  column tkt_cust_ref_num | varchar(30) | NULL
+  column total_weight | decimal(8,2) | NULL
+  column wf_ready_ind | char(1) | NULL
+  column whse_id | int | NOT NULL
 table dbo.package
   column active_ind | char(1) | NOT NULL
   column comments | varchar(255) | NULL
@@ -591,6 +1129,33 @@ table dbo.period
   column period_mo | decimal(2,0) | NOT NULL | PK 1
   column period_yr | decimal(4,0) | NOT NULL | PK 2
   column start_dt | smalldatetime | NULL
+table dbo.prod_chg
+  column curr_timestamp | rowversion | NOT NULL
+  column last_changed_dt | datetime | NOT NULL | PK 3
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column manuf_id | int | NOT NULL | PK 2
+  column merged_to_manuf_id | int | NULL
+  column merged_to_product_id | varchar(36) | NULL
+  column new_active_ind | char(1) | NULL
+  column new_bundled_prod_ind | char(1) | NULL
+  column new_countable_ind | char(1) | NULL
+  column new_maint_tax_cd_type | varchar(20) | NULL
+  column new_mfg_list_price | decimal(9,2) | NOT NULL
+  column new_prod_360_consumable_ind | char(1) | NULL
+  column new_prod_inv_type_cd | char(3) | NULL
+  column new_serial_ind | char(1) | NOT NULL
+  column new_tax_cd_type | varchar(20) | NULL
+  column old_active_ind | char(1) | NULL
+  column old_bundled_prod_ind | char(1) | NULL
+  column old_countable_ind | char(1) | NULL
+  column old_maint_tax_cd_type | varchar(20) | NULL
+  column old_mfg_list_price | decimal(9,2) | NOT NULL
+  column old_prod_360_consumable_ind | char(1) | NULL
+  column old_prod_inv_type_cd | char(3) | NULL
+  column old_serial_ind | char(1) | NOT NULL
+  column old_tax_cd_type | varchar(20) | NULL
+  column product_id | varchar(36) | NOT NULL | PK 1
 table dbo.prod_class
   column active_ind | char(1) | NOT NULL
   column ci_type_desc | varchar(50) | NULL
@@ -600,6 +1165,15 @@ table dbo.prod_class
   column prod_class_cd | char(3) | NOT NULL | PK 1
   column prod_class_desc | varchar(35) | NOT NULL
   column prod_skill_level | smallint | NOT NULL
+table dbo.prod_int_comments
+  column comment_dt | datetime | NOT NULL | PK 3
+  column comment_type_cd | char(16) | NULL
+  column comments | varchar(500) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column manuf_id | int | NOT NULL | PK 2
+  column product_id | varchar(36) | NOT NULL | PK 1
 table dbo.prod_inv_type
   column curr_timestamp | rowversion | NOT NULL
   column last_update_dt | datetime | NOT NULL
@@ -625,6 +1199,146 @@ table dbo.prod_type
   column prod_type_cd | char(2) | NOT NULL | PK 1
   column prod_type_desc | varchar(35) | NOT NULL
   column vndr_order_ind | char(1) | NOT NULL
+table dbo.prod_vndr
+  column client_id | int | NOT NULL | PK 4
+  column client_owned_ind | char(1) | NOT NULL
+  column contract_cd | varchar(18) | NOT NULL | PK 5
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column manuf_id | int | NOT NULL | PK 2
+  column product_id | varchar(36) | NOT NULL | PK 1
+  column qty_bn | int | NOT NULL
+  column qty_bs | int | NOT NULL
+  column qty_gn | int | NOT NULL
+  column qty_gr | int | NOT NULL
+  column qty_gs | int | NOT NULL
+  column unit_cost_bn | decimal(9,2) | NOT NULL
+  column unit_cost_bs | decimal(9,2) | NOT NULL
+  column unit_cost_gn | decimal(9,2) | NOT NULL
+  column unit_cost_gr | decimal(9,2) | NOT NULL
+  column unit_cost_gs | decimal(9,2) | NOT NULL
+  column vndr_id | int | NOT NULL | PK 3
+table dbo.prod_whse
+  column client_id | int | NOT NULL | PK 4
+  column client_owned_ind | char(1) | NOT NULL
+  column contract_cd | varchar(18) | NOT NULL | PK 5
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column manuf_id | int | NOT NULL | PK 3
+  column product_id | varchar(36) | NOT NULL | PK 2
+  column qty_bn | int | NOT NULL
+  column qty_bs | int | NOT NULL
+  column qty_gn | int | NOT NULL
+  column qty_gr | int | NOT NULL
+  column qty_gs | int | NOT NULL
+  column unit_cost_bn | decimal(9,2) | NOT NULL
+  column unit_cost_bs | decimal(9,2) | NOT NULL
+  column unit_cost_gn | decimal(9,2) | NOT NULL
+  column unit_cost_gr | decimal(9,2) | NOT NULL
+  column unit_cost_gs | decimal(9,2) | NOT NULL
+  column whse_id | int | NOT NULL | PK 1
+table dbo.prod_xfer
+  column comments | varchar(255) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column from_whse_id | int | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column ols_tkt_num | int | NULL
+  column prod_xfer_dt | smalldatetime | NOT NULL
+  column prod_xfer_num | int | NOT NULL | PK 1
+  column site_id | int | NULL
+  column to_whse_id | int | NULL
+  column trans_cd | char(3) | NULL
+  column vndr_id | int | NULL
+table dbo.prod_xfer_seg
+  column comments | varchar(255) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column from_client_id | int | NULL
+  column from_contract_cd | varchar(18) | NULL
+  column gl_account_num_exp | char(10) | NULL
+  column gl_export_to_acctng_dt | smalldatetime | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column line_item_num | smallint | NOT NULL | PK 4
+  column manuf_id | int | NOT NULL | PK 3
+  column prod_xfer_num | int | NOT NULL | PK 1
+  column product_id | varchar(36) | NOT NULL | PK 2
+  column qty_xfer_from_bn | int | NOT NULL
+  column qty_xfer_from_bs | int | NOT NULL
+  column qty_xfer_from_gn | int | NOT NULL
+  column qty_xfer_from_gr | int | NOT NULL
+  column qty_xfer_from_gs | int | NOT NULL
+  column qty_xfer_to_bn | int | NOT NULL
+  column qty_xfer_to_bs | int | NOT NULL
+  column qty_xfer_to_gn | int | NOT NULL
+  column qty_xfer_to_gr | int | NOT NULL
+  column qty_xfer_to_gs | int | NOT NULL
+  column reason_cd | char(8) | NULL
+  column reason_cd_type | char(3) | NULL
+  column to_client_id | int | NULL
+  column to_contract_cd | varchar(18) | NULL
+  column unit_cost | decimal(9,2) | NOT NULL
+  column unit_cost_adj_cd | tinyint | NULL
+table dbo.product
+  column active_ind | char(1) | NOT NULL
+  column bundled_prod_ind | char(1) | NOT NULL
+  column comments | varchar(255) | NULL
+  column commission_base_amt | decimal(9,2) | NOT NULL
+  column countable_ind | char(1) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column entered_by | int | NOT NULL
+  column entered_dt | smalldatetime | NOT NULL
+  column idty_product_id | int | NOT NULL
+  column last_cost | decimal(9,2) | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column maint_tax_cd_type | varchar(20) | NULL
+  column manuf_id | int | NOT NULL | PK 2
+  column mfg_list_price | decimal(9,2) | NOT NULL
+  column prod_360_consumable_ind | char(1) | NULL
+  column prod_class_cd | char(3) | NULL
+  column prod_inv_type_cd | char(3) | NOT NULL
+  column product_desc | varchar(80) | NOT NULL
+  column product_id | varchar(36) | NOT NULL | PK 1
+  column product_name | varchar(80) | NULL
+  column serial_ind | char(1) | NOT NULL
+  column stocking_cd | char(3) | NULL
+  column tax_cd_type | varchar(20) | NULL
+  column tech_order_qty | int | NOT NULL
+  column web_tech_order_ind | char(1) | NOT NULL
+table dbo.purchase_order
+  column bill_to_contact | int | NULL
+  column client_id | int | NULL
+  column contact_id | int | NULL
+  column contract_cd | varchar(18) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column currency_code | varchar(3) | NULL
+  column entered_by | int | NOT NULL
+  column entered_dt | smalldatetime | NULL
+  column fob_terms | char(25) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column ops_tkt_num | int | NULL
+  column po_num | int | NOT NULL | PK 1
+  column po_reference | char(30) | NULL
+  column po_type | char(1) | NOT NULL
+  column reconciled_dt | smalldatetime | NULL
+  column ship_to_addr_1 | varchar(100) | NULL
+  column ship_to_addr_2 | varchar(100) | NULL
+  column ship_to_city | varchar(35) | NULL
+  column ship_to_contact | varchar(50) | NULL
+  column ship_to_country | char(3) | NULL
+  column ship_to_name | varchar(50) | NULL
+  column ship_to_state | char(3) | NULL
+  column ship_to_zip | char(9) | NULL
+  column status_cd | char(3) | NOT NULL
+  column status_type_ind | char(5) | NOT NULL
+  column terms_cd | char(10) | NULL
+  column vndr_comments | varchar(1000) | NULL
+  column vndr_id | int | NULL
+  column whse_id | int | NULL
 table dbo.reason_cd
   column active_ind | char(1) | NOT NULL
   column client_id | int | NULL
@@ -640,10 +1354,24 @@ table dbo.reason_cd
   column reason_cd_type | char(3) | NOT NULL | PK 2
   column reason_desc | varchar(35) | NOT NULL
   column sort_order | int | NULL
+table dbo.role
+  column active_ind | char(1) | NOT NULL
+  column comments | varchar(1000) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column role_desc | varchar(100) | NULL
+  column role_id | smallint | NOT NULL | PK 1
+  column role_name | varchar(50) | NOT NULL
 table dbo.role_emp
   column emp_id | int | NOT NULL | PK 2
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
   column role_id | smallint | NOT NULL | PK 1
 table dbo.role_oper_perm
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
   column oper_id | int | NOT NULL | PK 2
   column permission_ind | char(1) | NOT NULL
   column role_id | smallint | NOT NULL | PK 1
@@ -735,6 +1463,117 @@ table dbo.ship_via
   column curr_timestamp | rowversion | NOT NULL
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
+table dbo.site
+  column active_ind | char(1) | NOT NULL
+  column ca_condition | varchar(15) | NOT NULL
+  column chw_sync | bit | NOT NULL
+  column client_id | int | NULL
+  column client_uid | varchar(28) | NULL
+  column condition_update_dt | datetime | NULL
+  column contract_cd | varchar(18) | NULL
+  column created_dt | datetime2 | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column cust_site_cd | varchar(20) | NULL
+  column dispatch_zone | smallint | NULL
+  column entered_by | int | NOT NULL
+  column filter_group | varchar(50) | NULL
+  column full_address | varchar(253) | NULL
+  column geocode_comments | varchar(255) | NULL
+  column geocode_source | char(1) | NULL
+  column health_map | bit | NOT NULL
+  column incident_emails | varchar(200) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column latitude | decimal(9,6) | NULL
+  column location_cd | varchar(50) | NULL
+  column longitude | decimal(9,6) | NULL
+  column nickname | varchar(50) | NULL
+  column noi_enabled | bit | NOT NULL
+  column notes | varchar(max) | NULL
+  column site_addr_1 | varchar(100) | NULL
+  column site_addr_2 | varchar(100) | NULL
+  column site_business_id | int | NULL
+  column site_city | varchar(35) | NULL
+  column site_country | char(3) | NOT NULL
+  column site_id | int | NOT NULL | PK 1
+  column site_locked_ind | char(1) | NOT NULL
+  column site_name | varchar(50) | NOT NULL
+  column site_phone_ext | char(10) | NULL
+  column site_phone_num | char(20) | NULL
+  column site_state | char(3) | NULL
+  column site_type_cd | char(3) | NOT NULL
+  column site_zip | char(9) | NULL
+  column status_cd | char(3) | NOT NULL
+  column status_dt | datetime2(0) | NOT NULL
+  column status_type_ind | char(5) | NOT NULL
+  column store_num | char(15) | NULL
+  column use_incident_emails_for_noi | bit | NOT NULL
+  column zone | smallint | NULL
+table dbo.site_business
+  column active_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column site_business_desc | varchar(35) | NOT NULL
+  column site_business_id | int | NOT NULL | PK 1
+table dbo.site_chg
+  column comments | varchar(500) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_changed_dt | datetime | NOT NULL | PK 2
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column merged_to_site_id | int | NULL
+  column new_active_ind | char(1) | NULL
+  column new_site_addr_1 | varchar(100) | NULL
+  column new_site_city | varchar(35) | NULL
+  column new_site_country | char(3) | NULL
+  column new_site_name | varchar(50) | NULL
+  column new_site_phone_num | char(20) | NULL
+  column new_site_state | char(3) | NULL
+  column new_site_zip | char(9) | NULL
+  column new_status_cd | char(3) | NULL
+  column new_store_num | char(15) | NULL
+  column old_active_ind | char(1) | NULL
+  column old_site_addr_1 | varchar(100) | NULL
+  column old_site_city | varchar(35) | NULL
+  column old_site_country | char(3) | NULL
+  column old_site_name | varchar(50) | NULL
+  column old_site_phone_num | char(20) | NULL
+  column old_site_state | char(3) | NULL
+  column old_site_zip | char(9) | NULL
+  column old_status_cd | char(3) | NULL
+  column old_store_num | char(15) | NULL
+  column reason_cd | char(8) | NULL
+  column reason_cd_type | char(3) | NULL
+  column site_id | int | NOT NULL | PK 1
+table dbo.site_client
+  column active_ind | char(1) | NOT NULL
+  column ca_location_cd | varchar(50) | NULL
+  column chw_sync | bit | NOT NULL
+  column client_uid | varchar(40) | NOT NULL | PK 1
+  column curr_timestamp | rowversion | NOT NULL
+  column cust_site_cd | varchar(20) | NULL
+  column incident_emails | varchar(200) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column noi_enabled | bit | NOT NULL
+  column site_id | int | NOT NULL | PK 2
+  column site_local_dt | datetime2 | NULL
+  column store_num | char(15) | NULL
+  column use_incident_emails_for_noi | bit | NOT NULL
+table dbo.site_contact
+  column contact_id | int | NOT NULL | PK 2
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column site_id | int | NOT NULL | PK 1
+table dbo.site_type
+  column active_ind | char(1) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column site_type_cd | char(3) | NOT NULL | PK 1
+  column site_type_desc | varchar(35) | NOT NULL
 table dbo.state
   column active_ind | char(1) | NOT NULL
   column country | char(3) | NOT NULL
@@ -769,6 +1608,37 @@ table dbo.stocking_status
   column last_update_userid | int | NOT NULL
   column stocking_cd | char(3) | NOT NULL | PK 1
   column stocking_desc | varchar(35) | NOT NULL
+table dbo.subclient
+  column acctng_cust_cd | int | NULL
+  column active_ind | char(1) | NOT NULL
+  column client_id | int | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column group_invoice_ind | char(1) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column subclient_id | int | NOT NULL | PK 1
+  column subclient_name | varchar(30) | NOT NULL
+table dbo.tax_code
+  column active_ind | char(1) | NOT NULL
+  column comments | varchar(100) | NULL
+  column communication_ind | char(1) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column entered_dt | datetime | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column svc_type | int | NULL
+  column tax_cd | varchar(50) | NOT NULL
+  column tax_cd_desc | varchar(100) | NULL
+  column tax_cd_id | int | NOT NULL | PK 1
+  column tax_cd_type | varchar(20) | NOT NULL
+  column trans_type | int | NULL
+table dbo.tax_code_type
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column tax_cd_type | varchar(20) | NOT NULL | PK 1
+  column tax_cd_type_cat | char(2) | NOT NULL
+  column tax_cd_type_desc | varchar(50) | NULL
 table dbo.terms_of_billing
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL
@@ -776,6 +1646,50 @@ table dbo.terms_of_billing
   column last_update_userid | int | NOT NULL
   column terms_cd | char(10) | NOT NULL | PK 1
   column terms_cd_desc | varchar(35) | NOT NULL
+table dbo.truck_chg
+  column assign_dt | datetime | NOT NULL | PK 2
+  column curr_timestamp | rowversion | NOT NULL
+  column from_emp_id | int | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column to_emp_id | int | NULL
+  column truck_id | int | NOT NULL | PK 1
+table dbo.truck_maint
+  column approved_by | int | NULL
+  column comments | varchar(500) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column maint_amt | decimal(8,2) | NOT NULL
+  column maint_dt | datetime | NOT NULL | PK 1
+  column mileage | int | NULL
+  column serviced_by | varchar(15) | NULL
+  column truck_id | int | NOT NULL | PK 2
+  column truck_po | varchar(20) | NULL
+table dbo.trucks
+  column ac_ind | char(1) | NOT NULL
+  column active_ind | char(1) | NOT NULL
+  column assigned_truck_num | smallint | NULL
+  column cap_num | smallint | NULL
+  column comments | varchar(255) | NULL
+  column condition | varchar(10) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column gps_enabled | bit | NOT NULL
+  column gps_vendor | varchar(30) | NULL
+  column key_num | varchar(10) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column lic_plate_num | varchar(8) | NULL
+  column make | varchar(25) | NULL
+  column mileage | int | NULL
+  column model | varchar(25) | NULL
+  column registration_expire_dt | smalldatetime | NULL
+  column registration_num | varchar(20) | NULL
+  column truck_id | int | NOT NULL | PK 1
+  column vin | varchar(30) | NULL
+  column wexcard_num | varchar(20) | NULL
+  column year | smallint | NULL
 table dbo.unit_cost_adj
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL
@@ -783,6 +1697,35 @@ table dbo.unit_cost_adj
   column last_update_userid | int | NOT NULL
   column unit_cost_adj_cd | tinyint | NOT NULL | PK 1
   column unit_cost_adj_desc | varchar(35) | NOT NULL
+view dbo.v_site_comments
+  column comment_type_cd | char(16) | NOT NULL
+  column comments | varchar(3000) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column site_id | int | NOT NULL
+view dbo.v_trucks
+  column ac_ind | char(1) | NOT NULL
+  column active_ind | char(1) | NOT NULL
+  column assigned_truck_num | smallint | NULL
+  column cap_num | smallint | NULL
+  column comments | varchar(255) | NULL
+  column condition | varchar(10) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column gps_enabled | bit | NOT NULL
+  column key_num | varchar(10) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column lic_plate_num | varchar(8) | NULL
+  column make | varchar(25) | NULL
+  column mileage | int | NULL
+  column model | varchar(25) | NULL
+  column registration_expire_dt | smalldatetime | NULL
+  column registration_num | varchar(20) | NULL
+  column truck_id | int | NOT NULL
+  column vin | varchar(30) | NULL
+  column wexcard_num | varchar(20) | NULL
+  column year | smallint | NULL
 table dbo.vendor
   column acctng_vndr_cd | varchar(8) | NULL
   column active_ind | char(1) | NOT NULL
@@ -814,6 +1757,18 @@ table dbo.version
   column last_update_userid | int | NOT NULL
   column version_dt | smalldatetime | NOT NULL
   column version_num | char(8) | NOT NULL | PK 1
+table dbo.vndr_contact
+  column contact_id | int | NOT NULL | PK 1
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column vndr_id | int | NOT NULL | PK 2
+table dbo.vndr_emp
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL | PK 2
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column vndr_id | int | NOT NULL | PK 1
 table dbo.vndr_type
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL
@@ -854,6 +1809,41 @@ table dbo.whse_bin
   column shelf | char(1) | NOT NULL | PK 4
   column upright | tinyint | NOT NULL | PK 3
   column whse_id | int | NOT NULL | PK 1
+table dbo.zipcode_canada
+  column active_ind | char(1) | NOT NULL
+  column area_cd | char(3) | NULL
+  column city | varchar(35) | NOT NULL | PK 3
+  column curr_timestamp | rowversion | NOT NULL
+  column dispatch_zone | smallint | NULL
+  column dst | char(1) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column latitude | decimal(8,6) | NULL
+  column longitude | decimal(9,6) | NULL
+  column overlay | char(1) | NULL
+  column response_time | tinyint | NULL
+  column state | char(2) | NOT NULL | PK 2
+  column time_zone | char(2) | NULL
+  column zip | char(6) | NOT NULL | PK 1
+  column zone | smallint | NULL
+table dbo.zipcode_us
+  column active_ind | char(1) | NOT NULL
+  column area_cd | char(3) | NOT NULL
+  column city | varchar(35) | NOT NULL | PK 3
+  column curr_timestamp | rowversion | NOT NULL
+  column dispatch_zone | smallint | NULL
+  column fips | char(5) | NOT NULL
+  column last_line | char(1) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column latitude | decimal(8,6) | NOT NULL
+  column longitude | decimal(9,6) | NOT NULL
+  column ops_response_time | tinyint | NULL
+  column response_time | tinyint | NULL
+  column state | char(3) | NOT NULL | PK 2
+  column travel_level | int | NULL
+  column zip | char(5) | NOT NULL | PK 1
+  column zone | smallint | NULL
 table dbo.zone
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL

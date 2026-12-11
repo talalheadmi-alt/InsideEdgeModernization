@@ -2,6 +2,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Setup.Contracts;
 using Acuative.InsideEdge.Application.Setup.Services;
 using Acuative.InsideEdge.Domain.Identity;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -21,9 +22,9 @@ internal sealed class MenuMasterEndpoints : IEndpointGroup
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
-        group.MapGet("", GetAllAsync)
+        group.MapGet("", GetPageAsync)
             .WithName("GetMenuMasterMenus")
-            .WithSummary("Every menu item ordered by name, with its parent name.")
+            .WithSummary("A page of the menu items ordered by name, with their parent names (?search=&page=&pageSize=).")
             .RequirePermission(Menu, PermissionLevel.View);
 
         group.MapGet("{menuId:int}", GetAsync)
@@ -59,8 +60,9 @@ internal sealed class MenuMasterEndpoints : IEndpointGroup
             .RequirePermission(Menu, PermissionLevel.View);
     }
 
-    private static async Task<Ok<IReadOnlyList<MenuMasterDto>>> GetAllAsync(IMenuMasterService service, CancellationToken ct) =>
-        TypedResults.Ok(await service.GetAllAsync(ct));
+    private static async Task<Ok<PagedResult<MenuMasterDto>>> GetPageAsync(
+        string? search, int? page, int? pageSize, IMenuMasterService service, CancellationToken ct) =>
+        TypedResults.Ok(await service.GetPageAsync(new PageRequest { Page = page ?? 1, PageSize = pageSize ?? PageRequest.DefaultPageSize, Search = search }, ct));
 
     private static async Task<Results<Ok<MenuMasterDto>, ProblemHttpResult>> GetAsync(int menuId, IMenuMasterService service, CancellationToken ct) =>
         (await service.GetAsync(menuId, ct)).ToOk();

@@ -266,6 +266,7 @@ export class SetupTableComponent {
       .open<RecordDialogResult, RecordDialogData>(SetupRecordDialogComponent, {
         data: { schema, mode, keyValues },
         size: 'lg',
+        disableClose: mode !== 'view',
         ariaLabel: `${mode === 'create' ? 'New' : mode === 'edit' ? 'Edit' : 'View'} ${schema.title} record`,
       })
       .closed.pipe(takeUntilDestroyed(this.destroyRef))

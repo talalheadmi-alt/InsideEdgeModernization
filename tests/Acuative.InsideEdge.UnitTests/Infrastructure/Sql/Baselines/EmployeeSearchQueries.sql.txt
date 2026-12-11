@@ -1,0 +1,29 @@
+## search: prefix
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e1].[emp_type_desc]), [e].[active_ind], RTRIM([z].[zone_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] LEFT JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e].[zone] = [z].[zone] WHERE [e].[emp_last_name] LIKE @pattern ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 200
+  @pattern Input VarChar size=30 precision=0 scale=0 = "SMI%"
+=> completes
+
+## search: empty prefix
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e1].[emp_type_desc]), [e].[active_ind], RTRIM([z].[zone_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] LEFT JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e].[zone] = [z].[zone] WHERE [e].[emp_last_name] LIKE @pattern ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 200
+  @pattern Input VarChar size=30 precision=0 scale=0 = "%"
+=> completes
+
+## search: LIKE characters
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e1].[emp_type_desc]), [e].[active_ind], RTRIM([z].[zone_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] LEFT JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e].[zone] = [z].[zone] WHERE [e].[emp_last_name] LIKE @pattern ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 200
+  @pattern Input VarChar size=30 precision=0 scale=0 = "O'Br\\_\\%\\[x\\\\%"
+=> completes
+
+## employee types
+0: SELECT RTRIM([e].[emp_type_cd]), RTRIM([e].[emp_type_desc]) FROM [dbo].[emp_type] AS [e] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[emp_type_desc]
+=> completes
+
+## regions
+0: SELECT CAST([z].[zone] AS int), RTRIM([z].[zone_desc]) FROM [dbo].[zone] AS [z] WHERE [z].[active_ind] = 'Y' ORDER BY [z].[zone_desc]
+=> completes
+
+## dispatch zones
+0: SELECT CAST([d].[dispatch_zone] AS int), RTRIM([d].[dispatch_zone_desc]) FROM [dbo].[dispatch_zone] AS [d] WHERE [d].[active_ind] = 'Y' ORDER BY [d].[dispatch_zone_desc]
+=> completes

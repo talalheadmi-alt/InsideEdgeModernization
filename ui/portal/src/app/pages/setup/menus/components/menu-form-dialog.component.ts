@@ -52,6 +52,9 @@ export function menuAndDescendants(menus: MenuOption[], menuId: number): Set<num
   return result;
 }
 
+/** Legacy message 10002 ({0} = Menu). */
+export const SAVE_MENU_MESSAGE = 'Do you want to save the menu?';
+
 /** Add or edit one menu item (read-only without Update). Fields and rules of legacy Security\MenuMaster.cs. */
 @Component({
   selector: 'app-menu-form-dialog',
@@ -177,6 +180,15 @@ export class MenuFormDialogComponent implements OnInit {
       return;
     }
     this.formError.set(null);
+    // Legacy MenuMaster asks message 10002 (SAVE_MESS) before saving; No leaves the form as it is.
+    this.confirmations
+      .confirm({ title: 'Save changes?', message: SAVE_MENU_MESSAGE, confirmLabel: 'Save' })
+      .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.persist());
+  }
+
+  /** Sends the validated form to the API. */
+  private persist(): void {
     this.conflict.set(false);
     const payload = this.buildPayload();
     const record = this.record();

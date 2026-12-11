@@ -1,0 +1,29 @@
+## cherwell clients
+0: SELECT [c].[client_id], RTRIM([c].[client_uid]), RTRIM([c].[client_name]), RTRIM([c].[location_prefix]) FROM [dbo].[chw_approved_clients] AS [c] WHERE [c].[active_ind] = 'Y' ORDER BY [c].[client_name], [c].[client_uid]
+=> completes
+
+## cherwell client
+0: SELECT [c].[client_id], RTRIM([c].[client_uid]), RTRIM([c].[client_name]), RTRIM([c].[location_prefix]) FROM [dbo].[chw_approved_clients] AS [c] WHERE [c].[active_ind] = 'Y' AND [c].[client_id] = @clientId AND [c].[client_uid] = @clientUserId
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  @clientUserId Input VarChar size=28 precision=0 scale=0 = "ACME"
+=> completes
+
+## site statuses
+0: SELECT RTRIM([s].[status_cd]), RTRIM([s].[status_desc]) FROM [dbo].[status] AS [s] WHERE [s].[status_type_ind] = 'SITE' AND [s].[active_ind] = 'Y' ORDER BY [s].[status_cd]
+=> completes
+
+## site types
+0: SELECT RTRIM([s].[site_type_cd]), RTRIM([s].[site_type_desc]) FROM [dbo].[site_type] AS [s] WHERE [s].[active_ind] = 'Y' ORDER BY [s].[site_type_desc]
+=> completes
+
+## client statuses
+0: SELECT RTRIM([s].[status_cd]), RTRIM([s].[status_desc]), RTRIM([c].[default_ind]) FROM [dbo].[status] AS [s] INNER JOIN [dbo].[client_site_status] AS [c] ON [s].[status_cd] = [c].[status_cd] AND [s].[status_type_ind] = [c].[status_type_ind] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @clientUid AND [s].[status_type_ind] = 'SITE' AND [s].[active_ind] = 'Y' AND [c].[active_ind] = 'Y' ORDER BY [s].[status_cd]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  @clientUid Input VarChar size=28 precision=0 scale=0 = "ACME"
+=> completes
+
+## client types
+0: SELECT RTRIM([s].[site_type_cd]), RTRIM([s].[site_type_desc]), RTRIM([c].[default_ind]) FROM [dbo].[site_type] AS [s] INNER JOIN [dbo].[client_site_type] AS [c] ON [s].[site_type_cd] = [c].[site_type_cd] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @clientUserId AND [s].[active_ind] = 'Y' AND [c].[active_ind] = 'Y' ORDER BY [s].[site_type_desc]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  @clientUserId Input VarChar size=28 precision=0 scale=0 = "ACME"
+=> completes

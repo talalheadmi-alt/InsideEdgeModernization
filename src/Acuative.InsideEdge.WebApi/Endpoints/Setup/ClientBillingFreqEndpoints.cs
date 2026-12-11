@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class ClientBillingFreqEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{billingFreq}", DeleteAsync)
-            .WithName("DeleteClientBillingFreq")
-            .WithSummary("Deactivate a Client Billing Frequency record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.ClientBillingFreq, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<ClientBillingFreqDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class ClientBillingFreqEndpoints : IEndpointGroup
     private static async Task<Results<Ok<ClientBillingFreqDto>, ProblemHttpResult>> UpdateAsync(
         string billingFreq, UpdateClientBillingFreqRequest request, IClientBillingFreqService service, CancellationToken ct) =>
         (await service.UpdateAsync([billingFreq], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string billingFreq, [FromHeader(Name = "If-Match")] string? ifMatch, IClientBillingFreqService service, CancellationToken ct) =>
-        (await service.DeleteAsync([billingFreq], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

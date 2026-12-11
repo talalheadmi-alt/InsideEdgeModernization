@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class TermsOfBillingEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{termsCd}", DeleteAsync)
-            .WithName("DeleteTermsOfBilling")
-            .WithSummary("Deactivate a Billing Terms record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.TermsOfBilling, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<TermsOfBillingDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class TermsOfBillingEndpoints : IEndpointGroup
     private static async Task<Results<Ok<TermsOfBillingDto>, ProblemHttpResult>> UpdateAsync(
         string termsCd, UpdateTermsOfBillingRequest request, ITermsOfBillingService service, CancellationToken ct) =>
         (await service.UpdateAsync([termsCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string termsCd, [FromHeader(Name = "If-Match")] string? ifMatch, ITermsOfBillingService service, CancellationToken ct) =>
-        (await service.DeleteAsync([termsCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

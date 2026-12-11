@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class CarrierPicCdEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{carrierId:int}/{picCd}", DeleteAsync)
-            .WithName("DeleteCarrierPicCd")
-            .WithSummary("Deactivate a Carrier Pic Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.CarrierPicCd, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<CarrierPicCdDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class CarrierPicCdEndpoints : IEndpointGroup
     private static async Task<Results<Ok<CarrierPicCdDto>, ProblemHttpResult>> UpdateAsync(
         int carrierId, string picCd, UpdateCarrierPicCdRequest request, ICarrierPicCdService service, CancellationToken ct) =>
         (await service.UpdateAsync([carrierId, picCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        int carrierId, string picCd, [FromHeader(Name = "If-Match")] string? ifMatch, ICarrierPicCdService service, CancellationToken ct) =>
-        (await service.DeleteAsync([carrierId, picCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

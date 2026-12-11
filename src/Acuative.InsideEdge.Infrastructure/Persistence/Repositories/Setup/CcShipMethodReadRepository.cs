@@ -1,22 +1,27 @@
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
 using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 using Dapper;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
 /// <summary>
 /// Reads of dbo.cc_ship_method. The page is the generic one; one row is found with ISNULL(contract_cd, '') because the
 /// table has no primary key and contract_cd is NULL for "every contract" (see <see cref="CcShipMethod"/>). Display names
-/// (client, contract, shipping method, last updater) are read for the rows returned only.
+/// (client, contract, shipping method, last updater) are read for the rows returned only, with LINQ. The single-row
+/// read stays inline SQL for the reason given on <see cref="CcShipMethodQueries.MarkupKey"/>.
 /// </summary>
 public sealed class CcShipMethodReadRepository(AppDbContext context, IDapperContext dapper) : DapperReadRepository<CcShipMethod>(context, dapper)
 {
-    private const string SelectList =
-        "[client_id] AS ClientId, NULLIF(RTRIM([contract_cd]), '') AS ContractCd, RTRIM([ship_cd]) AS ShipCd, [markup_pct] AS MarkupPct, " +
-        "[last_update_userid] AS LastUpdateUserId, [last_update_dt] AS LastUpdateDt, [curr_timestamp] AS RowVersion";
+    /// <summary>Raw SQL kept: see <see cref="CcShipMethodQueries.MarkupKey"/> (NULL contract_cd under a non-nullable key).</summary>
+    private const string SelectMarkup =
+        "SELECT TOP (1) [client_id] AS ClientId, NULLIF(RTRIM([contract_cd]), '') AS ContractCd, RTRIM([ship_cd]) AS ShipCd, " +
+        "[markup_pct] AS MarkupPct, [last_update_userid] AS LastUpdateUserId, [last_update_dt] AS LastUpdateDt, [curr_timestamp] AS RowVersion " +
+        "FROM [dbo].[cc_ship_method] WHERE " + CcShipMethodQueries.MarkupKey + ";";
 
     public override async Task<Result<PagedResult<TDto>>> GetPageAsync<TDto>(PageRequest request, CancellationToken ct = default)
     {
@@ -49,8 +54,7 @@ public sealed class CcShipMethodReadRepository(AppDbContext context, IDapperCont
         }
 
         var rows = await Dapper.QueryAsync<CcShipMethodDto>(
-            $"SELECT TOP (1) {SelectList} FROM [dbo].[cc_ship_method] " +
-            "WHERE [client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd;",
+            SelectMarkup,
             new
             {
                 clientId = Convert.ToInt32(keyValues[0], System.Globalization.CultureInfo.InvariantCulture),
@@ -75,21 +79,20 @@ public sealed class CcShipMethodReadRepository(AppDbContext context, IDapperCont
             return;
         }
 
-        var users = await EmployeeNames.LoadAsync(Dapper, rows.Select(r => r.LastUpdateUserId), ct);
-        var clients = await ClientNames.LoadAsync(Dapper, rows.Select(r => r.ClientId), ct);
+        var users = await EmployeeNames.LoadAsync(Context, rows.Select(r => r.LastUpdateUserId), ct);
+        var clients = await ClientNames.LoadAsync(Context, rows.Select(r => r.ClientId), ct);
         var shipCodes = rows.Select(r => r.ShipCd).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        var methods = (await Dapper.QueryAsync<ShipRow>(
-                "SELECT RTRIM([ship_cd]) AS ShipCd, [ship_desc] AS ShipDesc, RTRIM([carrier_cd]) AS CarrierCd FROM [dbo].[ship_method] WHERE [ship_cd] IN @codes;",
-                new { codes = shipCodes },
-                ct: ct))
-            .ToDictionary(m => m.ShipCd, StringComparer.OrdinalIgnoreCase);
+        var methods = await Context.Set<ShipMethod>()
+            .Where(m => shipCodes.Contains(m.ShipCd))
+            .Select(m => new ShipRow(m.ShipCd.TrimEnd(), m.ShipDesc, m.CarrierCd!.TrimEnd()))
+            .ToDictionaryAsync(m => m.ShipCd, StringComparer.OrdinalIgnoreCase, ct);
         var clientIds = rows.Where(r => r.ContractCd is not null).Select(r => r.ClientId).Distinct().ToList();
         var contracts = clientIds.Count == 0
             ? []
-            : await Dapper.QueryAsync<ContractRow>(
-                "SELECT [client_id] AS ClientId, RTRIM([contract_cd]) AS ContractCd, [contract_name] AS ContractName FROM [dbo].[client_contract] WHERE [client_id] IN @ids;",
-                new { ids = clientIds },
-                ct: ct);
+            : await Context.Set<ClientContract>()
+                .Where(c => clientIds.Contains(c.ClientId))
+                .Select(c => new ContractRow(c.ClientId, c.ContractCode.TrimEnd(), c.ContractName))
+                .ToListAsync(ct);
 
         foreach (var row in rows)
         {
@@ -103,21 +106,7 @@ public sealed class CcShipMethodReadRepository(AppDbContext context, IDapperCont
         }
     }
 
-    private sealed class ShipRow
-    {
-        public string ShipCd { get; set; } = string.Empty;
+    private sealed record ShipRow(string ShipCd, string? ShipDesc, string? CarrierCd);
 
-        public string? ShipDesc { get; set; }
-
-        public string? CarrierCd { get; set; }
-    }
-
-    private sealed class ContractRow
-    {
-        public int ClientId { get; set; }
-
-        public string ContractCd { get; set; } = string.Empty;
-
-        public string? ContractName { get; set; }
-    }
+    private sealed record ContractRow(int ClientId, string ContractCd, string? ContractName);
 }

@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class SeverityLevelEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{severityLevelId:int}", DeleteAsync)
-            .WithName("DeleteSeverityLevel")
-            .WithSummary("Deactivate a Severity Levels record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.SeverityLevel, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<SeverityLevelDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class SeverityLevelEndpoints : IEndpointGroup
     private static async Task<Results<Ok<SeverityLevelDto>, ProblemHttpResult>> UpdateAsync(
         byte severityLevelId, UpdateSeverityLevelRequest request, ISeverityLevelService service, CancellationToken ct) =>
         (await service.UpdateAsync([severityLevelId], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        byte severityLevelId, [FromHeader(Name = "If-Match")] string? ifMatch, ISeverityLevelService service, CancellationToken ct) =>
-        (await service.DeleteAsync([severityLevelId], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class SchedActivityTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{activityType}", DeleteAsync)
-            .WithName("DeleteSchedActivityType")
-            .WithSummary("Deactivate a Private Activity Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.SchedActivityType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<SchedActivityTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class SchedActivityTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<SchedActivityTypeDto>, ProblemHttpResult>> UpdateAsync(
         string activityType, UpdateSchedActivityTypeRequest request, ISchedActivityTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([activityType], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string activityType, [FromHeader(Name = "If-Match")] string? ifMatch, ISchedActivityTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([activityType], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

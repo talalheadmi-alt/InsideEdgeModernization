@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class UnitCostAdjEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{unitCostAdjCd:int}", DeleteAsync)
-            .WithName("DeleteUnitCostAdj")
-            .WithSummary("Deactivate a Unit Cost Adjustment Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.UnitCostAdj, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<UnitCostAdjDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class UnitCostAdjEndpoints : IEndpointGroup
     private static async Task<Results<Ok<UnitCostAdjDto>, ProblemHttpResult>> UpdateAsync(
         byte unitCostAdjCd, UpdateUnitCostAdjRequest request, IUnitCostAdjService service, CancellationToken ct) =>
         (await service.UpdateAsync([unitCostAdjCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        byte unitCostAdjCd, [FromHeader(Name = "If-Match")] string? ifMatch, IUnitCostAdjService service, CancellationToken ct) =>
-        (await service.DeleteAsync([unitCostAdjCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

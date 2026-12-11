@@ -32,7 +32,7 @@ public sealed class SetupSchemaProviderTests
 
         Assert.Equal(["countryCode"], schema.Keys);
         Assert.True(schema.HasActiveFlag);
-        Assert.Equal(SetupDeleteMode.Soft, schema.DeleteMode);
+        Assert.Equal(SetupDeleteMode.None, schema.DeleteMode);
         Assert.Equal("countryCode", schema.Fields[0].Name);
         Assert.Equal("countryName", schema.Fields[1].Name);
 
@@ -158,5 +158,106 @@ public sealed class SetupSchemaProviderTests
             Assert.All(schema.Fields, field =>
                 Assert.False(abbreviations.IsMatch(field.Label), $"{table.Route}.{field.Name} has an unexpanded label '{field.Label}'."));
         }
+    }
+
+    [Fact]
+    public void Every_legacy_override_names_an_existing_table_and_property()
+    {
+        var keys = SetupFieldOverrides.Defaults.Keys
+            .Concat(SetupFieldOverrides.Required)
+            .Concat(SetupFieldOverrides.Hidden)
+            .Concat(SetupFieldOverrides.Ranges.Keys)
+            .Concat(SetupFieldOverrides.MaxLengths.Keys)
+            .Concat(SetupFieldOverrides.TextCases.Keys.Where(key => !key.EndsWith(".*", StringComparison.Ordinal)));
+
+        foreach (var key in keys)
+        {
+            var dot = key.LastIndexOf('.');
+            var table = SetupCatalog.FindByRoute(key[..dot]);
+            Assert.True(table is not null, $"Unknown route in override {key}.");
+            Assert.True(table!.DtoType.GetProperty(key[(dot + 1)..], BindingFlags.Public | BindingFlags.Instance) is not null, $"{key} is not a DTO property.");
+        }
+
+        Assert.All(SetupFieldOverrides.UpperCaseRoutes, route => Assert.NotNull(SetupCatalog.FindByRoute(route)));
+    }
+
+    [Fact]
+    public void Only_report_tables_delete_rows_like_the_legacy_screens()
+    {
+        Assert.All(SetupCatalog.Tables, table =>
+            Assert.Equal(table.Route.StartsWith("automated-reports/", StringComparison.Ordinal) ? SetupDeleteMode.Hard : SetupDeleteMode.None, table.DeleteMode));
+    }
+
+    [Theory]
+    [InlineData("service-types", "internalTktInd", "Y")]
+    [InlineData("service-types", "coordInd", "Y")]
+    [InlineData("service-types", "commonInd", "N")]
+    [InlineData("service-types", "engineeringInd", "N")]
+    [InlineData("employee-types", "zoneReqInd", "N")]
+    [InlineData("employee-types", "dispatchZoneReqInd", "N")]
+    [InlineData("contract-coverages", "monitoringInd", "Y")]
+    [InlineData("countries", "usTerritoryInd", "Y")]
+    [InlineData("states", "latLongInd", "Y")]
+    [InlineData("states", "taxableProdInd", "N")]
+    [InlineData("reason-codes", "commentsReqInd", "N")]
+    [InlineData("activity-types", "workTimeInd", "Y")]
+    [InlineData("product-types", "clientOwnedInd", "Y")]
+    [InlineData("product-types", "maintResponseInd", "Y")]
+    [InlineData("country-shipping-requirements", "reqInd", "Y")]
+    [InlineData("appointment-types", "dueTime", "00:00:00")]
+    [InlineData("shipping-methods", "discountPct", "0.00")]
+    [InlineData("product-market-value-factors", "rate", "0.0000")]
+    public void New_rows_start_with_the_legacy_grid_values(string route, string field, string value) =>
+        Assert.Equal(value, Field(Schema(route), field).DefaultValue);
+
+    [Fact]
+    public void Product_indicator_is_a_code_list_not_a_flag()
+    {
+        var schema = Schema("contract-coverages");
+
+        var product = Field(schema, "prodInd");
+        Assert.Equal(SetupFieldTypes.String, product.Type);
+        Assert.Equal("business-data/PRODIND", product.Lookup?.Route);
+        Assert.Equal("business-data/SPAREIND/display", Field(schema, "spareDesc").Lookup?.Route);
+        Assert.Equal("business-data/LABORPROVIDED/display", Field(schema, "laborProvided").Lookup?.Route);
+        Assert.Equal(SetupFieldTypes.Flag, Field(schema, "monitoringInd").Type);
+    }
+
+    [Fact]
+    public void Columns_the_legacy_screen_does_not_show_are_hidden_but_still_sent()
+    {
+        var schema = Schema("offices");
+
+        var address = Field(schema, "officeAddr1");
+        Assert.True(address is { Hidden: true, ShowInList: false, EditableOnUpdate: true });
+        Assert.False(Field(schema, "officeDesc").Hidden);
+        Assert.True(Field(Schema("countries"), "phoneCode").Hidden);
+        Assert.True(Field(Schema("product-classes"), "activeInd") is { Hidden: true, ShowInList: false });
+    }
+
+    [Fact]
+    public void Required_ranges_and_lengths_come_from_the_legacy_grid()
+    {
+        Assert.True(Field(Schema("states"), "zone").Required);
+        Assert.True(Field(Schema("severity-levels"), "resolveMinutes").Required);
+
+        var location = Field(Schema("offices"), "officeLocation");
+        Assert.Equal((0m, 32767m), (location.Min, location.Max));
+        var transit = Field(Schema("country-shipping-methods"), "transitDays");
+        Assert.Equal((0m, 99m), (transit.Min, transit.Max));
+        var price = Field(Schema("packages"), "mfgListPrice");
+        Assert.Equal(0m, price.Min);
+        Assert.NotNull(price.Max);
+
+        Assert.Equal(25, Field(Schema("shipping-carriers"), "carrierWebAddr").MaxLength);
+    }
+
+    [Fact]
+    public void Billing_periods_pick_year_and_month_from_the_legacy_lists()
+    {
+        var schema = Schema("billing-periods");
+
+        Assert.Equal("business-data/YEAR/display", Field(schema, "periodYr").Lookup?.Route);
+        Assert.Equal("business-data/MONTH/display", Field(schema, "periodMo").Lookup?.Route);
     }
 }

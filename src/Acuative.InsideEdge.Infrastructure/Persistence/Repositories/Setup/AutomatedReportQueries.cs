@@ -1,54 +1,129 @@
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
-using Dapper;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
-/// <summary>Parameterized read-only SQL of the Client Inventory / Client Receiving report screens (legacy component queries).</summary>
-public sealed class AutomatedReportQueries(IDapperContext dapper) : IAutomatedReportQueries
+/// <summary>
+/// Read-only LINQ queries of the Client Inventory / Client Receiving report screens (legacy component queries) over
+/// the legacy client, client_contract, subclient, app_attribute, app_attribute_template and app_lookup tables.
+/// </summary>
+public sealed class AutomatedReportQueries(AppDbContext context) : IAutomatedReportQueries
 {
-    public Task<IReadOnlyList<ReportClientOption>> GetClientsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<ReportClientOption>(
-            "SELECT [client_id] AS ClientId, RTRIM(ISNULL([client_name], '')) AS ClientName, ISNULL(RTRIM([active_ind]), 'N') AS ActiveInd " +
-            "FROM [dbo].[client] ORDER BY [client_name], [client_id];",
-            ct: ct);
+    /// <summary>The size of app_lookup.group_name (varchar(20)).</summary>
+    private const int GroupNameLength = 20;
 
-    public async Task<bool> ClientExistsAsync(int clientId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM [dbo].[client] WHERE [client_id] = @clientId;", new { clientId }, ct: ct) > 0;
+    public async Task<IReadOnlyList<ReportClientOption>> GetClientsAsync(CancellationToken ct = default) =>
+        await context.Set<Client>()
+            .AsNoTracking()
+            .OrderBy(c => c.ClientName)
+            .ThenBy(c => c.ClientId)
+            .Select(c => new ReportClientOption(c.ClientId, c.ClientName.TrimEnd(), c.ActiveIndicator.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<ReportContractOption>> GetActiveContractsAsync(int clientId, CancellationToken ct = default) =>
-        dapper.QueryAsync<ReportContractOption>(
-            "SELECT [client_id] AS ClientId, RTRIM([contract_cd]) AS ContractCd, [contract_name] AS ContractName, CAST([end_dt] AS datetime) AS EndDt " +
-            "FROM [dbo].[client_contract] WHERE [client_id] = @clientId AND [end_dt] > GETDATE() ORDER BY [contract_cd];",
-            new { clientId },
-            ct: ct);
+    public Task<bool> ClientExistsAsync(int clientId, CancellationToken ct = default) =>
+        context.Set<Client>().AnyAsync(c => c.ClientId == clientId, ct);
 
-    public Task<IReadOnlyList<string>> GetContractCodesAsync(int clientId, CancellationToken ct = default) =>
-        dapper.QueryAsync<string>(
-            "SELECT RTRIM([contract_cd]) FROM [dbo].[client_contract] WHERE [client_id] = @clientId;", new { clientId }, ct: ct);
+    public async Task<IReadOnlyList<ReportContractOption>> GetActiveContractsAsync(int clientId, CancellationToken ct = default) =>
+        await context.Set<ClientContract>()
+            .AsNoTracking()
+            .Where(c => c.ClientId == clientId && c.EndDate > DateTime.Now)
+            .OrderBy(c => c.ContractCode)
+            .Select(c => new ReportContractOption(c.ClientId, c.ContractCode.TrimEnd(), c.ContractName, c.EndDate))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<ReportSubclientOption>> GetActiveSubclientsAsync(int clientId, CancellationToken ct = default) =>
-        dapper.QueryAsync<ReportSubclientOption>(
-            "SELECT [subclient_id] AS SubclientId, RTRIM(ISNULL([subclient_name], '')) AS SubclientName " +
-            "FROM [dbo].[subclient] WHERE [client_id] = @clientId AND [active_ind] = 'Y' ORDER BY [subclient_id];",
-            new { clientId },
-            ct: ct);
+    public async Task<IReadOnlyList<string>> GetContractCodesAsync(int clientId, CancellationToken ct = default) =>
+        await context.Set<ClientContract>()
+            .AsNoTracking()
+            .Where(c => c.ClientId == clientId)
+            .Select(c => c.ContractCode.TrimEnd())
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<int>> GetSubclientIdsAsync(int clientId, CancellationToken ct = default) =>
-        dapper.QueryAsync<int>("SELECT [subclient_id] FROM [dbo].[subclient] WHERE [client_id] = @clientId;", new { clientId }, ct: ct);
+    public async Task<IReadOnlyList<ReportSubclientOption>> GetActiveSubclientsAsync(int clientId, CancellationToken ct = default) =>
+        await context.Set<Subclient>()
+            .AsNoTracking()
+            .Where(s => s.ClientId == clientId && s.ActiveIndicator == "Y")
+            .OrderBy(s => s.SubclientId)
+            .Select(s => new ReportSubclientOption(s.SubclientId, s.SubclientName.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<SerialAttributeOption>> GetSerialAttributesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<SerialAttributeOption>(
-            "SELECT CONCAT(a.[template_id], '-', a.[attribute_id]) AS Id, CONCAT(RTRIM(t.[template_name]), ' - ', RTRIM(a.[attribute_name])) AS Label " +
-            "FROM [dbo].[app_attribute] a INNER JOIN [dbo].[app_attribute_template] t ON a.[template_id] = t.[template_id] " +
-            "WHERE t.[table_name] = 'prod_ser_attribute' AND a.[active_ind] = 'Y' AND t.[active_ind] = 'Y' " +
-            "ORDER BY t.[seq_num], a.[seq_num];",
-            ct: ct);
+    public async Task<IReadOnlyList<int>> GetSubclientIdsAsync(int clientId, CancellationToken ct = default) =>
+        await context.Set<Subclient>()
+            .AsNoTracking()
+            .Where(s => s.ClientId == clientId)
+            .Select(s => s.SubclientId)
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<AppLookupOption>> GetAppLookupAsync(string groupName, CancellationToken ct = default) =>
-        dapper.QueryAsync<AppLookupOption>(
-            "SELECT TRY_CAST([lookup_val] AS int) AS Value, RTRIM(ISNULL([lookup_desc], '')) AS Label FROM [dbo].[app_lookup] " +
-            "WHERE [group_name] = @groupName AND TRY_CAST([lookup_val] AS int) IS NOT NULL ORDER BY [seq_num];",
-            new { groupName = new DbString { Value = groupName, IsAnsi = true } },
-            ct: ct);
+    public async Task<IReadOnlyList<SerialAttributeOption>> GetSerialAttributesAsync(CancellationToken ct = default) =>
+        await (
+            from attribute in context.Set<AppAttribute>().AsNoTracking()
+            join template in context.Set<AppAttributeTemplate>().AsNoTracking() on attribute.TemplateId equals template.TemplateId
+            where template.TableName == "prod_ser_attribute" && attribute.ActiveIndicator == "Y" && template.ActiveIndicator == "Y"
+            orderby template.SequenceNumber, attribute.SequenceNumber
+            select new SerialAttributeOption(
+                attribute.TemplateId.ToString() + "-" + attribute.AttributeId.ToString(),
+                template.TemplateName.TrimEnd() + " - " + attribute.AttributeName.TrimEnd()))
+            .ToListAsync(ct);
+
+    public async Task<IReadOnlyList<AppLookupOption>> GetAppLookupAsync(string groupName, CancellationToken ct = default)
+    {
+        // The varchar(20) parameter would be truncated; the column can only equal a longer value up to trailing spaces.
+        if (groupName is null || groupName.TrimEnd(' ').Length > GroupNameLength)
+            return [];
+
+        var group = groupName.TrimEnd(' ');
+        var rows = await context.Set<AppLookup>()
+            .AsNoTracking()
+            .Where(l => l.GroupName == group)
+            .OrderBy(l => l.SequenceNumber)
+            .Select(l => new { l.LookupValue, Label = (l.LookupDescription ?? "").TrimEnd() })
+            .ToListAsync(ct);
+
+        // TRY_CAST(lookup_val AS int) has no EF translation: the group's rows are converted here with the same rules.
+        var options = new List<AppLookupOption>(rows.Count);
+        foreach (var row in rows)
+        {
+            if (TryCastToInt(row.LookupValue) is { } value)
+                options.Add(new AppLookupOption(value, row.Label));
+        }
+
+        return options;
+    }
+
+    /// <summary>
+    /// SQL Server TRY_CAST(varchar AS int): surrounding spaces ignored, one optional sign followed by optional spaces,
+    /// then ASCII digits only (none gives 0), within the int range; anything else is NULL.
+    /// </summary>
+    private static int? TryCastToInt(string? text)
+    {
+        if (text is null)
+            return null;
+
+        var value = text.Trim(' ');
+        var index = 0;
+        var negative = false;
+        if (index < value.Length && (value[index] == '+' || value[index] == '-'))
+        {
+            negative = value[index] == '-';
+            index++;
+            while (index < value.Length && value[index] == ' ')
+                index++;
+        }
+
+        long number = 0;
+        for (; index < value.Length; index++)
+        {
+            var character = value[index];
+            if (character is < '0' or > '9')
+                return null;
+
+            number = (number * 10) + (character - '0');
+            if (number > 2147483648L)
+                return null;
+        }
+
+        number = negative ? -number : number;
+        return number is < int.MinValue or > int.MaxValue ? null : (int)number;
+    }
 }

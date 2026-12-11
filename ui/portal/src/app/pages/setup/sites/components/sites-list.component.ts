@@ -17,6 +17,7 @@ import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/compo
 import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
 import { formatToMask } from '../../../../shared/utils/input-mask';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
+import { DEACTIVATE_ACTION, RecordDeactivationService, inactiveCopy, isActiveFlag } from '../../state/record-deactivation';
 import { cleanSearchValue, searchError } from '../rules/site-form.rules';
 import { SiteCommentsDialogComponent, SiteCommentsDialogData } from './site-comments-dialog.component';
 import { SiteContactsDialogComponent, SiteContactsDialogData } from './site-contacts-dialog.component';
@@ -131,6 +132,7 @@ export class SitesListComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(SitesApiService);
+  private readonly deactivation = inject(RecordDeactivationService);
   private readonly dialogs = inject(DialogService);
   private readonly navigation = inject(NavigationService);
   private readonly permissions = inject(MenuPermissionService);
@@ -341,6 +343,7 @@ export class SitesListComponent {
       { id: 'contacts', label: 'Contacts', icon: 'view', testId: 'row-contacts' },
       { id: 'comments', label: 'Comments', icon: 'view', testId: 'row-comments' },
       { id: 'history', label: 'Site History', icon: 'view', testId: 'row-history' },
+      ...(edit && isActiveFlag(row['activeInd']) ? [DEACTIVATE_ACTION] : []),
     ];
   }
 
@@ -352,6 +355,18 @@ export class SitesListComponent {
     else if (id === 'contacts') this.openContacts(siteId, siteName, locked);
     else if (id === 'comments') this.openComments(siteId, siteName, locked);
     else if (id === 'history') this.openHistory(siteId, siteName);
+    else if (id === 'deactivate' && this.canEdit(row['siteLockedInd'])) this.deactivate(siteId, siteName);
+  }
+
+  private deactivate(siteId: number, siteName: string): void {
+    this.deactivation
+      .deactivate({
+        name: `Site ${siteId} ${siteName}`.trim(),
+        load: () => this.api.get(siteId),
+        save: (record) => this.api.update(siteId, inactiveCopy(record, 'activeInd')),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
   }
 
   create(): void {

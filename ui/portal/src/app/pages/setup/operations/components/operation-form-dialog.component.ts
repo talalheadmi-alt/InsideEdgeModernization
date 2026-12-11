@@ -34,6 +34,9 @@ export const MENU_OPERATION_NOTE = "This is the menu's own permission. Rename, m
 
 type ControlName = 'menuId' | 'operName';
 
+/** Legacy message 10002 ({0} = Operation). */
+export const SAVE_OPERATION_MESSAGE = 'Do you want to save the operation?';
+
 /** Add or edit one operation (read-only without Update). Fields and rules of legacy Security\OperationMaster.cs. */
 @Component({
   selector: 'app-operation-form-dialog',
@@ -151,6 +154,15 @@ export class OperationFormDialogComponent implements OnInit {
       return;
     }
     this.formError.set(null);
+    // Legacy OperationMaster asks message 10002 (SAVE_MESS) before saving; No leaves the form as it is.
+    this.confirmations
+      .confirm({ title: 'Save changes?', message: SAVE_OPERATION_MESSAGE, confirmLabel: 'Save' })
+      .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.persist());
+  }
+
+  /** Sends the validated form to the API. */
+  private persist(): void {
     this.conflict.set(false);
     const payload = this.buildPayload();
     const record = this.record();

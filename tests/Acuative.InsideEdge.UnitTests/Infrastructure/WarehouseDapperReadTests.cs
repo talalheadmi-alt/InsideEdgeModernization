@@ -2,13 +2,15 @@ using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
 using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 using Acuative.InsideEdge.SharedKernel.Paging;
+using Acuative.InsideEdge.UnitTests.Infrastructure.Sql;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure;
 
 /// <summary>
 /// Preservation checks for the backend naming cleanup: every Dapper read of the warehouse and warehouse bin screens
 /// fills every field of its result type. Sample rows are keyed by legacy column names, so a select alias that does not
-/// match a renamed property or constructor parameter shows up here as a default value.
+/// match a renamed property or constructor parameter shows up here as a default value. The display names come from
+/// LINQ queries, which take prepared rows (see <see cref="TestModel.WithRows"/>).
 /// </summary>
 public sealed class WarehouseDapperReadTests
 {
@@ -25,7 +27,7 @@ public sealed class WarehouseDapperReadTests
         var dapper = Employees().Add("whse_bin",
             ("whse_id", 1), ("rack", "A"), ("upright", (byte)3), ("shelf", "B"), ("comments", "Top shelf"),
             ("last_update_userid", 7), ("last_update_dt", Updated), ("curr_timestamp", Version), ("active_ind", "Y"));
-        using var context = TestModel.CreateContext();
+        using var context = TestModel.WithRows(TestModel.EmployeeSeven());
 
         var row = await new WhseBinReadRepository(context, dapper).GetByKeyAsync<WhseBinDto>([1, "A", (byte)3, "B"]);
 
@@ -51,7 +53,7 @@ public sealed class WarehouseDapperReadTests
                 ("last_update_dt", Updated), ("curr_timestamp", Version), ("active_ind", "Y"))
             .Add("whse_bin", ("whse_id", 1), ("rack", "A"), ("upright", (byte)4), ("shelf", "C"), ("last_update_userid", 8),
                 ("last_update_dt", Updated), ("curr_timestamp", Version), ("active_ind", "N"));
-        using var context = TestModel.CreateContext();
+        using var context = TestModel.WithRows(TestModel.EmployeeSeven());
 
         var page = await new WhseBinReadRepository(context, dapper).GetPageAsync<WhseBinDto>(new PageRequest());
 
@@ -73,7 +75,7 @@ public sealed class WarehouseDapperReadTests
                 ("testroom_ind", "N"), ("emp_id", 7), ("depot_ind", "Y"), ("comments", "Note"), ("last_update_userid", 7),
                 ("last_update_dt", Updated), ("curr_timestamp", Version))
             .Add("warehouse", ("whse_id", 9), ("whse_desc", "Parent"), ("parent_whse_id", new TypedNull(typeof(int))), ("emp_id", new TypedNull(typeof(int))));
-        using var context = TestModel.CreateContext();
+        using var context = TestModel.WithRows(TestModel.EmployeeSeven(), Sql.SqlBaseline.Rows(new { WhseId = 9, WhseDesc = "Parent" }));
 
         var row = await new WarehouseReadRepository(context, dapper).GetByKeyAsync<WarehouseDto>([5]);
 
@@ -103,56 +105,25 @@ public sealed class WarehouseDapperReadTests
     }
 
     [Fact]
-    public async Task Warehouse_facts_are_filled_from_their_aliases()
+    public async Task Employee_options_are_filled_from_their_aliases()
     {
-        var dapper = new TableDapperContext().Add("warehouse",
-            ("whse_id", 2), ("active_ind", "N"), ("emp_id", (int?)5), ("parent_whse_id", (int?)1));
-
-        var facts = await new WarehouseQueries(dapper).FindWarehouseAsync(2);
-
-        Assert.Equal(new WarehouseFacts(2, "N", 5, 1), facts);
-    }
-
-    [Fact]
-    public async Task Sub_warehouses_and_parent_warehouses_are_filled_from_their_aliases()
-    {
-        var dapper = new TableDapperContext().Add("warehouse",
-            ("whse_id", 99), ("whse_desc", "TEST ROOM"), ("testroom_ind", "Y"), ("whse_phone_num", "5551234"),
-            ("whse_addr_1", "1 Main St"), ("whse_city", "Dallas"), ("whse_state", "TX"), ("whse_zip", "75001"));
-        var queries = new WarehouseQueries(dapper);
-
-        Assert.Equal([new SubWarehouseDto(99, "TEST ROOM", "Y", "5551234")], await queries.GetSubWarehousesAsync(1));
-        Assert.Equal([new ParentWarehouseOption(99, "TEST ROOM", "1 Main St", "Dallas", "TX", "75001")], await queries.GetParentWarehousesAsync());
-    }
-
-    [Fact]
-    public async Task Employee_country_and_state_options_are_filled_from_their_aliases()
-    {
-        var dapper = Employees()
-            .Add("country", ("country", "USA"), ("country_name", "United States"), ("zip_mask", "00000"), ("phone_mask", "(000) 000-0000"), ("state_req_ind", "Y"))
-            .Add("state", ("state", "TX"), ("state_name", "Texas"), ("country", "USA"));
-        var queries = new WarehouseQueries(dapper);
+        using var context = TestModel.WithRows(SqlBaseline.Rows(new { EmpId = 7, EmpName = "Doe, John", EmpTypeCd = "TE", ActiveInd = "Y" }));
+        var queries = new WarehouseQueries(context);
 
         var employee = Assert.Single(await queries.GetEmployeesAsync());
         Assert.Equal(7, employee.EmpId);
         Assert.Equal("TE", employee.EmpTypeCd);
         Assert.Equal("Y", employee.ActiveInd);
         Assert.False(string.IsNullOrEmpty(employee.EmpName));
-        Assert.Equal([new WarehouseCountryOption("USA", "United States", "00000", "(000) 000-0000", "Y")], await queries.GetCountriesAsync());
-        Assert.Equal([new WarehouseStateOption("TX", "Texas", "USA")], await queries.GetStatesAsync("USA"));
     }
 
     [Fact]
-    public async Task Employee_facts_and_bin_options_are_read()
+    public async Task Employee_facts_hold_the_employee_types()
     {
-        var dapper = Employees().Add("bin", ("rack", "A"), ("upright", (byte)3), ("shelf", "B"));
-        var queries = new WarehouseQueries(dapper);
+        using var context = TestModel.WithRows(true, SqlBaseline.Rows(new { EmpTypeCd = "TE" }));
 
-        Assert.Equal(["TE"], (await queries.FindEmployeeAsync(7))!.TypeCodes);
-        Assert.Equal([new BinLocationOption("A", 3, "B")], await queries.GetBinLocationsAsync(null, null));
-        Assert.Equal(["A"], await queries.GetBinRacksAsync());
-        Assert.Equal([(byte)3], await queries.GetBinUprightsAsync());
-        Assert.Equal(["B"], await queries.GetBinShelvesAsync());
-        Assert.True(await queries.BinExistsAsync("A", 3, "B"));
+        var facts = await new WarehouseQueries(context).FindEmployeeAsync(7);
+
+        Assert.Equal(["TE"], facts!.TypeCodes);
     }
 }

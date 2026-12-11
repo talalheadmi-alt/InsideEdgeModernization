@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class CircuitSignalingTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{signalingTypeCd}", DeleteAsync)
-            .WithName("DeleteCircuitSignalingType")
-            .WithSummary("Deactivate a Circuit Signaling Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.CircuitSignalingType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<CircuitSignalingTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class CircuitSignalingTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<CircuitSignalingTypeDto>, ProblemHttpResult>> UpdateAsync(
         string signalingTypeCd, UpdateCircuitSignalingTypeRequest request, ICircuitSignalingTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([signalingTypeCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string signalingTypeCd, [FromHeader(Name = "If-Match")] string? ifMatch, ICircuitSignalingTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([signalingTypeCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class PackageEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{packageCd}", DeleteAsync)
-            .WithName("DeletePackage")
-            .WithSummary("Deactivate a Packages record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.Package, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<PackageDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class PackageEndpoints : IEndpointGroup
     private static async Task<Results<Ok<PackageDto>, ProblemHttpResult>> UpdateAsync(
         string packageCd, UpdatePackageRequest request, IPackageService service, CancellationToken ct) =>
         (await service.UpdateAsync([packageCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string packageCd, [FromHeader(Name = "If-Match")] string? ifMatch, IPackageService service, CancellationToken ct) =>
-        (await service.DeleteAsync([packageCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

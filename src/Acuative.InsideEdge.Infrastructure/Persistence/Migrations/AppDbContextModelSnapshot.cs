@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208141059_PortalLegacyMappings";
+    public override string LastMigrationId => "20261211215933_LegacyQueryMappings";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -504,6 +504,234 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.CcRptClientInventory", b =>
+            {
+                var recordId = b.Property<int>("RecordId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("record_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(recordId);
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("AppAttributes")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("app_attributes");
+
+                b.Property<string>("BccEmail")
+                    .HasMaxLength(250)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(250)")
+                    .HasColumnName("bcc_email");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(300)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(300)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("ContractCd")
+                    .HasMaxLength(2800)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(2800)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<int>("ExcelFriendly")
+                    .HasColumnType("int")
+                    .HasColumnName("excel_friendly");
+
+                b.Property<int>("IncludeClientPo")
+                    .HasColumnType("int")
+                    .HasColumnName("include_client_po");
+
+                b.Property<int>("IncludeField")
+                    .HasColumnType("int")
+                    .HasColumnName("include_field");
+
+                b.Property<int>("IncludeSubWhse")
+                    .HasColumnType("int")
+                    .HasColumnName("include_sub_whse");
+
+                b.Property<int>("IncludeVendor")
+                    .HasColumnType("int")
+                    .HasColumnName("include_vendor");
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int>("OnlyShortages")
+                    .HasColumnType("int")
+                    .HasColumnName("only_shortages");
+
+                b.Property<int>("ReportType")
+                    .HasColumnType("int")
+                    .HasColumnName("report_type");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("RptFormat")
+                    .IsRequired()
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("rpt_format")
+                    .IsFixedLength();
+
+                b.Property<string>("RptFreq")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("rpt_freq")
+                    .IsFixedLength();
+
+                b.Property<string>("ToEmail")
+                    .IsRequired()
+                    .HasMaxLength(1500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(1500)")
+                    .HasColumnName("to_email");
+
+                b.HasKey("RecordId");
+
+                b.ToTable("cc_rpt_client_inventory", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.CcRptClientReceiving", b =>
+            {
+                var recordId = b.Property<int>("RecordId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("record_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(recordId);
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("AppAttributes")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("app_attributes");
+
+                b.Property<string>("BccEmail")
+                    .HasMaxLength(250)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(250)")
+                    .HasColumnName("bcc_email");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(300)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(300)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("ContractCd")
+                    .HasMaxLength(2800)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(2800)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<int>("ExcelFriendly")
+                    .HasColumnType("int")
+                    .HasColumnName("excel_friendly");
+
+                b.Property<int>("IncludeRma")
+                    .HasColumnType("int")
+                    .HasColumnName("include_rma");
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int>("ReportType")
+                    .HasColumnType("int")
+                    .HasColumnName("report_type");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("RptFormat")
+                    .IsRequired()
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("rpt_format")
+                    .IsFixedLength();
+
+                b.Property<string>("RptFreq")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("rpt_freq")
+                    .IsFixedLength();
+
+                b.Property<string>("SubclientId")
+                    .HasMaxLength(250)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(250)")
+                    .HasColumnName("subclient_id");
+
+                b.Property<string>("ToEmail")
+                    .IsRequired()
+                    .HasMaxLength(1500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(1500)")
+                    .HasColumnName("to_email");
+
+                b.HasKey("RecordId");
+
+                b.ToTable("cc_rpt_client_receiving", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
         modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.CcRptCodeOff", b =>
             {
                 var recordId = b.Property<int>("RecordId")
@@ -864,6 +1092,53 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.CcShipMethod", b =>
+            {
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ContractCd")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<string>("ShipCd")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("ship_cd")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("MarkupPct")
+                    .HasPrecision(5, 2)
+                    .HasColumnType("decimal(5,2)")
+                    .HasColumnName("markup_pct");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ClientId", "ContractCd", "ShipCd");
+
+                b.ToTable("cc_ship_method", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
         modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.CircuitInterfaceType", b =>
             {
                 b.Property<string>("ConnectorTypeCd")
@@ -1168,6 +1443,129 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("BusTypeCd");
 
                 b.ToTable("client_bus_type", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.ClientSiteStatus", b =>
+            {
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ClientUid")
+                    .HasMaxLength(28)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(28)")
+                    .HasColumnName("client_uid");
+
+                b.Property<string>("StatusCd")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusTypeInd")
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("status_type_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("DefaultInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("default_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ClientId", "ClientUid", "StatusCd", "StatusTypeInd");
+
+                b.ToTable("client_site_status", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.ClientSiteType", b =>
+            {
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ClientUid")
+                    .HasMaxLength(28)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(28)")
+                    .HasColumnName("client_uid");
+
+                b.Property<string>("SiteTypeCd")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("site_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("DefaultInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("default_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ClientId", "ClientUid", "SiteTypeCd");
+
+                b.ToTable("client_site_type", "dbo", t =>
                     {
                         t.ExcludeFromMigrations();
                     });
@@ -2192,6 +2590,54 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.EmployeeSkillAssignment", b =>
+            {
+                b.Property<string>("SkillCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("emp_skill_cd")
+                    .IsFixedLength();
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime?>("EndDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("end_dt");
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("Proficiency")
+                    .HasColumnType("decimal(2,1)")
+                    .HasColumnName("emp_skill_proficiency");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<DateTime?>("StartDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("start_dt");
+
+                b.HasKey("SkillCode", "EmployeeId");
+
+                b.ToTable("emp_emp_skill_set", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
         modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.EquipMounting", b =>
             {
                 b.Property<string>("EquipMountingCd")
@@ -2309,6 +2755,107 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("LaborClassCd");
 
                 b.ToTable("labor_class", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.LaborCode", b =>
+            {
+                b.Property<string>("LaborCd")
+                    .HasMaxLength(24)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(24)")
+                    .HasColumnName("labor_cd");
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("CommonInd")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("common_ind")
+                    .IsFixedLength();
+
+                b.Property<decimal?>("Etc")
+                    .HasPrecision(5, 2)
+                    .HasColumnType("decimal(5,2)")
+                    .HasColumnName("etc");
+
+                b.Property<string>("LaborClassCd")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("labor_class_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("LaborDesc")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(80)")
+                    .HasColumnName("labor_desc");
+
+                b.Property<string>("LaborTypeCd")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("labor_type_cd")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal?>("ListPrice")
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("list_price");
+
+                b.Property<short?>("NumOfTrips")
+                    .HasColumnType("smallint")
+                    .HasColumnName("num_of_trips");
+
+                b.Property<string>("RestrictedInd")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("restricted_ind")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("TaxCdType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("tax_cd_type");
+
+                b.HasKey("LaborCd");
+
+                b.ToTable("labor", "dbo", t =>
                     {
                         t.ExcludeFromMigrations();
                     });
@@ -2434,6 +2981,130 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("LineTypeCd");
 
                 b.ToTable("line_type", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.Manufacturer", b =>
+            {
+                var manufId = b.Property<int>("ManufId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(manufId);
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("AllowCodeoffInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("allow_codeoff_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("GlManufCd")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("gl_manuf_cd")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("ManufAddr1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("manuf_addr_1");
+
+                b.Property<string>("ManufAddr2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("manuf_addr_2");
+
+                b.Property<string>("ManufCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("manuf_city");
+
+                b.Property<string>("ManufCountry")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("manuf_country")
+                    .IsFixedLength();
+
+                b.Property<string>("ManufName")
+                    .IsRequired()
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("manuf_name");
+
+                b.Property<string>("ManufPhoneExt")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("manuf_phone_ext")
+                    .IsFixedLength();
+
+                b.Property<string>("ManufPhoneNum")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("manuf_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("ManufShortName")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(8)")
+                    .HasColumnName("manuf_short_name");
+
+                b.Property<string>("ManufState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("manuf_state")
+                    .IsFixedLength();
+
+                b.Property<string>("ManufZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("manuf_zip")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ManufId");
+
+                b.ToTable("manufacturer", "dbo", t =>
                     {
                         t.ExcludeFromMigrations();
                     });
@@ -4098,6 +4769,164 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.Vendor", b =>
+            {
+                var vndrId = b.Property<int>("VndrId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("vndr_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(vndrId);
+
+                b.Property<string>("AcctngVndrCd")
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(8)")
+                    .HasColumnName("acctng_vndr_cd");
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("EnteredDt")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("entered_dt");
+
+                b.Property<string>("FedTaxId")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(9)")
+                    .HasColumnName("fed_tax_id");
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("TermsCd")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("terms_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("VndrAddr1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("vndr_addr_1");
+
+                b.Property<string>("VndrAddr2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("vndr_addr_2");
+
+                b.Property<string>("VndrCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("vndr_city");
+
+                b.Property<string>("VndrCountry")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("vndr_country")
+                    .IsFixedLength();
+
+                b.Property<string>("VndrCustId")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("vndr_cust_id");
+
+                b.Property<string>("VndrEmail")
+                    .HasMaxLength(200)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(200)")
+                    .HasColumnName("vndr_email");
+
+                b.Property<string>("VndrName")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("vndr_name");
+
+                b.Property<string>("VndrOrdEmail")
+                    .HasMaxLength(200)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(200)")
+                    .HasColumnName("vndr_ord_email");
+
+                b.Property<string>("VndrPhoneExt")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("vndr_phone_ext")
+                    .IsFixedLength();
+
+                b.Property<string>("VndrPhoneNum")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("vndr_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("VndrState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("vndr_state")
+                    .IsFixedLength();
+
+                b.Property<string>("VndrTypeCd")
+                    .IsRequired()
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("vndr_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("VndrWebAddr")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("vndr_web_addr");
+
+                b.Property<string>("VndrZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("vndr_zip")
+                    .IsFixedLength();
+
+                b.HasKey("VndrId");
+
+                b.ToTable("vendor", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
         modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.VndrType", b =>
             {
                 b.Property<string>("VndrTypeCd")
@@ -4140,6 +4969,138 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("VndrTypeCd");
 
                 b.ToTable("vndr_type", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Domain.Setup.Warehouse", b =>
+            {
+                var whseId = b.Property<int>("WhseId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("whse_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(whseId);
+
+                b.Property<string>("ActiveInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(500)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("DepotInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("depot_ind")
+                    .IsFixedLength();
+
+                b.Property<int?>("EmpId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime>("LastUpdateDt")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("ParentWhseId")
+                    .HasColumnType("int")
+                    .HasColumnName("parent_whse_id");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("TestroomInd")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("testroom_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("WhseAddr1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("whse_addr_1");
+
+                b.Property<string>("WhseAddr2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("whse_addr_2");
+
+                b.Property<string>("WhseCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("whse_city");
+
+                b.Property<string>("WhseCountry")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("whse_country")
+                    .IsFixedLength();
+
+                b.Property<string>("WhseDesc")
+                    .IsRequired()
+                    .HasMaxLength(65)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(65)")
+                    .HasColumnName("whse_desc");
+
+                b.Property<string>("WhseLocation")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("whse_location");
+
+                b.Property<string>("WhsePhoneNum")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("whse_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("WhseState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("whse_state")
+                    .IsFixedLength();
+
+                b.Property<string>("WhseZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("whse_zip")
+                    .IsFixedLength();
+
+                b.HasKey("WhseId");
+
+                b.ToTable("warehouse", "dbo", t =>
                     {
                         t.ExcludeFromMigrations();
                     });
@@ -4271,7 +5232,1622 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyEmployee", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.AppAttribute", b =>
+            {
+                b.Property<int>("TemplateId")
+                    .HasColumnType("int")
+                    .HasColumnName("template_id")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<int>("AttributeId")
+                    .HasColumnType("int")
+                    .HasColumnName("attribute_id");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("AttributeDescription")
+                    .HasMaxLength(80)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(80)")
+                    .HasColumnName("attribute_desc");
+
+                b.Property<string>("AttributeName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("attribute_name");
+
+                b.Property<int>("DataTypeId")
+                    .HasColumnType("int")
+                    .HasColumnName("data_type_id");
+
+                b.Property<int>("DataValidationId")
+                    .HasColumnType("int")
+                    .HasColumnName("data_validation_id");
+
+                b.Property<object>("DefaultValue")
+                    .HasColumnType("sql_variant")
+                    .HasColumnName("default_value");
+
+                b.Property<string>("IsClientVisible")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("is_client_visible")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("IsEditable")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("is_editable")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("IsReportable")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("is_reportable")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("IsScreenVisible")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("is_screen_visible")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int?>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int?>("SequenceNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("seq_num");
+
+                b.HasKey("TemplateId", "AttributeId");
+
+                b.ToTable("app_attribute", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.AppAttributeTemplate", b =>
+            {
+                b.Property<int>("TemplateId")
+                    .HasColumnType("int")
+                    .HasColumnName("template_id");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int?>("SequenceNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("seq_num");
+
+                b.Property<string>("TableName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("table_name");
+
+                b.Property<string>("TemplateName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("template_name");
+
+                b.HasKey("TemplateId");
+
+                b.ToTable("app_attribute_template", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.AppLookup", b =>
+            {
+                var lookupId = b.Property<int>("LookupId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("lookup_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(lookupId);
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("ColumnRef")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("column_ref");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(250)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(250)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("GroupName")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("group_name");
+
+                b.Property<DateTime?>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int?>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("LookupDescription")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("lookup_desc");
+
+                b.Property<string>("LookupValue")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("lookup_val");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int>("SequenceNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("seq_num");
+
+                b.HasKey("LookupId");
+
+                b.ToTable("app_lookup", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.BundledProduct", b =>
+            {
+                b.Property<string>("BundledProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("bundled_prod_id");
+
+                b.Property<int>("BundledManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("bundled_manuf_id");
+
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int>("Quantity")
+                    .HasColumnType("int")
+                    .HasColumnName("qty");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("BundledProductId", "BundledManufacturerId", "ProductId", "ManufacturerId");
+
+                b.ToTable("bundled_prod", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.CherwellApprovedClient", b =>
+            {
+                b.Property<int>("RecordId")
+                    .HasColumnType("int")
+                    .HasColumnName("rec_id");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<bool>("CaDeviceSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("ca_device_sync")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("CaLandscapeId")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("ca_landscape_id");
+
+                b.Property<string>("CaLandscapeName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ca_landscape_name");
+
+                b.Property<int?>("CaLocationLevel")
+                    .HasColumnType("int")
+                    .HasColumnName("ca_location_level");
+
+                b.Property<bool>("CaModuleSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("ca_module_sync")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<bool>("CaSiteHealthSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("ca_site_health_sync")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<bool>("CanSubmitServiceRequests")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("can_submit_service_requests")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<bool>("ChangeApprovalRequired")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("change_approval_required")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("ChangeOwner")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("change_owner");
+
+                b.Property<bool>("ChwSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("chw_sync")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<bool>("CircuitSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("circuit_sync")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ClientName")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("client_name");
+
+                b.Property<string>("ClientUserId")
+                    .IsRequired()
+                    .HasMaxLength(28)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(28)")
+                    .HasColumnName("client_uid");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<DateTime>("CreatedDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<bool?>("FileUploadsEnabled")
+                    .HasColumnType("bit")
+                    .HasColumnName("file_uploads_enabled");
+
+                b.Property<string>("FilesharePath")
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(500)")
+                    .HasColumnName("fileshare_path");
+
+                b.Property<bool>("FismaSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("fisma_sync")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("FismaSyncGroup")
+                    .HasMaxLength(40)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(40)")
+                    .HasColumnName("fisma_sync_group");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("LocationPrefix")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(5)")
+                    .HasColumnName("location_prefix");
+
+                b.Property<bool>("NoiEnabledDefault")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("noi_enabled_default")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(200)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(200)")
+                    .HasColumnName("notes");
+
+                b.Property<string>("PrimaryLogoUrl")
+                    .HasMaxLength(300)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(300)")
+                    .HasColumnName("primary_logo_url");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("SecondaryLogoUrl")
+                    .HasMaxLength(300)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(300)")
+                    .HasColumnName("secondary_logo_url");
+
+                b.Property<bool>("ShowAcuativeLogo")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("show_acuative_logo")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<bool>("ShowBillingData")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("show_billing_data")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<bool>("ShowInCircuitsPortal")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("show_in_circuits_portal")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<bool>("ShowInClientPortal")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("show_in_client_portal")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<string>("SiteLabel")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("site_label")
+                    .HasDefaultValueSql("('Site')");
+
+                b.Property<bool>("SitesByClient")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("sites_by_client")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("RecordId");
+
+                b.ToTable("chw_approved_clients", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Client", b =>
+            {
+                var clientId = b.Property<int>("ClientId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(clientId);
+
+                b.Property<string>("AccountTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("acct_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToAddress11")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_1_1");
+
+                b.Property<string>("BillToAddress12")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_1_2");
+
+                b.Property<string>("BillToAddress21")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_2_1");
+
+                b.Property<string>("BillToAddress22")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_2_2");
+
+                b.Property<string>("BillToAttentionTo1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_attn_to_1");
+
+                b.Property<string>("BillToAttentionTo2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_attn_to_2");
+
+                b.Property<string>("BillToCcEmail1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_cc_email_1");
+
+                b.Property<string>("BillToCcEmail2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_cc_email_2");
+
+                b.Property<string>("BillToCity1")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("bill_to_city_1");
+
+                b.Property<string>("BillToCity2")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("bill_to_city_2");
+
+                b.Property<string>("BillToCountry1")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_country_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToCountry2")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_country_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToEmail1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_email_1");
+
+                b.Property<string>("BillToEmail2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_email_2");
+
+                b.Property<string>("BillToFaxNumber1")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_fax_num_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToFaxNumber2")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_fax_num_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToName1")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("bill_to_name_1");
+
+                b.Property<string>("BillToName2")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("bill_to_name_2");
+
+                b.Property<string>("BillToPhoneExtension1")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("bill_to_phone_ext_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToPhoneExtension2")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("bill_to_phone_ext_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToPhoneNumber1")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_phone_num_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToPhoneNumber2")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_phone_num_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToState1")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_state_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToState2")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_state_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToZip1")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("bill_to_zip_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToZip2")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("bill_to_zip_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BusinessTypeCode")
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("bus_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ClientAddress1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("client_addr_1");
+
+                b.Property<string>("ClientAddress2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("client_addr_2");
+
+                b.Property<string>("ClientCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("client_city");
+
+                b.Property<string>("ClientCountry")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("client_country")
+                    .IsFixedLength();
+
+                b.Property<string>("ClientName")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("client_name");
+
+                b.Property<string>("ClientPhoneExtension")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("client_phone_ext")
+                    .IsFixedLength();
+
+                b.Property<string>("ClientPhoneNumber")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("client_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("ClientState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("client_state")
+                    .IsFixedLength();
+
+                b.Property<string>("ClientWebAddress")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("client_web_addr");
+
+                b.Property<string>("ClientZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("client_zip")
+                    .IsFixedLength();
+
+                b.Property<string>("CreditApplicationIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("credit_application_ind")
+                    .IsFixedLength();
+
+                b.Property<decimal>("CreditLimitAmount")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(13, 2)
+                    .HasColumnType("decimal(13,2)")
+                    .HasColumnName("credit_limit_amt")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("EstimatedAnnualRevenueAmount")
+                    .HasPrecision(13, 2)
+                    .HasColumnType("decimal(13,2)")
+                    .HasColumnName("est_annual_revenue_amt");
+
+                b.Property<string>("FederalTaxId")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(9)")
+                    .HasColumnName("fed_tax_id");
+
+                b.Property<int?>("FnClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("fn_client_id");
+
+                b.Property<string>("GeographicScope")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("char(30)")
+                    .HasColumnName("geographic_scope")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("InitialDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("initial_dt");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("NumberOfSites")
+                    .HasColumnType("int")
+                    .HasColumnName("num_of_sites");
+
+                b.Property<string>("ResellerIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("reseller_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("TaxExemptFormIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("tax_exempt_form_ind")
+                    .IsFixedLength();
+
+                b.HasKey("ClientId");
+
+                b.ToTable("client", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ClientContract", b =>
+            {
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<int?>("AccountingCustomerCode")
+                    .HasColumnType("int")
+                    .HasColumnName("acctng_cust_cd");
+
+                b.Property<string>("AutoRenewableIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("auto_renewable_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToAddress11")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_1_1");
+
+                b.Property<string>("BillToAddress12")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_1_2");
+
+                b.Property<string>("BillToAddress21")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_2_1");
+
+                b.Property<string>("BillToAddress22")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("bill_to_addr_2_2");
+
+                b.Property<string>("BillToAttentionTo1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_attn_to_1");
+
+                b.Property<string>("BillToAttentionTo2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_attn_to_2");
+
+                b.Property<string>("BillToCcEmail1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_cc_email_1");
+
+                b.Property<string>("BillToCcEmail2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_cc_email_2");
+
+                b.Property<string>("BillToCity1")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("bill_to_city_1");
+
+                b.Property<string>("BillToCity2")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("bill_to_city_2");
+
+                b.Property<string>("BillToCountry1")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_country_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToCountry2")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_country_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToEmail1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_email_1");
+
+                b.Property<string>("BillToEmail2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("bill_to_email_2");
+
+                b.Property<string>("BillToFaxNumber1")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_fax_num_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToFaxNumber2")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_fax_num_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToName1")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("bill_to_name_1");
+
+                b.Property<string>("BillToName2")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("bill_to_name_2");
+
+                b.Property<string>("BillToPhoneExtension1")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("bill_to_phone_ext_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToPhoneExtension2")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("bill_to_phone_ext_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToPhoneNumber1")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_phone_num_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToPhoneNumber2")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("bill_to_phone_num_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToState1")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_state_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToState2")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("bill_to_state_2")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToZip1")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("bill_to_zip_1")
+                    .IsFixedLength();
+
+                b.Property<string>("BillToZip2")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("bill_to_zip_2")
+                    .IsFixedLength();
+
+                b.Property<short?>("BillingIncrement")
+                    .HasColumnType("smallint")
+                    .HasColumnName("billing_increment");
+
+                b.Property<string>("CaTaxExemptCode")
+                    .HasMaxLength(26)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(26)")
+                    .HasColumnName("ca_tax_exempt_cd");
+
+                b.Property<string>("CaTaxExemptIndicator")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("ca_tax_exempt_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("Cc360ValidIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("cc_360_valid_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("ClientUserId")
+                    .HasMaxLength(28)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(28)")
+                    .HasColumnName("client_uid");
+
+                b.Property<decimal>("ContractAmount")
+                    .HasPrecision(13, 2)
+                    .HasColumnType("decimal(13,2)")
+                    .HasColumnName("contract_amt");
+
+                b.Property<string>("ContractName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("contract_name");
+
+                b.Property<string>("DispatchServiceIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("dispatch_service_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("EffectiveDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("effective_dt");
+
+                b.Property<DateTime>("EndDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("end_dt");
+
+                b.Property<int>("EnteredBy")
+                    .HasColumnType("int")
+                    .HasColumnName("entered_by");
+
+                b.Property<string>("ExportFileIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("export_file_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("FinalizedIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("finalized_ind")
+                    .IsFixedLength();
+
+                var identityContractId = b.Property<int>("IdentityContractId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("idty_contract_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(identityContractId);
+
+                b.Property<string>("InvoiceSummaryIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("invoice_summary_ind")
+                    .HasDefaultValueSql("('B')")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("MaintenanceIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("maint_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("ProductSupplier")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("product_supplier")
+                    .IsFixedLength();
+
+                b.Property<string>("RemedyIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("remedy_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("ResellerIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("reseller_ind")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("ServiceDeliveryLevelCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("service_dlvr_level_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ServiceDescription")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("service_desc");
+
+                b.Property<string>("ShowProblemResolutionIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("show_prob_res_ind")
+                    .HasDefaultValueSql("('B')")
+                    .IsFixedLength();
+
+                b.Property<string>("ShowSerialIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("show_serial_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<int?>("SubclientId")
+                    .HasColumnType("int")
+                    .HasColumnName("subclient_id");
+
+                b.Property<string>("TechRepresents")
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("tech_represents")
+                    .IsFixedLength();
+
+                b.Property<string>("TermsCode")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("terms_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("UsaTaxExemptCode")
+                    .HasMaxLength(26)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(26)")
+                    .HasColumnName("usa_tax_exempt_cd");
+
+                b.Property<string>("UsaTaxExemptIndicator")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("usa_tax_exempt_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.HasKey("ClientId", "ContractCode");
+
+                b.ToTable("client_contract", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+
+                        t.HasTrigger("tr_i_client_contract");
+                    });
+
+                b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ClientContractLaborRate", b =>
+            {
+                b.Property<byte>("DayId")
+                    .HasColumnType("tinyint")
+                    .HasColumnName("day_id");
+
+                b.Property<byte>("HourId")
+                    .HasColumnType("tinyint")
+                    .HasColumnName("hour_id");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("MinimumBillingHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(5, 2)
+                    .HasColumnType("decimal(5,2)")
+                    .HasColumnName("minimum_billing_hours")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<decimal>("StraightTimeRate")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(5, 2)
+                    .HasColumnType("decimal(5,2)")
+                    .HasColumnName("straight_time_rate")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("DayId", "HourId", "ClientId", "ContractCode");
+
+                b.ToTable("cc_labor_rates", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ClientSiteBusiness", b =>
+            {
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ClientUserId")
+                    .HasMaxLength(28)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(28)")
+                    .HasColumnName("client_uid");
+
+                b.Property<int>("SiteBusinessId")
+                    .HasColumnType("int")
+                    .HasColumnName("site_business_id");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.HasKey("ClientId", "ClientUserId", "SiteBusinessId");
+
+                b.ToTable("client_site_business", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Contact", b =>
+            {
+                var contactId = b.Property<int>("ContactId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("contact_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(contactId);
+
+                b.Property<string>("ActiveIndicator")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')");
+
+                b.Property<string>("ContactAddress1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("contact_addr_1");
+
+                b.Property<string>("ContactAddress2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("contact_addr_2");
+
+                b.Property<string>("ContactCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("contact_city");
+
+                b.Property<string>("ContactCountry")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("contact_country")
+                    .IsFixedLength();
+
+                b.Property<string>("ContactEmailAddress")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("contact_email_addr");
+
+                b.Property<string>("ContactEmailAddressExternal")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("contact_email_addr_external");
+
+                b.Property<string>("ContactFirstName")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("contact_first_name");
+
+                b.Property<string>("ContactLastName")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("contact_last_name");
+
+                b.Property<string>("ContactName")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("contact_name");
+
+                b.Property<string>("ContactState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("contact_state")
+                    .IsFixedLength();
+
+                b.Property<string>("ContactTypeCode")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("contact_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ContactZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("contact_zip")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("TitleDescription")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("title_desc");
+
+                b.Property<string>("VendorUserId")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("vndr_user_id");
+
+                b.HasKey("ContactId");
+
+                b.ToTable("contact", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ContactPhone", b =>
+            {
+                var contactPhoneNumberId = b.Property<int>("ContactPhoneNumberId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("contact_phone_num_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(contactPhoneNumberId);
+
+                b.Property<int>("ContactId")
+                    .HasColumnType("int")
+                    .HasColumnName("contact_id");
+
+                b.Property<string>("ContactPhoneExtension")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("contact_phone_ext")
+                    .IsFixedLength();
+
+                b.Property<string>("ContactPhoneNumber")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("contact_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("ContactPhoneTypeIndicator")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("contact_phone_type_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ContactPhoneNumberId");
+
+                b.ToTable("contact_phone_num", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.DispatchZone", b =>
+            {
+                b.Property<short>("DispatchZone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("dispatch_zone");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("DispatchZoneDescription")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("dispatch_zone_desc");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("DispatchZone");
+
+                b.ToTable("dispatch_zone", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Employee", b =>
             {
                 var employeeId = b.Property<int>("EmployeeId")
                     .ValueGeneratedOnAdd()
@@ -4306,12 +6882,48 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("varchar(35)")
                     .HasColumnName("emp_city");
 
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("CommissionPayableIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("comm_payable_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("Company")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("company");
+
+                b.Property<string>("ConsultantIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("consultant_ind")
+                    .IsFixedLength();
+
                 b.Property<string>("Country")
                     .HasMaxLength(3)
                     .IsUnicode(false)
                     .HasColumnType("char(3)")
                     .HasColumnName("emp_country")
                     .IsFixedLength();
+
+                b.Property<DateTime>("CreatedDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2(0)")
+                    .HasColumnName("created_dt")
+                    .HasDefaultValueSql("(getdate())");
 
                 b.Property<string>("DepartmentId")
                     .HasMaxLength(6)
@@ -4320,11 +6932,32 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("dept_id")
                     .IsFixedLength();
 
+                b.Property<short?>("DispatchZone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("dispatch_zone");
+
                 b.Property<string>("Email")
                     .HasMaxLength(50)
                     .IsUnicode(false)
                     .HasColumnType("varchar(50)")
                     .HasColumnName("emp_email_addr");
+
+                b.Property<string>("Employee360ValidIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("emp_360_valid_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("EmployeeEmploymentTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("emp_employment_type_cd")
+                    .IsFixedLength();
 
                 b.Property<string>("FirstName")
                     .IsRequired()
@@ -4332,6 +6965,20 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnicode(false)
                     .HasColumnType("varchar(30)")
                     .HasColumnName("emp_first_name");
+
+                b.Property<string>("GpsSourceCode")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("gps_source_cd")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("HireDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("hire_dt");
 
                 b.Property<string>("LanId")
                     .HasMaxLength(50)
@@ -4346,12 +6993,62 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("varchar(30)")
                     .HasColumnName("emp_last_name");
 
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("OfficeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("office_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("PayrollEmailAddress")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("payroll_email_addr");
+
+                b.Property<string>("PayrollIdNumber")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("payroll_id_num");
+
+                b.Property<int?>("ReportsTo")
+                    .HasColumnType("int")
+                    .HasColumnName("reports_to");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("ShipToHoldLocationIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("ship_to_hold_loc_ind")
+                    .IsFixedLength();
+
                 b.Property<string>("State")
                     .HasMaxLength(3)
                     .IsUnicode(false)
                     .HasColumnType("char(3)")
                     .HasColumnName("emp_state")
                     .IsFixedLength();
+
+                b.Property<DateTime?>("TerminationDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("term_dt");
 
                 b.Property<string>("TitleCode")
                     .HasMaxLength(5)
@@ -4360,6 +7057,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("emp_title_cd")
                     .IsFixedLength();
 
+                b.Property<int?>("TruckId")
+                    .HasColumnType("int")
+                    .HasColumnName("truck_id");
+
                 b.Property<string>("Zip")
                     .HasMaxLength(9)
                     .IsUnicode(false)
@@ -4367,11 +7068,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("emp_zip")
                     .IsFixedLength();
 
+                b.Property<short?>("Zone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("zone");
+
                 b.HasKey("EmployeeId");
 
                 b.ToTable("employee", "dbo", t =>
                     {
                         t.ExcludeFromMigrations();
+
+                        t.HasTrigger("trc_employee");
 
                         t.HasTrigger("trc_employee_v2");
                     });
@@ -4379,7 +7086,341 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyEmployeePhone", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeChange", b =>
+            {
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime>("LastChangedDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_changed_dt");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<int?>("LastChangedBy")
+                    .HasColumnType("int")
+                    .HasColumnName("last_changed_by");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("NewActiveIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("NewConsultantIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_consultant_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("NewEmployeeEmploymentTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("new_emp_employment_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("NewEmployeeTypeCode")
+                    .HasMaxLength(4)
+                    .IsUnicode(false)
+                    .HasColumnType("char(4)")
+                    .HasColumnName("new_emp_type_cd")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("NewHireDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("new_hire_dt");
+
+                b.Property<DateTime?>("NewTerminationDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("new_term_dt");
+
+                b.Property<string>("OldActiveIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("OldConsultantIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_consultant_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("OldEmployeeEmploymentTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("old_emp_employment_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("OldEmployeeTypeCode")
+                    .HasMaxLength(4)
+                    .IsUnicode(false)
+                    .HasColumnType("char(4)")
+                    .HasColumnName("old_emp_type_cd")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("OldHireDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("old_hire_dt");
+
+                b.Property<DateTime?>("OldTerminationDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("old_term_dt");
+
+                b.Property<string>("ReasonCode")
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("char(8)")
+                    .HasColumnName("reason_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ReasonCodeType")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("reason_cd_type")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("EmployeeId", "LastChangedDateTime");
+
+                b.ToTable("emp_chg", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeCreditCard", b =>
+            {
+                b.Property<string>("CreditCardTypeCode")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("credit_card_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("CreditCardNumber")
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("credit_card_num")
+                    .IsFixedLength();
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime>("ExpireDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("expire_dt");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("CreditCardTypeCode", "CreditCardNumber", "EmployeeId");
+
+                b.ToTable("emp_credit", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeEmployeeType", b =>
+            {
+                b.Property<string>("EmployeeTypeCode")
+                    .HasMaxLength(4)
+                    .IsUnicode(false)
+                    .HasColumnType("char(4)")
+                    .HasColumnName("emp_type_cd")
+                    .IsFixedLength();
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("EmployeeTypeCode", "EmployeeId");
+
+                b.ToTable("emp_emp_type", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeEmploymentType", b =>
+            {
+                b.Property<string>("EmployeeEmploymentTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("emp_employment_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("ConsultantIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("consultant_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("EmployeeEmploymentTypeDescription")
+                    .IsRequired()
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("emp_employment_type_desc");
+
+                b.Property<string>("EmploymentType360ValidIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("employment_type_360_valid_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("EmploymentTypeIndicator")
+                    .HasMaxLength(6)
+                    .IsUnicode(false)
+                    .HasColumnType("char(6)")
+                    .HasColumnName("employment_type_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("FfaAccountType")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(10)")
+                    .HasColumnName("ffa_account_type");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("PayrollEmailIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("payroll_email_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("ValidateOverlapIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("validate_overlap_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("ValidatePartsIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("validate_parts_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("ValidateSkillsIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("validate_skills_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.HasKey("EmployeeEmploymentTypeCode");
+
+                b.ToTable("emp_employment_type", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeePhone", b =>
             {
                 var phoneId = b.Property<int>("PhoneId")
                     .ValueGeneratedOnAdd()
@@ -4445,7 +7486,760 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyLoginActivity", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeQuotaPercentage", b =>
+            {
+                b.Property<decimal>("MinimumPercentValue")
+                    .HasPrecision(10, 2)
+                    .HasColumnType("decimal(10,2)")
+                    .HasColumnName("min_pct_value");
+
+                b.Property<decimal>("MaximumPercentValue")
+                    .HasPrecision(10, 2)
+                    .HasColumnType("decimal(10,2)")
+                    .HasColumnName("max_pct_value");
+
+                b.Property<decimal>("DollarPerPercentagePoint")
+                    .HasPrecision(10, 2)
+                    .HasColumnType("decimal(10,2)")
+                    .HasColumnName("dollar_per_percentage_point");
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime?>("EffectiveDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("effective_dt");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("MinimumPercentValue", "MaximumPercentValue", "DollarPerPercentagePoint", "EmployeeId");
+
+                b.ToTable("emp_quota_percentages", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeQuotaSetup", b =>
+            {
+                b.Property<DateTime>("EffectiveDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("effective_dt");
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("MaintenanceGrowthMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("maint_growth_mult")
+                    .HasDefaultValueSql("((1.5))");
+
+                b.Property<decimal>("MaintenanceNewClientMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("maint_new_client_mult")
+                    .HasDefaultValueSql("((2))");
+
+                b.Property<decimal>("MaintenanceOldClientMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("maint_old_client_mult")
+                    .HasDefaultValueSql("((0.5))");
+
+                b.Property<decimal>("MaintenanceVnetMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("maint_vnet_mult")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<decimal>("MaintenanceVnetPlusMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("maint_vnet_plus_mult")
+                    .HasDefaultValueSql("((0.65))");
+
+                b.Property<decimal>("QuotaAmount")
+                    .HasPrecision(13, 2)
+                    .HasColumnType("decimal(13,2)")
+                    .HasColumnName("quota_amt");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<decimal>("ServiceGrowthMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("service_growth_mult")
+                    .HasDefaultValueSql("((1.25))");
+
+                b.Property<decimal>("ServiceNewClientMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("service_new_client_mult")
+                    .HasDefaultValueSql("((1.5))");
+
+                b.Property<decimal>("ServiceOldClientMultiplier")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)")
+                    .HasColumnName("service_old_client_mult")
+                    .HasDefaultValueSql("((1))");
+
+                b.HasKey("EffectiveDate", "EmployeeId");
+
+                b.ToTable("emp_quota_setup", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeRmaSegment", b =>
+            {
+                b.Property<int>("EmployeeRmaNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_rma_num");
+
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<string>("ClientOwnedIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("client_owned_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("OpsTicketNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("ops_tkt_num");
+
+                b.Property<int>("QuantityReturnedBn")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_rtnd_bn");
+
+                b.Property<int>("QuantityReturnedBs")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_rtnd_bs");
+
+                b.Property<int>("QuantityReturnedGn")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_rtnd_gn");
+
+                b.Property<int>("QuantityReturnedGr")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_rtnd_gr");
+
+                b.Property<int>("QuantityReturnedGs")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_rtnd_gs");
+
+                b.Property<int>("QuantityToReturnBn")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_to_rtn_bn");
+
+                b.Property<int>("QuantityToReturnBs")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_to_rtn_bs");
+
+                b.Property<int>("QuantityToReturnGn")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_to_rtn_gn");
+
+                b.Property<int>("QuantityToReturnGr")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_to_rtn_gr");
+
+                b.Property<int>("QuantityToReturnGs")
+                    .HasColumnType("int")
+                    .HasColumnName("qty_to_rtn_gs");
+
+                b.Property<DateTime?>("ReconciledDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("reconciled_dt");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("StatusCode")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusTypeIndicator")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("status_type_ind")
+                    .IsFixedLength();
+
+                b.Property<decimal>("UnitCostBn")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_bn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostBs")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_bs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGn")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGr")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gr")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGs")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gs")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("EmployeeRmaNumber", "ProductId", "ManufacturerId", "ClientId", "ContractCode");
+
+                b.ToTable("emp_rma_seg", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeShiftParameter", b =>
+            {
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<decimal>("AlternateTravelToHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("alt_travel_to_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("CostHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("cost_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("CostKilometer")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("cost_km")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("CostOvertime")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("cost_ot")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("EndTime")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("end_time")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("OvertimeHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("ot_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<decimal>("SnapTimeHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("snap_time_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("StartTime")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("start_time")
+                    .IsFixedLength();
+
+                b.Property<decimal>("TravelFromHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("travel_from_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("TravelMaximumHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("travel_max_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("TravelToHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("travel_to_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("EmployeeId");
+
+                b.ToTable("emp_shift_param", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeShiftRecurrence", b =>
+            {
+                b.Property<string>("Recurrence")
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("recurrence")
+                    .IsFixedLength();
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("RecurrenceDescription")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("recurrence_desc");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("Recurrence");
+
+                b.ToTable("emp_shift_recurrence", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeShiftTemplate", b =>
+            {
+                var employeeShiftId = b.Property<int>("EmployeeShiftId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("emp_shift_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(employeeShiftId);
+
+                b.Property<decimal>("AlternateTravelToHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("alt_travel_to_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("CostHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("cost_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("CostKilometer")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("cost_km")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("CostOvertime")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("cost_ot")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<string>("EndTime")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("end_time")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("OvertimeHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("ot_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("Recurrence")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("recurrence")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<DateTime?>("ScheduleEndDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("sched_end_dt");
+
+                b.Property<DateTime>("ScheduleStartDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("sched_start_dt");
+
+                b.Property<decimal>("SnapTimeHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("snap_time_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("StartTime")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("start_time")
+                    .IsFixedLength();
+
+                b.Property<decimal>("TravelFromHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("travel_from_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("TravelMaximumHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("travel_max_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("TravelToHours")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(7, 2)
+                    .HasColumnType("decimal(7,2)")
+                    .HasColumnName("travel_to_hrs")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("EmployeeShiftId");
+
+                b.ToTable("emp_shift_template", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeeZip", b =>
+            {
+                b.Property<string>("Zip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("zip")
+                    .IsFixedLength();
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<string>("Fips")
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("fips")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("State")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("state")
+                    .IsFixedLength();
+
+                b.HasKey("Zip", "EmployeeId");
+
+                b.ToTable("emp_zip", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Fips", b =>
+            {
+                b.Property<string>("Fips")
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("fips")
+                    .IsFixedLength();
+
+                b.Property<string>("County")
+                    .IsRequired()
+                    .HasMaxLength(25)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(25)")
+                    .HasColumnName("county");
+
+                b.Property<string>("DayLightSavingIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("day_light_saving_ind")
+                    .IsFixedLength();
+
+                b.Property<short>("HoursPastGmt")
+                    .HasColumnType("smallint")
+                    .HasColumnName("hours_past_gmt");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<short>("SalesZone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("sales_zone");
+
+                b.Property<string>("State")
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("state")
+                    .IsFixedLength();
+
+                b.Property<short>("Zone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("zone");
+
+                b.HasKey("Fips");
+
+                b.ToTable("fips", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.GpsSource", b =>
+            {
+                b.Property<string>("GpsSourceCode")
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("gps_source_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<short>("GuiSequence")
+                    .HasColumnType("smallint")
+                    .HasColumnName("gui_sequence");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("SourceDescription")
+                    .IsRequired()
+                    .HasMaxLength(25)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(25)")
+                    .HasColumnName("source_desc");
+
+                b.HasKey("GpsSourceCode");
+
+                b.ToTable("gps_source", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.LoginActivity", b =>
             {
                 var activityId = b.Property<int>("ActivityId")
                     .ValueGeneratedOnAdd()
@@ -4468,6 +8262,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("changed_pw")
                     .IsFixedLength();
 
+                b.Property<string>("Comments")
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(500)")
+                    .HasColumnName("comments");
+
                 b.Property<int>("EmployeeId")
                     .HasColumnType("int")
                     .HasColumnName("emp_id");
@@ -4489,6 +8289,21 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetime")
                     .HasColumnName("last_login_dt");
 
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("ResetPasswordByAdmin")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("reset_pw_by_admin")
+                    .IsFixedLength();
+
                 b.Property<string>("SuccessfulLogin")
                     .HasMaxLength(1)
                     .IsUnicode(false)
@@ -4504,7 +8319,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyMenu", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Menu", b =>
             {
                 var menuId = b.Property<short>("MenuId")
                     .ValueGeneratedOnAdd()
@@ -4536,6 +8351,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("varchar(50)")
                     .HasColumnName("display_menu_name");
 
+                b.Property<string>("MenuDescription")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("menu_desc");
+
                 b.Property<string>("MenuName")
                     .IsRequired()
                     .HasMaxLength(50)
@@ -4555,7 +8376,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyOperation", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Operation", b =>
             {
                 var operationId = b.Property<int>("OperationId")
                     .ValueGeneratedOnAdd()
@@ -4591,7 +8412,1611 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyRoleEmployee", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.OrderProduct", b =>
+            {
+                var opsTicketNumber = b.Property<int>("OpsTicketNumber")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("ops_tkt_num");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(opsTicketNumber);
+
+                b.Property<string>("AirbillNumber")
+                    .HasMaxLength(24)
+                    .IsUnicode(false)
+                    .HasColumnType("char(24)")
+                    .HasColumnName("airbill_num")
+                    .IsFixedLength();
+
+                b.Property<string>("BillingApprovalIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("billing_appr_ind")
+                    .IsFixedLength();
+
+                b.Property<int?>("CcProjectId")
+                    .HasColumnType("int")
+                    .HasColumnName("cc_project_id");
+
+                b.Property<int?>("CcWorkflowId")
+                    .HasColumnType("int")
+                    .HasColumnName("cc_wf_id");
+
+                b.Property<int?>("CcWorkflowStepId")
+                    .HasColumnType("int")
+                    .HasColumnName("cc_wf_step_id");
+
+                b.Property<int?>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(2000)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(2000)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<DateTime>("CreatedDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<string>("CustomerPoNumber")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("char(18)")
+                    .HasColumnName("cust_po_num")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("DueDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("due_dt");
+
+                b.Property<int>("EnteredBy")
+                    .HasColumnType("int")
+                    .HasColumnName("entered_by");
+
+                b.Property<DateTime>("EnteredDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("entered_dt");
+
+                b.Property<string>("EscalationIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("escalation_ind")
+                    .IsFixedLength();
+
+                b.Property<decimal>("FreightCharge")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("freight_charge")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal?>("FreightCost")
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("freight_cost");
+
+                b.Property<decimal?>("FreightTaxAmount")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("freight_tax_amt")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("GlAccountNumberFreightRevenue")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("gl_account_num_freight_rev")
+                    .IsFixedLength();
+
+                b.Property<string>("HoldIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("hold_ind")
+                    .IsFixedLength();
+
+                b.Property<int?>("InvoiceNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("invoice_num");
+
+                b.Property<short?>("InvoiceOption")
+                    .HasColumnType("smallint")
+                    .HasColumnName("invoice_option");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("MasterOpsTicketNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("master_ops_tkt_num");
+
+                b.Property<short?>("NumberOfBoxes")
+                    .HasColumnType("smallint")
+                    .HasColumnName("num_of_boxes");
+
+                b.Property<int?>("OlsTicketNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("ols_tkt_num");
+
+                b.Property<int>("OrderNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("order_num");
+
+                b.Property<int?>("PreviousOpsTicketNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("prev_ops_tkt_num");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<decimal>("SalesTax")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(11, 2)
+                    .HasColumnType("decimal(11,2)")
+                    .HasColumnName("sales_tax")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int?>("ServiceRequestId")
+                    .HasColumnType("int")
+                    .HasColumnName("service_request_id");
+
+                b.Property<string>("ServiceTypeCode")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("service_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ShipCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("ship_cd")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("ShipDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("ship_dt");
+
+                b.Property<string>("ShipToAddress1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("ship_to_addr_1");
+
+                b.Property<string>("ShipToAddress2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("ship_to_addr_2");
+
+                b.Property<string>("ShipToCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("ship_to_city");
+
+                b.Property<string>("ShipToContact")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ship_to_contact");
+
+                b.Property<string>("ShipToContactEmail1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ship_to_contact_email_1");
+
+                b.Property<string>("ShipToContactEmail2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ship_to_contact_email_2");
+
+                b.Property<string>("ShipToCountry")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("ship_to_country")
+                    .IsFixedLength();
+
+                b.Property<string>("ShipToLocationCode")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("ship_to_location_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ShipToName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ship_to_name");
+
+                b.Property<string>("ShipToPhoneNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("ship_to_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("ShipToState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("ship_to_state")
+                    .IsFixedLength();
+
+                b.Property<string>("ShipToZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("ship_to_zip")
+                    .IsFixedLength();
+
+                b.Property<int?>("ShippedBy")
+                    .HasColumnType("int")
+                    .HasColumnName("shipped_by");
+
+                b.Property<string>("StagingComments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("staging_comments");
+
+                b.Property<DateTime?>("StagingDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("staging_dt");
+
+                b.Property<string>("StagingIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("staging_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("StagingStatusCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("staging_status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("StagingStatusTypeIndicator")
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("staging_status_type_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusCode")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusTypeIndicator")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("status_type_ind")
+                    .IsFixedLength();
+
+                b.Property<decimal>("TaxableAmount")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(13, 2)
+                    .HasColumnType("decimal(13,2)")
+                    .HasColumnName("taxable_amt")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("TicketCustomerReferenceNumber")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("tkt_cust_ref_num");
+
+                b.Property<decimal?>("TotalWeight")
+                    .HasPrecision(8, 2)
+                    .HasColumnType("decimal(8,2)")
+                    .HasColumnName("total_weight");
+
+                b.Property<int>("WarehouseId")
+                    .HasColumnType("int")
+                    .HasColumnName("whse_id");
+
+                b.Property<string>("WorkflowReadyIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("wf_ready_ind")
+                    .IsFixedLength();
+
+                b.HasKey("OpsTicketNumber");
+
+                b.ToTable("order_product", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+
+                        t.HasTrigger("tr_u_order_product");
+                    });
+
+                b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.OrderProductSegmentSerial", b =>
+            {
+                b.Property<int>("OpsTicketNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("ops_tkt_num");
+
+                b.Property<string>("ProductTypeCode")
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("prod_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<string>("ClientOwnedIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("client_owned_ind")
+                    .IsFixedLength();
+
+                b.Property<short>("RentalYears")
+                    .HasColumnType("smallint")
+                    .HasColumnName("rental_years");
+
+                b.Property<string>("SerialNumber")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("char(50)")
+                    .HasColumnName("serial_num")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("CreatedDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("LeftOnSiteIndicator")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("left_on_site_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("PurchaseDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("purchase_dt");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("StatusCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusTypeIndicator")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("status_type_ind")
+                    .IsFixedLength();
+
+                b.Property<decimal>("UnitCost")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("OpsTicketNumber", "ProductTypeCode", "ProductId", "ManufacturerId", "ClientOwnedIndicator", "RentalYears", "SerialNumber");
+
+                b.ToTable("order_prod_seg_ser", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Product", b =>
+            {
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("BundledProductIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("bundled_prod_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<decimal>("CommissionBaseAmount")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("commission_base_amt")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("CountableIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("countable_ind")
+                    .IsFixedLength();
+
+                b.Property<int>("EnteredBy")
+                    .HasColumnType("int")
+                    .HasColumnName("entered_by");
+
+                b.Property<DateTime>("EnteredDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("entered_dt");
+
+                var identityProductId = b.Property<int>("IdentityProductId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("idty_product_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(identityProductId);
+
+                b.Property<decimal>("LastCost")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("last_cost")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("MaintenanceTaxCodeType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("maint_tax_cd_type");
+
+                b.Property<decimal>("ManufacturerListPrice")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("mfg_list_price")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("Product360ConsumableIndicator")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("prod_360_consumable_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("ProductClassCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("prod_class_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ProductDescription")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(80)")
+                    .HasColumnName("product_desc");
+
+                b.Property<string>("ProductInventoryTypeCode")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("prod_inv_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ProductName")
+                    .HasMaxLength(80)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(80)")
+                    .HasColumnName("product_name");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("SerialIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("serial_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("StockingCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("stocking_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("TaxCodeType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("tax_cd_type");
+
+                b.Property<int>("TechOrderQuantity")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("tech_order_qty")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("WebTechOrderIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("web_tech_order_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.HasKey("ProductId", "ManufacturerId");
+
+                b.ToTable("product", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ProductChange", b =>
+            {
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<DateTime>("LastChangedDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_changed_dt");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("MergedToManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("merged_to_manuf_id");
+
+                b.Property<string>("MergedToProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("merged_to_product_id");
+
+                b.Property<string>("NewActiveIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("NewBundledProductIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_bundled_prod_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("NewCountableIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_countable_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("NewMaintenanceTaxCodeType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("new_maint_tax_cd_type");
+
+                b.Property<decimal>("NewManufacturerListPrice")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("new_mfg_list_price")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("NewProduct360ConsumableIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_prod_360_consumable_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("NewProductInventoryTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("new_prod_inv_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("NewSerialIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_serial_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("NewTaxCodeType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("new_tax_cd_type");
+
+                b.Property<string>("OldActiveIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("OldBundledProductIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_bundled_prod_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("OldCountableIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_countable_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("OldMaintenanceTaxCodeType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("old_maint_tax_cd_type");
+
+                b.Property<decimal>("OldManufacturerListPrice")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("old_mfg_list_price")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("OldProduct360ConsumableIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_prod_360_consumable_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("OldProductInventoryTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("old_prod_inv_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("OldSerialIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_serial_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("OldTaxCodeType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("old_tax_cd_type");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ProductId", "ManufacturerId", "LastChangedDateTime");
+
+                b.ToTable("prod_chg", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ProductInternalComment", b =>
+            {
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<DateTime>("CommentDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("comment_dt");
+
+                b.Property<string>("CommentTypeCode")
+                    .HasMaxLength(16)
+                    .IsUnicode(false)
+                    .HasColumnType("char(16)")
+                    .HasColumnName("comment_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(500)")
+                    .HasColumnName("comments");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ProductId", "ManufacturerId", "CommentDateTime");
+
+                b.ToTable("prod_int_comments", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ProductTransfer", b =>
+            {
+                var productTransferNumber = b.Property<int>("ProductTransferNumber")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("prod_xfer_num");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(productTransferNumber);
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<int?>("FromWarehouseId")
+                    .HasColumnType("int")
+                    .HasColumnName("from_whse_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("OlsTicketNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("ols_tkt_num");
+
+                b.Property<DateTime>("ProductTransferDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("prod_xfer_dt");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int?>("SiteId")
+                    .HasColumnType("int")
+                    .HasColumnName("site_id");
+
+                b.Property<int?>("ToWarehouseId")
+                    .HasColumnType("int")
+                    .HasColumnName("to_whse_id");
+
+                b.Property<string>("TransactionCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("trans_cd")
+                    .IsFixedLength();
+
+                b.Property<int?>("VendorId")
+                    .HasColumnType("int")
+                    .HasColumnName("vndr_id");
+
+                b.HasKey("ProductTransferNumber");
+
+                b.ToTable("prod_xfer", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ProductTransferSegment", b =>
+            {
+                b.Property<int>("ProductTransferNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("prod_xfer_num");
+
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<short>("LineItemNumber")
+                    .HasColumnType("smallint")
+                    .HasColumnName("line_item_num");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<int?>("FromClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("from_client_id");
+
+                b.Property<string>("FromContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("from_contract_cd");
+
+                b.Property<string>("GlAccountNumberExpense")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("gl_account_num_exp")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("GlExportToAccountingDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("gl_export_to_acctng_dt");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int>("QuantityTransferFromBn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_from_bn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferFromBs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_from_bs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferFromGn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_from_gn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferFromGr")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_from_gr")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferFromGs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_from_gs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferToBn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_to_bn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferToBs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_to_bs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferToGn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_to_gn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferToGr")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_to_gr")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityTransferToGs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_xfer_to_gs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("ReasonCode")
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("char(8)")
+                    .HasColumnName("reason_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ReasonCodeType")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("reason_cd_type")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int?>("ToClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("to_client_id");
+
+                b.Property<string>("ToContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("to_contract_cd");
+
+                b.Property<decimal>("UnitCost")
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost");
+
+                b.Property<byte?>("UnitCostAdjustmentCode")
+                    .HasColumnType("tinyint")
+                    .HasColumnName("unit_cost_adj_cd");
+
+                b.HasKey("ProductTransferNumber", "ProductId", "ManufacturerId", "LineItemNumber");
+
+                b.ToTable("prod_xfer_seg", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ProductVendor", b =>
+            {
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<int>("VendorId")
+                    .HasColumnType("int")
+                    .HasColumnName("vndr_id");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<string>("ClientOwnedIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("client_owned_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int>("QuantityBn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_bn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityBs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_bs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityGn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_gn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityGr")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_gr")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityGs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_gs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<decimal>("UnitCostBn")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_bn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostBs")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_bs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGn")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGr")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gr")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGs")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gs")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("ProductId", "ManufacturerId", "VendorId", "ClientId", "ContractCode");
+
+                b.ToTable("prod_vndr", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ProductWarehouse", b =>
+            {
+                b.Property<int>("WarehouseId")
+                    .HasColumnType("int")
+                    .HasColumnName("whse_id");
+
+                b.Property<string>("ProductId")
+                    .HasMaxLength(36)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(36)")
+                    .HasColumnName("product_id");
+
+                b.Property<int>("ManufacturerId")
+                    .HasColumnType("int")
+                    .HasColumnName("manuf_id");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<string>("ClientOwnedIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("client_owned_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int>("QuantityBn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_bn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityBs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_bs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityGn")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_gn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityGr")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_gr")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int>("QuantityGs")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("qty_gs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<decimal>("UnitCostBn")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_bn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostBs")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_bs")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGn")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gn")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGr")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gr")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<decimal>("UnitCostGs")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(9, 2)
+                    .HasColumnType("decimal(9,2)")
+                    .HasColumnName("unit_cost_gs")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("WarehouseId", "ProductId", "ManufacturerId", "ClientId", "ContractCode");
+
+                b.ToTable("prod_whse", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+
+                        t.HasTrigger("tr_d_Sched360ChgTransProdWhse");
+
+                        t.HasTrigger("tr_i_Sched360ChgTransProdWhse");
+
+                        t.HasTrigger("tr_u_ProdWhse");
+
+                        t.HasTrigger("tr_u_Sched360ChgTransProdWhse");
+                    });
+
+                b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.PurchaseOrder", b =>
+            {
+                var poNumber = b.Property<int>("PoNumber")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("po_num");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(poNumber);
+
+                b.Property<int?>("BillToContact")
+                    .HasColumnType("int")
+                    .HasColumnName("bill_to_contact");
+
+                b.Property<int?>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<int?>("ContactId")
+                    .HasColumnType("int")
+                    .HasColumnName("contact_id");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<string>("CurrencyCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(3)")
+                    .HasColumnName("currency_code");
+
+                b.Property<int>("EnteredBy")
+                    .HasColumnType("int")
+                    .HasColumnName("entered_by");
+
+                b.Property<DateTime?>("EnteredDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("entered_dt");
+
+                b.Property<string>("FobTerms")
+                    .HasMaxLength(25)
+                    .IsUnicode(false)
+                    .HasColumnType("char(25)")
+                    .HasColumnName("fob_terms")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("OpsTicketNumber")
+                    .HasColumnType("int")
+                    .HasColumnName("ops_tkt_num");
+
+                b.Property<string>("PoReference")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("char(30)")
+                    .HasColumnName("po_reference")
+                    .IsFixedLength();
+
+                b.Property<string>("PoType")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("po_type")
+                    .IsFixedLength();
+
+                b.Property<DateTime?>("ReconciledDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("reconciled_dt");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("ShipToAddress1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("ship_to_addr_1");
+
+                b.Property<string>("ShipToAddress2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("ship_to_addr_2");
+
+                b.Property<string>("ShipToCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("ship_to_city");
+
+                b.Property<string>("ShipToContact")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ship_to_contact");
+
+                b.Property<string>("ShipToCountry")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("ship_to_country")
+                    .IsFixedLength();
+
+                b.Property<string>("ShipToName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ship_to_name");
+
+                b.Property<string>("ShipToState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("ship_to_state")
+                    .IsFixedLength();
+
+                b.Property<string>("ShipToZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("ship_to_zip")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusCode")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusTypeIndicator")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("status_type_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("TermsCode")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("terms_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("VendorComments")
+                    .HasMaxLength(1000)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(1000)")
+                    .HasColumnName("vndr_comments");
+
+                b.Property<int?>("VendorId")
+                    .HasColumnType("int")
+                    .HasColumnName("vndr_id");
+
+                b.Property<int?>("WarehouseId")
+                    .HasColumnType("int")
+                    .HasColumnName("whse_id");
+
+                b.HasKey("PoNumber");
+
+                b.ToTable("purchase_order", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Role", b =>
+            {
+                var roleId = b.Property<short>("RoleId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("smallint")
+                    .HasColumnName("role_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(roleId);
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(1000)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(1000)")
+                    .HasColumnName("comments");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("RoleDescription")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("role_desc");
+
+                b.Property<string>("RoleName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("role_name");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("RoleId");
+
+                b.ToTable("role", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.RoleEmployee", b =>
             {
                 b.Property<short>("RoleId")
                     .HasColumnType("smallint")
@@ -4601,6 +10026,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int")
                     .HasColumnName("emp_id");
 
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
                 b.HasKey("RoleId", "EmployeeId");
 
                 b.ToTable("role_emp", "dbo", t =>
@@ -4609,7 +10042,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyRoleOperationPermission", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.RoleOperationPermission", b =>
             {
                 b.Property<short>("RoleId")
                     .HasColumnType("smallint")
@@ -4618,6 +10051,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("OperationId")
                     .HasColumnType("int")
                     .HasColumnName("oper_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
 
                 b.Property<string>("PermissionInd")
                     .IsRequired()
@@ -4635,7 +10076,1400 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyWfmGroupDepartment", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Site", b =>
+            {
+                var siteId = b.Property<int>("SiteId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("site_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(siteId);
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("CaCondition")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(15)")
+                    .HasColumnName("ca_condition")
+                    .HasDefaultValueSql("('Normal')");
+
+                b.Property<bool>("ChwSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("chw_sync")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<int?>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("ClientUserId")
+                    .HasMaxLength(28)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(28)")
+                    .HasColumnName("client_uid");
+
+                b.Property<DateTime?>("ConditionUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("condition_update_dt");
+
+                b.Property<string>("ContractCode")
+                    .HasMaxLength(18)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(18)")
+                    .HasColumnName("contract_cd");
+
+                b.Property<DateTime>("CreatedDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasColumnName("created_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<string>("CustomerSiteCode")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("cust_site_cd");
+
+                b.Property<short?>("DispatchZone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("dispatch_zone");
+
+                b.Property<int>("EnteredBy")
+                    .HasColumnType("int")
+                    .HasColumnName("entered_by");
+
+                b.Property<string>("FilterGroup")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("filter_group");
+
+                b.Property<string>("FullAddress")
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasMaxLength(253)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(253)")
+                    .HasColumnName("full_address")
+                    .HasComputedColumnSql("(rtrim((((isnull([site_addr_1],'')+case when [site_addr_2] IS NOT NULL AND [site_addr_2]<>'' then ' '+[site_addr_2] else '' end)+case when [site_city] IS NOT NULL AND [site_city]<>'' then ', '+[site_city] else '' end)+case when [site_state] IS NOT NULL AND");
+
+                b.Property<string>("GeocodeComments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("geocode_comments");
+
+                b.Property<string>("GeocodeSource")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("geocode_source")
+                    .IsFixedLength();
+
+                b.Property<bool>("HealthMap")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("health_map")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<string>("IncidentEmails")
+                    .HasMaxLength(200)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(200)")
+                    .HasColumnName("incident_emails");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal?>("Latitude")
+                    .HasPrecision(9, 6)
+                    .HasColumnType("decimal(9,6)")
+                    .HasColumnName("latitude");
+
+                b.Property<string>("LocationCode")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("location_cd");
+
+                b.Property<decimal?>("Longitude")
+                    .HasPrecision(9, 6)
+                    .HasColumnType("decimal(9,6)")
+                    .HasColumnName("longitude");
+
+                b.Property<string>("Nickname")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("nickname");
+
+                b.Property<bool>("NoiEnabled")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("noi_enabled")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<string>("Notes")
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(max)")
+                    .HasColumnName("notes");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("SiteAddress1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("site_addr_1");
+
+                b.Property<string>("SiteAddress2")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("site_addr_2");
+
+                b.Property<int?>("SiteBusinessId")
+                    .HasColumnType("int")
+                    .HasColumnName("site_business_id");
+
+                b.Property<string>("SiteCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("site_city");
+
+                b.Property<string>("SiteCountry")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("site_country")
+                    .IsFixedLength();
+
+                b.Property<string>("SiteLockedIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("site_locked_ind")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<string>("SiteName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("site_name");
+
+                b.Property<string>("SitePhoneExtension")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("char(10)")
+                    .HasColumnName("site_phone_ext")
+                    .IsFixedLength();
+
+                b.Property<string>("SitePhoneNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("site_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("SiteState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("site_state")
+                    .IsFixedLength();
+
+                b.Property<string>("SiteTypeCode")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("site_type_cd")
+                    .HasDefaultValueSql("('STE')")
+                    .IsFixedLength();
+
+                b.Property<string>("SiteZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("site_zip")
+                    .IsFixedLength();
+
+                b.Property<string>("StatusCode")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("status_cd")
+                    .HasDefaultValueSql("('N')")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("StatusDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2(0)")
+                    .HasColumnName("status_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<string>("StatusTypeIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("status_type_ind")
+                    .HasDefaultValueSql("('SITE')")
+                    .IsFixedLength();
+
+                b.Property<string>("StoreNumber")
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("store_num")
+                    .IsFixedLength();
+
+                b.Property<bool>("UseIncidentEmailsForNoi")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("use_incident_emails_for_noi")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<short?>("Zone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("zone");
+
+                b.HasKey("SiteId");
+
+                b.ToTable("site", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+
+                        t.HasTrigger("tr_u_site_history");
+                    });
+
+                b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.SiteBusiness", b =>
+            {
+                var siteBusinessId = b.Property<int>("SiteBusinessId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("site_business_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(siteBusinessId);
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("SiteBusinessDescription")
+                    .IsRequired()
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("site_business_desc");
+
+                b.HasKey("SiteBusinessId");
+
+                b.ToTable("site_business", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.SiteChange", b =>
+            {
+                b.Property<int>("SiteId")
+                    .HasColumnType("int")
+                    .HasColumnName("site_id");
+
+                b.Property<DateTime>("LastChangedDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_changed_dt");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(500)")
+                    .HasColumnName("comments");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<int?>("MergedToSiteId")
+                    .HasColumnType("int")
+                    .HasColumnName("merged_to_site_id");
+
+                b.Property<string>("NewActiveIndicator")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("new_active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("NewSiteAddress1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("new_site_addr_1");
+
+                b.Property<string>("NewSiteCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("new_site_city");
+
+                b.Property<string>("NewSiteCountry")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("new_site_country")
+                    .IsFixedLength();
+
+                b.Property<string>("NewSiteName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("new_site_name");
+
+                b.Property<string>("NewSitePhoneNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("new_site_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("NewSiteState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("new_site_state")
+                    .IsFixedLength();
+
+                b.Property<string>("NewSiteZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("new_site_zip")
+                    .IsFixedLength();
+
+                b.Property<string>("NewStatusCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("new_status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("NewStoreNumber")
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("new_store_num")
+                    .IsFixedLength();
+
+                b.Property<string>("OldActiveIndicator")
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("old_active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("OldSiteAddress1")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("old_site_addr_1");
+
+                b.Property<string>("OldSiteCity")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("old_site_city");
+
+                b.Property<string>("OldSiteCountry")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("old_site_country")
+                    .IsFixedLength();
+
+                b.Property<string>("OldSiteName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("old_site_name");
+
+                b.Property<string>("OldSitePhoneNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("char(20)")
+                    .HasColumnName("old_site_phone_num")
+                    .IsFixedLength();
+
+                b.Property<string>("OldSiteState")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("old_site_state")
+                    .IsFixedLength();
+
+                b.Property<string>("OldSiteZip")
+                    .HasMaxLength(9)
+                    .IsUnicode(false)
+                    .HasColumnType("char(9)")
+                    .HasColumnName("old_site_zip")
+                    .IsFixedLength();
+
+                b.Property<string>("OldStatusCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("old_status_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("OldStoreNumber")
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("old_store_num")
+                    .IsFixedLength();
+
+                b.Property<string>("ReasonCode")
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("char(8)")
+                    .HasColumnName("reason_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ReasonCodeType")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("reason_cd_type")
+                    .IsFixedLength();
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("SiteId", "LastChangedDateTime");
+
+                b.ToTable("site_chg", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.SiteClient", b =>
+            {
+                b.Property<string>("ClientUserId")
+                    .HasMaxLength(40)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(40)")
+                    .HasColumnName("client_uid");
+
+                b.Property<int>("SiteId")
+                    .HasColumnType("int")
+                    .HasColumnName("site_id");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("CaLocationCode")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("ca_location_cd");
+
+                b.Property<bool>("ChwSync")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("chw_sync")
+                    .HasDefaultValueSql("((0))");
+
+                b.Property<string>("CustomerSiteCode")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("cust_site_cd");
+
+                b.Property<string>("IncidentEmails")
+                    .HasMaxLength(200)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(200)")
+                    .HasColumnName("incident_emails");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<bool>("NoiEnabled")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("noi_enabled")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<DateTime?>("SiteLocalDateTime")
+                    .HasColumnType("datetime2")
+                    .HasColumnName("site_local_dt");
+
+                b.Property<string>("StoreNumber")
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("char(15)")
+                    .HasColumnName("store_num")
+                    .IsFixedLength();
+
+                b.Property<bool>("UseIncidentEmailsForNoi")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("use_incident_emails_for_noi")
+                    .HasDefaultValueSql("((0))");
+
+                b.HasKey("ClientUserId", "SiteId");
+
+                b.ToTable("site_client", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.SiteCommentView", b =>
+            {
+                b.Property<string>("CommentTypeCode")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .IsUnicode(false)
+                    .HasColumnType("char(16)")
+                    .HasColumnName("comment_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .IsRequired()
+                    .HasMaxLength(3000)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(3000)")
+                    .HasColumnName("comments");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int>("SiteId")
+                    .HasColumnType("int")
+                    .HasColumnName("site_id");
+
+                b.ToTable((string)null);
+
+                b.ToView("v_site_comments", "dbo");
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.SiteContact", b =>
+            {
+                b.Property<int>("SiteId")
+                    .HasColumnType("int")
+                    .HasColumnName("site_id");
+
+                b.Property<int>("ContactId")
+                    .HasColumnType("int")
+                    .HasColumnName("contact_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("SiteId", "ContactId");
+
+                b.ToTable("site_contact", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.SiteType", b =>
+            {
+                b.Property<string>("SiteTypeCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("site_type_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("SiteTypeDescription")
+                    .IsRequired()
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("site_type_desc");
+
+                b.HasKey("SiteTypeCode");
+
+                b.ToTable("site_type", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Subclient", b =>
+            {
+                var subclientId = b.Property<int>("SubclientId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("subclient_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(subclientId);
+
+                b.Property<int?>("AccountingCustomerCode")
+                    .HasColumnType("int")
+                    .HasColumnName("acctng_cust_cd");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("int")
+                    .HasColumnName("client_id");
+
+                b.Property<string>("GroupInvoiceIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("group_invoice_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("SubclientName")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("subclient_name");
+
+                b.HasKey("SubclientId");
+
+                b.ToTable("subclient", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.TaxCode", b =>
+            {
+                var taxCodeId = b.Property<int>("TaxCodeId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("tax_cd_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(taxCodeId);
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("CommunicationIndicator")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("communication_ind")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("EnteredDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime")
+                    .HasColumnName("entered_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int?>("ServiceType")
+                    .HasColumnType("int")
+                    .HasColumnName("svc_type");
+
+                b.Property<string>("TaxCode")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("tax_cd");
+
+                b.Property<string>("TaxCodeDescription")
+                    .HasMaxLength(100)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("tax_cd_desc");
+
+                b.Property<string>("TaxCodeType")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("tax_cd_type");
+
+                b.Property<int?>("TransactionType")
+                    .HasColumnType("int")
+                    .HasColumnName("trans_type");
+
+                b.HasKey("TaxCodeId");
+
+                b.ToTable("tax_code", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.TaxCodeType", b =>
+            {
+                b.Property<string>("TaxCodeType")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("tax_cd_type");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt")
+                    .HasDefaultValueSql("(getdate())");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("TaxCodeTypeCategory")
+                    .IsRequired()
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("tax_cd_type_cat")
+                    .IsFixedLength();
+
+                b.Property<string>("TaxCodeTypeDescription")
+                    .HasMaxLength(50)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnName("tax_cd_type_desc");
+
+                b.HasKey("TaxCodeType");
+
+                b.ToTable("tax_code_type", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Truck", b =>
+            {
+                var truckId = b.Property<int>("TruckId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("truck_id");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(truckId);
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("AirConditioningIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("ac_ind")
+                    .IsFixedLength();
+
+                b.Property<short?>("AssignedTruckNumber")
+                    .HasColumnType("smallint")
+                    .HasColumnName("assigned_truck_num");
+
+                b.Property<short?>("CapNumber")
+                    .HasColumnType("smallint")
+                    .HasColumnName("cap_num");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("Condition")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(10)")
+                    .HasColumnName("condition");
+
+                b.Property<bool>("GpsEnabled")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasColumnName("gps_enabled")
+                    .HasDefaultValueSql("((1))");
+
+                b.Property<string>("GpsVendor")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("gps_vendor");
+
+                b.Property<string>("KeyNumber")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(10)")
+                    .HasColumnName("key_num");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("LicensePlateNumber")
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(8)")
+                    .HasColumnName("lic_plate_num");
+
+                b.Property<string>("Make")
+                    .HasMaxLength(25)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(25)")
+                    .HasColumnName("make");
+
+                b.Property<int?>("Mileage")
+                    .HasColumnType("int")
+                    .HasColumnName("mileage");
+
+                b.Property<string>("Model")
+                    .HasMaxLength(25)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(25)")
+                    .HasColumnName("model");
+
+                b.Property<DateTime?>("RegistrationExpireDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("registration_expire_dt");
+
+                b.Property<string>("RegistrationNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("registration_num");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("Vin")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("vin");
+
+                b.Property<string>("WexcardNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("wexcard_num");
+
+                b.Property<short?>("Year")
+                    .HasColumnType("smallint")
+                    .HasColumnName("year");
+
+                b.HasKey("TruckId");
+
+                b.ToTable("trucks", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.TruckChange", b =>
+            {
+                b.Property<int>("TruckId")
+                    .HasColumnType("int")
+                    .HasColumnName("truck_id");
+
+                b.Property<DateTime>("AssignDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("assign_dt");
+
+                b.Property<int?>("FromEmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("from_emp_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int?>("ToEmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("to_emp_id");
+
+                b.HasKey("TruckId", "AssignDateTime");
+
+                b.ToTable("truck_chg", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.TruckMaintenance", b =>
+            {
+                b.Property<DateTime>("MaintenanceDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("maint_dt");
+
+                b.Property<int>("TruckId")
+                    .HasColumnType("int")
+                    .HasColumnName("truck_id");
+
+                b.Property<int?>("ApprovedBy")
+                    .HasColumnType("int")
+                    .HasColumnName("approved_by");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(500)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(500)")
+                    .HasColumnName("comments");
+
+                b.Property<int?>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("MaintenanceAmount")
+                    .HasPrecision(8, 2)
+                    .HasColumnType("decimal(8,2)")
+                    .HasColumnName("maint_amt");
+
+                b.Property<int?>("Mileage")
+                    .HasColumnType("int")
+                    .HasColumnName("mileage");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("ServicedBy")
+                    .HasMaxLength(15)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(15)")
+                    .HasColumnName("serviced_by");
+
+                b.Property<string>("TruckPo")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("truck_po");
+
+                b.HasKey("MaintenanceDateTime", "TruckId");
+
+                b.ToTable("truck_maint", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.TruckView", b =>
+            {
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("AirConditioningIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("ac_ind")
+                    .IsFixedLength();
+
+                b.Property<short?>("AssignedTruckNumber")
+                    .HasColumnType("smallint")
+                    .HasColumnName("assigned_truck_num");
+
+                b.Property<short?>("CapNumber")
+                    .HasColumnType("smallint")
+                    .HasColumnName("cap_num");
+
+                b.Property<string>("Comments")
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnName("comments");
+
+                b.Property<string>("Condition")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(10)")
+                    .HasColumnName("condition");
+
+                b.Property<bool>("GpsEnabled")
+                    .HasColumnType("bit")
+                    .HasColumnName("gps_enabled");
+
+                b.Property<string>("KeyNumber")
+                    .HasMaxLength(10)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(10)")
+                    .HasColumnName("key_num");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<string>("LicensePlateNumber")
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(8)")
+                    .HasColumnName("lic_plate_num");
+
+                b.Property<string>("Make")
+                    .HasMaxLength(25)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(25)")
+                    .HasColumnName("make");
+
+                b.Property<int?>("Mileage")
+                    .HasColumnType("int")
+                    .HasColumnName("mileage");
+
+                b.Property<string>("Model")
+                    .HasMaxLength(25)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(25)")
+                    .HasColumnName("model");
+
+                b.Property<DateTime?>("RegistrationExpireDate")
+                    .HasColumnType("smalldatetime")
+                    .HasColumnName("registration_expire_dt");
+
+                b.Property<string>("RegistrationNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("registration_num");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int>("TruckId")
+                    .HasColumnType("int")
+                    .HasColumnName("truck_id");
+
+                b.Property<string>("Vin")
+                    .HasMaxLength(30)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("vin");
+
+                b.Property<string>("WexcardNumber")
+                    .HasMaxLength(20)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("wexcard_num");
+
+                b.Property<short?>("Year")
+                    .HasColumnType("smallint")
+                    .HasColumnName("year");
+
+                b.ToTable((string)null);
+
+                b.ToView("v_trucks", "dbo");
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.VendorContact", b =>
+            {
+                b.Property<int>("ContactId")
+                    .HasColumnType("int")
+                    .HasColumnName("contact_id");
+
+                b.Property<int>("VendorId")
+                    .HasColumnType("int")
+                    .HasColumnName("vndr_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("ContactId", "VendorId");
+
+                b.ToTable("vndr_contact", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.VendorEmployee", b =>
+            {
+                b.Property<int>("VendorId")
+                    .HasColumnType("int")
+                    .HasColumnName("vndr_id");
+
+                b.Property<int>("EmployeeId")
+                    .HasColumnType("int")
+                    .HasColumnName("emp_id");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.HasKey("VendorId", "EmployeeId");
+
+                b.ToTable("vndr_emp", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.WfmGroupDepartment", b =>
             {
                 b.Property<string>("WfmGroupCode")
                     .HasMaxLength(4)
@@ -4654,6 +11488,217 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("WfmGroupCode", "DepartmentId");
 
                 b.ToTable("wfm_group_departments", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ZipCodeCanada", b =>
+            {
+                b.Property<string>("Zip")
+                    .HasMaxLength(6)
+                    .IsUnicode(false)
+                    .HasColumnType("char(6)")
+                    .HasColumnName("zip")
+                    .IsFixedLength();
+
+                b.Property<string>("State")
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("state")
+                    .IsFixedLength();
+
+                b.Property<string>("City")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("city");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .IsFixedLength();
+
+                b.Property<string>("AreaCode")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("area_cd")
+                    .IsFixedLength();
+
+                b.Property<string>("DaylightSavingTime")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("dst")
+                    .IsFixedLength();
+
+                b.Property<short?>("DispatchZone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("dispatch_zone");
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal?>("Latitude")
+                    .HasPrecision(8, 6)
+                    .HasColumnType("decimal(8,6)")
+                    .HasColumnName("latitude");
+
+                b.Property<decimal?>("Longitude")
+                    .HasPrecision(9, 6)
+                    .HasColumnType("decimal(9,6)")
+                    .HasColumnName("longitude");
+
+                b.Property<string>("Overlay")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("overlay")
+                    .IsFixedLength();
+
+                b.Property<byte?>("ResponseTime")
+                    .HasColumnType("tinyint")
+                    .HasColumnName("response_time");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<string>("TimeZone")
+                    .HasMaxLength(2)
+                    .IsUnicode(false)
+                    .HasColumnType("char(2)")
+                    .HasColumnName("time_zone")
+                    .IsFixedLength();
+
+                b.Property<short?>("Zone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("zone");
+
+                b.HasKey("Zip", "State", "City");
+
+                b.ToTable("zipcode_canada", "dbo", t =>
+                    {
+                        t.ExcludeFromMigrations();
+                    });
+            });
+
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.ZipCodeUs", b =>
+            {
+                b.Property<string>("Zip")
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("zip")
+                    .IsFixedLength();
+
+                b.Property<string>("State")
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("state")
+                    .IsFixedLength();
+
+                b.Property<string>("City")
+                    .HasMaxLength(35)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(35)")
+                    .HasColumnName("city");
+
+                b.Property<string>("ActiveIndicator")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("active_ind")
+                    .HasDefaultValueSql("('Y')")
+                    .IsFixedLength();
+
+                b.Property<string>("AreaCode")
+                    .IsRequired()
+                    .HasMaxLength(3)
+                    .IsUnicode(false)
+                    .HasColumnType("char(3)")
+                    .HasColumnName("area_cd")
+                    .IsFixedLength();
+
+                b.Property<short?>("DispatchZone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("dispatch_zone");
+
+                b.Property<string>("Fips")
+                    .IsRequired()
+                    .HasMaxLength(5)
+                    .IsUnicode(false)
+                    .HasColumnType("char(5)")
+                    .HasColumnName("fips")
+                    .IsFixedLength();
+
+                b.Property<string>("LastLine")
+                    .HasMaxLength(1)
+                    .IsUnicode(false)
+                    .HasColumnType("char(1)")
+                    .HasColumnName("last_line")
+                    .IsFixedLength();
+
+                b.Property<DateTime>("LastUpdateDateTime")
+                    .HasColumnType("datetime")
+                    .HasColumnName("last_update_dt");
+
+                b.Property<int>("LastUpdateUserId")
+                    .HasColumnType("int")
+                    .HasColumnName("last_update_userid");
+
+                b.Property<decimal>("Latitude")
+                    .HasPrecision(8, 6)
+                    .HasColumnType("decimal(8,6)")
+                    .HasColumnName("latitude");
+
+                b.Property<decimal>("Longitude")
+                    .HasPrecision(9, 6)
+                    .HasColumnType("decimal(9,6)")
+                    .HasColumnName("longitude");
+
+                b.Property<byte?>("OpsResponseTime")
+                    .HasColumnType("tinyint")
+                    .HasColumnName("ops_response_time");
+
+                b.Property<byte?>("ResponseTime")
+                    .HasColumnType("tinyint")
+                    .HasColumnName("response_time");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion")
+                    .HasColumnName("curr_timestamp");
+
+                b.Property<int?>("TravelLevel")
+                    .HasColumnType("int")
+                    .HasColumnName("travel_level");
+
+                b.Property<short?>("Zone")
+                    .HasColumnType("smallint")
+                    .HasColumnName("zone");
+
+                b.HasKey("Zip", "State", "City");
+
+                b.ToTable("zipcode_us", "dbo", t =>
                     {
                         t.ExcludeFromMigrations();
                     });

@@ -1,244 +1,394 @@
-using System.Data;
+using System.Linq.Expressions;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
-using Dapper;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
 /// <summary>
-/// Parameterized SQL of the Vendor screen and its Vendor Employee and Vendor Contact popups over the legacy vendor,
+/// LINQ queries of the Vendor screen and its Vendor Employee and Vendor Contact popups over the legacy vendor,
 /// vndr_type, terms_of_billing, vndr_emp, employee, emp_emp_type, contact, vndr_contact, contact_phone_num and country
 /// tables (shared with the running WinForms application; no schema change). The writes are the statements of
 /// usp_vendor_i_u_vndr_emp, usp_vendor_i_u_vendor_contacts and usp_contact_phone_num, matching curr_timestamp where
-/// the legacy procedure does.
+/// the legacy procedure does. String values are cut to the lengths the earlier parameters had, so over-long input is
+/// stored truncated as before.
 /// </summary>
-public sealed class VendorQueries(IDapperContext dapper) : IVendorQueries, IVendorStore
+public sealed class VendorQueries(AppDbContext context) : IVendorQueries, IVendorStore
 {
     /// <summary>The order contact types (O-*): the legacy ContactScreen shows them on the order screen only.</summary>
     private static readonly string[] OrderContactTypes = ["O-P", "O-T", "O-R"];
 
-    private const string EligibleEmployee =
-        "e.[active_ind] = 'Y' AND e.[consultant_ind] = 'Y' " +
-        "AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] t WHERE t.[emp_id] = e.[emp_id] AND t.[emp_type_cd] IN ('TECH', 'TS'))";
+    /// <summary>The employee types of a vendor technician.</summary>
+    private static readonly string[] TechnicianTypes = ["TECH", "TS"];
 
-    private const string UserName =
-        "(SELECT CONVERT(varchar(11), u.[emp_id]) + ' - ' + RTRIM(u.[emp_last_name]) + ', ' + RTRIM(u.[emp_first_name]) FROM [dbo].[employee] u WHERE u.[emp_id] = {0}.[last_update_userid])";
+    private IQueryable<Employee> Employees => context.Set<Employee>();
+
+    private IQueryable<EmployeeEmployeeType> EmployeeTypes => context.Set<EmployeeEmployeeType>();
+
+    private IQueryable<VendorEmployee> VendorEmployees => context.Set<VendorEmployee>();
+
+    private IQueryable<Contact> Contacts => context.Set<Contact>();
+
+    private IQueryable<ContactPhone> Phones => context.Set<ContactPhone>();
 
     // ---- Vendor form ----
 
-    public async Task<CountryMaskFacts?> FindCountryAsync(string country, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<CountryMaskFacts>(
-            "SELECT RTRIM([country]) AS CountryCode, NULLIF(RTRIM([zip_mask]), '') AS ZipMask, NULLIF(RTRIM([phone_mask]), '') AS PhoneMask, " +
-            "NULLIF(RTRIM([us_territory_ind]), '') AS UsTerritoryInd, CAST(CASE WHEN [active_ind] = 'Y' THEN 1 ELSE 0 END AS bit) AS IsActive " +
-            "FROM [dbo].[country] WHERE [country] = @country;",
-            new { country = Ansi(country, 3) },
-            ct: ct)).FirstOrDefault();
+    public Task<CountryMaskFacts?> FindCountryAsync(string country, CancellationToken ct = default)
+    {
+        var code = Truncate(country, 3);
+        return context.Set<Country>()
+            .Where(c => c.CountryCode == code)
+            .Select(c => new CountryMaskFacts(
+                c.CountryCode.TrimEnd(),
+                c.ZipMask!.TrimEnd() == "" ? null : c.ZipMask.TrimEnd(),
+                c.PhoneMask!.TrimEnd() == "" ? null : c.PhoneMask.TrimEnd(),
+                c.UsTerritoryInd!.TrimEnd() == "" ? null : c.UsTerritoryInd.TrimEnd(),
+                c.ActiveInd == "Y"))
+            .FirstOrDefaultAsync(ct);
+    }
 
-    public Task<IReadOnlyList<VendorCodeOption>> GetVendorTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<VendorCodeOption>(
-            "SELECT RTRIM([vndr_type_cd]) AS Code, RTRIM([vndr_type_desc]) AS Description FROM [dbo].[vndr_type] WHERE [active_ind] = 'Y' ORDER BY [vndr_type_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<VendorCodeOption>> GetVendorTypesAsync(CancellationToken ct = default) =>
+        await context.Set<VndrType>()
+            .Where(t => t.ActiveInd == "Y")
+            .OrderBy(t => t.VndrTypeDesc)
+            .Select(t => new VendorCodeOption(t.VndrTypeCd.TrimEnd(), t.VndrTypeDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<VendorCodeOption>> GetTermsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<VendorCodeOption>(
-            "SELECT RTRIM([terms_cd]) AS Code, RTRIM([terms_cd_desc]) AS Description FROM [dbo].[terms_of_billing] WHERE [active_ind] = 'Y' ORDER BY [terms_cd];",
-            ct: ct);
+    public async Task<IReadOnlyList<VendorCodeOption>> GetTermsAsync(CancellationToken ct = default) =>
+        await context.Set<TermsOfBilling>()
+            .Where(t => t.ActiveInd == "Y")
+            .OrderBy(t => t.TermsCd)
+            .Select(t => new VendorCodeOption(t.TermsCd.TrimEnd(), t.TermsCdDesc.TrimEnd()))
+            .ToListAsync(ct);
 
     public async Task<IReadOnlyDictionary<string, string>> GetVendorTypeNamesAsync(CancellationToken ct = default) =>
-        ToDictionary(await dapper.QueryAsync<VendorCodeOption>(
-            "SELECT RTRIM([vndr_type_cd]) AS Code, RTRIM([vndr_type_desc]) AS Description FROM [dbo].[vndr_type];", ct: ct));
+        ToDictionary(await context.Set<VndrType>()
+            .Select(t => new VendorCodeOption(t.VndrTypeCd.TrimEnd(), t.VndrTypeDesc.TrimEnd()))
+            .ToListAsync(ct));
 
     public async Task<IReadOnlyDictionary<string, string>> GetTermsNamesAsync(CancellationToken ct = default) =>
-        ToDictionary(await dapper.QueryAsync<VendorCodeOption>(
-            "SELECT RTRIM([terms_cd]) AS Code, RTRIM([terms_cd_desc]) AS Description FROM [dbo].[terms_of_billing];", ct: ct));
+        ToDictionary(await context.Set<TermsOfBilling>()
+            .Select(t => new VendorCodeOption(t.TermsCd.TrimEnd(), t.TermsCdDesc.TrimEnd()))
+            .ToListAsync(ct));
 
     public Task<string?> FindVendorTypeAsync(int vndrId, CancellationToken ct = default) =>
-        dapper.QuerySingleOrDefaultAsync<string?>(
-            "SELECT RTRIM([vndr_type_cd]) FROM [dbo].[vendor] WHERE [vndr_id] = @vndrId;", new { vndrId }, ct: ct);
+        context.Set<Vendor>()
+            .Where(v => v.VndrId == vndrId)
+            .Select(v => (string?)v.VndrTypeCd.TrimEnd())
+            .SingleOrDefaultAsync(ct);
 
-    public async Task<int> CountEmployeesAsync(int vndrId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM [dbo].[vndr_emp] WHERE [vndr_id] = @vndrId;", new { vndrId }, ct: ct);
+    public Task<int> CountEmployeesAsync(int vndrId, CancellationToken ct = default) =>
+        VendorEmployees.CountAsync(e => e.VendorId == vndrId, ct);
 
     // ---- Vendor employees ----
 
-    public Task<IReadOnlyList<VendorEmployeeDto>> GetEmployeesAsync(int vndrId, CancellationToken ct = default) =>
-        dapper.QueryAsync<VendorEmployeeDto>(
-            "SELECT ve.[vndr_id] AS VndrId, ve.[emp_id] AS EmpId, RTRIM(e.[emp_last_name]) AS EmpLastName, RTRIM(e.[emp_first_name]) AS EmpFirstName, " +
-            "(SELECT TOP (1) RTRIM(t.[emp_type_cd]) FROM [dbo].[emp_emp_type] t WHERE t.[emp_id] = ve.[emp_id] " +
-            "ORDER BY CASE WHEN t.[emp_type_cd] IN ('TECH', 'TS') THEN 0 ELSE 1 END, t.[emp_type_cd]) AS EmpTypeCd, " +
-            "ve.[last_update_userid] AS LastUpdateUserId, ve.[last_update_dt] AS LastUpdateDt, " + string.Format(UserName, "ve") + " AS LastUpdateUserName, " +
-            "ve.[curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[vndr_emp] ve LEFT JOIN [dbo].[employee] e ON e.[emp_id] = ve.[emp_id] WHERE ve.[vndr_id] = @vndrId ORDER BY ve.[emp_id];",
-            new { vndrId },
-            ct: ct);
+    public async Task<IReadOnlyList<VendorEmployeeDto>> GetEmployeesAsync(int vndrId, CancellationToken ct = default) =>
+        await (from assignment in VendorEmployees
+               join employee in Employees on assignment.EmployeeId equals employee.EmployeeId into matches
+               from employee in matches.DefaultIfEmpty()
+               where assignment.VendorId == vndrId
+               orderby assignment.EmployeeId
+               select new VendorEmployeeDto(
+                   assignment.VendorId,
+                   assignment.EmployeeId,
+                   employee!.LastName.TrimEnd(),
+                   employee.FirstName.TrimEnd(),
+                   EmployeeTypes
+                       .Where(t => t.EmployeeId == assignment.EmployeeId)
+                       .OrderBy(t => TechnicianTypes.Contains(t.EmployeeTypeCode) ? 0 : 1)
+                       .ThenBy(t => t.EmployeeTypeCode)
+                       .Select(t => t.EmployeeTypeCode.TrimEnd())
+                       .FirstOrDefault(),
+                   assignment.LastUpdateUserId,
+                   assignment.LastUpdateDateTime,
+                   Employees
+                       .Where(u => u.EmployeeId == assignment.LastUpdateUserId)
+                       .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                       .FirstOrDefault(),
+                   assignment.RowVersion))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<VendorEmployeeCandidate>> GetEmployeeCandidatesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<VendorEmployeeCandidate>(
-            "SELECT e.[emp_id] AS EmpId, RTRIM(e.[emp_last_name]) AS EmpLastName, RTRIM(e.[emp_first_name]) AS EmpFirstName, " +
-            "(SELECT TOP (1) RTRIM(t.[emp_type_cd]) FROM [dbo].[emp_emp_type] t WHERE t.[emp_id] = e.[emp_id] AND t.[emp_type_cd] IN ('TECH', 'TS') ORDER BY t.[emp_type_cd]) AS EmpTypeCd, " +
-            "(SELECT TOP (1) ve.[vndr_id] FROM [dbo].[vndr_emp] ve WHERE ve.[emp_id] = e.[emp_id] ORDER BY ve.[vndr_id]) AS VndrId " +
-            "FROM [dbo].[employee] e WHERE " + EligibleEmployee + " ORDER BY e.[emp_id];",
-            ct: ct);
+    public async Task<IReadOnlyList<VendorEmployeeCandidate>> GetEmployeeCandidatesAsync(CancellationToken ct = default) =>
+        await Employees
+            .Where(EligibleEmployee())
+            .OrderBy(e => e.EmployeeId)
+            .Select(e => new VendorEmployeeCandidate(
+                e.EmployeeId,
+                e.LastName.TrimEnd(),
+                e.FirstName.TrimEnd(),
+                EmployeeTypes
+                    .Where(t => t.EmployeeId == e.EmployeeId && TechnicianTypes.Contains(t.EmployeeTypeCode))
+                    .OrderBy(t => t.EmployeeTypeCode)
+                    .Select(t => t.EmployeeTypeCode.TrimEnd())
+                    .FirstOrDefault(),
+                VendorEmployees
+                    .Where(a => a.EmployeeId == e.EmployeeId)
+                    .OrderBy(a => a.VendorId)
+                    .Select(a => (int?)a.VendorId)
+                    .FirstOrDefault()))
+            .ToListAsync(ct);
 
-    public async Task<bool> IsEligibleEmployeeAsync(int empId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM [dbo].[employee] e WHERE e.[emp_id] = @empId AND " + EligibleEmployee + ";", new { empId }, ct: ct) > 0;
+    public Task<bool> IsEligibleEmployeeAsync(int empId, CancellationToken ct = default) =>
+        Employees.Where(e => e.EmployeeId == empId).AnyAsync(EligibleEmployee(), ct);
 
     public Task<int?> FindVendorOfEmployeeAsync(int empId, CancellationToken ct = default) =>
-        dapper.QuerySingleOrDefaultAsync<int?>(
-            "SELECT TOP (1) [vndr_id] FROM [dbo].[vndr_emp] WHERE [emp_id] = @empId ORDER BY [vndr_id];", new { empId }, ct: ct);
+        VendorEmployees
+            .Where(a => a.EmployeeId == empId)
+            .OrderBy(a => a.VendorId)
+            .Select(a => (int?)a.VendorId)
+            .FirstOrDefaultAsync(ct);
 
-    public Task<IReadOnlyList<VendorEmployeeMatch>> FindVendorsByEmployeeAsync(int? empId, string? lastNamePrefix, CancellationToken ct = default) =>
-        dapper.QueryAsync<VendorEmployeeMatch>(
-            "SELECT TOP (200) v.[vndr_id] AS VndrId, RTRIM(v.[vndr_name]) AS VndrName, ve.[emp_id] AS EmpId, " +
-            "RTRIM(e.[emp_last_name]) AS EmpLastName, RTRIM(e.[emp_first_name]) AS EmpFirstName " +
-            "FROM [dbo].[vndr_emp] ve INNER JOIN [dbo].[vendor] v ON v.[vndr_id] = ve.[vndr_id] INNER JOIN [dbo].[employee] e ON e.[emp_id] = ve.[emp_id] " +
-            "WHERE (@empId IS NULL OR ve.[emp_id] = @empId) AND (@lastName IS NULL OR e.[emp_last_name] LIKE @lastName ESCAPE '\\') " +
-            "ORDER BY e.[emp_last_name], e.[emp_first_name], v.[vndr_name];",
-            new { empId, lastName = lastNamePrefix is null ? null : Ansi(EscapeLike(lastNamePrefix) + "%", 40) },
-            ct: ct);
+    public async Task<IReadOnlyList<VendorEmployeeMatch>> FindVendorsByEmployeeAsync(int? empId, string? lastNamePrefix, CancellationToken ct = default)
+    {
+        // Kept as it behaves today (pending the owner's decision): the Dapper version failed with this exception whenever
+        // the prefix was null, so the search by employee id alone has never returned rows.
+        if (lastNamePrefix is null)
+        {
+            throw new InvalidOperationException("Member 'lastName' is an ICustomQueryParameter and cannot be null");
+        }
+
+        var pattern = Truncate(EscapeLike(lastNamePrefix) + "%", 40);
+        var query = from assignment in VendorEmployees
+                    join vendor in context.Set<Vendor>() on assignment.VendorId equals vendor.VndrId
+                    join employee in Employees on assignment.EmployeeId equals employee.EmployeeId
+                    select new { assignment, vendor, employee };
+        if (empId is { } id)
+        {
+            query = query.Where(row => row.assignment.EmployeeId == id);
+        }
+
+        return await query
+            .Where(row => EF.Functions.Like(row.employee.LastName, pattern, "\\"))
+            .OrderBy(row => row.employee.LastName)
+            .ThenBy(row => row.employee.FirstName)
+            .ThenBy(row => row.vendor.VndrName)
+            .Take(200)
+            .Select(row => new VendorEmployeeMatch(
+                row.vendor.VndrId,
+                row.vendor.VndrName.TrimEnd(),
+                row.assignment.EmployeeId,
+                row.employee.LastName.TrimEnd(),
+                row.employee.FirstName.TrimEnd()))
+            .ToListAsync(ct);
+    }
 
     public Task InsertEmployeeAsync(int vndrId, int empId, int userId, CancellationToken ct = default) =>
-        Translate(() => dapper.ExecuteAsync(
-            "INSERT INTO [dbo].[vndr_emp] ([vndr_id], [emp_id], [last_update_userid], [last_update_dt]) VALUES (@vndrId, @empId, @userId, GETDATE());",
-            new { vndrId, empId, userId },
-            ct: ct));
+        Translate(() => InsertAsync(
+            new VendorEmployee { VendorId = vndrId, EmployeeId = empId, LastUpdateUserId = userId, LastUpdateDateTime = DateTime.Now },
+            ct));
 
     public Task DeleteEmployeeAsync(int vndrId, int empId, byte[] rowVersion, CancellationToken ct = default) =>
         Translate(async () =>
         {
-            var parameters = new DynamicParameters(new { vndrId, empId });
-            parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-            var deleted = await dapper.ExecuteAsync(
-                "DELETE FROM [dbo].[vndr_emp] WHERE [vndr_id] = @vndrId AND [emp_id] = @empId AND [curr_timestamp] = @rowVersion;", parameters, ct: ct);
+            var deleted = await VendorEmployees
+                .Where(a => a.VendorId == vndrId && a.EmployeeId == empId && a.RowVersion == rowVersion)
+                .ExecuteDeleteAsync(ct);
             return deleted > 0 ? deleted : throw new ConcurrencyConflictException("The vendor employee was changed or removed since it was read.");
         });
 
     // ---- Vendor contacts ----
 
-    public Task<IReadOnlyList<VendorContactSummary>> GetContactsAsync(int vndrId, CancellationToken ct = default) =>
-        dapper.QueryAsync<VendorContactSummary>(
-            "SELECT c.[contact_id] AS ContactId, " +
-            "RTRIM(CASE WHEN c.[contact_first_name] IS NULL AND c.[contact_last_name] IS NULL THEN c.[contact_name] ELSE c.[contact_first_name] END) AS ContactFirstName, " +
-            "RTRIM(c.[contact_last_name]) AS ContactLastName, RTRIM(c.[title_desc]) AS TitleDesc, RTRIM(c.[vndr_user_id]) AS VndrUserId, " +
-            "RTRIM(c.[contact_type_cd]) AS ContactTypeCd, RTRIM(t.[contact_type_desc]) AS ContactTypeDesc, " +
-            "c.[contact_email_addr] AS ContactEmailAddr, c.[contact_email_addr_external] AS ContactEmailAddrExternal, " +
-            "(SELECT TOP (1) RTRIM(p.[contact_phone_num]) FROM [dbo].[contact_phone_num] p WHERE p.[contact_id] = c.[contact_id] AND p.[contact_phone_type_ind] = 'P' ORDER BY p.[contact_phone_num_id]) AS PrimaryPhone, " +
-            "ISNULL(c.[active_ind], 'Y') AS ActiveInd " +
-            "FROM [dbo].[vndr_contact] vc INNER JOIN [dbo].[contact] c ON c.[contact_id] = vc.[contact_id] " +
-            "LEFT JOIN [dbo].[contact_type] t ON t.[contact_type_cd] = c.[contact_type_cd] " +
-            "WHERE vc.[vndr_id] = @vndrId AND c.[contact_type_cd] <> 'V-R' ORDER BY c.[contact_last_name], c.[contact_first_name], c.[contact_id];",
-            new { vndrId },
-            ct: ct);
+    public async Task<IReadOnlyList<VendorContactSummary>> GetContactsAsync(int vndrId, CancellationToken ct = default) =>
+        await (from link in context.Set<VendorContact>()
+               join contact in Contacts on link.ContactId equals contact.ContactId
+               join type in context.Set<ContactType>() on contact.ContactTypeCode equals type.ContactTypeCd into types
+               from type in types.DefaultIfEmpty()
+               where link.VendorId == vndrId && contact.ContactTypeCode != "V-R"
+               orderby contact.ContactLastName, contact.ContactFirstName, contact.ContactId
+               select new VendorContactSummary(
+                   contact.ContactId,
+                   (contact.ContactFirstName == null && contact.ContactLastName == null ? contact.ContactName : contact.ContactFirstName)!.TrimEnd(),
+                   contact.ContactLastName!.TrimEnd(),
+                   contact.TitleDescription!.TrimEnd(),
+                   contact.VendorUserId!.TrimEnd(),
+                   contact.ContactTypeCode.TrimEnd(),
+                   type!.ContactTypeDesc.TrimEnd(),
+                   contact.ContactEmailAddress,
+                   contact.ContactEmailAddressExternal,
+                   Phones
+                       .Where(p => p.ContactId == contact.ContactId && p.ContactPhoneTypeIndicator == "P")
+                       .OrderBy(p => p.ContactPhoneNumberId)
+                       .Select(p => p.ContactPhoneNumber.TrimEnd())
+                       .FirstOrDefault(),
+                   contact.ActiveIndicator ?? "Y"))
+            .ToListAsync(ct);
 
     public async Task<VendorContactDto?> FindContactAsync(int vndrId, int contactId, CancellationToken ct = default)
     {
-        var contact = (await dapper.QueryAsync<VendorContactDto>(
-            "SELECT c.[contact_id] AS ContactId, vc.[vndr_id] AS VndrId, " +
-            "RTRIM(CASE WHEN c.[contact_first_name] IS NULL AND c.[contact_last_name] IS NULL THEN c.[contact_name] ELSE c.[contact_first_name] END) AS ContactFirstName, " +
-            "RTRIM(c.[contact_last_name]) AS ContactLastName, RTRIM(c.[contact_type_cd]) AS ContactTypeCd, RTRIM(c.[title_desc]) AS TitleDesc, " +
-            "RTRIM(c.[vndr_user_id]) AS VndrUserId, c.[contact_email_addr] AS ContactEmailAddr, c.[contact_email_addr_external] AS ContactEmailAddrExternal, " +
-            "c.[contact_addr_1] AS ContactAddr1, c.[contact_addr_2] AS ContactAddr2, c.[contact_city] AS ContactCity, RTRIM(c.[contact_state]) AS ContactState, " +
-            "RTRIM(c.[contact_zip]) AS ContactZip, RTRIM(c.[contact_country]) AS ContactCountry, ISNULL(c.[active_ind], 'Y') AS ActiveInd, " +
-            "c.[last_update_userid] AS LastUpdateUserId, c.[last_update_dt] AS LastUpdateDt, " + string.Format(UserName, "c") + " AS LastUpdateUserName, " +
-            "c.[curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[vndr_contact] vc INNER JOIN [dbo].[contact] c ON c.[contact_id] = vc.[contact_id] " +
-            "WHERE vc.[vndr_id] = @vndrId AND vc.[contact_id] = @contactId AND c.[contact_type_cd] <> 'V-R';",
-            new { vndrId, contactId },
-            ct: ct)).FirstOrDefault();
+        var contact = await (
+                from link in context.Set<VendorContact>()
+                join row in Contacts on link.ContactId equals row.ContactId
+                where link.VendorId == vndrId && link.ContactId == contactId && row.ContactTypeCode != "V-R"
+                select new VendorContactDto
+                {
+                    ContactId = row.ContactId,
+                    VndrId = link.VendorId,
+                    ContactFirstName = (row.ContactFirstName == null && row.ContactLastName == null ? row.ContactName : row.ContactFirstName)!.TrimEnd(),
+                    ContactLastName = row.ContactLastName!.TrimEnd(),
+                    ContactTypeCd = row.ContactTypeCode.TrimEnd(),
+                    TitleDesc = row.TitleDescription!.TrimEnd(),
+                    VndrUserId = row.VendorUserId!.TrimEnd(),
+                    ContactEmailAddr = row.ContactEmailAddress,
+                    ContactEmailAddrExternal = row.ContactEmailAddressExternal,
+                    ContactAddr1 = row.ContactAddress1,
+                    ContactAddr2 = row.ContactAddress2,
+                    ContactCity = row.ContactCity,
+                    ContactState = row.ContactState!.TrimEnd(),
+                    ContactZip = row.ContactZip!.TrimEnd(),
+                    ContactCountry = row.ContactCountry.TrimEnd(),
+                    ActiveInd = row.ActiveIndicator ?? "Y",
+                    LastUpdateUserId = row.LastUpdateUserId,
+                    LastUpdateDt = row.LastUpdateDateTime,
+                    LastUpdateUserName = Employees
+                        .Where(u => u.EmployeeId == row.LastUpdateUserId)
+                        .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                        .FirstOrDefault(),
+                    RowVersion = row.RowVersion,
+                })
+            .FirstOrDefaultAsync(ct);
         if (contact is null)
         {
             return null;
         }
 
-        contact.Phones = await dapper.QueryAsync<VendorContactPhoneDto>(
-            "SELECT [contact_phone_num_id] AS ContactPhoneNumId, RTRIM([contact_phone_type_ind]) AS ContactPhoneTypeInd, RTRIM([contact_phone_num]) AS ContactPhoneNum, " +
-            "RTRIM([contact_phone_ext]) AS ContactPhoneExt, [curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId ORDER BY [contact_phone_num_id];",
-            new { contactId },
-            ct: ct);
+        contact.Phones = await Phones
+            .Where(p => p.ContactId == contactId)
+            .OrderBy(p => p.ContactPhoneNumberId)
+            .Select(p => new VendorContactPhoneDto
+            {
+                ContactPhoneNumId = p.ContactPhoneNumberId,
+                ContactPhoneTypeInd = p.ContactPhoneTypeIndicator.TrimEnd(),
+                ContactPhoneNum = p.ContactPhoneNumber.TrimEnd(),
+                ContactPhoneExt = p.ContactPhoneExtension!.TrimEnd(),
+                RowVersion = p.RowVersion,
+            })
+            .ToListAsync(ct);
         return contact;
     }
 
-    public Task<IReadOnlyList<ContactTypeOption>> GetContactTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<ContactTypeOption>(
-            "SELECT RTRIM([contact_type_cd]) AS Code, RTRIM([contact_type_desc]) AS Description FROM [dbo].[contact_type] " +
-            "WHERE [active_ind] = 'Y' AND [contact_type_cd] NOT IN @orderTypes ORDER BY [contact_type_desc];",
-            new { orderTypes = OrderContactTypes },
-            ct: ct);
+    public async Task<IReadOnlyList<ContactTypeOption>> GetContactTypesAsync(CancellationToken ct = default) =>
+        await context.Set<ContactType>()
+            .Where(t => t.ActiveInd == "Y" && !OrderContactTypes.Contains(t.ContactTypeCd))
+            .OrderBy(t => t.ContactTypeDesc)
+            .Select(t => new ContactTypeOption(t.ContactTypeCd.TrimEnd(), t.ContactTypeDesc.TrimEnd()))
+            .ToListAsync(ct);
 
+    /// <summary>
+    /// The contact, then its vendor link, as two statements like before: a rejected link leaves the contact row in
+    /// place (the caller's transaction decides).
+    /// </summary>
     public Task<int> InsertContactAsync(int vndrId, VendorContactValues values, int userId, CancellationToken ct = default) =>
-        Translate(async () => (await dapper.QueryAsync<int>(
-            "DECLARE @contact_id int; " +
-            "INSERT INTO [dbo].[contact] ([contact_first_name], [contact_last_name], [vndr_user_id], [contact_country], [contact_addr_1], [contact_type_cd], " +
-            "[contact_addr_2], [contact_city], [contact_state], [contact_zip], [contact_email_addr], [title_desc], [last_update_userid], [last_update_dt], " +
-            "[active_ind], [contact_email_addr_external]) " +
-            "VALUES (@firstName, @lastName, @vendorUserId, @country, @addr1, @typeCd, @addr2, @city, @state, @zip, @email, @title, @userId, GETDATE(), @active, @external); " +
-            "SET @contact_id = CAST(SCOPE_IDENTITY() AS int); " +
-            "INSERT INTO [dbo].[vndr_contact] ([vndr_id], [contact_id], [last_update_userid], [last_update_dt]) VALUES (@vndrId, @contact_id, @userId, GETDATE()); " +
-            "SELECT @contact_id;",
-            ContactParameters(values, userId, vndrId),
-            ct: ct)).Single());
+        Translate(async () =>
+        {
+            var contact = new Contact
+            {
+                ContactFirstName = Truncate(values.FirstName, 30),
+                ContactLastName = Truncate(values.LastName, 30),
+                VendorUserId = Truncate(values.VndrUserId, 20),
+                ContactCountry = Truncate(values.Country, 3)!,
+                ContactAddress1 = Truncate(values.Addr1, 100),
+                ContactTypeCode = Truncate(values.ContactTypeCd, 3)!,
+                ContactAddress2 = Truncate(values.Addr2, 100),
+                ContactCity = Truncate(values.City, 35),
+                ContactState = Truncate(values.State, 3),
+                ContactZip = Truncate(values.Zip, 9),
+                ContactEmailAddress = Truncate(values.EmailAddr, 50),
+                TitleDescription = Truncate(values.TitleDesc, 50),
+                LastUpdateUserId = userId,
+                LastUpdateDateTime = DateTime.Now,
+                ActiveIndicator = Truncate(values.ActiveInd, 1),
+                ContactEmailAddressExternal = Truncate(values.EmailAddrExternal, 50),
+            };
+            await InsertAsync(contact, ct);
+            await InsertAsync(
+                new VendorContact { VendorId = vndrId, ContactId = contact.ContactId, LastUpdateUserId = userId, LastUpdateDateTime = DateTime.Now },
+                ct);
+            return contact.ContactId;
+        });
 
     public Task UpdateContactAsync(int contactId, VendorContactValues values, byte[] rowVersion, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
-            var parameters = ContactParameters(values, userId, null);
-            parameters.Add("contactId", contactId);
-            parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-            var updated = await dapper.ExecuteAsync(
-                "UPDATE [dbo].[contact] SET [contact_first_name] = @firstName, [contact_last_name] = @lastName, [vndr_user_id] = @vendorUserId, " +
-                "[contact_country] = @country, [contact_addr_1] = @addr1, [contact_type_cd] = @typeCd, [contact_addr_2] = @addr2, [contact_city] = @city, " +
-                "[contact_state] = @state, [contact_zip] = @zip, [contact_email_addr] = @email, [title_desc] = @title, [last_update_userid] = @userId, " +
-                "[last_update_dt] = GETDATE(), [active_ind] = @active, [contact_email_addr_external] = @external " +
-                "WHERE [contact_id] = @contactId AND [curr_timestamp] = @rowVersion;",
-                parameters,
-                ct: ct);
+            var firstName = Truncate(values.FirstName, 30);
+            var lastName = Truncate(values.LastName, 30);
+            var vendorUserId = Truncate(values.VndrUserId, 20);
+            var country = Truncate(values.Country, 3)!;
+            var address1 = Truncate(values.Addr1, 100);
+            var typeCode = Truncate(values.ContactTypeCd, 3)!;
+            var address2 = Truncate(values.Addr2, 100);
+            var city = Truncate(values.City, 35);
+            var state = Truncate(values.State, 3);
+            var zip = Truncate(values.Zip, 9);
+            var email = Truncate(values.EmailAddr, 50);
+            var title = Truncate(values.TitleDesc, 50);
+            var active = Truncate(values.ActiveInd, 1);
+            var external = Truncate(values.EmailAddrExternal, 50);
+            var updated = await Contacts
+                .Where(c => c.ContactId == contactId && c.RowVersion == rowVersion)
+                .ExecuteUpdateAsync(
+                    s => s.SetProperty(c => c.ContactFirstName, firstName)
+                        .SetProperty(c => c.ContactLastName, lastName)
+                        .SetProperty(c => c.VendorUserId, vendorUserId)
+                        .SetProperty(c => c.ContactCountry, country)
+                        .SetProperty(c => c.ContactAddress1, address1)
+                        .SetProperty(c => c.ContactTypeCode, typeCode)
+                        .SetProperty(c => c.ContactAddress2, address2)
+                        .SetProperty(c => c.ContactCity, city)
+                        .SetProperty(c => c.ContactState, state)
+                        .SetProperty(c => c.ContactZip, zip)
+                        .SetProperty(c => c.ContactEmailAddress, email)
+                        .SetProperty(c => c.TitleDescription, title)
+                        .SetProperty(c => c.LastUpdateUserId, userId)
+                        .SetProperty(c => c.LastUpdateDateTime, c => DateTime.Now)
+                        .SetProperty(c => c.ActiveIndicator, active)
+                        .SetProperty(c => c.ContactEmailAddressExternal, external),
+                    ct);
             return updated > 0 ? updated : throw new ConcurrencyConflictException("The contact was changed or deleted since it was read.");
         });
 
+    /// <summary>Nothing is deleted while purchase orders use the contact; otherwise the link, the phones and the contact go, in that order.</summary>
     public Task<bool> DeleteContactAsync(int vndrId, int contactId, CancellationToken ct = default) =>
-        Translate(async () => await dapper.ExecuteScalarAsync<int>(
-            "IF EXISTS (SELECT 1 FROM [dbo].[purchase_order] WHERE [contact_id] = @contactId) SELECT 0; " +
-            "ELSE BEGIN " +
-            "DELETE FROM [dbo].[vndr_contact] WHERE [vndr_id] = @vndrId AND [contact_id] = @contactId; " +
-            "DELETE FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId; " +
-            "DELETE FROM [dbo].[contact] WHERE [contact_id] = @contactId; " +
-            "SELECT 1; END",
-            new { vndrId, contactId },
-            ct: ct) == 1);
+        Translate(async () =>
+        {
+            if (await context.Set<PurchaseOrder>().AnyAsync(o => o.ContactId == contactId, ct))
+            {
+                return false;
+            }
+
+            await context.Set<VendorContact>().Where(l => l.VendorId == vndrId && l.ContactId == contactId).ExecuteDeleteAsync(ct);
+            await Phones.Where(p => p.ContactId == contactId).ExecuteDeleteAsync(ct);
+            await Contacts.Where(c => c.ContactId == contactId).ExecuteDeleteAsync(ct);
+            return true;
+        });
 
     public Task SavePhonesAsync(int contactId, IReadOnlyList<VendorContactPhoneValues> phones, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
             var keep = phones.Where(p => p.ContactPhoneNumId > 0).Select(p => p.ContactPhoneNumId).ToArray();
-            await dapper.ExecuteAsync(
-                keep.Length == 0
-                    ? "DELETE FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId;"
-                    : "DELETE FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId AND [contact_phone_num_id] NOT IN @keep;",
-                new { contactId, keep },
-                ct: ct);
+            await Phones.Where(p => p.ContactId == contactId && !keep.Contains(p.ContactPhoneNumberId)).ExecuteDeleteAsync(ct);
 
             foreach (var phone in phones)
             {
-                var parameters = new DynamicParameters();
-                parameters.Add("contactId", contactId);
-                parameters.Add("type", Ansi(phone.TypeInd, 3));
-                parameters.Add("number", Ansi(phone.Number, 20));
-                parameters.Add("extension", Ansi(phone.Extension, 10));
-                parameters.Add("userId", userId);
+                var type = Truncate(phone.TypeInd, 3)!;
+                var number = Truncate(phone.Number, 20)!;
+                var extension = Truncate(phone.Extension, 10);
                 if (phone.ContactPhoneNumId > 0)
                 {
-                    parameters.Add("id", phone.ContactPhoneNumId);
-                    parameters.Add("rowVersion", phone.RowVersion, DbType.Binary, size: 8);
-                    var updated = await dapper.ExecuteAsync(
-                        "UPDATE [dbo].[contact_phone_num] SET [contact_phone_num] = @number, [contact_phone_type_ind] = @type, [contact_phone_ext] = @extension, " +
-                        "[last_update_userid] = @userId, [last_update_dt] = GETDATE() " +
-                        "WHERE [contact_phone_num_id] = @id AND [contact_id] = @contactId AND [curr_timestamp] = @rowVersion;",
-                        parameters,
-                        ct: ct);
+                    var phoneId = phone.ContactPhoneNumId;
+                    var rowVersion = phone.RowVersion;
+                    var updated = await Phones
+                        .Where(p => p.ContactPhoneNumberId == phoneId && p.ContactId == contactId && p.RowVersion == rowVersion)
+                        .ExecuteUpdateAsync(
+                            s => s.SetProperty(p => p.ContactPhoneNumber, number)
+                                .SetProperty(p => p.ContactPhoneTypeIndicator, type)
+                                .SetProperty(p => p.ContactPhoneExtension, extension)
+                                .SetProperty(p => p.LastUpdateUserId, userId)
+                                .SetProperty(p => p.LastUpdateDateTime, p => DateTime.Now),
+                            ct);
                     if (updated == 0)
                     {
                         throw new ConcurrencyConflictException("A phone number of the contact was changed or deleted since it was read.");
@@ -246,41 +396,44 @@ public sealed class VendorQueries(IDapperContext dapper) : IVendorQueries, IVend
                 }
                 else
                 {
-                    await dapper.ExecuteAsync(
-                        "INSERT INTO [dbo].[contact_phone_num] ([contact_id], [contact_phone_num], [contact_phone_type_ind], [contact_phone_ext], [last_update_userid], [last_update_dt]) " +
-                        "VALUES (@contactId, @number, @type, @extension, @userId, GETDATE());",
-                        parameters,
-                        ct: ct);
+                    await InsertAsync(
+                        new ContactPhone
+                        {
+                            ContactId = contactId,
+                            ContactPhoneNumber = number,
+                            ContactPhoneTypeIndicator = type,
+                            ContactPhoneExtension = extension,
+                            LastUpdateUserId = userId,
+                            LastUpdateDateTime = DateTime.Now,
+                        },
+                        ct);
                 }
             }
 
             return phones.Count;
         });
 
-    private static DynamicParameters ContactParameters(VendorContactValues values, int userId, int? vndrId)
+    /// <summary>The legacy STR_VNDR_ALLEMP filter: an active consultant of type TECH or TS.</summary>
+    private Expression<Func<Employee, bool>> EligibleEmployee()
     {
-        var parameters = new DynamicParameters();
-        parameters.Add("firstName", Ansi(values.FirstName, 30));
-        parameters.Add("lastName", Ansi(values.LastName, 30));
-        parameters.Add("vendorUserId", Ansi(values.VndrUserId, 20));
-        parameters.Add("country", Ansi(values.Country, 3));
-        parameters.Add("addr1", Ansi(values.Addr1, 100));
-        parameters.Add("typeCd", Ansi(values.ContactTypeCd, 3));
-        parameters.Add("addr2", Ansi(values.Addr2, 100));
-        parameters.Add("city", Ansi(values.City, 35));
-        parameters.Add("state", Ansi(values.State, 3));
-        parameters.Add("zip", Ansi(values.Zip, 9));
-        parameters.Add("email", Ansi(values.EmailAddr, 50));
-        parameters.Add("title", Ansi(values.TitleDesc, 50));
-        parameters.Add("active", Ansi(values.ActiveInd, 1));
-        parameters.Add("external", Ansi(values.EmailAddrExternal, 50));
-        parameters.Add("userId", userId);
-        if (vndrId is { } id)
-        {
-            parameters.Add("vndrId", id);
-        }
+        var types = EmployeeTypes;
+        return e => e.ActiveInd == "Y" && e.ConsultantIndicator == "Y"
+            && types.Any(t => t.EmployeeId == e.EmployeeId && TechnicianTypes.Contains(t.EmployeeTypeCode));
+    }
 
-        return parameters;
+    /// <summary>Inserts one row and stops tracking it, also when the insert fails, so the request's context stays clean.</summary>
+    private async Task<int> InsertAsync<TEntity>(TEntity entity, CancellationToken ct)
+        where TEntity : class
+    {
+        context.Add(entity);
+        try
+        {
+            return await context.SaveChangesAsync(ct);
+        }
+        finally
+        {
+            context.Entry(entity).State = EntityState.Detached;
+        }
     }
 
     private static IReadOnlyDictionary<string, string> ToDictionary(IReadOnlyList<VendorCodeOption> rows) =>
@@ -292,7 +445,8 @@ public sealed class VendorQueries(IDapperContext dapper) : IVendorQueries, IVend
             .Replace("_", "\\_", StringComparison.Ordinal)
             .Replace("[", "\\[", StringComparison.Ordinal);
 
-    private static DbString Ansi(string? value, int length) => new() { Value = value, IsAnsi = true, Length = length };
+    /// <summary>The value cut to the column length, as the earlier fixed-size parameters sent it.</summary>
+    private static string? Truncate(string? value, int length) => value is { Length: var size } && size > length ? value[..length] : value;
 
     /// <summary>SQL errors as the application's exceptions (duplicate key, foreign key, legacy concurrency error 50010).</summary>
     private static async Task<T> Translate<T>(Func<Task<T>> action)
@@ -301,19 +455,23 @@ public sealed class VendorQueries(IDapperContext dapper) : IVendorQueries, IVend
         {
             return await action();
         }
-        catch (SqlException ex) when (Is(ex, 2601, 2627))
+        catch (Exception ex) when (SqlError(ex) is { } sql && Is(sql, 2601, 2627))
         {
-            throw new DuplicateKeyException("A row with the same key already exists.", ex);
+            throw new DuplicateKeyException("A row with the same key already exists.", sql);
         }
-        catch (SqlException ex) when (Is(ex, 547))
+        catch (Exception ex) when (SqlError(ex) is { } sql && Is(sql, 547))
         {
-            throw new ReferenceConstraintException("A foreign key rejected the change.", ex);
+            throw new ReferenceConstraintException("A foreign key rejected the change.", sql);
         }
-        catch (SqlException ex) when (ex.Message.Contains("50010", StringComparison.Ordinal))
+        catch (Exception ex) when (SqlError(ex) is { } sql && sql.Message.Contains("50010", StringComparison.Ordinal))
         {
-            throw new ConcurrencyConflictException("The row was changed since it was read.", ex);
+            throw new ConcurrencyConflictException("The row was changed since it was read.", sql);
         }
     }
+
+    /// <summary>The SqlException itself (raw commands) or the one inside a DbUpdateException (SaveChanges).</summary>
+    private static SqlException? SqlError(Exception exception) =>
+        exception as SqlException ?? (exception as DbUpdateException)?.InnerException as SqlException;
 
     private static bool Is(SqlException exception, params int[] numbers) =>
         numbers.Contains(exception.Number)

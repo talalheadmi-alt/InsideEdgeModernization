@@ -1,44 +1,36 @@
 using System.Data;
 using System.Globalization;
+using System.Linq.Expressions;
+using System.Runtime.ExceptionServices;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Dapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
 /// <summary>
-/// Parameterized SQL of the Sites screen and its Site Contacts, Site Comments and Site History popups over the legacy
+/// Queries of the Sites screen and its Site Contacts, Site Comments and Site History popups over the legacy
 /// site, site_client, country, status, site_type, site_business, client_site_*, chw_approved_clients, zone,
 /// zipcode_us, zipcode_canada, contact, site_contact, contact_phone_num, site_comments and site_chg tables (shared with
-/// the running WinForms application; no schema change). A site is saved by the legacy procedure usp_site, so the rows
-/// (site_chg history, site_client, region and dispatch zone) are the ones the WinForms screen writes; a site comment is
-/// saved by usp_site_comments. The site contact writes are the statements of usp_site_contacts and
-/// usp_contact_phone_num, matching curr_timestamp where the legacy procedures do.
+/// the running WinForms application; no schema change). They are LINQ queries on the tables EF maps. A site is saved by
+/// the legacy procedure usp_site, so the rows (site_chg history, site_client, region and dispatch zone) are the ones the
+/// WinForms screen writes; a site comment is saved by usp_site_comments. The site contact writes are the statements of
+/// usp_site_contacts and usp_contact_phone_num, matching curr_timestamp where the legacy procedures do.
 /// </summary>
-public sealed class SiteQueries(IDapperContext dapper) : ISiteQueries, ISiteStore
+public sealed class SiteQueries(IDapperContext dapper, AppDbContext context) : ISiteQueries, ISiteStore
 {
     /// <summary>The order contact types (O-*): the legacy ContactScreen shows them on the order screen only.</summary>
     private static readonly string[] OrderContactTypes = ["O-P", "O-T", "O-R"];
 
-    private const string SummaryColumns =
-        "s.[site_id] AS SiteId, RTRIM(s.[site_name]) AS SiteName, RTRIM(s.[site_addr_1]) AS SiteAddr1, RTRIM(s.[site_addr_2]) AS SiteAddr2, " +
-        "RTRIM(s.[site_city]) AS SiteCity, RTRIM(s.[site_state]) AS SiteState, RTRIM(s.[site_zip]) AS SiteZip, RTRIM(s.[site_country]) AS SiteCountry, " +
-        "RTRIM(c.[country_name]) AS CountryName, RTRIM(s.[site_phone_num]) AS SitePhoneNum, RTRIM(s.[store_num]) AS StoreNum, " +
-        "RTRIM(s.[cust_site_cd]) AS CustSiteCd, s.[active_ind] AS ActiveInd, ISNULL(s.[site_locked_ind], 'N') AS SiteLockedInd, " +
-        "NULLIF(RTRIM(c.[zip_mask]), '') AS ZipMask, NULLIF(RTRIM(c.[phone_mask]), '') AS PhoneMask";
-
-    private const string FromSite = "FROM [dbo].[site] s";
-
-    private const string FromSiteClient = "FROM [dbo].[site_client] sc INNER JOIN [dbo].[site] s ON s.[site_id] = sc.[site_id]";
-
-    private const string UserName =
-        "(SELECT CONVERT(varchar(11), u.[emp_id]) + ' - ' + RTRIM(u.[emp_last_name]) + ', ' + RTRIM(u.[emp_first_name]) FROM [dbo].[employee] u WHERE u.[emp_id] = {0}.[last_update_userid])";
-
     /// <summary>
     /// usp_site with the parameters of the legacy SiteComponent.SaveSiteDetails (no @site_phone_ext; @zone and
-    /// @dispatch_zone are computed by the procedure from the zip and country).
+    /// @dispatch_zone are computed by the procedure from the zip and country). Kept as a batch: @last_update_dt is the
+    /// database clock (GETDATE()), which a CommandType.StoredProcedure call cannot pass.
     /// </summary>
     private const string SaveSiteSql =
         "DECLARE @sql_message varchar(100), @final_site_id int, @now datetime = GETDATE(); " +
@@ -51,42 +43,73 @@ public sealed class SiteQueries(IDapperContext dapper) : ISiteQueries, ISiteStor
         "SELECT @final_site_id AS SiteId, RTRIM(@sql_message) AS Message;";
 
     /// <summary>usp_site_comments with the parameters of the legacy SiteComponent.SaveSiteComment (comment type SITE).</summary>
-    private const string SaveCommentSql =
-        "DECLARE @sql_message varchar(100); " +
-        "EXEC [dbo].[usp_site_comments] @site_id = @siteId, @comment_type_cd = @typeCd, @comments = @comments, @last_update_userid = @userId, " +
-        "@sql_message = @sql_message OUTPUT, @Mode = @mode, @curr_timestamp = @rowVersion; " +
-        "SELECT RTRIM(@sql_message);";
+    private const string SaveCommentProcedure = "dbo.usp_site_comments";
+
+    /// <summary>The sort keys of the result grid and their site columns.</summary>
+    private static readonly Dictionary<string, Expression<Func<SearchRow, string?>>> SortColumns = new(StringComparer.Ordinal)
+    {
+        ["siteName"] = r => r.Site.SiteName,
+        ["siteAddr1"] = r => r.Site.SiteAddress1,
+        ["siteCity"] = r => r.Site.SiteCity,
+        ["siteState"] = r => r.Site.SiteState,
+        ["siteZip"] = r => r.Site.SiteZip,
+        ["siteCountry"] = r => r.Site.SiteCountry,
+        ["sitePhoneNum"] = r => r.Site.SitePhoneNumber,
+        ["storeNum"] = r => r.Site.StoreNumber,
+        ["custSiteCd"] = r => r.Site.CustomerSiteCode,
+        ["activeInd"] = r => r.Site.ActiveIndicator,
+    };
 
     // ---- Search ----
 
-    public async Task<int> CountAsync(SiteSearchCriteria criteria, CancellationToken ct = default)
-    {
-        var search = Build(criteria);
-        return await dapper.ExecuteScalarAsync<int>($"SELECT COUNT(*) {search.From} WHERE {search.Where};", search.Parameters, ct: ct);
-    }
+    public Task<int> CountAsync(SiteSearchCriteria criteria, CancellationToken ct = default) =>
+        Filter(criteria).CountAsync(ct);
 
     public async Task<IReadOnlyList<SiteSummaryDto>> SearchAsync(SiteSearchCriteria criteria, CancellationToken ct = default)
     {
-        var search = Build(criteria);
-        search.Parameters.Add("skip", criteria.Skip);
-        search.Parameters.Add("take", criteria.PageSize);
-        var clientColumns = search.JoinsClient ? ", RTRIM(sc.[client_uid]) AS ClientUid, RTRIM(sc.[ca_location_cd]) AS CaLocationCd" : string.Empty;
-        var rows = await dapper.QueryAsync<SiteSummaryDto>(
-            $"SELECT {SummaryColumns}{clientColumns} {search.From} LEFT JOIN [dbo].[country] c ON c.[country] = s.[site_country] " +
-            $"WHERE {search.Where} ORDER BY {search.OrderBy} OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;",
-            search.Parameters,
-            ct: ct);
-        if (search.JoinsClient || rows.Count == 0)
+        var joinsClient = JoinsClient(criteria.Mode);
+        var ordered = Order(Filter(criteria), criteria);
+        var rows = await (
+                from row in ordered
+                join country in context.Set<Country>() on row.Site.SiteCountry equals country.CountryCode into countries
+                from country in countries.DefaultIfEmpty()
+                select new SiteSummaryDto
+                {
+                    SiteId = row.Site.SiteId,
+                    SiteName = row.Site.SiteName.TrimEnd(),
+                    SiteAddr1 = row.Site.SiteAddress1!.TrimEnd(),
+                    SiteAddr2 = row.Site.SiteAddress2!.TrimEnd(),
+                    SiteCity = row.Site.SiteCity!.TrimEnd(),
+                    SiteState = row.Site.SiteState!.TrimEnd(),
+                    SiteZip = row.Site.SiteZip!.TrimEnd(),
+                    SiteCountry = row.Site.SiteCountry.TrimEnd(),
+                    CountryName = country!.CountryName.TrimEnd(),
+                    SitePhoneNum = row.Site.SitePhoneNumber!.TrimEnd(),
+                    StoreNum = row.Site.StoreNumber!.TrimEnd(),
+                    CustSiteCd = row.Site.CustomerSiteCode!.TrimEnd(),
+                    ActiveInd = row.Site.ActiveIndicator,
+                    SiteLockedInd = row.Site.SiteLockedIndicator,
+                    ZipMask = country.ZipMask!.TrimEnd() == "" ? null : country.ZipMask!.TrimEnd(),
+                    PhoneMask = country.PhoneMask!.TrimEnd() == "" ? null : country.PhoneMask!.TrimEnd(),
+                    ClientUid = row.ClientUserId,
+                    CaLocationCd = row.LocationCode,
+                })
+            .Skip(criteria.Skip)
+            .Take(criteria.PageSize)
+            .ToListAsync(ct);
+        if (joinsClient || rows.Count == 0)
         {
             return rows;
         }
 
         // The client code and location code of the page's sites (one site_client row per site).
-        var links = await dapper.QueryAsync<SiteClientLink>(
-            "SELECT [site_id] AS SiteId, RTRIM([client_uid]) AS ClientUid, RTRIM([ca_location_cd]) AS CaLocationCd " +
-            "FROM [dbo].[site_client] WHERE [site_id] IN @ids ORDER BY [site_id], [client_uid];",
-            new { ids = rows.Select(r => r.SiteId).Distinct().ToArray() },
-            ct: ct);
+        var ids = rows.Select(r => r.SiteId).Distinct().ToArray();
+        var links = await context.Set<SiteClient>()
+            .Where(l => ids.Contains(l.SiteId))
+            .OrderBy(l => l.SiteId)
+            .ThenBy(l => l.ClientUserId)
+            .Select(l => new SiteClientLink(l.SiteId, l.ClientUserId.TrimEnd(), l.CaLocationCode!.TrimEnd()))
+            .ToListAsync(ct);
         var first = links.GroupBy(l => l.SiteId).ToDictionary(g => g.Key, g => g.First());
         foreach (var row in rows)
         {
@@ -100,300 +123,467 @@ public sealed class SiteQueries(IDapperContext dapper) : ISiteQueries, ISiteStor
         return rows;
     }
 
-    /// <summary>The FROM, WHERE and ORDER BY of a search option (legacy SiteComponent SQL_GetSite* queries, prefix LIKE).</summary>
-    internal static SiteSearchSql Build(SiteSearchCriteria criteria)
+    private static bool JoinsClient(SiteSearchMode mode) =>
+        mode is SiteSearchMode.AssignedClient or SiteSearchMode.LocationCode or SiteSearchMode.SiteCode;
+
+    /// <summary>The rows and WHERE of a search option (legacy SiteComponent SQL_GetSite* queries, prefix LIKE).</summary>
+    private IQueryable<SearchRow> Filter(SiteSearchCriteria criteria)
     {
-        var parameters = new DynamicParameters();
-        SiteSearchSql search;
+        var sites = context.Set<Site>().Select(s => new SearchRow { Site = s, ClientUserId = null, LocationCode = null });
+        var clients =
+            from client in context.Set<SiteClient>()
+            join site in context.Set<Site>() on client.SiteId equals site.SiteId
+            select new SearchRow { Site = site, Client = client, ClientUserId = client.ClientUserId.TrimEnd(), LocationCode = client.CaLocationCode!.TrimEnd() };
         switch (criteria.Mode)
         {
             case SiteSearchMode.SiteId:
-                parameters.Add("siteId", int.Parse(criteria.Value, NumberStyles.None, CultureInfo.InvariantCulture));
-                search = new SiteSearchSql(FromSite, "s.[site_id] = @siteId", "s.[site_id]", parameters, JoinsClient: false);
-                break;
+                var siteId = int.Parse(criteria.Value, NumberStyles.None, CultureInfo.InvariantCulture);
+                return sites.Where(r => r.Site.SiteId == siteId);
             case SiteSearchMode.AssignedClient:
-                parameters.Add("value", Ansi(criteria.Value, 40));
-                search = new SiteSearchSql(FromSiteClient, "sc.[client_uid] = @value", "s.[site_id]", parameters, JoinsClient: true);
-                break;
+                var clientUserId = Cut(criteria.Value, 40);
+                return clients.Where(r => r.Client!.ClientUserId == clientUserId);
             case SiteSearchMode.LocationCode:
-                parameters.Add("value", Prefix(criteria.Value, 50));
-                search = new SiteSearchSql(FromSiteClient, "sc.[ca_location_cd] LIKE @value ESCAPE '\\'", "sc.[ca_location_cd], s.[store_num], s.[site_id]", parameters, JoinsClient: true);
-                break;
+                var locationPattern = Prefix(criteria.Value, 50);
+                return clients.Where(r => EF.Functions.Like(r.Client!.CaLocationCode, locationPattern, "\\"));
             case SiteSearchMode.SiteCode:
-                parameters.Add("value", Prefix(criteria.Value, 20));
-                search = new SiteSearchSql(FromSiteClient, "sc.[cust_site_cd] LIKE @value ESCAPE '\\'", "sc.[cust_site_cd], s.[store_num], s.[site_id]", parameters, JoinsClient: true);
-                break;
+                var codePattern = Prefix(criteria.Value, 20);
+                return clients.Where(r => EF.Functions.Like(r.Client!.CustomerSiteCode, codePattern, "\\"));
             case SiteSearchMode.SiteCountry:
-                parameters.Add("value", Ansi(criteria.Value, 3));
-                search = new SiteSearchSql(FromSite, "s.[site_country] = @value", "s.[site_id]", parameters, JoinsClient: false);
-                break;
+                var country = Cut(criteria.Value, 3);
+                return sites.Where(r => r.Site.SiteCountry == country);
             case SiteSearchMode.SiteName:
-                parameters.Add("value", Prefix(criteria.Value, 50));
-                search = new SiteSearchSql(FromSite, "s.[site_name] LIKE @value ESCAPE '\\'", "s.[site_name], s.[site_id]", parameters, JoinsClient: false);
-                break;
+                var namePattern = Prefix(criteria.Value, 50);
+                return sites.Where(r => EF.Functions.Like(r.Site.SiteName, namePattern, "\\"));
             case SiteSearchMode.SitePhone:
-                parameters.Add("value", Prefix(criteria.Value, 20));
-                search = new SiteSearchSql(FromSite, "s.[site_phone_num] LIKE @value ESCAPE '\\' AND s.[site_phone_num] <> ''", "s.[site_phone_num], s.[site_id]", parameters, JoinsClient: false);
-                break;
+                var phonePattern = Prefix(criteria.Value, 20);
+                return sites.Where(r => EF.Functions.Like(r.Site.SitePhoneNumber, phonePattern, "\\") && r.Site.SitePhoneNumber != "");
             case SiteSearchMode.SiteZip:
-                parameters.Add("value", Prefix(criteria.Value, 10));
-                search = new SiteSearchSql(FromSite, "s.[site_zip] LIKE @value ESCAPE '\\'", "s.[site_zip], s.[site_name], s.[site_id]", parameters, JoinsClient: false);
-                break;
+                var zipPattern = Prefix(criteria.Value, 10);
+                return sites.Where(r => EF.Functions.Like(r.Site.SiteZip, zipPattern, "\\"));
             case SiteSearchMode.StoreNumber:
-                parameters.Add("value", Prefix(criteria.Value, 15));
-                search = new SiteSearchSql(FromSite, "s.[store_num] LIKE @value ESCAPE '\\' AND s.[store_num] <> ''", "s.[store_num], s.[site_id]", parameters, JoinsClient: false);
-                break;
+                var storePattern = Prefix(criteria.Value, 15);
+                return sites.Where(r => EF.Functions.Like(r.Site.StoreNumber, storePattern, "\\") && r.Site.StoreNumber != "");
             default:
                 throw new ArgumentOutOfRangeException(nameof(criteria), criteria.Mode, "Unknown site search option.");
         }
-
-        return criteria.SortBy is { } sortBy ? search with { OrderBy = SortOrder(sortBy, criteria.Descending) } : search;
     }
 
-    private static string SortOrder(string sortBy, bool descending)
+    /// <summary>The ORDER BY of the search option, or of the grid column the user sorted.</summary>
+    private static IOrderedQueryable<SearchRow> Order(IQueryable<SearchRow> rows, SiteSearchCriteria criteria)
     {
-        var direction = descending ? "DESC" : "ASC";
-        var column = sortBy switch
+        if (criteria.SortBy is { } sortBy)
         {
-            "siteName" => "s.[site_name]",
-            "siteAddr1" => "s.[site_addr_1]",
-            "siteCity" => "s.[site_city]",
-            "siteState" => "s.[site_state]",
-            "siteZip" => "s.[site_zip]",
-            "siteCountry" => "s.[site_country]",
-            "sitePhoneNum" => "s.[site_phone_num]",
-            "storeNum" => "s.[store_num]",
-            "custSiteCd" => "s.[cust_site_cd]",
-            "activeInd" => "s.[active_ind]",
-            _ => null,
-        };
+            // SQL Server refuses a column twice in ORDER BY: the site id only breaks ties of the other columns (ascending).
+            if (SortColumns.TryGetValue(sortBy, out var column))
+            {
+                return (criteria.Descending ? rows.OrderByDescending(column) : rows.OrderBy(column)).ThenBy(r => r.Site.SiteId);
+            }
 
-        // SQL Server refuses a column twice in ORDER BY: the site id only breaks ties of the other columns.
-        return column is null ? $"s.[site_id] {direction}" : $"{column} {direction}, s.[site_id]";
+            return criteria.Descending ? rows.OrderByDescending(r => r.Site.SiteId) : rows.OrderBy(r => r.Site.SiteId);
+        }
+
+        return criteria.Mode switch
+        {
+            SiteSearchMode.LocationCode => rows.OrderBy(r => r.Client!.CaLocationCode).ThenBy(r => r.Site.StoreNumber).ThenBy(r => r.Site.SiteId),
+            SiteSearchMode.SiteCode => rows.OrderBy(r => r.Client!.CustomerSiteCode).ThenBy(r => r.Site.StoreNumber).ThenBy(r => r.Site.SiteId),
+            SiteSearchMode.SiteName => rows.OrderBy(r => r.Site.SiteName).ThenBy(r => r.Site.SiteId),
+            SiteSearchMode.SitePhone => rows.OrderBy(r => r.Site.SitePhoneNumber).ThenBy(r => r.Site.SiteId),
+            SiteSearchMode.SiteZip => rows.OrderBy(r => r.Site.SiteZip).ThenBy(r => r.Site.SiteName).ThenBy(r => r.Site.SiteId),
+            SiteSearchMode.StoreNumber => rows.OrderBy(r => r.Site.StoreNumber).ThenBy(r => r.Site.SiteId),
+            _ => rows.OrderBy(r => r.Site.SiteId),
+        };
     }
 
     // ---- Site form ----
 
     public async Task<SiteDto?> FindAsync(int siteId, CancellationToken ct = default)
     {
-        var site = (await dapper.QueryAsync<SiteDto>(
-            "SELECT s.[site_id] AS SiteId, RTRIM(s.[site_name]) AS SiteName, RTRIM(s.[site_addr_1]) AS SiteAddr1, RTRIM(s.[site_addr_2]) AS SiteAddr2, " +
-            "RTRIM(s.[site_city]) AS SiteCity, RTRIM(s.[site_state]) AS SiteState, RTRIM(s.[site_zip]) AS SiteZip, RTRIM(s.[site_country]) AS SiteCountry, " +
-            "RTRIM(c.[country_name]) AS CountryName, ISNULL(NULLIF(RTRIM(c.[us_territory_ind]), ''), 'N') AS UsTerritoryInd, " +
-            "NULLIF(RTRIM(c.[zip_mask]), '') AS ZipMask, NULLIF(RTRIM(c.[phone_mask]), '') AS PhoneMask, " +
-            "RTRIM(s.[site_phone_num]) AS SitePhoneNum, RTRIM(s.[store_num]) AS StoreNum, RTRIM(s.[cust_site_cd]) AS CustSiteCd, RTRIM(s.[nickname]) AS Nickname, " +
-            "RTRIM(s.[status_cd]) AS StatusCd, RTRIM(st.[status_desc]) AS StatusDesc, RTRIM(s.[site_type_cd]) AS SiteTypeCd, RTRIM(t.[site_type_desc]) AS SiteTypeDesc, " +
-            "s.[site_business_id] AS SiteBusinessId, RTRIM(b.[site_business_desc]) AS SiteBusinessDesc, " +
-            "s.[active_ind] AS ActiveInd, ISNULL(s.[site_locked_ind], 'N') AS SiteLockedInd, " +
-            "RTRIM(sc.[client_uid]) AS ClientUid, chw.[client_id] AS ClientId, RTRIM(chw.[client_name]) AS ClientName, " +
-            "RTRIM(sc.[ca_location_cd]) AS CaLocationCd, sc.[incident_emails] AS IncidentEmails, " +
-            "CAST(s.[zone] AS int) AS Zone, RTRIM(z.[zone_desc]) AS ZoneDesc, CAST(s.[dispatch_zone] AS int) AS DispatchZone, " +
-            "CONVERT(varchar(20), s.[latitude]) AS Latitude, CONVERT(varchar(20), s.[longitude]) AS Longitude, " +
-            "s.[entered_by] AS EnteredBy, CAST(s.[created_dt] AS datetime2) AS CreatedDt, s.[last_update_userid] AS LastUpdateUserId, " +
-            "s.[last_update_dt] AS LastUpdateDt, s.[curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[site] s " +
-            "LEFT JOIN [dbo].[country] c ON c.[country] = s.[site_country] " +
-            "LEFT JOIN [dbo].[status] st ON st.[status_cd] = s.[status_cd] AND st.[status_type_ind] = s.[status_type_ind] " +
-            "LEFT JOIN [dbo].[site_type] t ON t.[site_type_cd] = s.[site_type_cd] " +
-            "LEFT JOIN [dbo].[site_business] b ON b.[site_business_id] = s.[site_business_id] " +
-            "LEFT JOIN [dbo].[zone] z ON z.[zone] = s.[zone] " +
-            "OUTER APPLY (SELECT TOP (1) x.[client_uid], x.[ca_location_cd], x.[incident_emails] FROM [dbo].[site_client] x " +
-            "WHERE x.[site_id] = s.[site_id] ORDER BY x.[client_uid]) sc " +
-            "OUTER APPLY (SELECT TOP (1) a.[client_id], a.[client_name] FROM [dbo].[chw_approved_clients] a WHERE a.[client_uid] = sc.[client_uid] " +
-            "ORDER BY CASE WHEN a.[active_ind] = 'Y' THEN 0 ELSE 1 END, a.[rec_id]) chw " +
-            "WHERE s.[site_id] = @siteId;",
-            new { siteId },
-            ct: ct)).FirstOrDefault();
+        var site = await (
+                from s in context.Set<Site>()
+                where s.SiteId == siteId
+                join country in context.Set<Country>() on s.SiteCountry equals country.CountryCode into countries
+                from country in countries.DefaultIfEmpty()
+                join status in context.Set<Status>() on new { Code = s.StatusCode, Type = s.StatusTypeIndicator } equals new { Code = status.StatusCd, Type = status.StatusTypeInd } into statuses
+                from status in statuses.DefaultIfEmpty()
+                join type in context.Set<SiteType>() on s.SiteTypeCode equals type.SiteTypeCode into types
+                from type in types.DefaultIfEmpty()
+                join business in context.Set<SiteBusiness>() on s.SiteBusinessId equals (int?)business.SiteBusinessId into businesses
+                from business in businesses.DefaultIfEmpty()
+                join zone in context.Set<Zone>() on s.Zone equals (short?)zone.ZoneId into zones
+                from zone in zones.DefaultIfEmpty()
+                from client in context.Set<SiteClient>().Where(x => x.SiteId == siteId && x.SiteId == s.SiteId).OrderBy(x => x.ClientUserId).Take(1).DefaultIfEmpty()
+                from approved in context.Set<CherwellApprovedClient>()
+                    .Where(a => a.ClientUserId == client!.ClientUserId)
+                    .OrderBy(a => a.ActiveIndicator == "Y" ? 0 : 1)
+                    .ThenBy(a => a.RecordId)
+                    .Take(1)
+                    .DefaultIfEmpty()
+                select new SiteDto
+                {
+                    SiteId = s.SiteId,
+                    SiteName = s.SiteName.TrimEnd(),
+                    SiteAddr1 = s.SiteAddress1!.TrimEnd(),
+                    SiteAddr2 = s.SiteAddress2!.TrimEnd(),
+                    SiteCity = s.SiteCity!.TrimEnd(),
+                    SiteState = s.SiteState!.TrimEnd(),
+                    SiteZip = s.SiteZip!.TrimEnd(),
+                    SiteCountry = s.SiteCountry.TrimEnd(),
+                    CountryName = country!.CountryName.TrimEnd(),
+                    UsTerritoryInd = (country.UsTerritoryInd!.TrimEnd() == "" ? null : country.UsTerritoryInd!.TrimEnd()) ?? "N",
+                    ZipMask = country.ZipMask!.TrimEnd() == "" ? null : country.ZipMask!.TrimEnd(),
+                    PhoneMask = country.PhoneMask!.TrimEnd() == "" ? null : country.PhoneMask!.TrimEnd(),
+                    SitePhoneNum = s.SitePhoneNumber!.TrimEnd(),
+                    StoreNum = s.StoreNumber!.TrimEnd(),
+                    CustSiteCd = s.CustomerSiteCode!.TrimEnd(),
+                    Nickname = s.Nickname!.TrimEnd(),
+                    StatusCd = s.StatusCode.TrimEnd(),
+                    StatusDesc = status!.StatusDesc.TrimEnd(),
+                    SiteTypeCd = s.SiteTypeCode.TrimEnd(),
+                    SiteTypeDesc = type!.SiteTypeDescription.TrimEnd(),
+                    SiteBusinessId = s.SiteBusinessId,
+                    SiteBusinessDesc = business!.SiteBusinessDescription.TrimEnd(),
+                    ActiveInd = s.ActiveIndicator,
+                    SiteLockedInd = s.SiteLockedIndicator,
+                    ClientUid = client!.ClientUserId.TrimEnd(),
+                    ClientId = (int?)approved!.ClientId,
+                    ClientName = approved.ClientName!.TrimEnd(),
+                    CaLocationCd = client.CaLocationCode!.TrimEnd(),
+                    IncidentEmails = client.IncidentEmails,
+                    Zone = (int?)s.Zone,
+                    ZoneDesc = zone!.ZoneDesc.TrimEnd(),
+                    DispatchZone = (int?)s.DispatchZone,
+                    Latitude = s.Latitude == null ? null : s.Latitude!.Value.ToString(),
+                    Longitude = s.Longitude == null ? null : s.Longitude!.Value.ToString(),
+                    EnteredBy = s.EnteredBy,
+                    CreatedDt = s.CreatedDateTime,
+                    LastUpdateUserId = s.LastUpdateUserId,
+                    LastUpdateDt = s.LastUpdateDateTime,
+                    RowVersion = s.RowVersion,
+                })
+            .FirstOrDefaultAsync(ct);
         if (site is null)
         {
             return null;
         }
 
-        var names = await EmployeeNames.LoadAsync(dapper, [site.EnteredBy, site.LastUpdateUserId], ct);
+        var names = await EmployeeNames.LoadAsync(context, [site.EnteredBy, site.LastUpdateUserId], ct);
         site.EnteredByName = EmployeeNames.AuditName(site.EnteredBy, names);
         site.LastUpdateUserName = EmployeeNames.AuditName(site.LastUpdateUserId, names);
         return site;
     }
 
     public Task<string?> FindLockedIndAsync(int siteId, CancellationToken ct = default) =>
-        dapper.QuerySingleOrDefaultAsync<string?>(
-            "SELECT ISNULL([site_locked_ind], 'N') FROM [dbo].[site] WHERE [site_id] = @siteId;", new { siteId }, ct: ct);
+        context.Set<Site>().Where(s => s.SiteId == siteId).Select(s => (string?)s.SiteLockedIndicator).SingleOrDefaultAsync(ct);
 
-    public async Task<SiteCountryFacts?> FindCountryAsync(string country, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<SiteCountryFacts>(
-            "SELECT RTRIM([country]) AS CountryCode, NULLIF(RTRIM([zip_mask]), '') AS ZipMask, NULLIF(RTRIM([phone_mask]), '') AS PhoneMask, " +
-            "ISNULL(NULLIF(RTRIM([us_territory_ind]), ''), 'N') AS UsTerritoryInd, CAST(CASE WHEN [active_ind] = 'Y' THEN 1 ELSE 0 END AS bit) AS IsActive " +
-            "FROM [dbo].[country] WHERE [country] = @country;",
-            new { country = Ansi(country, 3) },
-            ct: ct)).FirstOrDefault();
+    public Task<SiteCountryFacts?> FindCountryAsync(string country, CancellationToken ct = default)
+    {
+        var code = Cut(country, 3);
+        return context.Set<Country>()
+            .Where(c => c.CountryCode == code)
+            .Select(c => new SiteCountryFacts(
+                c.CountryCode.TrimEnd(),
+                c.ZipMask!.TrimEnd() == "" ? null : c.ZipMask!.TrimEnd(),
+                c.PhoneMask!.TrimEnd() == "" ? null : c.PhoneMask!.TrimEnd(),
+                (c.UsTerritoryInd!.TrimEnd() == "" ? null : c.UsTerritoryInd!.TrimEnd()) ?? "N",
+                c.ActiveInd == "Y"))
+            .FirstOrDefaultAsync(ct);
+    }
 
-    public Task<IReadOnlyList<SiteCountryOption>> GetCountriesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteCountryOption>(
-            "SELECT RTRIM([country]) AS CountryCode, RTRIM([country_name]) AS CountryName, NULLIF(RTRIM([zip_mask]), '') AS ZipMask, " +
-            "NULLIF(RTRIM([phone_mask]), '') AS PhoneMask, ISNULL(NULLIF(RTRIM([us_territory_ind]), ''), 'N') AS UsTerritoryInd " +
-            "FROM [dbo].[country] WHERE [active_ind] = 'Y' ORDER BY [country_name], [country];",
-            ct: ct);
+    public async Task<IReadOnlyList<SiteCountryOption>> GetCountriesAsync(CancellationToken ct = default) =>
+        await context.Set<Country>()
+            .Where(c => c.ActiveInd == "Y")
+            .OrderBy(c => c.CountryName)
+            .ThenBy(c => c.CountryCode)
+            .Select(c => new SiteCountryOption(
+                c.CountryCode.TrimEnd(),
+                c.CountryName.TrimEnd(),
+                c.ZipMask!.TrimEnd() == "" ? null : c.ZipMask!.TrimEnd(),
+                c.PhoneMask!.TrimEnd() == "" ? null : c.PhoneMask!.TrimEnd(),
+                (c.UsTerritoryInd!.TrimEnd() == "" ? null : c.UsTerritoryInd!.TrimEnd()) ?? "N"))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<SiteCodeOption>> GetSearchCountriesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteCodeOption>(
-            "SELECT RTRIM(c.[country]) AS Code, RTRIM(c.[country_name]) AS Description FROM [dbo].[country] c " +
-            "WHERE EXISTS (SELECT 1 FROM [dbo].[site] s WHERE s.[site_country] = c.[country]) ORDER BY c.[country_name], c.[country];",
-            ct: ct);
+    public async Task<IReadOnlyList<SiteCodeOption>> GetSearchCountriesAsync(CancellationToken ct = default) =>
+        await context.Set<Country>()
+            .Where(c => context.Set<Site>().Any(s => s.SiteCountry == c.CountryCode))
+            .OrderBy(c => c.CountryName)
+            .ThenBy(c => c.CountryCode)
+            .Select(c => new SiteCodeOption(c.CountryCode.TrimEnd(), c.CountryName.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<SiteClientOption>> GetClientsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteClientOption>(
-            "SELECT [client_id] AS ClientId, RTRIM([client_uid]) AS ClientUid, RTRIM([client_name]) AS ClientName, RTRIM([location_prefix]) AS LocationPrefix " +
-            "FROM [dbo].[chw_approved_clients] WHERE [active_ind] = 'Y' ORDER BY [client_name], [client_uid];",
-            ct: ct);
+    public async Task<IReadOnlyList<SiteClientOption>> GetClientsAsync(CancellationToken ct = default) =>
+        await context.Set<CherwellApprovedClient>()
+            .Where(a => a.ActiveIndicator == "Y")
+            .OrderBy(a => a.ClientName)
+            .ThenBy(a => a.ClientUserId)
+            .Select(a => new SiteClientOption(a.ClientId, a.ClientUserId.TrimEnd(), a.ClientName!.TrimEnd(), a.LocationPrefix.TrimEnd()))
+            .ToListAsync(ct);
 
-    public async Task<SiteClientFacts?> FindClientAsync(string clientUid, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<SiteClientFacts>(
-            "SELECT TOP (1) [client_id] AS ClientId, RTRIM([client_uid]) AS ClientUid, RTRIM([client_name]) AS ClientName, " +
-            "CAST(CASE WHEN [active_ind] = 'Y' THEN 1 ELSE 0 END AS bit) AS IsActive " +
-            "FROM [dbo].[chw_approved_clients] WHERE [client_uid] = @clientUid ORDER BY CASE WHEN [active_ind] = 'Y' THEN 0 ELSE 1 END, [rec_id];",
-            new { clientUid = Ansi(clientUid, 40) },
-            ct: ct)).FirstOrDefault();
+    public Task<SiteClientFacts?> FindClientAsync(string clientUid, CancellationToken ct = default)
+    {
+        var code = Cut(clientUid, 40);
+        return context.Set<CherwellApprovedClient>()
+            .Where(a => a.ClientUserId == code)
+            .OrderBy(a => a.ActiveIndicator == "Y" ? 0 : 1)
+            .ThenBy(a => a.RecordId)
+            .Select(a => new SiteClientFacts(a.ClientId, a.ClientUserId.TrimEnd(), a.ClientName!.TrimEnd(), a.ActiveIndicator == "Y"))
+            .FirstOrDefaultAsync(ct);
+    }
 
-    public Task<IReadOnlyList<SiteLookupCode>> GetStatusesAsync(int clientId, string clientUid, CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteLookupCode>(
-            "IF EXISTS (SELECT 1 FROM [dbo].[client_site_status] WHERE [client_id] = @clientId AND [client_uid] = @clientUid AND [active_ind] = 'Y') " +
-            "SELECT RTRIM(s.[status_cd]) AS Code, RTRIM(s.[status_desc]) AS Description, ISNULL(RTRIM(css.[default_ind]), 'N') AS DefaultInd " +
-            "FROM [dbo].[status] s INNER JOIN [dbo].[client_site_status] css ON s.[status_cd] = css.[status_cd] AND s.[status_type_ind] = css.[status_type_ind] " +
-            "WHERE css.[client_id] = @clientId AND css.[client_uid] = @clientUid AND s.[status_type_ind] = 'SITE' AND s.[active_ind] = 'Y' AND css.[active_ind] = 'Y' " +
-            "ORDER BY s.[status_desc]; " +
-            "ELSE SELECT RTRIM([status_cd]) AS Code, RTRIM([status_desc]) AS Description, 'N' AS DefaultInd " +
-            "FROM [dbo].[status] WHERE [active_ind] = 'Y' AND [status_type_ind] = 'SITE' ORDER BY [status_desc];",
-            new { clientId, clientUid = Ansi(clientUid, 28) },
-            ct: ct);
+    /// <summary>The client's active site statuses, or all active site statuses when the client has none (legacy IF EXISTS / ELSE).</summary>
+    public async Task<IReadOnlyList<SiteLookupCode>> GetStatusesAsync(int clientId, string clientUid, CancellationToken ct = default)
+    {
+        var code = Cut(clientUid, 28);
+        if (await context.Set<ClientSiteStatus>().AnyAsync(c => c.ClientId == clientId && c.ClientUid == code && c.ActiveInd == "Y", ct))
+        {
+            return await (
+                    from status in context.Set<Status>()
+                    join client in context.Set<ClientSiteStatus>()
+                        on new { Code = status.StatusCd, Type = status.StatusTypeInd } equals new { Code = client.StatusCd, Type = client.StatusTypeInd }
+                    where client.ClientId == clientId && client.ClientUid == code && status.StatusTypeInd == "SITE"
+                        && status.ActiveInd == "Y" && client.ActiveInd == "Y"
+                    orderby status.StatusDesc
+                    select new SiteLookupCode(status.StatusCd.TrimEnd(), status.StatusDesc.TrimEnd(), client.DefaultInd.TrimEnd()))
+                .ToListAsync(ct);
+        }
 
-    public Task<IReadOnlyList<SiteLookupCode>> GetSiteTypesAsync(int clientId, string clientUid, CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteLookupCode>(
-            "IF EXISTS (SELECT 1 FROM [dbo].[client_site_type] WHERE [client_id] = @clientId AND [client_uid] = @clientUid AND [active_ind] = 'Y') " +
-            "SELECT RTRIM(st.[site_type_cd]) AS Code, RTRIM(st.[site_type_desc]) AS Description, ISNULL(RTRIM(cst.[default_ind]), 'N') AS DefaultInd " +
-            "FROM [dbo].[site_type] st INNER JOIN [dbo].[client_site_type] cst ON st.[site_type_cd] = cst.[site_type_cd] " +
-            "WHERE cst.[client_id] = @clientId AND cst.[client_uid] = @clientUid AND st.[active_ind] = 'Y' AND cst.[active_ind] = 'Y' " +
-            "ORDER BY st.[site_type_desc]; " +
-            "ELSE SELECT RTRIM([site_type_cd]) AS Code, RTRIM([site_type_desc]) AS Description, 'N' AS DefaultInd " +
-            "FROM [dbo].[site_type] WHERE [active_ind] = 'Y' ORDER BY [site_type_desc];",
-            new { clientId, clientUid = Ansi(clientUid, 28) },
-            ct: ct);
+        return await context.Set<Status>()
+            .Where(s => s.ActiveInd == "Y" && s.StatusTypeInd == "SITE")
+            .OrderBy(s => s.StatusDesc)
+            .Select(s => new SiteLookupCode(s.StatusCd.TrimEnd(), s.StatusDesc.TrimEnd(), "N"))
+            .ToListAsync(ct);
+    }
 
-    public Task<IReadOnlyList<SiteBusinessOption>> GetBusinessesAsync(int clientId, string clientUid, CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteBusinessOption>(
-            "SELECT csb.[site_business_id] AS SiteBusinessId, RTRIM(sb.[site_business_desc]) AS Description " +
-            "FROM [dbo].[client_site_business] csb INNER JOIN [dbo].[site_business] sb ON sb.[site_business_id] = csb.[site_business_id] " +
-            "WHERE csb.[client_id] = @clientId AND csb.[client_uid] = @clientUid AND csb.[active_ind] = 'Y' ORDER BY sb.[site_business_desc];",
-            new { clientId, clientUid = Ansi(clientUid, 28) },
-            ct: ct);
+    /// <summary>The client's active site types, or all active site types when the client has none (legacy IF EXISTS / ELSE).</summary>
+    public async Task<IReadOnlyList<SiteLookupCode>> GetSiteTypesAsync(int clientId, string clientUid, CancellationToken ct = default)
+    {
+        var code = Cut(clientUid, 28);
+        if (await context.Set<ClientSiteType>().AnyAsync(c => c.ClientId == clientId && c.ClientUid == code && c.ActiveInd == "Y", ct))
+        {
+            return await (
+                    from type in context.Set<SiteType>()
+                    join client in context.Set<ClientSiteType>() on type.SiteTypeCode equals client.SiteTypeCd
+                    where client.ClientId == clientId && client.ClientUid == code && type.ActiveIndicator == "Y" && client.ActiveInd == "Y"
+                    orderby type.SiteTypeDescription
+                    select new SiteLookupCode(type.SiteTypeCode.TrimEnd(), type.SiteTypeDescription.TrimEnd(), client.DefaultInd.TrimEnd()))
+                .ToListAsync(ct);
+        }
 
-    public Task<IReadOnlyList<SiteCityOption>> FindCitiesAsync(string zip, bool canada, CancellationToken ct = default) =>
-        canada
-            ? dapper.QueryAsync<SiteCityOption>(
-                "SELECT RTRIM([city]) AS City, RTRIM([state]) AS State, CAST(0 AS bit) AS Preferred FROM [dbo].[zipcode_canada] WHERE [zip] = @zip ORDER BY [city];",
-                new { zip = Ansi(zip, 6) },
-                ct: ct)
-            : dapper.QueryAsync<SiteCityOption>(
-                "SELECT RTRIM([city]) AS City, RTRIM([state]) AS State, CAST(CASE WHEN [last_line] = 'L' THEN 1 ELSE 0 END AS bit) AS Preferred " +
-                "FROM [dbo].[zipcode_us] WHERE [zip] = @zip ORDER BY [city];",
-                new { zip = Ansi(zip, 5) },
-                ct: ct);
+        return await context.Set<SiteType>()
+            .Where(t => t.ActiveIndicator == "Y")
+            .OrderBy(t => t.SiteTypeDescription)
+            .Select(t => new SiteLookupCode(t.SiteTypeCode.TrimEnd(), t.SiteTypeDescription.TrimEnd(), "N"))
+            .ToListAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<SiteBusinessOption>> GetBusinessesAsync(int clientId, string clientUid, CancellationToken ct = default)
+    {
+        var code = Cut(clientUid, 28);
+        return await (
+                from client in context.Set<ClientSiteBusiness>()
+                join business in context.Set<SiteBusiness>() on client.SiteBusinessId equals business.SiteBusinessId
+                where client.ClientId == clientId && client.ClientUserId == code && client.ActiveIndicator == "Y"
+                orderby business.SiteBusinessDescription
+                select new SiteBusinessOption(client.SiteBusinessId, business.SiteBusinessDescription.TrimEnd()))
+            .ToListAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<SiteCityOption>> FindCitiesAsync(string zip, bool canada, CancellationToken ct = default)
+    {
+        if (canada)
+        {
+            var canadaZip = Cut(zip, 6);
+            return await context.Set<ZipCodeCanada>()
+                .Where(z => z.Zip == canadaZip)
+                .OrderBy(z => z.City)
+                .Select(z => new SiteCityOption(z.City.TrimEnd(), z.State.TrimEnd(), false))
+                .ToListAsync(ct);
+        }
+
+        var usZip = Cut(zip, 5);
+        return await context.Set<ZipCodeUs>()
+            .Where(z => z.Zip == usZip)
+            .OrderBy(z => z.City)
+            .Select(z => new SiteCityOption(z.City.TrimEnd(), z.State.TrimEnd(), z.LastLine == "L"))
+            .ToListAsync(ct);
+    }
 
     public async Task<SiteZoneFacts> GetZoneAsync(string zip, string country, CancellationToken ct = default)
     {
-        var row = (await dapper.QueryAsync<ZoneRow>(
-            "SELECT CAST(r.[zone] AS int) AS Zone, RTRIM(z.[zone_desc]) AS ZoneDesc, CAST([dbo].[f_get_dispatch_zone](@zip, @country) AS int) AS DispatchZone " +
-            "FROM (SELECT [dbo].[f_get_region](@zip, @country) AS [zone]) r LEFT JOIN [dbo].[zone] z ON z.[zone] = r.[zone];",
-            new { zip = Ansi(zip, 9), country = Ansi(country, 3) },
-            ct: ct)).FirstOrDefault();
-        return new SiteZoneFacts(row?.Zone, row?.ZoneDesc, row?.DispatchZone);
+        var zipCode = Cut(zip, 9);
+        var countryCode = Cut(country, 3);
+
+        // Raw anchor row only: EF has no FROM-less SELECT for the scalar functions; the rest is LINQ.
+        var row = await context.Database.SqlQuery<int>($"SELECT 1 AS [Value]")
+            .Select(_ => new
+            {
+                Zone = (int?)DatabaseFunctions.GetRegion(zipCode, countryCode),
+                ZoneDescription = context.Set<Zone>()
+                    .Where(z => (short?)z.ZoneId == DatabaseFunctions.GetRegion(zipCode, countryCode))
+                    .Select(z => z.ZoneDesc.TrimEnd())
+                    .FirstOrDefault(),
+                DispatchZone = (int?)DatabaseFunctions.GetDispatchZone(zipCode, countryCode),
+            })
+            .FirstOrDefaultAsync(ct);
+        return new SiteZoneFacts(row?.Zone, row?.ZoneDescription, row?.DispatchZone);
     }
 
-    public async Task<SiteLocationMatch?> FindLocationCodeAsync(string locationCode, int excludeSiteId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<SiteLocationMatch>(
-            "SELECT TOP (1) sc.[site_id] AS SiteId, RTRIM(s.[site_name]) AS SiteName FROM [dbo].[site_client] sc " +
-            "LEFT JOIN [dbo].[site] s ON s.[site_id] = sc.[site_id] WHERE sc.[ca_location_cd] = @code AND sc.[site_id] <> @siteId ORDER BY sc.[site_id];",
-            new { code = Ansi(locationCode, 50), siteId = excludeSiteId },
-            ct: ct)).FirstOrDefault();
+    public Task<SiteLocationMatch?> FindLocationCodeAsync(string locationCode, int excludeSiteId, CancellationToken ct = default)
+    {
+        var code = Cut(locationCode, 50);
+        return (
+                from client in context.Set<SiteClient>()
+                join site in context.Set<Site>() on client.SiteId equals site.SiteId into sites
+                from site in sites.DefaultIfEmpty()
+                where client.CaLocationCode == code && client.SiteId != excludeSiteId
+                orderby client.SiteId
+                select new SiteLocationMatch(client.SiteId, site!.SiteName.TrimEnd()))
+            .FirstOrDefaultAsync(ct);
+    }
 
     // ---- Site contacts ----
 
-    public Task<IReadOnlyList<SiteContactSummary>> GetContactsAsync(int siteId, CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteContactSummary>(
-            "SELECT c.[contact_id] AS ContactId, " +
-            "RTRIM(CASE WHEN c.[contact_first_name] IS NULL AND c.[contact_last_name] IS NULL THEN c.[contact_name] ELSE c.[contact_first_name] END) AS ContactFirstName, " +
-            "RTRIM(c.[contact_last_name]) AS ContactLastName, RTRIM(c.[title_desc]) AS TitleDesc, RTRIM(c.[vndr_user_id]) AS VndrUserId, " +
-            "RTRIM(c.[contact_type_cd]) AS ContactTypeCd, RTRIM(t.[contact_type_desc]) AS ContactTypeDesc, c.[contact_email_addr] AS ContactEmailAddr, " +
-            "ISNULL(c.[active_ind], 'Y') AS ActiveInd " +
-            "FROM [dbo].[site_contact] sc INNER JOIN [dbo].[contact] c ON c.[contact_id] = sc.[contact_id] " +
-            "INNER JOIN [dbo].[contact_type] t ON t.[contact_type_cd] = c.[contact_type_cd] " +
-            "WHERE sc.[site_id] = @siteId ORDER BY c.[contact_id];",
-            new { siteId },
-            ct: ct);
+    public async Task<IReadOnlyList<SiteContactSummary>> GetContactsAsync(int siteId, CancellationToken ct = default) =>
+        await (
+                from link in context.Set<SiteContact>()
+                join contact in context.Set<Contact>() on link.ContactId equals contact.ContactId
+                join type in context.Set<ContactType>() on contact.ContactTypeCode equals type.ContactTypeCd
+                where link.SiteId == siteId
+                orderby contact.ContactId
+                select new SiteContactSummary(
+                    contact.ContactId,
+                    (contact.ContactFirstName == null && contact.ContactLastName == null ? contact.ContactName : contact.ContactFirstName)!.TrimEnd(),
+                    contact.ContactLastName!.TrimEnd(),
+                    contact.TitleDescription!.TrimEnd(),
+                    contact.VendorUserId!.TrimEnd(),
+                    contact.ContactTypeCode.TrimEnd(),
+                    type.ContactTypeDesc.TrimEnd(),
+                    contact.ContactEmailAddress,
+                    contact.ActiveIndicator ?? "Y"))
+            .ToListAsync(ct);
 
     public async Task<SiteContactDto?> FindContactAsync(int siteId, int contactId, CancellationToken ct = default)
     {
-        var contact = (await dapper.QueryAsync<SiteContactDto>(
-            "SELECT c.[contact_id] AS ContactId, sc.[site_id] AS SiteId, " +
-            "RTRIM(CASE WHEN c.[contact_first_name] IS NULL AND c.[contact_last_name] IS NULL THEN c.[contact_name] ELSE c.[contact_first_name] END) AS ContactFirstName, " +
-            "RTRIM(c.[contact_last_name]) AS ContactLastName, RTRIM(c.[contact_type_cd]) AS ContactTypeCd, RTRIM(c.[title_desc]) AS TitleDesc, " +
-            "RTRIM(c.[vndr_user_id]) AS VndrUserId, c.[contact_email_addr] AS ContactEmailAddr, " +
-            "c.[contact_addr_1] AS ContactAddr1, c.[contact_addr_2] AS ContactAddr2, c.[contact_city] AS ContactCity, RTRIM(c.[contact_state]) AS ContactState, " +
-            "RTRIM(c.[contact_zip]) AS ContactZip, RTRIM(c.[contact_country]) AS ContactCountry, ISNULL(c.[active_ind], 'Y') AS ActiveInd, " +
-            "c.[last_update_userid] AS LastUpdateUserId, c.[last_update_dt] AS LastUpdateDt, " + string.Format(CultureInfo.InvariantCulture, UserName, "c") + " AS LastUpdateUserName, " +
-            "c.[curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[site_contact] sc INNER JOIN [dbo].[contact] c ON c.[contact_id] = sc.[contact_id] " +
-            "WHERE sc.[site_id] = @siteId AND sc.[contact_id] = @contactId;",
-            new { siteId, contactId },
-            ct: ct)).FirstOrDefault();
+        var employees = context.Set<Employee>();
+        var contact = await (
+                from link in context.Set<SiteContact>()
+                join c in context.Set<Contact>() on link.ContactId equals c.ContactId
+                where link.SiteId == siteId && link.ContactId == contactId
+                select new SiteContactDto
+                {
+                    ContactId = c.ContactId,
+                    SiteId = link.SiteId,
+                    ContactFirstName = (c.ContactFirstName == null && c.ContactLastName == null ? c.ContactName : c.ContactFirstName)!.TrimEnd(),
+                    ContactLastName = c.ContactLastName!.TrimEnd(),
+                    ContactTypeCd = c.ContactTypeCode.TrimEnd(),
+                    TitleDesc = c.TitleDescription!.TrimEnd(),
+                    VndrUserId = c.VendorUserId!.TrimEnd(),
+                    ContactEmailAddr = c.ContactEmailAddress,
+                    ContactAddr1 = c.ContactAddress1,
+                    ContactAddr2 = c.ContactAddress2,
+                    ContactCity = c.ContactCity,
+                    ContactState = c.ContactState!.TrimEnd(),
+                    ContactZip = c.ContactZip!.TrimEnd(),
+                    ContactCountry = c.ContactCountry.TrimEnd(),
+                    ActiveInd = c.ActiveIndicator ?? "Y",
+                    LastUpdateUserId = c.LastUpdateUserId,
+                    LastUpdateDt = c.LastUpdateDateTime,
+                    LastUpdateUserName = employees
+                        .Where(u => u.EmployeeId == c.LastUpdateUserId)
+                        .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                        .FirstOrDefault(),
+                    RowVersion = c.RowVersion,
+                })
+            .FirstOrDefaultAsync(ct);
         if (contact is null)
         {
             return null;
         }
 
-        contact.Phones = await dapper.QueryAsync<SiteContactPhoneDto>(
-            "SELECT [contact_phone_num_id] AS ContactPhoneNumId, RTRIM([contact_phone_type_ind]) AS ContactPhoneTypeInd, RTRIM([contact_phone_num]) AS ContactPhoneNum, " +
-            "RTRIM([contact_phone_ext]) AS ContactPhoneExt, [curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId ORDER BY [contact_phone_num_id];",
-            new { contactId },
-            ct: ct);
+        contact.Phones = await context.Set<ContactPhone>()
+            .Where(p => p.ContactId == contactId)
+            .OrderBy(p => p.ContactPhoneNumberId)
+            .Select(p => new SiteContactPhoneDto
+            {
+                ContactPhoneNumId = p.ContactPhoneNumberId,
+                ContactPhoneTypeInd = p.ContactPhoneTypeIndicator.TrimEnd(),
+                ContactPhoneNum = p.ContactPhoneNumber.TrimEnd(),
+                ContactPhoneExt = p.ContactPhoneExtension!.TrimEnd(),
+                RowVersion = p.RowVersion,
+            })
+            .ToListAsync(ct);
         return contact;
     }
 
-    public Task<IReadOnlyList<SiteCodeOption>> GetContactTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteCodeOption>(
-            "SELECT RTRIM([contact_type_cd]) AS Code, RTRIM([contact_type_desc]) AS Description FROM [dbo].[contact_type] " +
-            "WHERE [active_ind] = 'Y' AND [contact_type_cd] NOT IN @orderTypes ORDER BY [contact_type_cd];",
-            new { orderTypes = OrderContactTypes },
-            ct: ct);
+    public async Task<IReadOnlyList<SiteCodeOption>> GetContactTypesAsync(CancellationToken ct = default) =>
+        await context.Set<ContactType>()
+            .Where(t => t.ActiveInd == "Y" && !OrderContactTypes.Contains(t.ContactTypeCd))
+            .OrderBy(t => t.ContactTypeCd)
+            .Select(t => new SiteCodeOption(t.ContactTypeCd.TrimEnd(), t.ContactTypeDesc.TrimEnd()))
+            .ToListAsync(ct);
 
     // ---- Site comments and history ----
 
-    public async Task<SiteCommentDto?> FindCommentAsync(int siteId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<SiteCommentDto>(
-            "SELECT TOP (1) sc.[site_id] AS SiteId, sc.[comments] AS Comments, sc.[last_update_userid] AS LastUpdateUserId, " +
-            string.Format(CultureInfo.InvariantCulture, UserName, "sc") + " AS LastUpdateUserName, " +
-            "sc.[last_update_dt] AS LastUpdateDt, sc.[curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[v_site_comments] sc WHERE sc.[site_id] = @siteId ORDER BY sc.[comment_type_cd];",
-            new { siteId },
-            ct: ct)).FirstOrDefault();
+    public Task<SiteCommentDto?> FindCommentAsync(int siteId, CancellationToken ct = default)
+    {
+        var employees = context.Set<Employee>();
+        return context.Set<SiteCommentView>()
+            .Where(c => c.SiteId == siteId)
+            .OrderBy(c => c.CommentTypeCode)
+            .Select(c => new SiteCommentDto
+            {
+                SiteId = c.SiteId,
+                Comments = c.Comments,
+                LastUpdateUserId = c.LastUpdateUserId,
+                LastUpdateUserName = employees
+                    .Where(u => u.EmployeeId == c.LastUpdateUserId)
+                    .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                    .FirstOrDefault(),
+                LastUpdateDt = c.LastUpdateDateTime,
+                RowVersion = c.RowVersion,
+            })
+            .FirstOrDefaultAsync(ct);
+    }
 
-    /// <summary>Legacy SQL_GetSiteHistory (no ORDER BY, so the rows came in site_chg key order).</summary>
-    public Task<IReadOnlyList<SiteHistoryEntry>> GetHistoryAsync(int siteId, CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteHistoryEntry>(
-            "SELECT h.[last_changed_dt] AS LastChangedDt, RTRIM(h.[old_site_name]) AS OldSiteName, RTRIM(h.[new_site_name]) AS NewSiteName, " +
-            "RTRIM(h.[old_site_addr_1]) AS OldSiteAddr1, RTRIM(h.[new_site_addr_1]) AS NewSiteAddr1, " +
-            "RTRIM(h.[old_site_city]) AS OldSiteCity, RTRIM(h.[new_site_city]) AS NewSiteCity, " +
-            "RTRIM(h.[old_site_state]) AS OldSiteState, RTRIM(h.[new_site_state]) AS NewSiteState, " +
-            "RTRIM(h.[old_site_zip]) AS OldSiteZip, RTRIM(h.[new_site_zip]) AS NewSiteZip, " +
-            "RTRIM(h.[old_store_num]) AS OldStoreNum, RTRIM(h.[new_store_num]) AS NewStoreNum, " +
-            "RTRIM(h.[old_site_phone_num]) AS OldSitePhoneNum, RTRIM(h.[new_site_phone_num]) AS NewSitePhoneNum, " +
-            "RTRIM(h.[old_site_country]) AS OldSiteCountry, RTRIM(h.[new_site_country]) AS NewSiteCountry, " +
-            "RTRIM(h.[old_status_cd]) AS OldStatusCd, RTRIM(h.[new_status_cd]) AS NewStatusCd, RTRIM(h.[reason_cd]) AS ReasonCd, " +
-            "h.[last_update_userid] AS LastUpdateUserId, " + string.Format(CultureInfo.InvariantCulture, UserName, "h") + " AS LastUpdatedBy, " +
-            "h.[last_update_dt] AS LastUpdateDt, h.[old_active_ind] AS OldActiveInd, h.[new_active_ind] AS NewActiveInd " +
-            "FROM [dbo].[site_chg] h WHERE h.[site_id] = @siteId ORDER BY h.[last_changed_dt];",
-            new { siteId },
-            ct: ct);
+    /// <summary>Legacy SQL_GetSiteHistory, ordered by the change date.</summary>
+    public async Task<IReadOnlyList<SiteHistoryEntry>> GetHistoryAsync(int siteId, CancellationToken ct = default)
+    {
+        var employees = context.Set<Employee>();
+        return await context.Set<SiteChange>()
+            .Where(h => h.SiteId == siteId)
+            .OrderBy(h => h.LastChangedDateTime)
+            .Select(h => new SiteHistoryEntry
+            {
+                LastChangedDt = h.LastChangedDateTime,
+                OldSiteName = h.OldSiteName!.TrimEnd(),
+                NewSiteName = h.NewSiteName!.TrimEnd(),
+                OldSiteAddr1 = h.OldSiteAddress1!.TrimEnd(),
+                NewSiteAddr1 = h.NewSiteAddress1!.TrimEnd(),
+                OldSiteCity = h.OldSiteCity!.TrimEnd(),
+                NewSiteCity = h.NewSiteCity!.TrimEnd(),
+                OldSiteState = h.OldSiteState!.TrimEnd(),
+                NewSiteState = h.NewSiteState!.TrimEnd(),
+                OldSiteZip = h.OldSiteZip!.TrimEnd(),
+                NewSiteZip = h.NewSiteZip!.TrimEnd(),
+                OldStoreNum = h.OldStoreNumber!.TrimEnd(),
+                NewStoreNum = h.NewStoreNumber!.TrimEnd(),
+                OldSitePhoneNum = h.OldSitePhoneNumber!.TrimEnd(),
+                NewSitePhoneNum = h.NewSitePhoneNumber!.TrimEnd(),
+                OldSiteCountry = h.OldSiteCountry!.TrimEnd(),
+                NewSiteCountry = h.NewSiteCountry!.TrimEnd(),
+                OldStatusCd = h.OldStatusCode!.TrimEnd(),
+                NewStatusCd = h.NewStatusCode!.TrimEnd(),
+                ReasonCd = h.ReasonCode!.TrimEnd(),
+                LastUpdateUserId = h.LastUpdateUserId,
+                LastUpdatedBy = employees
+                    .Where(u => u.EmployeeId == h.LastUpdateUserId)
+                    .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                    .FirstOrDefault(),
+                LastUpdateDt = h.LastUpdateDateTime,
+                OldActiveInd = h.OldActiveIndicator,
+                NewActiveInd = h.NewActiveIndicator,
+            })
+            .ToListAsync(ct);
+    }
 
     // ---- Writes ----
 
@@ -437,72 +627,111 @@ public sealed class SiteQueries(IDapperContext dapper) : ISiteQueries, ISiteStor
             };
         });
 
+    /// <summary>The contact, then its site_contact link (two statements, as usp_site_contacts runs them), with one date.</summary>
     public Task<int> InsertContactAsync(int siteId, SiteContactValues values, int userId, CancellationToken ct = default) =>
-        Translate(async () => (await dapper.QueryAsync<int>(
-            "DECLARE @contact_id int, @now datetime = GETDATE(); " +
-            "INSERT INTO [dbo].[contact] ([contact_first_name], [contact_last_name], [contact_country], [contact_addr_1], [contact_type_cd], [contact_addr_2], " +
-            "[contact_city], [contact_state], [contact_zip], [contact_email_addr], [title_desc], [last_update_userid], [last_update_dt], [vndr_user_id], [active_ind]) " +
-            "VALUES (@firstName, @lastName, @country, @addr1, @typeCd, @addr2, @city, @state, @zip, @email, @title, @userId, @now, @vendorUserId, @active); " +
-            "SET @contact_id = CAST(SCOPE_IDENTITY() AS int); " +
-            "INSERT INTO [dbo].[site_contact] ([site_id], [contact_id], [last_update_userid], [last_update_dt]) VALUES (@siteId, @contact_id, @userId, @now); " +
-            "SELECT @contact_id;",
-            ContactParameters(values, userId, siteId),
-            ct: ct)).Single());
+        Translate(async () =>
+        {
+            var now = await DatabaseNowAsync(ct);
+            var contact = new Contact
+            {
+                ContactFirstName = Cut(values.FirstName, 30),
+                ContactLastName = Cut(values.LastName, 30),
+                ContactCountry = Cut(values.Country, 3)!,
+                ContactAddress1 = Cut(values.Addr1, 100),
+                ContactTypeCode = Cut(values.ContactTypeCd, 3)!,
+                ContactAddress2 = Cut(values.Addr2, 100),
+                ContactCity = Cut(values.City, 35),
+                ContactState = Cut(values.State, 3),
+                ContactZip = Cut(values.Zip, 9),
+                ContactEmailAddress = Cut(values.EmailAddr, 50),
+                TitleDescription = Cut(values.TitleDesc, 50),
+                LastUpdateUserId = userId,
+                LastUpdateDateTime = now,
+                VendorUserId = Cut(values.VndrUserId, 20),
+                ActiveIndicator = Cut(values.ActiveInd, 1),
+            };
+            await InsertAsync(contact, ct);
+            await InsertAsync(new SiteContact { SiteId = siteId, ContactId = contact.ContactId, LastUpdateUserId = userId, LastUpdateDateTime = now }, ct);
+            return contact.ContactId;
+        });
 
     public Task UpdateContactAsync(int contactId, SiteContactValues values, byte[] rowVersion, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
-            var parameters = ContactParameters(values, userId, null);
-            parameters.Add("contactId", contactId);
-            parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-            var updated = await dapper.ExecuteAsync(
-                "UPDATE [dbo].[contact] SET [contact_first_name] = @firstName, [contact_last_name] = @lastName, [contact_country] = @country, " +
-                "[contact_addr_1] = @addr1, [contact_type_cd] = @typeCd, [contact_addr_2] = @addr2, [contact_city] = @city, [contact_state] = @state, " +
-                "[contact_zip] = @zip, [contact_email_addr] = @email, [title_desc] = @title, [last_update_userid] = @userId, [last_update_dt] = GETDATE(), " +
-                "[vndr_user_id] = @vendorUserId, [active_ind] = @active " +
-                "WHERE [contact_id] = @contactId AND [curr_timestamp] = @rowVersion;",
-                parameters,
-                ct: ct);
+            var firstName = Cut(values.FirstName, 30);
+            var lastName = Cut(values.LastName, 30);
+            var country = Cut(values.Country, 3)!;
+            var address1 = Cut(values.Addr1, 100);
+            var typeCode = Cut(values.ContactTypeCd, 3)!;
+            var address2 = Cut(values.Addr2, 100);
+            var city = Cut(values.City, 35);
+            var state = Cut(values.State, 3);
+            var zip = Cut(values.Zip, 9);
+            var email = Cut(values.EmailAddr, 50);
+            var title = Cut(values.TitleDesc, 50);
+            var vendorUserId = Cut(values.VndrUserId, 20);
+            var active = Cut(values.ActiveInd, 1);
+            var updated = await context.Set<Contact>()
+                .Where(c => c.ContactId == contactId && c.RowVersion == rowVersion)
+                .ExecuteUpdateAsync(
+                    setters => setters
+                        .SetProperty(c => c.ContactFirstName, firstName)
+                        .SetProperty(c => c.ContactLastName, lastName)
+                        .SetProperty(c => c.ContactCountry, country)
+                        .SetProperty(c => c.ContactAddress1, address1)
+                        .SetProperty(c => c.ContactTypeCode, typeCode)
+                        .SetProperty(c => c.ContactAddress2, address2)
+                        .SetProperty(c => c.ContactCity, city)
+                        .SetProperty(c => c.ContactState, state)
+                        .SetProperty(c => c.ContactZip, zip)
+                        .SetProperty(c => c.ContactEmailAddress, email)
+                        .SetProperty(c => c.TitleDescription, title)
+                        .SetProperty(c => c.LastUpdateUserId, userId)
+                        .SetProperty(c => c.LastUpdateDateTime, c => DateTime.Now)
+                        .SetProperty(c => c.VendorUserId, vendorUserId)
+                        .SetProperty(c => c.ActiveIndicator, active),
+                    ct);
             return updated > 0 ? updated : throw new ConcurrencyConflictException("The contact was changed or deleted since it was read.");
         });
 
+    /// <summary>The site link, the phones, then the contact (three statements in this order, as usp_site_contacts runs them).</summary>
     public Task DeleteContactAsync(int siteId, int contactId, CancellationToken ct = default) =>
-        Translate(() => dapper.ExecuteAsync(
-            "DELETE FROM [dbo].[site_contact] WHERE [site_id] = @siteId AND [contact_id] = @contactId; " +
-            "DELETE FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId; " +
-            "DELETE FROM [dbo].[contact] WHERE [contact_id] = @contactId;",
-            new { siteId, contactId },
-            ct: ct));
+        Translate(async () =>
+            await context.Set<SiteContact>().Where(l => l.SiteId == siteId && l.ContactId == contactId).ExecuteDeleteAsync(ct)
+            + await context.Set<ContactPhone>().Where(p => p.ContactId == contactId).ExecuteDeleteAsync(ct)
+            + await context.Set<Contact>().Where(c => c.ContactId == contactId).ExecuteDeleteAsync(ct));
 
     public Task SavePhonesAsync(int contactId, IReadOnlyList<SiteContactPhoneValues> phones, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
             var keep = phones.Where(p => p.ContactPhoneNumId > 0).Select(p => p.ContactPhoneNumId).ToArray();
-            await dapper.ExecuteAsync(
-                keep.Length == 0
-                    ? "DELETE FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId;"
-                    : "DELETE FROM [dbo].[contact_phone_num] WHERE [contact_id] = @contactId AND [contact_phone_num_id] NOT IN @keep;",
-                new { contactId, keep },
-                ct: ct);
+            await context.Set<ContactPhone>()
+                .Where(p => p.ContactId == contactId && !keep.Contains(p.ContactPhoneNumberId))
+                .ExecuteDeleteAsync(ct);
 
             foreach (var phone in phones)
             {
-                var parameters = new DynamicParameters();
-                parameters.Add("contactId", contactId);
-                parameters.Add("type", Ansi(phone.TypeInd, 3));
-                parameters.Add("number", Ansi(phone.Number, 20));
-                parameters.Add("extension", Ansi(phone.Extension, 10));
-                parameters.Add("userId", userId);
+                var type = Cut(phone.TypeInd, 3)!;
+                var number = Cut(phone.Number, 20)!;
+                var extension = Cut(phone.Extension, 10);
                 if (phone.ContactPhoneNumId > 0)
                 {
-                    parameters.Add("id", phone.ContactPhoneNumId);
-                    parameters.Add("rowVersion", phone.RowVersion, DbType.Binary, size: 8);
-                    var updated = await dapper.ExecuteAsync(
-                        "UPDATE [dbo].[contact_phone_num] SET [contact_phone_num] = @number, [contact_phone_type_ind] = @type, [contact_phone_ext] = @extension, " +
-                        "[last_update_userid] = @userId, [last_update_dt] = GETDATE() " +
-                        "WHERE [contact_phone_num_id] = @id AND [contact_id] = @contactId AND [curr_timestamp] = @rowVersion;",
-                        parameters,
-                        ct: ct);
+                    var id = phone.ContactPhoneNumId;
+                    var rowVersion = phone.RowVersion;
+
+                    // curr_timestamp = NULL matches no row, so a phone without a rowVersion is a conflict.
+                    var updated = rowVersion is null
+                        ? 0
+                        : await context.Set<ContactPhone>()
+                            .Where(p => p.ContactPhoneNumberId == id && p.ContactId == contactId && p.RowVersion == rowVersion)
+                            .ExecuteUpdateAsync(
+                                setters => setters
+                                    .SetProperty(p => p.ContactPhoneNumber, number)
+                                    .SetProperty(p => p.ContactPhoneTypeIndicator, type)
+                                    .SetProperty(p => p.ContactPhoneExtension, extension)
+                                    .SetProperty(p => p.LastUpdateUserId, userId)
+                                    .SetProperty(p => p.LastUpdateDateTime, p => DateTime.Now),
+                                ct);
                     if (updated == 0)
                     {
                         throw new ConcurrencyConflictException("A phone number of the contact was changed or deleted since it was read.");
@@ -510,11 +739,17 @@ public sealed class SiteQueries(IDapperContext dapper) : ISiteQueries, ISiteStor
                 }
                 else
                 {
-                    await dapper.ExecuteAsync(
-                        "INSERT INTO [dbo].[contact_phone_num] ([contact_id], [contact_phone_num], [contact_phone_type_ind], [contact_phone_ext], [last_update_userid], [last_update_dt]) " +
-                        "VALUES (@contactId, @number, @type, @extension, @userId, GETDATE());",
-                        parameters,
-                        ct: ct);
+                    await InsertAsync(
+                        new ContactPhone
+                        {
+                            ContactId = contactId,
+                            ContactPhoneNumber = number,
+                            ContactPhoneTypeIndicator = type,
+                            ContactPhoneExtension = extension,
+                            LastUpdateUserId = userId,
+                            LastUpdateDateTime = await DatabaseNowAsync(ct),
+                        },
+                        ct);
                 }
             }
 
@@ -541,51 +776,52 @@ public sealed class SiteQueries(IDapperContext dapper) : ISiteQueries, ISiteStor
             return message == "DELETE" ? 1 : throw new InvalidOperationException($"usp_site_comments did not delete the comment ({message}).");
         });
 
-    private Task<string?> RunCommentProcedureAsync(int siteId, string comments, byte[]? rowVersion, int userId, string mode, CancellationToken ct)
+    private async Task<string?> RunCommentProcedureAsync(int siteId, string comments, byte[]? rowVersion, int userId, string mode, CancellationToken ct)
     {
         var parameters = new DynamicParameters();
-        parameters.Add("siteId", siteId);
-        parameters.Add("typeCd", Ansi(SiteText.CommentTypeCd, 16));
+        parameters.Add("site_id", siteId);
+        parameters.Add("comment_type_cd", Ansi(SiteText.CommentTypeCd, 16));
         parameters.Add("comments", Ansi(comments, SiteText.CommentMaxLength));
-        parameters.Add("userId", userId);
-        parameters.Add("mode", Ansi(mode, 1));
-        parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-        return dapper.ExecuteScalarAsync<string>(SaveCommentSql, parameters, ct: ct);
+        parameters.Add("last_update_userid", userId);
+        parameters.Add("sql_message", dbType: DbType.AnsiString, direction: ParameterDirection.Output, size: 100);
+        parameters.Add("Mode", Ansi(mode, 1));
+        parameters.Add("curr_timestamp", rowVersion, DbType.Binary, size: 8);
+        await dapper.ExecuteAsync(SaveCommentProcedure, parameters, CommandType.StoredProcedure, ct);
+
+        // RTRIM of the legacy batch: trailing spaces only.
+        return parameters.Get<string?>("sql_message")?.TrimEnd(' ');
     }
 
-    /// <summary>usp_site_contacts stores blank text as NULL.</summary>
-    private static DynamicParameters ContactParameters(SiteContactValues values, int userId, int? siteId)
+    /// <summary>Inserts one row (its own statement) and stops tracking it, so the request's shared context keeps nothing.</summary>
+    private async Task InsertAsync<TEntity>(TEntity entity, CancellationToken ct)
+        where TEntity : class
     {
-        var parameters = new DynamicParameters();
-        parameters.Add("firstName", Ansi(values.FirstName, 30));
-        parameters.Add("lastName", Ansi(values.LastName, 30));
-        parameters.Add("country", Ansi(values.Country, 3));
-        parameters.Add("addr1", Ansi(values.Addr1, 100));
-        parameters.Add("typeCd", Ansi(values.ContactTypeCd, 3));
-        parameters.Add("addr2", Ansi(values.Addr2, 100));
-        parameters.Add("city", Ansi(values.City, 35));
-        parameters.Add("state", Ansi(values.State, 3));
-        parameters.Add("zip", Ansi(values.Zip, 9));
-        parameters.Add("email", Ansi(values.EmailAddr, 50));
-        parameters.Add("title", Ansi(values.TitleDesc, 50));
-        parameters.Add("vendorUserId", Ansi(values.VndrUserId, 20));
-        parameters.Add("active", Ansi(values.ActiveInd, 1));
-        parameters.Add("userId", userId);
-        if (siteId is { } id)
+        context.Add(entity);
+        try
         {
-            parameters.Add("siteId", id);
+            await context.SaveChangesAsync(ct);
         }
-
-        return parameters;
+        finally
+        {
+            context.Entry(entity).State = EntityState.Detached;
+        }
     }
 
-    private static DbString Prefix(string value, int length) => Ansi(EscapeLike(value) + "%", (length * 2) + 1);
+    /// <summary>The database clock (GETDATE()) the legacy INSERT statements wrote; raw because EF has no FROM-less SELECT.</summary>
+    private Task<DateTime> DatabaseNowAsync(CancellationToken ct) =>
+        context.Database.SqlQuery<DateTime>($"SELECT GETDATE() AS [Value]").SingleAsync(ct);
+
+    /// <summary>The LIKE pattern of a prefix search, sized like the legacy parameter.</summary>
+    private static string Prefix(string value, int length) => Cut(EscapeLike(value) + "%", (length * 2) + 1)!;
 
     private static string EscapeLike(string value) =>
         value.Replace("\\", "\\\\", StringComparison.Ordinal)
             .Replace("%", "\\%", StringComparison.Ordinal)
             .Replace("_", "\\_", StringComparison.Ordinal)
             .Replace("[", "\\[", StringComparison.Ordinal);
+
+    /// <summary>The value cut to the legacy parameter size (the sized ANSI parameter truncated longer text silently).</summary>
+    private static string? Cut(string? value, int length) => value is { Length: var size } && size > length ? value[..length] : value;
 
     private static DbString Ansi(string? value, int length) => new() { Value = value, IsAnsi = true, Length = length };
 
@@ -596,40 +832,49 @@ public sealed class SiteQueries(IDapperContext dapper) : ISiteQueries, ISiteStor
         {
             return await action();
         }
-        catch (SqlException ex) when (Is(ex, 2601, 2627))
+        catch (SqlException ex) when (Map(ex) is { } mapped)
         {
-            throw new DuplicateKeyException("A row with the same key already exists.", ex);
+            throw mapped;
         }
-        catch (SqlException ex) when (Is(ex, 547))
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql)
         {
-            throw new ReferenceConstraintException("A foreign key rejected the change.", ex);
-        }
-        catch (SqlException ex) when (ex.Message.Contains("50010", StringComparison.Ordinal))
-        {
-            throw new ConcurrencyConflictException("The row was changed since it was read.", ex);
+            // An EF insert wraps the SqlException: surface what the plain statement surfaced.
+            if (Map(sql) is { } mapped)
+            {
+                throw mapped;
+            }
+
+            ExceptionDispatchInfo.Capture(sql).Throw();
+            throw;
         }
     }
+
+    private static Exception? Map(SqlException exception) =>
+        Is(exception, 2601, 2627) ? new DuplicateKeyException("A row with the same key already exists.", exception)
+        : Is(exception, 547) ? new ReferenceConstraintException("A foreign key rejected the change.", exception)
+        : exception.Message.Contains("50010", StringComparison.Ordinal) ? new ConcurrencyConflictException("The row was changed since it was read.", exception)
+        : null;
 
     private static bool Is(SqlException exception, params int[] numbers) =>
         numbers.Contains(exception.Number)
         || numbers.Any(n => exception.Message.StartsWith(n.ToString(CultureInfo.InvariantCulture) + ":", StringComparison.Ordinal));
 
-    /// <summary>The FROM, WHERE, ORDER BY and parameters of one search.</summary>
-    internal sealed record SiteSearchSql(string From, string Where, string OrderBy, DynamicParameters Parameters, bool JoinsClient);
+    /// <summary>A site of a search, with its site_client row when the search option joins it.</summary>
+    private sealed class SearchRow
+    {
+        public Site Site { get; init; } = null!;
+
+        public SiteClient? Client { get; init; }
+
+        public string? ClientUserId { get; init; }
+
+        public string? LocationCode { get; init; }
+    }
 
     private sealed class SaveOutcome
     {
         public int? SiteId { get; set; }
 
         public string? Message { get; set; }
-    }
-
-    private sealed class ZoneRow
-    {
-        public int? Zone { get; set; }
-
-        public string? ZoneDesc { get; set; }
-
-        public int? DispatchZone { get; set; }
     }
 }

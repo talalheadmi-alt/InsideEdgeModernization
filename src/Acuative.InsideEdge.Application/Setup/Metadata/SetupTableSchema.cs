@@ -48,7 +48,8 @@ public sealed record SetupFieldSchema(
     int? Precision,
     int? Scale,
     string? DefaultValue,
-    SetupLookup? Lookup);
+    SetupLookup? Lookup,
+    bool Hidden = false);
 
 /// <summary>A setup table with its fields and what the signed-in user may do with it.</summary>
 public sealed record SetupTableSchema(

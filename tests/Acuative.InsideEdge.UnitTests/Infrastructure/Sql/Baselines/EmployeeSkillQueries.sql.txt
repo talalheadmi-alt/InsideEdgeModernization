@@ -1,0 +1,55 @@
+## assignments: no filter
+0: SELECT COUNT(*) FROM [dbo].[emp_emp_skill_set] AS [e] INNER JOIN [dbo].[emp_skill_set] AS [e0] ON [e].[emp_skill_cd] = [e0].[emp_skill_cd] INNER JOIN (SELECT [e1].[emp_id] FROM [dbo].[employee] AS [e1] WHERE [e1].[active_ind] = 'Y') AS [s] ON [e].[emp_id] = [s].[emp_id]
+0: SELECT [s].[emp_id], RTRIM([s].[emp_last_name]) + N', ' + RTRIM([s].[emp_first_name]), RTRIM([s].[zone_desc]), RTRIM([s].[emp_title_desc]), (SELECT TOP(1) RTRIM([e3].[emp_type_cd]) FROM [dbo].[emp_emp_type] AS [e3] WHERE [e3].[emp_id] = [s].[emp_id] ORDER BY [e3].[emp_type_cd]), RTRIM([s].[emp_city]), RTRIM([s].[emp_state]), RTRIM([s].[emp_zip]), [s].[consultant_ind], (SELECT TOP(1) RTRIM([e4].[emp_phone_num]) FROM [dbo].[emp_phone_num] AS [e4] WHERE [e4].[emp_id] = [s].[emp_id] AND [e4].[emp_phone_type_cd] = 'PRI' ORDER BY [e4].[emp_phone_num_id]), NULLIF(RTRIM([s].[phone_mask]), ''), RTRIM([e].[emp_skill_cd]), RTRIM([e0].[emp_skill_desc]), [e0].[active_ind], [e].[emp_skill_proficiency], RTRIM([s].[dispatch_zone_desc]), [e].[start_dt], [e].[end_dt], [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_emp_skill_set] AS [e] INNER JOIN [dbo].[emp_skill_set] AS [e0] ON [e].[emp_skill_cd] = [e0].[emp_skill_cd] INNER JOIN (SELECT [e1].[emp_id], [e1].[emp_city], [e1].[consultant_ind], [e1].[emp_first_name], [e1].[emp_last_name], [e1].[emp_state], [e1].[emp_zip], [c].[phone_mask], [e2].[emp_title_desc], [z].[zone_desc], [d].[dispatch_zone_desc] FROM [dbo].[employee] AS [e1] LEFT JOIN [dbo].[country] AS [c] ON [e1].[emp_country] = [c].[country] LEFT JOIN [dbo].[emp_title] AS [e2] ON [e1].[emp_title_cd] = [e2].[emp_title_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e1].[zone] = [z].[zone] LEFT JOIN [dbo].[dispatch_zone] AS [d] ON [e1].[dispatch_zone] = [d].[dispatch_zone] WHERE [e1].[active_ind] = 'Y') AS [s] ON [e].[emp_id] = [s].[emp_id] ORDER BY [e].[emp_skill_cd], [s].[emp_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## assignments: every filter, page 2 of 25
+0: SELECT COUNT(*) FROM [dbo].[emp_emp_skill_set] AS [e] INNER JOIN [dbo].[emp_skill_set] AS [e0] ON [e].[emp_skill_cd] = [e0].[emp_skill_cd] INNER JOIN (SELECT [e1].[emp_id] FROM [dbo].[employee] AS [e1] WHERE [e1].[active_ind] = 'Y' AND [e1].[emp_id] = @employeeId AND [e1].[dispatch_zone] = @p AND [e1].[zone] = @p4 AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e2] WHERE [e2].[emp_id] = [e1].[emp_id] AND [e2].[emp_type_cd] = @typeCode)) AS [s] ON [e].[emp_id] = [s].[emp_id] WHERE [e].[emp_skill_cd] = @skillCode
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  @p4 Input SmallInt size=0 precision=0 scale=0 = Int16 2
+  @skillCode Input VarChar size=3 precision=0 scale=0 = "A1"
+  @typeCode Input Char size=4 precision=0 scale=0 = "TECH"
+0: SELECT [s].[emp_id], RTRIM([s].[emp_last_name]) + N', ' + RTRIM([s].[emp_first_name]), RTRIM([s].[zone_desc]), RTRIM([s].[emp_title_desc]), RTRIM([s].[emp_city]), RTRIM([s].[emp_state]), RTRIM([s].[emp_zip]), [s].[consultant_ind], (SELECT TOP(1) RTRIM([e4].[emp_phone_num]) FROM [dbo].[emp_phone_num] AS [e4] WHERE [e4].[emp_id] = [s].[emp_id] AND [e4].[emp_phone_type_cd] = 'PRI' ORDER BY [e4].[emp_phone_num_id]), NULLIF(RTRIM([s].[phone_mask]), ''), RTRIM([e].[emp_skill_cd]), RTRIM([e0].[emp_skill_desc]), [e0].[active_ind], [e].[emp_skill_proficiency], RTRIM([s].[dispatch_zone_desc]), [e].[start_dt], [e].[end_dt], [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_emp_skill_set] AS [e] INNER JOIN [dbo].[emp_skill_set] AS [e0] ON [e].[emp_skill_cd] = [e0].[emp_skill_cd] INNER JOIN (SELECT [e1].[emp_id], [e1].[emp_city], [e1].[consultant_ind], [e1].[emp_first_name], [e1].[emp_last_name], [e1].[emp_state], [e1].[emp_zip], [c].[phone_mask], [e2].[emp_title_desc], [z].[zone_desc], [d].[dispatch_zone_desc] FROM [dbo].[employee] AS [e1] LEFT JOIN [dbo].[country] AS [c] ON [e1].[emp_country] = [c].[country] LEFT JOIN [dbo].[emp_title] AS [e2] ON [e1].[emp_title_cd] = [e2].[emp_title_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e1].[zone] = [z].[zone] LEFT JOIN [dbo].[dispatch_zone] AS [d] ON [e1].[dispatch_zone] = [d].[dispatch_zone] WHERE [e1].[active_ind] = 'Y' AND [e1].[emp_id] = @employeeId AND [e1].[dispatch_zone] = @p AND [e1].[zone] = @p4 AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e3] WHERE [e3].[emp_id] = [e1].[emp_id] AND [e3].[emp_type_cd] = @typeCode)) AS [s] ON [e].[emp_id] = [s].[emp_id] WHERE [e].[emp_skill_cd] = @skillCode ORDER BY [e].[emp_skill_cd], [s].[emp_id] OFFSET @p8 ROWS FETCH NEXT @p8 ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  @p4 Input SmallInt size=0 precision=0 scale=0 = Int16 2
+  @p8 Input Int size=0 precision=0 scale=0 = Int32 25
+  @skillCode Input VarChar size=3 precision=0 scale=0 = "A1"
+  @typeCode Input Char size=4 precision=0 scale=0 = "TECH"
+=> completes
+
+## candidates: no filter
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([z].[zone_desc]), RTRIM([e0].[emp_title_desc]), (SELECT TOP(1) RTRIM([e1].[emp_type_cd]) FROM [dbo].[emp_emp_type] AS [e1] WHERE [e1].[emp_id] = [e].[emp_id] ORDER BY [e1].[emp_type_cd]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), [e].[consultant_ind], (SELECT TOP(1) RTRIM([e2].[emp_phone_num]) FROM [dbo].[emp_phone_num] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id] AND [e2].[emp_phone_type_cd] = 'PRI' ORDER BY [e2].[emp_phone_num_id]), NULLIF(RTRIM([c].[phone_mask]), ''), RTRIM([d].[dispatch_zone_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] LEFT JOIN [dbo].[emp_title] AS [e0] ON [e].[emp_title_cd] = [e0].[emp_title_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e].[zone] = [z].[zone] LEFT JOIN [dbo].[dispatch_zone] AS [d] ON [e].[dispatch_zone] = [d].[dispatch_zone] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[emp_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 5000
+=> completes
+
+## candidates: every filter
+0: SELECT TOP(@p9) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([z].[zone_desc]), RTRIM([e0].[emp_title_desc]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), [e].[consultant_ind], (SELECT TOP(1) RTRIM([e3].[emp_phone_num]) FROM [dbo].[emp_phone_num] AS [e3] WHERE [e3].[emp_id] = [e].[emp_id] AND [e3].[emp_phone_type_cd] = 'PRI' ORDER BY [e3].[emp_phone_num_id]), NULLIF(RTRIM([c].[phone_mask]), ''), RTRIM([d].[dispatch_zone_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] LEFT JOIN [dbo].[emp_title] AS [e0] ON [e].[emp_title_cd] = [e0].[emp_title_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e].[zone] = [z].[zone] LEFT JOIN [dbo].[dispatch_zone] AS [d] ON [e].[dispatch_zone] = [d].[dispatch_zone] WHERE [e].[active_ind] = 'Y' AND [e].[emp_id] = @employeeId AND [e].[dispatch_zone] = @p AND [e].[zone] = @p4 AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e1] WHERE [e1].[emp_id] = [e].[emp_id] AND [e1].[emp_type_cd] = @typeCode) AND NOT EXISTS (SELECT 1 FROM [dbo].[emp_emp_skill_set] AS [e2] WHERE [e2].[emp_id] = [e].[emp_id] AND [e2].[emp_skill_cd] = @skillCode) ORDER BY [e].[emp_id]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  @p4 Input SmallInt size=0 precision=0 scale=0 = Int16 2
+  @p9 Input Int size=0 precision=0 scale=0 = Int32 5000
+  @skillCode Input VarChar size=3 precision=0 scale=0 = "A1"
+  @typeCode Input Char size=4 precision=0 scale=0 = "TECH"
+=> completes
+
+## skills
+0: SELECT RTRIM([e].[emp_skill_cd]), RTRIM([e].[emp_skill_desc]), [e].[active_ind] FROM [dbo].[emp_skill_set] AS [e] ORDER BY [e].[emp_skill_cd]
+=> completes
+
+## active employee ids: none asked
+=> completes
+
+## active employee ids
+0: SELECT [e].[emp_id] FROM [dbo].[employee] AS [e] WHERE [e].[active_ind] = 'Y' AND [e].[emp_id] IN (@employeeIds1, @employeeIds2)
+  @employeeIds1 Input Int size=0 precision=0 scale=0 = Int32 15
+  @employeeIds2 Input Int size=0 precision=0 scale=0 = Int32 16
+=> completes
+
+## employee
+0: SELECT TOP(1) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e1].[emp_type_desc]), [e].[active_ind], RTRIM([z].[zone_desc]) FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] LEFT JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] LEFT JOIN [dbo].[zone] AS [z] ON [e].[zone] = [z].[zone] WHERE [e].[emp_id] = @employeeId ORDER BY [e0].[emp_type_cd]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes

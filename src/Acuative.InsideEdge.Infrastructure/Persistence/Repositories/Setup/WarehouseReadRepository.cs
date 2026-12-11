@@ -3,6 +3,7 @@ using Acuative.InsideEdge.Application.Setup.Contracts;
 using Acuative.InsideEdge.Domain.Setup;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
@@ -42,16 +43,15 @@ public sealed class WarehouseReadRepository(AppDbContext context, IDapperContext
         }
 
         var names = await EmployeeNames.LoadAsync(
-            Dapper, rows.Select(r => r.LastUpdateUserId).Concat(rows.Where(r => r.EmpId is not null).Select(r => r.EmpId!.Value)), ct);
+            Context, rows.Select(r => r.LastUpdateUserId).Concat(rows.Where(r => r.EmpId is not null).Select(r => r.EmpId!.Value)), ct);
 
         var parentIds = rows.Where(r => r.ParentWhseId is not null).Select(r => r.ParentWhseId!.Value).Distinct().ToList();
         var parents = parentIds.Count == 0
             ? new Dictionary<int, string>()
-            : (await Dapper.QueryAsync<ParentRow>(
-                    "SELECT [whse_id] AS WhseId, [whse_desc] AS WhseDesc FROM [dbo].[warehouse] WHERE [whse_id] IN @ids;",
-                    new { ids = parentIds },
-                    ct: ct))
-                .ToDictionary(p => p.WhseId, p => p.WhseDesc ?? string.Empty);
+            : await Context.Set<Warehouse>()
+                .Where(w => parentIds.Contains(w.WhseId))
+                .Select(w => new { w.WhseId, w.WhseDesc })
+                .ToDictionaryAsync(w => w.WhseId, w => w.WhseDesc, ct);
 
         foreach (var row in rows)
         {
@@ -59,11 +59,5 @@ public sealed class WarehouseReadRepository(AppDbContext context, IDapperContext
             row.ParentWhseDesc = row.ParentWhseId is { } parentId ? parents.GetValueOrDefault(parentId) : null;
             row.LastUpdateUserName = EmployeeNames.AuditName(row.LastUpdateUserId, names);
         }
-    }
-
-    private sealed class ParentRow
-    {
-        public int WhseId { get; set; }
-        public string? WhseDesc { get; set; }
     }
 }

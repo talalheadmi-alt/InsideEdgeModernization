@@ -15,8 +15,13 @@ For a setup entity, put it in its own folder under `ui/portal/src/app/pages/setu
   server validators and legacy rules, dropdowns, row-version concurrency handling, server problem-details errors).
 - Extra popups the legacy screen had (for example a details or sub-records dialog), each as its own component.
 - `<route>.models.ts`: typed DTO / request interfaces.
-- `<route>-api.service.ts`: typed HTTP calls for the entity's endpoints and its lookups.
-- `*.spec.ts` for the list, the dialog and the service.
+- `<route>-api.service.ts`: typed HTTP calls for the entity's endpoints and its lookups. Extend
+  `PagedEntityApiService` (paged list) or `EntityApiService` (no list, or an unpaged one you add) from
+  `core/http/entity-api.service.ts`, passing the types as `{ dto; key; create; update; created?; listItem?; query? }`.
+  They give `get`/`create`/`update` (and the paged `list`). Add lookups, sub-records and `delete` (only where legacy
+  had one) yourself. Override `listParams` for extra filters, set `listHandlesErrors` when the list shows its own
+  errors, override `itemUrl` for a composite key, or override any call whose endpoint differs.
+  Examples: `trucks-api.service.ts`, `warehouse-bins-api.service.ts`, `labor-codes-api.service.ts`.
 
 Reuse the shared UI building blocks (`shared/components/ui/*`, `shared/components/form/*`, `DialogService`,
 `ConfirmDialogService` and `ToastService` in `core/services/`, `core/http/api-problem.ts`,

@@ -1,9 +1,8 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpHeaders, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../core/config/api.config';
+import { PagedEntityApiService } from '../../../../core/http/entity-api.service';
 import { handledErrors } from '../../../../core/http/http-context';
-import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   TruckCreateRequest,
   TruckDto,
@@ -18,32 +17,24 @@ import {
 
 /** HTTP calls of the Trucks screen and its popups. The only place that builds their URLs. */
 @Injectable({ providedIn: 'root' })
-export class TrucksApiService {
-  private readonly http = inject(HttpClient);
-  private readonly url = `${inject(API_BASE_URL)}/trucks`;
-
+export class TrucksApiService extends PagedEntityApiService<{
+  dto: TruckDto;
+  key: number;
+  create: TruckCreateRequest;
+  update: TruckUpdateRequest;
+  query: TruckListQuery;
+}> {
   /** The list shows its own errors (an invalid search is a 400 with the reason). */
-  list(query: TruckListQuery): Observable<PagedResult<TruckDto>> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
-    if (query.searchBy && query.search?.trim()) params = params.set('searchBy', query.searchBy).set('search', query.search.trim());
-    if (query.sortBy) {
-      params = params.set('sortBy', query.sortBy);
-      if (query.desc) params = params.set('desc', true);
-    }
-    if (query.activeOnly) params = params.set('activeOnly', true);
-    return this.http.get<PagedResult<TruckDto>>(this.url, { params, context: handledErrors() });
+  protected override readonly listHandlesErrors = true;
+
+  constructor() {
+    super('trucks');
   }
 
-  get(truckId: number): Observable<TruckDto> {
-    return this.http.get<TruckDto>(`${this.url}/${encodeURIComponent(truckId)}`, { context: handledErrors() });
-  }
-
-  create(body: TruckCreateRequest): Observable<TruckDto> {
-    return this.http.post<TruckDto>(this.url, body, { context: handledErrors() });
-  }
-
-  update(truckId: number, body: TruckUpdateRequest): Observable<TruckDto> {
-    return this.http.put<TruckDto>(`${this.url}/${encodeURIComponent(truckId)}`, body, { context: handledErrors() });
+  /** The search is sent only with the column it searches. */
+  protected override listParams(query: TruckListQuery): HttpParams {
+    const params = super.listParams({ ...query, search: undefined });
+    return query.searchBy && query.search?.trim() ? params.set('searchBy', query.searchBy).set('search', query.search.trim()) : params;
   }
 
   options(): Observable<TruckOptions> {
@@ -51,7 +42,7 @@ export class TrucksApiService {
   }
 
   history(truckId: number): Observable<TruckHistoryDto[]> {
-    return this.http.get<TruckHistoryDto[]>(`${this.url}/${encodeURIComponent(truckId)}/history`, { context: handledErrors() });
+    return this.http.get<TruckHistoryDto[]>(`${this.itemUrl(truckId)}/history`, { context: handledErrors() });
   }
 
   /** Active employees whose last name, first name or id starts with the text (at most 50). */
@@ -66,11 +57,11 @@ export class TrucksApiService {
   }
 
   maintenance(truckId: number): Observable<TruckMaintenanceDto[]> {
-    return this.http.get<TruckMaintenanceDto[]>(`${this.url}/${encodeURIComponent(truckId)}/maintenance`, { context: handledErrors() });
+    return this.http.get<TruckMaintenanceDto[]>(`${this.itemUrl(truckId)}/maintenance`, { context: handledErrors() });
   }
 
   createMaintenance(truckId: number, body: TruckMaintenanceSaveRequest): Observable<TruckMaintenanceDto> {
-    return this.http.post<TruckMaintenanceDto>(`${this.url}/${encodeURIComponent(truckId)}/maintenance`, body, { context: handledErrors() });
+    return this.http.post<TruckMaintenanceDto>(`${this.itemUrl(truckId)}/maintenance`, body, { context: handledErrors() });
   }
 
   /** maintenanceDate is the record's key exactly as read. */
@@ -86,6 +77,6 @@ export class TrucksApiService {
   }
 
   private maintenanceUrl(truckId: number, maintenanceDate: string): string {
-    return `${this.url}/${encodeURIComponent(truckId)}/maintenance/${encodeURIComponent(maintenanceDate)}`;
+    return `${this.itemUrl(truckId)}/maintenance/${encodeURIComponent(maintenanceDate)}`;
   }
 }

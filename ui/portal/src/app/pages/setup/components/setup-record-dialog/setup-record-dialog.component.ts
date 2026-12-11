@@ -1,8 +1,9 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Observable, finalize, map } from 'rxjs';
+import { Observable, filter, finalize, map, merge } from 'rxjs';
 import { ProblemCodes, problemMessage, toApiProblem } from '../../../../core/http/api-problem';
+import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { SetupApiService } from '../../../../core/setup/setup-api.service';
 import { SetupRecord, SetupTableSchema } from '../../../../core/setup/setup.models';
@@ -17,6 +18,7 @@ import { applyProblemToForm } from '../../../../shared/utils/form-errors';
 import { formatDateTime } from '../../../../shared/utils/format';
 import { isInactive } from '../../adapters/setup-schema.adapter';
 import { RecordDialogMode, buildPayload, defaultValues, keyValuesFromForm, toFormFields } from '../../adapters/setup-form.adapter';
+import { CLOSED_CONFIRM_ROUTES, closeConfirmMessage, isClosed, periodDates } from '../../adapters/setup-legacy-rules';
 
 export interface RecordDialogData {
   schema: SetupTableSchema;
@@ -31,6 +33,7 @@ export type RecordDialogResult =
   | { kind: 'open'; keyValues: unknown[] };
 
 const DUPLICATE_MESSAGE = 'A record with this key already exists.';
+export const DISCARD_CHANGES_MESSAGE = 'You have unsaved changes. Discard them?';
 const CONFLICT_MESSAGE = 'This record was changed by another user after you opened it. Reload it to see the changes, then save again.';
 
 /** View, create or edit one setup record. */
@@ -43,6 +46,7 @@ const CONFLICT_MESSAGE = 'This record was changed by another user after you open
 export class SetupRecordDialogComponent implements OnInit {
   private readonly api = inject(SetupApiService);
   private readonly toasts = inject(ToastService);
+  private readonly confirmations = inject(ConfirmDialogService);
   private readonly dialogRef = inject<DialogRef<RecordDialogResult>>(DialogRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
@@ -80,7 +84,7 @@ export class SetupRecordDialogComponent implements OnInit {
     if (this.mode === 'create') {
       const values = defaultValues(this.schema);
       this.record.set(values);
-      this.form.set(buildFormGroup(this.fields, values));
+      this.setForm(buildFormGroup(this.fields, values));
       return;
     }
     this.load();
@@ -98,7 +102,7 @@ export class SetupRecordDialogComponent implements OnInit {
       .subscribe({
         next: (record) => {
           this.record.set(record);
-          this.form.set(buildFormGroup(this.fields, record));
+          this.setForm(buildFormGroup(this.fields, record));
           this.conflict.set(false);
           this.formError.set(null);
         },
@@ -114,8 +118,16 @@ export class SetupRecordDialogComponent implements OnInit {
       });
   }
 
+  /** Like the legacy Close (message 10001), unsaved changes are not dropped without asking. */
   close(): void {
-    this.dialogRef.close();
+    if (this.mode === 'view' || this.saving() || !this.form().dirty) {
+      this.dialogRef.close();
+      return;
+    }
+    this.confirmations
+      .confirm({ title: 'Discard changes?', message: DISCARD_CHANGES_MESSAGE, confirmLabel: 'Discard', tone: 'danger' })
+      .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.dialogRef.close());
   }
 
   openInactiveDuplicate(): void {
@@ -141,7 +153,7 @@ export class SetupRecordDialogComponent implements OnInit {
 
     const request: Observable<SetupRecord> =
       this.mode === 'create'
-        ? this.api.create(this.schema, buildPayload(this.schema, 'create', formValue))
+        ? this.api.create(this.schema, buildPayload(this.schema, 'create', formValue, record))
         : this.api.update(this.schema, this.data.keyValues ?? [], buildPayload(this.schema, 'edit', formValue, record));
 
     request
@@ -217,6 +229,42 @@ export class SetupRecordDialogComponent implements OnInit {
         },
         error: () => undefined,
       });
+  }
+
+  private setForm(form: DynamicFormGroup): void {
+    this.form.set(form);
+    if (this.mode !== 'view') this.applyLegacyRules(form);
+  }
+
+  /** Screen rules of the legacy grid: period dates from year and month, and message 5014 when Closed is ticked. */
+  private applyLegacyRules(form: DynamicFormGroup): void {
+    const year = form.get('periodYr');
+    const month = form.get('periodMo');
+    if (this.schema.route === 'billing-periods' && year && month) {
+      merge(year.valueChanges, month.valueChanges)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(() => {
+          const dates = periodDates(year.value, month.value);
+          if (dates) form.patchValue(dates);
+        });
+    }
+
+    const closed = CLOSED_CONFIRM_ROUTES.has(this.schema.route) ? form.get('closedInd') : null;
+    if (!closed) return;
+    let previous: unknown = closed.value;
+    closed.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((value) => {
+      const was = previous;
+      previous = value;
+      if (!isClosed(value) || isClosed(was)) return;
+      this.confirmations
+        .confirm({ title: 'Close record?', message: closeConfirmMessage(this.schema.title), confirmLabel: 'Yes', cancelLabel: 'No' })
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((confirmed) => {
+          if (confirmed) return;
+          closed.setValue(was);
+          this.cdr.markForCheck();
+        });
+    });
   }
 
   private lookups(route: string, query: { search?: string; value?: string | number }): Observable<LookupOption[]> {

@@ -1,72 +1,70 @@
 using System.Data;
+using System.Linq.Expressions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Dapper;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
 /// <summary>
-/// SQL of the Employee Login Activity screen. The search is the legacy usp_employee_login_activity_report rewritten for
-/// paging: the legacy procedure compared dates as mm/dd/yyyy text; these compare datetimes so the range is exact, and
-/// only the requested page is joined to the employee names.
+/// Queries of the Employee Login Activity screen. The search is the legacy usp_employee_login_activity_report rewritten
+/// for paging: the legacy procedure compared dates as mm/dd/yyyy text; these compare datetimes so the range is exact, and
+/// only the requested page is joined to the employee names. The reads are LINQ on the tables EF maps; the writes are the
+/// legacy procedures.
 /// </summary>
-public sealed class LoginActivityQueries(IDapperContext dapper) : ILoginActivityQueries, ILoginActivityStore
+public sealed class LoginActivityQueries(IDapperContext dapper, AppDbContext context) : ILoginActivityQueries, ILoginActivityStore
 {
-    /// <summary>One row per flag that is 'Y' (the legacy unpivot), and a 'Failed Login' row for a failed sign in.</summary>
-    private const string ActivityCte =
-        "WITH activity AS (" +
-        "SELECT a.[activity_id], a.[emp_id], a.[last_login_dt], a.[ip_address], v.[code], v.[label], a.[comments], a.[last_update_userid], a.[last_update_dt] " +
-        "FROM [dbo].[emp_login_activity] a CROSS APPLY (VALUES " +
-        "('CP', 'Changed Password', CASE WHEN a.[changed_pw] = 'Y' THEN 1 ELSE 0 END), " +
-        "('FP', 'Forgot Password', CASE WHEN a.[forgot_pw] = 'Y' THEN 1 ELSE 0 END), " +
-        "('SL', 'Successful Login', CASE WHEN a.[successful_login] = 'Y' THEN 1 ELSE 0 END), " +
-        "('RP', 'Reset Password by Admin', CASE WHEN a.[reset_pw_by_admin] = 'Y' THEN 1 ELSE 0 END), " +
-        "('FL', 'Failed Login', CASE WHEN a.[activity_error] = 'Y' AND ISNULL(a.[successful_login], 'N') = 'N' AND ISNULL(a.[changed_pw], 'N') <> 'Y' THEN 1 ELSE 0 END)" +
-        ") v ([code], [label], [hit]) " +
-        "WHERE v.[hit] = 1 AND (@employeeId IS NULL OR a.[emp_id] = @employeeId) " +
-        "AND (@startDate IS NULL OR a.[last_login_dt] >= @startDate) AND (@endExclusive IS NULL OR a.[last_login_dt] < @endExclusive) " +
-        "AND (@activityType = 'ALL' OR v.[code] = @activityType)) ";
-
-    private const string PageOrder = "ORDER BY [last_login_dt] DESC, [activity_id] DESC, [code]";
-
     public async Task<PagedResult<LoginActivityRowDto>> SearchAsync(LoginActivityFilter filter, int page, int pageSize, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parameters = new
-        {
-            employeeId = filter.EmployeeId,
-            startDate = filter.StartDate?.Date,
-            endExclusive = filter.EndDate?.Date.AddDays(1),
-            activityType = new DbString { Value = filter.ActivityType, IsAnsi = true, Length = 3 },
-            skip = (page - 1) * pageSize,
-            take = pageSize
-        };
-
-        var total = await dapper.ExecuteScalarAsync<int>(ActivityCte + "SELECT COUNT(*) FROM activity;", parameters, ct: ct);
-        var items = await dapper.QueryAsync<LoginActivityRowDto>(
-            ActivityCte +
-            "SELECT x.[activity_id] AS ActivityId, x.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) + ', ' + RTRIM(e.[emp_first_name]) AS EmployeeName, " +
-            "x.[last_login_dt] AS ActivityDate, x.[ip_address] AS IpAddress, x.[label] AS Activity, x.[comments] AS ActivityError, " +
-            "RTRIM(u.[emp_last_name]) + ', ' + RTRIM(u.[emp_first_name]) AS LastUpdateUserName, x.[last_update_userid] AS LastUpdateUserId, x.[last_update_dt] AS LastUpdateDate " +
-            $"FROM (SELECT * FROM activity {PageOrder} OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY) x " +
-            "LEFT JOIN [dbo].[employee] e ON e.[emp_id] = x.[emp_id] LEFT JOIN [dbo].[employee] u ON u.[emp_id] = x.[last_update_userid] " +
-            "ORDER BY x.[last_login_dt] DESC, x.[activity_id] DESC, x.[code];",
-            parameters,
-            ct: ct);
+        var activity = Activity(filter);
+        var total = await activity.CountAsync(ct);
+        var items = await (
+            from x in activity
+                .OrderByDescending(x => x.LastLoginDate)
+                .ThenByDescending(x => x.ActivityId)
+                .ThenBy(x => x.Code)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+            join employee in context.Set<Employee>() on x.EmployeeId equals employee.EmployeeId into employees
+            from employee in employees.DefaultIfEmpty()
+            join user in context.Set<Employee>() on x.LastUpdateUserId equals user.EmployeeId into users
+            from user in users.DefaultIfEmpty()
+            orderby x.LastLoginDate descending, x.ActivityId descending, x.Code
+            select new LoginActivityRowDto(
+                x.ActivityId,
+                x.EmployeeId,
+                employee == null ? null : employee.LastName.TrimEnd() + ", " + employee.FirstName.TrimEnd(),
+                x.LastLoginDate,
+                x.IpAddress,
+                x.Label,
+                x.Comments,
+                user == null ? null : user.LastName.TrimEnd() + ", " + user.FirstName.TrimEnd(),
+                x.LastUpdateUserId,
+                x.LastUpdateDate))
+            .ToListAsync(ct);
         return new PagedResult<LoginActivityRowDto>(items, page, pageSize, total);
     }
 
-    public async Task<LoginActivityEmployeeDto?> FindEmployeeAsync(int employeeId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<LoginActivityEmployeeDto>(
-            "SELECT e.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) + ', ' + RTRIM(e.[emp_first_name]) AS EmployeeName, " +
-            "NULLIF(RTRIM(e.[emp_email_addr]), '') AS EmailAddress, e.[active_ind] AS ActiveIndicator, e.[last_update_dt] AS LastUpdateDate, " +
-            "e.[last_update_userid] AS LastUpdateUserId, " +
-            "(SELECT RTRIM(u.[emp_last_name]) + ', ' + RTRIM(u.[emp_first_name]) FROM [dbo].[employee] u WHERE u.[emp_id] = e.[last_update_userid]) AS LastUpdateUserName " +
-            "FROM [dbo].[employee] e WHERE e.[emp_id] = @employeeId;",
-            new { employeeId },
-            ct: ct)).FirstOrDefault();
+    public Task<LoginActivityEmployeeDto?> FindEmployeeAsync(int employeeId, CancellationToken ct = default) =>
+        context.Set<Employee>()
+            .Where(e => e.EmployeeId == employeeId)
+            .Select(e => new LoginActivityEmployeeDto(
+                e.EmployeeId,
+                e.LastName.TrimEnd() + ", " + e.FirstName.TrimEnd(),
+                e.Email!.TrimEnd() == "" ? null : e.Email.TrimEnd(),
+                e.ActiveInd,
+                e.LastUpdateDateTime,
+                e.LastUpdateUserId,
+                context.Set<Employee>()
+                    .Where(u => u.EmployeeId == e.LastUpdateUserId)
+                    .Select(u => u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                    .FirstOrDefault()))
+            .FirstOrDefaultAsync(ct);
 
     public async Task<bool> MarkTodaysPasswordChangeAsResetAsync(int employeeId, int administratorId, CancellationToken ct = default) =>
         (await dapper.QueryAsync<int>(
@@ -94,5 +92,58 @@ public sealed class LoginActivityQueries(IDapperContext dapper) : ILoginActivity
             CommandType.StoredProcedure,
             ct);
 
+    /// <summary>
+    /// The activity rows of a search: one row per flag that is 'Y' (the legacy unpivot of usp_employee_login_activity_report),
+    /// and a 'Failed Login' row for a failed sign in. Dates are compared as datetimes: from the start day, before the day
+    /// after the end day. The activity type is cut to 3 characters, like the char(3) parameter of the procedure.
+    /// </summary>
+    private IQueryable<ActivityRow> Activity(LoginActivityFilter filter)
+    {
+        var employeeId = filter.EmployeeId;
+        var startDate = filter.StartDate?.Date;
+        var endExclusive = filter.EndDate?.Date.AddDays(1);
+        var activityType = filter.ActivityType is { Length: > 3 } type ? type[..3] : filter.ActivityType;
+
+        var rows = context.Set<LoginActivity>()
+            .Where(a => employeeId == null || a.EmployeeId == employeeId)
+            .Where(a => startDate == null || a.LastLoginDt >= startDate)
+            .Where(a => endExclusive == null || a.LastLoginDt < endExclusive);
+
+        IQueryable<ActivityRow> Flagged(Expression<Func<LoginActivity, bool>> flag, string code, string label) =>
+            rows.Where(flag)
+                .Where(a => EF.Parameter(activityType) == "ALL" || EF.Parameter(activityType) == code)
+                .Select(a => new ActivityRow
+                {
+                    ActivityId = a.ActivityId,
+                    EmployeeId = a.EmployeeId,
+                    LastLoginDate = a.LastLoginDt,
+                    IpAddress = a.IpAddress,
+                    Code = code,
+                    Label = label,
+                    Comments = a.Comments,
+                    LastUpdateUserId = a.LastUpdateUserId,
+                    LastUpdateDate = a.LastUpdateDateTime,
+                });
+
+        return Flagged(a => a.ChangedPw == "Y", "CP", "Changed Password")
+            .Concat(Flagged(a => a.ForgotPw == "Y", "FP", "Forgot Password"))
+            .Concat(Flagged(a => a.SuccessfulLogin == "Y", "SL", "Successful Login"))
+            .Concat(Flagged(a => a.ResetPasswordByAdmin == "Y", "RP", "Reset Password by Admin"))
+            .Concat(Flagged(a => a.ActivityError == "Y" && (a.SuccessfulLogin ?? "N") == "N" && (a.ChangedPw ?? "N") != "Y", "FL", "Failed Login"));
+    }
+
     private static DbString Ansi(string? value, int length) => new() { Value = value, IsAnsi = true, Length = length };
+
+    private sealed class ActivityRow
+    {
+        public int ActivityId { get; init; }
+        public int EmployeeId { get; init; }
+        public DateTime LastLoginDate { get; init; }
+        public string? IpAddress { get; init; }
+        public string Code { get; init; } = string.Empty;
+        public string Label { get; init; } = string.Empty;
+        public string? Comments { get; init; }
+        public int LastUpdateUserId { get; init; }
+        public DateTime LastUpdateDate { get; init; }
+    }
 }

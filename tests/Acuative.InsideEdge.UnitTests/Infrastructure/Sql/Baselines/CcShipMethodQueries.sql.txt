@@ -1,0 +1,90 @@
+## exists
+Text: SELECT COUNT(*) FROM [dbo].[cc_ship_method] WHERE [client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd;
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  shipCd Input VarChar size=3 precision=0 scale=0 = "UPS"
+=> completes
+
+## exists: no contract
+Text: SELECT COUNT(*) FROM [dbo].[cc_ship_method] WHERE [client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd;
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = ""
+  shipCd Input VarChar size=3 precision=0 scale=0 = "FDX"
+=> completes
+
+## insert
+Text: INSERT INTO [dbo].[cc_ship_method] ([client_id], [contract_cd], [ship_cd], [markup_pct], [last_update_userid], [last_update_dt]) VALUES (@clientId, @contractValue, @shipCd, @markupPct, @userId, @updatedAt);
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  contractValue Input VarChar size=18 precision=0 scale=0 = "C-1"
+  markupPct Input Decimal size=0 precision=5 scale=2 = Decimal 12.5
+  shipCd Input VarChar size=3 precision=0 scale=0 = "UPS"
+  updatedAt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-03-04T05:06:07.8900000 Unspecified
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes
+
+## insert: no contract
+Text: INSERT INTO [dbo].[cc_ship_method] ([client_id], [contract_cd], [ship_cd], [markup_pct], [last_update_userid], [last_update_dt]) VALUES (@clientId, @contractValue, @shipCd, @markupPct, @userId, @updatedAt);
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = ""
+  contractValue Input NVarChar size=0 precision=0 scale=0 = DBNull
+  markupPct Input Decimal size=0 precision=5 scale=2 = Decimal 0
+  shipCd Input VarChar size=3 precision=0 scale=0 = "FDX"
+  updatedAt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-03-04T05:06:07.8900000 Unspecified
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes
+
+## update markup
+Text: UPDATE [dbo].[cc_ship_method] SET [markup_pct] = @markupPct, [last_update_userid] = @userId, [last_update_dt] = @updatedAt WHERE [client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd AND [curr_timestamp] = @rowVersion;
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  markupPct Input Decimal size=0 precision=5 scale=2 = Decimal 7.25
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  shipCd Input VarChar size=3 precision=0 scale=0 = "UPS"
+  updatedAt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-03-04T05:06:07.8900000 Unspecified
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes
+
+## update markup: no contract
+Text: UPDATE [dbo].[cc_ship_method] SET [markup_pct] = @markupPct, [last_update_userid] = @userId, [last_update_dt] = @updatedAt WHERE [client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd AND [curr_timestamp] = @rowVersion;
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = ""
+  markupPct Input Decimal size=0 precision=5 scale=2 = Decimal 100
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  shipCd Input VarChar size=3 precision=0 scale=0 = "FDX"
+  updatedAt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-03-04T05:06:07.8900000 Unspecified
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes
+
+## client exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[client] AS [c] WHERE [c].[client_id] = @clientId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## contract exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[client_contract] AS [c] WHERE [c].[client_id] = @clientId AND [c].[contract_cd] = @contractCd) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  @contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+=> completes
+
+## ship method exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[ship_method] AS [s] WHERE [s].[ship_cd] = @shipCd) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @shipCd Input Char size=3 precision=0 scale=0 = "UPS"
+=> completes
+
+## clients
+0: SELECT [c].[client_id], RTRIM([c].[client_name]) FROM [dbo].[client] AS [c] WHERE [c].[active_ind] = 'Y' ORDER BY [c].[client_id], [c].[client_name]
+=> completes
+
+## contracts: all clients
+0: SELECT [c].[client_id], RTRIM([c0].[client_name]), RTRIM([c].[contract_cd]), [c].[contract_name] FROM [dbo].[client_contract] AS [c] INNER JOIN [dbo].[client] AS [c0] ON [c].[client_id] = [c0].[client_id] WHERE [c0].[active_ind] = 'Y' ORDER BY [c].[client_id], [c0].[client_name], [c].[contract_cd]
+=> completes
+
+## contracts: one client
+0: SELECT [c].[client_id], RTRIM([c0].[client_name]), RTRIM([c].[contract_cd]), [c].[contract_name] FROM [dbo].[client_contract] AS [c] INNER JOIN [dbo].[client] AS [c0] ON [c].[client_id] = [c0].[client_id] WHERE [c0].[active_ind] = 'Y' AND [c].[client_id] = @clientId ORDER BY [c].[client_id], [c0].[client_name], [c].[contract_cd]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## ship methods
+0: SELECT RTRIM([s].[ship_cd]), RTRIM([s].[ship_desc]), RTRIM([s].[carrier_cd]), RTRIM([s].[active_ind]) FROM [dbo].[ship_method] AS [s] ORDER BY [s].[ship_cd]
+=> completes

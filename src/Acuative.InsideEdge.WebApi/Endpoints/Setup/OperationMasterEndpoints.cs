@@ -2,6 +2,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Setup.Contracts;
 using Acuative.InsideEdge.Application.Setup.Services;
 using Acuative.InsideEdge.Domain.Identity;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -21,9 +22,9 @@ internal sealed class OperationMasterEndpoints : IEndpointGroup
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
-        group.MapGet("", GetAllAsync)
+        group.MapGet("", GetPageAsync)
             .WithName("GetOperations")
-            .WithSummary("Every operation of an existing menu, ordered by menu and name.")
+            .WithSummary("A page of the operations ordered by menu and name (?search=&menuOperations=true&page=&pageSize=); the menus' own operations only with menuOperations=true.")
             .RequirePermission(Menu, PermissionLevel.View);
 
         group.MapGet("{operId:int}", GetAsync)
@@ -59,8 +60,9 @@ internal sealed class OperationMasterEndpoints : IEndpointGroup
             .RequirePermission(Menu, PermissionLevel.View);
     }
 
-    private static async Task<Ok<IReadOnlyList<OperationDto>>> GetAllAsync(IOperationMasterService service, CancellationToken ct) =>
-        TypedResults.Ok(await service.GetAllAsync(ct));
+    private static async Task<Ok<PagedResult<OperationDto>>> GetPageAsync(
+        string? search, bool? menuOperations, int? page, int? pageSize, IOperationMasterService service, CancellationToken ct) =>
+        TypedResults.Ok(await service.GetPageAsync(new PageRequest { Page = page ?? 1, PageSize = pageSize ?? PageRequest.DefaultPageSize, Search = search }, menuOperations ?? false, ct));
 
     private static async Task<Results<Ok<OperationDto>, ProblemHttpResult>> GetAsync(int operId, IOperationMasterService service, CancellationToken ct) =>
         (await service.GetAsync(operId, ct)).ToOk();

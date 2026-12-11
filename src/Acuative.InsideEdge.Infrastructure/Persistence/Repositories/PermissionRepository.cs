@@ -2,7 +2,7 @@ using Acuative.InsideEdge.Application.Identity.Models;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Domain.Common;
 using Acuative.InsideEdge.Domain.Identity;
-using Acuative.InsideEdge.Infrastructure.Persistence.Legacy;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
@@ -16,10 +16,10 @@ public sealed class PermissionRepository(AppDbContext context) : IPermissionRepo
     public async Task<IReadOnlyList<MenuPermission>> GetMenuPermissionsAsync(int employeeId, CancellationToken ct = default)
     {
         var rows = await (
-                from roleEmployee in context.Set<LegacyRoleEmployee>()
-                join permission in context.Set<LegacyRoleOperationPermission>() on roleEmployee.RoleId equals permission.RoleId
-                join operation in context.Set<LegacyOperation>() on permission.OperationId equals operation.OperationId
-                join menu in context.Set<LegacyMenu>() on operation.MenuId equals (short?)menu.MenuId
+                from roleEmployee in context.Set<RoleEmployee>()
+                join permission in context.Set<RoleOperationPermission>() on roleEmployee.RoleId equals permission.RoleId
+                join operation in context.Set<Operation>() on permission.OperationId equals operation.OperationId
+                join menu in context.Set<Menu>() on operation.MenuId equals (short?)menu.MenuId
                 where roleEmployee.EmployeeId == employeeId
                       && menu.MenuName == operation.OperationName
                       && menu.ActiveInd == ActiveFlag.Yes
@@ -45,10 +45,10 @@ public sealed class PermissionRepository(AppDbContext context) : IPermissionRepo
     public async Task<IReadOnlyList<OperationPermission>> GetOperationPermissionsAsync(int employeeId, CancellationToken ct = default)
     {
         var rows = await (
-                from roleEmployee in context.Set<LegacyRoleEmployee>()
-                join permission in context.Set<LegacyRoleOperationPermission>() on roleEmployee.RoleId equals permission.RoleId
-                join operation in context.Set<LegacyOperation>() on permission.OperationId equals operation.OperationId
-                join menu in context.Set<LegacyMenu>() on operation.MenuId equals (short?)menu.MenuId
+                from roleEmployee in context.Set<RoleEmployee>()
+                join permission in context.Set<RoleOperationPermission>() on roleEmployee.RoleId equals permission.RoleId
+                join operation in context.Set<Operation>() on permission.OperationId equals operation.OperationId
+                join menu in context.Set<Menu>() on operation.MenuId equals (short?)menu.MenuId
                 where roleEmployee.EmployeeId == employeeId
                 group permission.PermissionInd by new { operation.OperationId, menu.MenuId, menu.MenuName, operation.OperationName } into grouped
                 select new

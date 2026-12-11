@@ -34,6 +34,8 @@ export interface SetupField {
   scale: number | null;
   defaultValue: string | null;
   lookup: SetupLookup | null;
+  /** Not shown by the legacy screen: hidden in the form, but its value is sent back unchanged. */
+  hidden?: boolean;
 }
 
 export interface SetupTableSchema {

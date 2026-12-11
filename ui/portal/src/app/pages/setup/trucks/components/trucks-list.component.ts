@@ -17,6 +17,7 @@ import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/compo
 import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
 import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
+import { DEACTIVATE_ACTION, RecordDeactivationService, inactiveCopy, isActiveFlag } from '../../state/record-deactivation';
 import { digitsOnly, personName } from '../rules/truck-form.rules';
 import { TruckDialogMode, TruckFormDialogComponent, TruckFormDialogData, TruckFormDialogResult } from './truck-form-dialog.component';
 import { TruckHistoryDialogComponent, TruckHistoryDialogData } from './truck-history-dialog.component';
@@ -120,6 +121,7 @@ export class TrucksListComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(TrucksApiService);
+  private readonly deactivation = inject(RecordDeactivationService);
   private readonly dialogs = inject(DialogService);
   private readonly navigation = inject(NavigationService);
   private readonly permissions = inject(MenuPermissionService);
@@ -257,7 +259,7 @@ export class TrucksListComponent {
   }
 
   /** Legacy buttons: Truck Maintenance follows its sub-form permission; History is always there. */
-  actionsFor(_row: Record<string, unknown>): RowActionItem[] {
+  actionsFor(row: Record<string, unknown>): RowActionItem[] {
     const items: RowActionItem[] = [
       { id: 'open', label: this.canUpdate() ? 'Edit' : 'View', icon: this.canUpdate() ? 'edit' : 'view', testId: 'row-open' },
     ];
@@ -265,6 +267,7 @@ export class TrucksListComponent {
       items.push({ id: 'maintenance', label: 'Truck Maintenance', icon: 'view', testId: 'row-maintenance' });
     }
     items.push({ id: 'history', label: 'History', icon: 'view', testId: 'row-history' });
+    if (this.canUpdate() && isActiveFlag(row['activeIndicator'])) items.push(DEACTIVATE_ACTION);
     return items;
   }
 
@@ -274,6 +277,18 @@ export class TrucksListComponent {
     if (id === 'open') this.openForm(this.canUpdate() ? 'edit' : 'view', truckId);
     else if (id === 'maintenance') this.openMaintenance(truckId, truckNumber);
     else if (id === 'history') this.openHistory(truckId, truckNumber);
+    else if (id === 'deactivate') this.deactivate(truckId, String(row['vin'] ?? ''));
+  }
+
+  private deactivate(truckId: number, vin: string): void {
+    this.deactivation
+      .deactivate({
+        name: `Truck ${vin || truckId}`,
+        load: () => this.api.get(truckId),
+        save: (record) => this.api.update(truckId, inactiveCopy(record, 'activeIndicator')),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
   }
 
   create(): void {

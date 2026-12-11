@@ -1,0 +1,68 @@
+## page: empty
+Text: SELECT COUNT(*) FROM [dbo].[cc_ship_method];
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+Text: SELECT [client_id] AS [ClientId], [contract_cd] AS [ContractCd], RTRIM([ship_cd]) AS [ShipCd], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [markup_pct] AS [MarkupPct], [curr_timestamp] AS [RowVersion] FROM [dbo].[cc_ship_method] ORDER BY [client_id] ASC, [contract_cd] ASC, [ship_cd] ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## page: rows with and without a contract
+Text: SELECT COUNT(*) FROM [dbo].[cc_ship_method];
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+Text: SELECT [client_id] AS [ClientId], [contract_cd] AS [ContractCd], RTRIM([ship_cd]) AS [ShipCd], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [markup_pct] AS [MarkupPct], [curr_timestamp] AS [RowVersion] FROM [dbo].[cc_ship_method] ORDER BY [client_id] ASC, [contract_cd] ASC, [ship_cd] ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] IN (@distinct1, @distinct2)
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 99
+  @distinct2 Input Int size=0 precision=0 scale=0 = Int32 98
+0: SELECT [c].[client_id] AS [ClientId], RTRIM([c].[client_name]) AS [ClientName] FROM [dbo].[client] AS [c] WHERE [c].[client_id] IN (@distinct1, @distinct2)
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 12
+  @distinct2 Input Int size=0 precision=0 scale=0 = Int32 13
+0: SELECT RTRIM([s].[ship_cd]), [s].[ship_desc], RTRIM([s].[carrier_cd]) FROM [dbo].[ship_method] AS [s] WHERE [s].[ship_cd] IN (@shipCodes1, @shipCodes2)
+  @shipCodes1 Input Char size=3 precision=0 scale=0 = "UPS"
+  @shipCodes2 Input Char size=3 precision=0 scale=0 = "FDX"
+0: SELECT [c].[client_id], RTRIM([c].[contract_cd]), [c].[contract_name] FROM [dbo].[client_contract] AS [c] WHERE [c].[client_id] = @clientIds1
+  @clientIds1 Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## page: rows without a contract
+Text: SELECT COUNT(*) FROM [dbo].[cc_ship_method];
+  skip Input Int size=0 precision=0 scale=0 = Int32 1
+  take Input Int size=0 precision=0 scale=0 = Int32 1
+Text: SELECT [client_id] AS [ClientId], [contract_cd] AS [ContractCd], RTRIM([ship_cd]) AS [ShipCd], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [markup_pct] AS [MarkupPct], [curr_timestamp] AS [RowVersion] FROM [dbo].[cc_ship_method] ORDER BY [client_id] ASC, [contract_cd] ASC, [ship_cd] ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;
+  skip Input Int size=0 precision=0 scale=0 = Int32 1
+  take Input Int size=0 precision=0 scale=0 = Int32 1
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @distinct1
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 98
+0: SELECT [c].[client_id] AS [ClientId], RTRIM([c].[client_name]) AS [ClientName] FROM [dbo].[client] AS [c] WHERE [c].[client_id] = @distinct1
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 13
+0: SELECT RTRIM([s].[ship_cd]), [s].[ship_desc], RTRIM([s].[carrier_cd]) FROM [dbo].[ship_method] AS [s] WHERE [s].[ship_cd] = @shipCodes1
+  @shipCodes1 Input Char size=3 precision=0 scale=0 = "FDX"
+=> completes
+
+## key: not found
+Text: SELECT TOP (1) [client_id] AS ClientId, NULLIF(RTRIM([contract_cd]), '') AS ContractCd, RTRIM([ship_cd]) AS ShipCd, [markup_pct] AS MarkupPct, [last_update_userid] AS LastUpdateUserId, [last_update_dt] AS LastUpdateDt, [curr_timestamp] AS RowVersion FROM [dbo].[cc_ship_method] WHERE [client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd;
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = ""
+  shipCd Input Char size=3 precision=0 scale=0 = "FDX"
+=> completes
+
+## key: found
+Text: SELECT TOP (1) [client_id] AS ClientId, NULLIF(RTRIM([contract_cd]), '') AS ContractCd, RTRIM([ship_cd]) AS ShipCd, [markup_pct] AS MarkupPct, [last_update_userid] AS LastUpdateUserId, [last_update_dt] AS LastUpdateDt, [curr_timestamp] AS RowVersion FROM [dbo].[cc_ship_method] WHERE [client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd;
+  clientId Input Int size=0 precision=0 scale=0 = Int32 12
+  contractCd Input VarChar size=18 precision=0 scale=0 = "C-1"
+  shipCd Input Char size=3 precision=0 scale=0 = "UPS"
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @distinct1
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 99
+0: SELECT [c].[client_id] AS [ClientId], RTRIM([c].[client_name]) AS [ClientName] FROM [dbo].[client] AS [c] WHERE [c].[client_id] = @distinct1
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 12
+0: SELECT RTRIM([s].[ship_cd]), [s].[ship_desc], RTRIM([s].[carrier_cd]) FROM [dbo].[ship_method] AS [s] WHERE [s].[ship_cd] = @shipCodes1
+  @shipCodes1 Input Char size=3 precision=0 scale=0 = "UPS"
+0: SELECT [c].[client_id], RTRIM([c].[contract_cd]), [c].[contract_name] FROM [dbo].[client_contract] AS [c] WHERE [c].[client_id] = @clientIds1
+  @clientIds1 Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## key: wrong count
+=> throws ArgumentException

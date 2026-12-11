@@ -1,9 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../core/config/api.config';
-import { handledErrors } from '../../../../core/http/http-context';
-import { PagedResult } from '../../../../core/setup/setup.models';
+import { PagedEntityApiService } from '../../../../core/http/entity-api.service';
 import {
   BinLocationLookup,
   WarehouseLookup,
@@ -16,33 +14,22 @@ import {
 
 /** HTTP calls of the Warehouse Bin screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })
-export class WarehouseBinsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly url = `${inject(API_BASE_URL)}/warehouse-bins`;
+export class WarehouseBinsApiService extends PagedEntityApiService<{
+  dto: WhseBinDto;
+  key: WhseBinKey;
+  create: WhseBinCreateRequest;
+  update: WhseBinUpdateRequest;
+  query: WhseBinListQuery;
+}> {
+  constructor() {
+    super('warehouse-bins');
+  }
 
-  list(query: WhseBinListQuery): Observable<PagedResult<WhseBinDto>> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
-    if (query.search?.trim()) params = params.set('search', query.search.trim());
-    if (query.sortBy) {
-      params = params.set('sortBy', query.sortBy);
-      if (query.desc) params = params.set('desc', true);
-    }
-    if (query.activeOnly) params = params.set('activeOnly', true);
+  protected override listParams(query: WhseBinListQuery): HttpParams {
+    let params = super.listParams(query);
     if (query.whseId !== undefined) params = params.set('whseId', query.whseId);
     if (query.rack) params = params.set('rack', query.rack);
-    return this.http.get<PagedResult<WhseBinDto>>(this.url, { params });
-  }
-
-  get(key: WhseBinKey): Observable<WhseBinDto> {
-    return this.http.get<WhseBinDto>(this.recordUrl(key), { context: handledErrors() });
-  }
-
-  create(body: WhseBinCreateRequest): Observable<WhseBinDto> {
-    return this.http.post<WhseBinDto>(this.url, body, { context: handledErrors() });
-  }
-
-  update(key: WhseBinKey, body: WhseBinUpdateRequest): Observable<WhseBinDto> {
-    return this.http.put<WhseBinDto>(this.recordUrl(key), body, { context: handledErrors() });
+    return params;
   }
 
   warehouses(): Observable<WarehouseLookup[]> {
@@ -67,7 +54,8 @@ export class WarehouseBinsApiService {
     return this.http.get<BinLocationLookup[]>(`${this.url}/lookups/bin-locations`, { params });
   }
 
-  private recordUrl(key: WhseBinKey): string {
+  /** /{whseId}/{rack}/{upright}/{shelf}. */
+  protected override itemUrl(key: WhseBinKey): string {
     return [key.whseId, key.rack, key.upright, key.shelf].map((segment) => encodeURIComponent(String(segment).trim())).reduce((url, segment) => `${url}/${segment}`, this.url);
   }
 }

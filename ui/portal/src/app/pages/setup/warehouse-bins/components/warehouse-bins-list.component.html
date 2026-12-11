@@ -87,7 +87,7 @@
   >
     <ng-template #rowActions let-row>
       <div class="flex items-center justify-end gap-2">
-        <app-row-actions-menu [items]="actionsFor()" (action)="onRowAction($event, row)" />
+        <app-row-actions-menu [items]="actionsFor(row)" (action)="onRowAction($event, row)" />
       </div>
     </ng-template>
   </app-data-table>

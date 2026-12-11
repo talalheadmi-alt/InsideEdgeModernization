@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class ShipMethodEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{shipCd}", DeleteAsync)
-            .WithName("DeleteShipMethod")
-            .WithSummary("Deactivate a Shipping Methods record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.ShipMethod, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<ShipMethodDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class ShipMethodEndpoints : IEndpointGroup
     private static async Task<Results<Ok<ShipMethodDto>, ProblemHttpResult>> UpdateAsync(
         string shipCd, UpdateShipMethodRequest request, IShipMethodService service, CancellationToken ct) =>
         (await service.UpdateAsync([shipCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string shipCd, [FromHeader(Name = "If-Match")] string? ifMatch, IShipMethodService service, CancellationToken ct) =>
-        (await service.DeleteAsync([shipCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

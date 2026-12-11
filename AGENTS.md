@@ -23,7 +23,7 @@ Rewrite of the legacy InsidEdge WinForms app. The legacy app keeps running again
 - Secrets come only from user-secrets (development) or a vault, never from `appsettings*.json` or code.
 - Match legacy InsidEdge behaviour: fields, captions, required rules, defaults, dropdown filters, messages, sort order.
 - Reuse existing code and patterns: read a sibling feature before adding one. Add no abstraction the task does not need.
-- Add or update tests for changed behaviour.
+- Add or update xUnit tests (`tests/`) for changed API behaviour. Portal: don't add `*.spec.ts` files to the repository; write one only to check a change, run it, then delete it.
 - Generated code: `tools/Generate-SetupCode.ps1` regenerates setup entities, EF configurations, contracts and LegacyMenus on every run. `tools/Generate-SetupValidators.ps1` overwrites `Application/Setup/Validators`; rerun it after editing a contract instead of editing validators by hand. Read a script's `.SYNOPSIS` before touching its output.
 - Screen messages: add them to `tools/messages/<route>.txt` and run `tools/Add-ErrorMessages.ps1`. Never hand-edit `ErrorMessages.resx` or `ErrorMessages.Designer.cs` for them.
 

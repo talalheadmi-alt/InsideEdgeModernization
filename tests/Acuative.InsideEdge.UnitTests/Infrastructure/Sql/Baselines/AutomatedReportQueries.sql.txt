@@ -1,0 +1,37 @@
+## clients
+0: SELECT [c].[client_id], RTRIM([c].[client_name]), RTRIM([c].[active_ind]) FROM [dbo].[client] AS [c] ORDER BY [c].[client_name], [c].[client_id]
+=> completes
+
+## client exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[client] AS [c] WHERE [c].[client_id] = @clientId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 1201
+=> completes
+
+## active contracts
+0: SELECT [c].[client_id], RTRIM([c].[contract_cd]), [c].[contract_name], [c].[end_dt] FROM [dbo].[client_contract] AS [c] WHERE [c].[client_id] = @clientId AND [c].[end_dt] > GETDATE() ORDER BY [c].[contract_cd]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 1201
+=> completes
+
+## contract codes
+0: SELECT RTRIM([c].[contract_cd]) FROM [dbo].[client_contract] AS [c] WHERE [c].[client_id] = @clientId
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 1201
+=> completes
+
+## active subclients
+0: SELECT [s].[subclient_id], RTRIM([s].[subclient_name]) FROM [dbo].[subclient] AS [s] WHERE [s].[client_id] = @clientId AND [s].[active_ind] = 'Y' ORDER BY [s].[subclient_id]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 1201
+=> completes
+
+## subclient ids
+0: SELECT [s].[subclient_id] FROM [dbo].[subclient] AS [s] WHERE [s].[client_id] = @clientId
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 1201
+=> completes
+
+## serial attributes
+0: SELECT CONVERT(varchar(11), [a].[template_id]) + N'-' + CONVERT(varchar(11), [a].[attribute_id]), RTRIM([a0].[template_name]) + N' - ' + RTRIM([a].[attribute_name]) FROM [dbo].[app_attribute] AS [a] INNER JOIN [dbo].[app_attribute_template] AS [a0] ON [a].[template_id] = [a0].[template_id] WHERE [a0].[table_name] = 'prod_ser_attribute' AND [a].[active_ind] = 'Y' AND [a0].[active_ind] = 'Y' ORDER BY [a0].[seq_num], [a].[seq_num]
+=> completes
+
+## app lookup
+0: SELECT [a].[lookup_val] AS [LookupValue], RTRIM(COALESCE([a].[lookup_desc], '')) AS [Label] FROM [dbo].[app_lookup] AS [a] WHERE [a].[group_name] = @group ORDER BY [a].[seq_num]
+  @group Input VarChar size=20 precision=0 scale=0 = "RPT_FREQ"
+=> completes

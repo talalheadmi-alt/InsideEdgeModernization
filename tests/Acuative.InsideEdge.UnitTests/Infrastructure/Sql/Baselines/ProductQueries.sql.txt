@@ -1,0 +1,280 @@
+## list: defaults
+0: SELECT COUNT(*) FROM [dbo].[product] AS [p]
+0: SELECT [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], [p].[serial_ind] AS [SerialInd], [p].[countable_ind] AS [CountableInd], [p].[bundled_prod_ind] AS [BundledProdInd], [p].[active_ind] AS [ActiveInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] ORDER BY [p].[product_id], [p].[manuf_id] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## list: product id, active only
+0: SELECT COUNT(*) FROM [dbo].[product] AS [p] WHERE [p].[product_id] LIKE @value AND [p].[active_ind] = 'Y'
+  @value Input VarChar size=36 precision=0 scale=0 = "AB%"
+0: SELECT [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], [p].[serial_ind] AS [SerialInd], [p].[countable_ind] AS [CountableInd], [p].[bundled_prod_ind] AS [BundledProdInd], [p].[active_ind] AS [ActiveInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE [p].[product_id] LIKE @value AND [p].[active_ind] = 'Y' ORDER BY [p].[product_id], [p].[manuf_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 25
+  @value Input VarChar size=36 precision=0 scale=0 = "AB%"
+=> completes
+
+## list: product desc, by description descending
+0: SELECT COUNT(*) FROM [dbo].[product] AS [p] WHERE [p].[product_desc] LIKE @value
+  @value Input VarChar size=80 precision=0 scale=0 = "CABLE%"
+0: SELECT [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], [p].[serial_ind] AS [SerialInd], [p].[countable_ind] AS [CountableInd], [p].[bundled_prod_ind] AS [BundledProdInd], [p].[active_ind] AS [ActiveInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE [p].[product_desc] LIKE @value ORDER BY [p].[product_desc] DESC, [p].[product_id], [p].[manuf_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 25
+  @value Input VarChar size=80 precision=0 scale=0 = "CABLE%"
+=> completes
+
+## list: class, by manufacturer name
+0: SELECT COUNT(*) FROM [dbo].[product] AS [p] WHERE [p].[prod_class_cd] = @value
+  @value Input VarChar size=3 precision=0 scale=0 = "HW"
+0: SELECT [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], [p].[serial_ind] AS [SerialInd], [p].[countable_ind] AS [CountableInd], [p].[bundled_prod_ind] AS [BundledProdInd], [p].[active_ind] AS [ActiveInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE [p].[prod_class_cd] = @value ORDER BY [m].[manuf_name], [p].[product_id], [p].[manuf_id] OFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p2 Input Int size=0 precision=0 scale=0 = Int32 25
+  @value Input VarChar size=3 precision=0 scale=0 = "HW"
+=> completes
+
+## list: contained phrase, by product id
+0: SELECT COUNT(*) FROM [dbo].[product] AS [p] WHERE [p].[product_id] LIKE @value OR [p].[product_desc] LIKE @value0
+  @value Input VarChar size=36 precision=0 scale=0 = "%X%"
+  @value0 Input VarChar size=80 precision=0 scale=0 = "%X%"
+0: SELECT [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], [p].[serial_ind] AS [SerialInd], [p].[countable_ind] AS [CountableInd], [p].[bundled_prod_ind] AS [BundledProdInd], [p].[active_ind] AS [ActiveInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE [p].[product_id] LIKE @value OR [p].[product_desc] LIKE @value0 ORDER BY [p].[product_id], [p].[manuf_id] OFFSET @p ROWS FETCH NEXT @p5 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p5 Input Int size=0 precision=0 scale=0 = Int32 25
+  @value Input VarChar size=36 precision=0 scale=0 = "%X%"
+  @value0 Input VarChar size=80 precision=0 scale=0 = "%X%"
+=> completes
+
+## list: mode without a value
+0: SELECT COUNT(*) FROM [dbo].[product] AS [p] WHERE 0 = 1
+0: SELECT [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], [p].[serial_ind] AS [SerialInd], [p].[countable_ind] AS [CountableInd], [p].[bundled_prod_ind] AS [BundledProdInd], [p].[active_ind] AS [ActiveInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE 0 = 1 ORDER BY [p].[product_desc], [p].[product_id], [p].[manuf_id] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## list: unknown mode, unknown sort
+0: SELECT COUNT(*) FROM [dbo].[product] AS [p]
+0: SELECT [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], [p].[serial_ind] AS [SerialInd], [p].[countable_ind] AS [CountableInd], [p].[bundled_prod_ind] AS [BundledProdInd], [p].[active_ind] AS [ActiveInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] ORDER BY [p].[product_id], [p].[manuf_id] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## product by key
+0: SELECT TOP(1) [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], [p].[serial_ind] AS [SerialInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_cost] AS [LastCost], [p].[commission_base_amt] AS [CommissionBaseAmt], CASE WHEN [p].[countable_ind] = 'Y' THEN N'Y' ELSE N'N' END AS [CountableInd], [p].[active_ind] AS [ActiveInd], [p].[comments] AS [Comments], [p].[bundled_prod_ind] AS [BundledProdInd], RTRIM([p].[tax_cd_type]) AS [TaxCdType], RTRIM([p].[maint_tax_cd_type]) AS [MaintTaxCdType], CASE WHEN [p].[prod_360_consumable_ind] = 'Y' THEN N'Y' ELSE N'N' END AS [Prod360ConsumableInd], [p].[entered_by] AS [EnteredBy], [p].[entered_dt] AS [EnteredDt], [p].[last_update_userid] AS [LastUpdateUserId], [p].[last_update_dt] AS [LastUpdateDt], [p].[curr_timestamp] AS [RowVersion], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p0].[prod_class_desc]) AS [ProdClassDesc], RTRIM([s].[stocking_desc]) AS [StockingDesc], RTRIM([p1].[prod_inv_type_desc]) AS [ProdInvTypeDesc], COALESCE((SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [p].[entered_by]), CONVERT(varchar(11), [p].[entered_by])) AS [EnteredByName], COALESCE((SELECT TOP(1) CONVERT(varchar(11), [e0].[emp_id]) + N' - ' + RTRIM([e0].[emp_last_name]) + N', ' + RTRIM([e0].[emp_first_name]) FROM [dbo].[employee] AS [e0] WHERE [e0].[emp_id] = [p].[last_update_userid]), CONVERT(varchar(11), [p].[last_update_userid])) AS [LastUpdateUserName], CASE WHEN EXISTS (SELECT 1 FROM [dbo].[bundled_prod] AS [b] WHERE [b].[bundled_prod_id] = [p].[product_id] AND [b].[bundled_manuf_id] = [p].[manuf_id]) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END AS [HasComponents] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] LEFT JOIN [dbo].[prod_class] AS [p0] ON [p].[prod_class_cd] = [p0].[prod_class_cd] LEFT JOIN [dbo].[stocking_status] AS [s] ON [p].[stocking_cd] = [s].[stocking_cd] LEFT JOIN [dbo].[prod_inv_type] AS [p1] ON [p].[prod_inv_type_cd] = [p1].[prod_inv_type_cd] WHERE [p].[idty_product_id] = @productKey
+  @productKey Input Int size=0 precision=0 scale=0 = Int32 7
+=> completes
+
+## product by id
+0: SELECT TOP(1) [p].[idty_product_id] AS [ProductKey], RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([p].[prod_inv_type_cd]) AS [ProdInvTypeCd], RTRIM([p].[stocking_cd]) AS [StockingCd], RTRIM([p].[prod_class_cd]) AS [ProdClassCd], [p].[serial_ind] AS [SerialInd], [p].[mfg_list_price] AS [MfgListPrice], [p].[last_cost] AS [LastCost], [p].[commission_base_amt] AS [CommissionBaseAmt], CASE WHEN [p].[countable_ind] = 'Y' THEN N'Y' ELSE N'N' END AS [CountableInd], [p].[active_ind] AS [ActiveInd], [p].[comments] AS [Comments], [p].[bundled_prod_ind] AS [BundledProdInd], RTRIM([p].[tax_cd_type]) AS [TaxCdType], RTRIM([p].[maint_tax_cd_type]) AS [MaintTaxCdType], CASE WHEN [p].[prod_360_consumable_ind] = 'Y' THEN N'Y' ELSE N'N' END AS [Prod360ConsumableInd], [p].[entered_by] AS [EnteredBy], [p].[entered_dt] AS [EnteredDt], [p].[last_update_userid] AS [LastUpdateUserId], [p].[last_update_dt] AS [LastUpdateDt], [p].[curr_timestamp] AS [RowVersion], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], RTRIM([p0].[prod_class_desc]) AS [ProdClassDesc], RTRIM([s].[stocking_desc]) AS [StockingDesc], RTRIM([p1].[prod_inv_type_desc]) AS [ProdInvTypeDesc], COALESCE((SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [p].[entered_by]), CONVERT(varchar(11), [p].[entered_by])) AS [EnteredByName], COALESCE((SELECT TOP(1) CONVERT(varchar(11), [e0].[emp_id]) + N' - ' + RTRIM([e0].[emp_last_name]) + N', ' + RTRIM([e0].[emp_first_name]) FROM [dbo].[employee] AS [e0] WHERE [e0].[emp_id] = [p].[last_update_userid]), CONVERT(varchar(11), [p].[last_update_userid])) AS [LastUpdateUserName], CASE WHEN EXISTS (SELECT 1 FROM [dbo].[bundled_prod] AS [b] WHERE [b].[bundled_prod_id] = [p].[product_id] AND [b].[bundled_manuf_id] = [p].[manuf_id]) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END AS [HasComponents] FROM [dbo].[product] AS [p] LEFT JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] LEFT JOIN [dbo].[prod_class] AS [p0] ON [p].[prod_class_cd] = [p0].[prod_class_cd] LEFT JOIN [dbo].[stocking_status] AS [s] ON [p].[stocking_cd] = [s].[stocking_cd] LEFT JOIN [dbo].[prod_inv_type] AS [p1] ON [p].[prod_inv_type_cd] = [p1].[prod_inv_type_cd] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## product exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[product] AS [p] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## active manufacturer
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[manufacturer] AS [m] WHERE [m].[manuf_id] = @manufId AND [m].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+=> completes
+
+## manufacturers
+0: SELECT [m].[manuf_id], RTRIM([m].[manuf_name]), RTRIM([m].[manuf_short_name]) FROM [dbo].[manufacturer] AS [m] WHERE [m].[active_ind] = 'Y' ORDER BY [m].[manuf_name], [m].[manuf_id]
+=> completes
+
+## product classes
+0: SELECT RTRIM([p].[prod_class_cd]), RTRIM([p].[prod_class_desc]) FROM [dbo].[prod_class] AS [p] ORDER BY [p].[prod_class_cd]
+=> completes
+
+## stocking codes
+0: SELECT RTRIM([s].[stocking_cd]), RTRIM([s].[stocking_desc]) FROM [dbo].[stocking_status] AS [s] WHERE [s].[active_ind] = 'Y' ORDER BY [s].[stocking_cd]
+=> completes
+
+## inventory types
+0: SELECT RTRIM([p].[prod_inv_type_cd]), RTRIM([p].[prod_inv_type_desc]) FROM [dbo].[prod_inv_type] AS [p] ORDER BY [p].[prod_inv_type_cd]
+=> completes
+
+## tax codes
+0: SELECT RTRIM([t0].[tax_cd_type]), MIN(RTRIM([t].[tax_cd])), MIN(RTRIM([t0].[tax_cd_type_desc])) FROM [dbo].[tax_code] AS [t] INNER JOIN [dbo].[tax_code_type] AS [t0] ON [t].[tax_cd_type] = [t0].[tax_cd_type] WHERE [t].[active_ind] = 'Y' GROUP BY [t0].[tax_cd_type] ORDER BY MIN([t].[tax_cd_id])
+=> completes
+
+## memo codes
+0: SELECT RTRIM([c].[comment_type_cd]), RTRIM([c].[comment_type_desc]) FROM [dbo].[comment_type] AS [c] WHERE [c].[program_ind] = 'p' AND [c].[comment_type_cd] IN (@codes1, @codes2) ORDER BY [c].[comment_type_cd]
+  @codes1 Input VarChar size=16 precision=0 scale=0 = "PROD-PCK"
+  @codes2 Input VarChar size=16 precision=0 scale=0 = "PROD-STA"
+=> completes
+
+## usage
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_rma_seg] AS [e] WHERE [e].[product_id] = @productId AND [e].[manuf_id] = @manufId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[order_prod_seg_ser] AS [o] INNER JOIN [dbo].[order_product] AS [o0] ON [o].[ops_tkt_num] = [o0].[ops_tkt_num] WHERE [o].[product_id] = @productId AND [o].[manuf_id] = @manufId AND [o0].[status_cd] NOT IN ('C', 'X')) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[prod_vndr] AS [p] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[prod_whse] AS [p] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## history
+0: SELECT [p].[last_changed_dt] AS [LastChangedDt], CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) AS [LastUpdatedBy], [p].[last_update_dt] AS [LastUpdateDt], [p].[old_active_ind] AS [OldActiveInd], [p].[new_active_ind] AS [NewActiveInd], [p].[old_serial_ind] AS [OldSerialInd], [p].[new_serial_ind] AS [NewSerialInd], RTRIM([p].[old_prod_inv_type_cd]) AS [OldProdInvTypeCd], RTRIM([p].[new_prod_inv_type_cd]) AS [NewProdInvTypeCd], [p].[old_mfg_list_price] AS [OldMfgListPrice], [p].[new_mfg_list_price] AS [NewMfgListPrice], [p].[old_bundled_prod_ind] AS [OldBundledProdInd], [p].[new_bundled_prod_ind] AS [NewBundledProdInd], [p].[old_countable_ind] AS [OldCountableInd], [p].[new_countable_ind] AS [NewCountableInd], RTRIM([p].[merged_to_product_id]) AS [MergedToProductId], NULLIF([p].[merged_to_manuf_id], 0) AS [MergedToManufId], RTRIM([p].[old_tax_cd_type]) AS [OldTaxCdType], RTRIM([p].[new_tax_cd_type]) AS [NewTaxCdType], RTRIM([p].[old_maint_tax_cd_type]) AS [OldMaintTaxCdType], RTRIM([p].[new_maint_tax_cd_type]) AS [NewMaintTaxCdType], [p].[old_prod_360_consumable_ind] AS [OldProd360ConsumableInd], [p].[new_prod_360_consumable_ind] AS [NewProd360ConsumableInd] FROM [dbo].[prod_chg] AS [p] INNER JOIN [dbo].[employee] AS [e] ON [p].[last_update_userid] = [e].[emp_id] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId ORDER BY [p].[last_changed_dt], [p].[last_update_dt]
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## components
+0: SELECT RTRIM([b].[product_id]) AS [ProductId], [b].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], [p].[mfg_list_price] AS [MfgListPrice], [b].[qty] AS [Qty], [p].[active_ind] AS [ActiveInd], [b].[last_update_userid] AS [LastUpdateUserId], [b].[last_update_dt] AS [LastUpdateDt], [b].[curr_timestamp] AS [RowVersion] FROM [dbo].[bundled_prod] AS [b] INNER JOIN [dbo].[product] AS [p] ON [b].[product_id] = [p].[product_id] AND [b].[manuf_id] = [p].[manuf_id] INNER JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE [b].[bundled_prod_id] = @productId AND [b].[bundled_manuf_id] = @manufId ORDER BY [b].[product_id], [b].[manuf_id]
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## assembly transfers
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[prod_xfer_seg] AS [p] INNER JOIN [dbo].[prod_xfer] AS [p0] ON [p].[prod_xfer_num] = [p0].[prod_xfer_num] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId AND [p].[reason_cd_type] IN ('ASM', 'DIS')) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## part candidates
+0: SELECT TOP(@p) RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], [p].[mfg_list_price] AS [MfgListPrice], [p].[serial_ind] AS [SerialInd] FROM [dbo].[product] AS [p] INNER JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE [p].[product_id] LIKE @pattern AND [p].[active_ind] = 'Y' ORDER BY [p].[product_id], [p].[manuf_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 100
+  @pattern Input VarChar size=36 precision=0 scale=0 = "AB%"
+=> completes
+
+## active part
+0: SELECT TOP(1) RTRIM([p].[product_id]) AS [ProductId], [p].[manuf_id] AS [ManufId], RTRIM([p].[product_desc]) AS [ProductDesc], RTRIM([m].[manuf_name]) AS [ManufName], RTRIM([m].[manuf_short_name]) AS [ManufShortName], [p].[mfg_list_price] AS [MfgListPrice], [p].[serial_ind] AS [SerialInd] FROM [dbo].[product] AS [p] INNER JOIN [dbo].[manufacturer] AS [m] ON [p].[manuf_id] = [m].[manuf_id] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId AND [p].[active_ind] = 'Y'
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## comments
+0: SELECT DATEPART(millisecond, [p].[comment_dt]) AS [Milliseconds], [p].[comment_dt] AS [CommentDt], RTRIM([p].[comment_type_cd]) AS [CommentTypeCd], RTRIM([c].[comment_type_desc]) AS [CommentTypeDesc], [p].[comments] AS [Comments], CONVERT(varchar(11), [p].[last_update_userid]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) AS [LastUpdatedBy], [p].[last_update_dt] AS [LastUpdateDt], [p].[curr_timestamp] AS [RowVersion] FROM [dbo].[prod_int_comments] AS [p] INNER JOIN [dbo].[comment_type] AS [c] ON [p].[comment_type_cd] = [c].[comment_type_cd] INNER JOIN [dbo].[employee] AS [e] ON [p].[last_update_userid] = [e].[emp_id] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId AND [p].[comment_type_cd] IN (@codes1, @codes2) ORDER BY [p].[comment_dt]
+  @codes1 Input VarChar size=16 precision=0 scale=0 = "PROD-PCK"
+  @codes2 Input VarChar size=16 precision=0 scale=0 = "PROD-STA"
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## save: insert
+StoredProcedure: [dbo].[usp_i_u_product]
+  Indicator Input Char size=1 precision=0 scale=0 = "I"
+  active_ind Input Char size=1 precision=0 scale=0 = "Y"
+  bundled_prod_ind Input Char size=1 precision=0 scale=0 = "N"
+  comments Input VarChar size=255 precision=0 scale=0 = "NOTE"
+  commission_base_amt Input Decimal size=0 precision=0 scale=0 = Decimal 6
+  countable_ind Input Char size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = DBNull
+  last_cost Input Decimal size=0 precision=0 scale=0 = Decimal 5
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 15
+  maint_tax_cd_type Input VarChar size=20 precision=0 scale=0 = "MTAX"
+  manuf_id Input Int size=0 precision=0 scale=0 = Int32 3
+  mfg_list_price Input Decimal size=0 precision=9 scale=2 = Decimal 12.34
+  prod_360_consumable_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  prod_class_cd Input Char size=3 precision=0 scale=0 = "HW"
+  prod_inv_type_cd Input Char size=3 precision=0 scale=0 = "INV"
+  product_desc Input VarChar size=80 precision=0 scale=0 = "CABLE"
+  product_id Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  serial_ind Input Char size=1 precision=0 scale=0 = "N"
+  sp_Message Output Int size=0 precision=0 scale=0 = DBNull
+  stocking_cd Input Char size=3 precision=0 scale=0 = "STK"
+  tax_cd_type Input VarChar size=20 precision=0 scale=0 = "TAX"
+  tech_order_qty Input Int size=0 precision=0 scale=0 = Int32 0
+  web_tech_order_ind Input Char size=1 precision=0 scale=0 = "N"
+=> throws ApplicationException
+
+## save: update
+Text: SELECT COUNT(*) FROM [dbo].[product] WITH (UPDLOCK, HOLDLOCK) WHERE [product_id] = @productId AND [manuf_id] = @manufId AND [curr_timestamp] = @rowVersion;
+  manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+StoredProcedure: [dbo].[usp_i_u_product]
+  Indicator Input Char size=1 precision=0 scale=0 = "U"
+  active_ind Input Char size=1 precision=0 scale=0 = "Y"
+  bundled_prod_ind Input Char size=1 precision=0 scale=0 = "N"
+  comments Input VarChar size=255 precision=0 scale=0 = "NOTE"
+  commission_base_amt Input Decimal size=0 precision=0 scale=0 = Decimal 6
+  countable_ind Input Char size=1 precision=0 scale=0 = "Y"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+  last_cost Input Decimal size=0 precision=0 scale=0 = Decimal 5
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 15
+  maint_tax_cd_type Input VarChar size=20 precision=0 scale=0 = "MTAX"
+  manuf_id Input Int size=0 precision=0 scale=0 = Int32 3
+  mfg_list_price Input Decimal size=0 precision=9 scale=2 = Decimal 12.34
+  prod_360_consumable_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  prod_class_cd Input Char size=3 precision=0 scale=0 = "HW"
+  prod_inv_type_cd Input Char size=3 precision=0 scale=0 = "INV"
+  product_desc Input VarChar size=80 precision=0 scale=0 = "CABLE"
+  product_id Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  serial_ind Input Char size=1 precision=0 scale=0 = "N"
+  sp_Message Output Int size=0 precision=0 scale=0 = DBNull
+  stocking_cd Input Char size=3 precision=0 scale=0 = "STK"
+  tax_cd_type Input VarChar size=20 precision=0 scale=0 = "TAX"
+  tech_order_qty Input Int size=0 precision=0 scale=0 = Int32 0
+  web_tech_order_ind Input Char size=1 precision=0 scale=0 = "N"
+=> throws ApplicationException
+
+## save: update with a stale version
+Text: SELECT COUNT(*) FROM [dbo].[product] WITH (UPDLOCK, HOLDLOCK) WHERE [product_id] = @productId AND [manuf_id] = @manufId AND [curr_timestamp] = @rowVersion;
+  manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+=> throws ConcurrencyConflictException
+
+## delete
+0: SET NOCOUNT OFF; DELETE FROM [p] FROM [dbo].[product] AS [p] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId AND [p].[curr_timestamp] = @rowVersion
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+=> completes
+
+## delete: stale
+0: SET NOCOUNT OFF; DELETE FROM [p] FROM [dbo].[product] AS [p] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId AND [p].[curr_timestamp] = @rowVersion
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+=> throws ConcurrencyConflictException
+
+## components: comments, delete and update
+0: SET NOCOUNT OFF; UPDATE [p] SET [p].[comments] = @p, [p].[last_update_userid] = @p4, [p].[last_update_dt] = GETDATE() FROM [dbo].[product] AS [p] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId AND [p].[curr_timestamp] = @productVersion
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @p Input VarChar size=255 precision=0 scale=0 = "NOTE"
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 15
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  @productVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+0: SET NOCOUNT OFF; DELETE FROM [b] FROM [dbo].[bundled_prod] AS [b] WHERE [b].[bundled_prod_id] = @productId AND [b].[bundled_manuf_id] = @manufId AND [b].[product_id] = @removal_ProductId AND [b].[manuf_id] = @removal_ManufId AND [b].[curr_timestamp] = @removal_RowVersion
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  @removal_ManufId Input Int size=0 precision=0 scale=0 = Int32 4
+  @removal_ProductId Input VarChar size=36 precision=0 scale=0 = "CD-2"
+  @removal_RowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+0: SET NOCOUNT OFF; UPDATE [b] SET [b].[product_id] = @p, [b].[manuf_id] = @p6, [b].[qty] = @p7, [b].[last_update_userid] = @p8, [b].[last_update_dt] = GETDATE() FROM [dbo].[bundled_prod] AS [b] WHERE [b].[bundled_prod_id] = @productId AND [b].[bundled_manuf_id] = @manufId AND [b].[product_id] = @change_OriginalProductId AND [b].[manuf_id] = @change_OriginalManufId AND [b].[curr_timestamp] = @change_RowVersion
+  @change_OriginalManufId Input Int size=0 precision=0 scale=0 = Int32 5
+  @change_OriginalProductId Input VarChar size=36 precision=0 scale=0 = "EF-0"
+  @change_RowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @p Input VarChar size=36 precision=0 scale=0 = "EF-3"
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 5
+  @p7 Input Int size=0 precision=0 scale=0 = Int32 2
+  @p8 Input Int size=0 precision=0 scale=0 = Int32 15
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+=> completes
+
+## components: stale comments
+0: SET NOCOUNT OFF; UPDATE [p] SET [p].[comments] = @p, [p].[last_update_userid] = @p4, [p].[last_update_dt] = GETDATE() FROM [dbo].[product] AS [p] WHERE [p].[product_id] = @productId AND [p].[manuf_id] = @manufId AND [p].[curr_timestamp] = @productVersion
+  @manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  @p Input VarChar size=255 precision=0 scale=0 = "NOTE"
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 15
+  @productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  @productVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+=> throws ConcurrencyConflictException
+
+## comment delete
+Text: DELETE FROM [dbo].[prod_int_comments] WHERE [product_id] = @productId AND [manuf_id] = @manufId AND [comment_dt] = CONVERT(datetime, @commentDate, 121) AND [curr_timestamp] = @rowVersion;
+  commentDate Input VarChar size=23 precision=0 scale=0 = "2017-03-15 10:42:42.653"
+  manufId Input Int size=0 precision=0 scale=0 = Int32 3
+  productId Input VarChar size=36 precision=0 scale=0 = "AB-1"
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+=> completes

@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class VndrTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{vndrTypeCd}", DeleteAsync)
-            .WithName("DeleteVndrType")
-            .WithSummary("Deactivate a Vendor Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.VndrType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<VndrTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class VndrTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<VndrTypeDto>, ProblemHttpResult>> UpdateAsync(
         string vndrTypeCd, UpdateVndrTypeRequest request, IVndrTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([vndrTypeCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string vndrTypeCd, [FromHeader(Name = "If-Match")] string? ifMatch, IVndrTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([vndrTypeCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

@@ -1,9 +1,8 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpHeaders, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../core/config/api.config';
+import { PagedEntityApiService } from '../../../../core/http/entity-api.service';
 import { handledErrors } from '../../../../core/http/http-context';
-import { PagedResult } from '../../../../core/setup/setup.models';
 import {
   VendorCodeOption,
   VendorContactDto,
@@ -23,32 +22,21 @@ import {
 
 /** HTTP calls of the Vendor screen and its popups. The only place that builds their URLs. */
 @Injectable({ providedIn: 'root' })
-export class VendorsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly url = `${inject(API_BASE_URL)}/vendors`;
-
-  list(query: VendorListQuery): Observable<PagedResult<VendorDto>> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
-    if (query.vndrId !== undefined) params = params.set('vndrId', query.vndrId);
-    else if (query.search?.trim()) params = params.set('search', query.search.trim());
-    if (query.sortBy) {
-      params = params.set('sortBy', query.sortBy);
-      if (query.desc) params = params.set('desc', true);
-    }
-    if (query.activeOnly) params = params.set('activeOnly', true);
-    return this.http.get<PagedResult<VendorDto>>(this.url, { params });
+export class VendorsApiService extends PagedEntityApiService<{
+  dto: VendorDto;
+  key: number;
+  create: VendorCreateRequest;
+  update: VendorUpdateRequest;
+  query: VendorListQuery;
+}> {
+  constructor() {
+    super('vendors');
   }
 
-  get(vndrId: number): Observable<VendorDto> {
-    return this.http.get<VendorDto>(`${this.url}/${encodeURIComponent(vndrId)}`, { context: handledErrors() });
-  }
-
-  create(body: VendorCreateRequest): Observable<VendorDto> {
-    return this.http.post<VendorDto>(this.url, body, { context: handledErrors() });
-  }
-
-  update(vndrId: number, body: VendorUpdateRequest): Observable<VendorDto> {
-    return this.http.put<VendorDto>(`${this.url}/${encodeURIComponent(vndrId)}`, body, { context: handledErrors() });
+  /** An exact Vendor ID replaces the text search. */
+  protected override listParams(query: VendorListQuery): HttpParams {
+    if (query.vndrId === undefined) return super.listParams(query);
+    return super.listParams({ ...query, search: undefined }).set('vndrId', query.vndrId);
   }
 
   options(): Observable<VendorOptions> {
@@ -80,7 +68,7 @@ export class VendorsApiService {
   }
 
   employees(vndrId: number): Observable<VendorEmployeeDto[]> {
-    return this.http.get<VendorEmployeeDto[]>(`${this.url}/${encodeURIComponent(vndrId)}/employees`, { context: handledErrors() });
+    return this.http.get<VendorEmployeeDto[]>(`${this.itemUrl(vndrId)}/employees`, { context: handledErrors() });
   }
 
   employeeCandidates(): Observable<VendorEmployeeCandidate[]> {
@@ -88,22 +76,22 @@ export class VendorsApiService {
   }
 
   addEmployee(vndrId: number, empId: number): Observable<VendorEmployeeDto> {
-    return this.http.post<VendorEmployeeDto>(`${this.url}/${encodeURIComponent(vndrId)}/employees`, { empId }, { context: handledErrors() });
+    return this.http.post<VendorEmployeeDto>(`${this.itemUrl(vndrId)}/employees`, { empId }, { context: handledErrors() });
   }
 
   removeEmployee(vndrId: number, empId: number, rowVersion: string): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${encodeURIComponent(vndrId)}/employees/${encodeURIComponent(empId)}`, {
+    return this.http.delete<void>(`${this.itemUrl(vndrId)}/employees/${encodeURIComponent(empId)}`, {
       headers: new HttpHeaders({ 'If-Match': rowVersion }),
       context: handledErrors(),
     });
   }
 
   contacts(vndrId: number): Observable<VendorContactSummary[]> {
-    return this.http.get<VendorContactSummary[]>(`${this.url}/${encodeURIComponent(vndrId)}/contacts`, { context: handledErrors() });
+    return this.http.get<VendorContactSummary[]>(`${this.itemUrl(vndrId)}/contacts`, { context: handledErrors() });
   }
 
   contact(vndrId: number, contactId: number): Observable<VendorContactDto> {
-    return this.http.get<VendorContactDto>(`${this.url}/${encodeURIComponent(vndrId)}/contacts/${encodeURIComponent(contactId)}`, {
+    return this.http.get<VendorContactDto>(`${this.itemUrl(vndrId)}/contacts/${encodeURIComponent(contactId)}`, {
       context: handledErrors(),
     });
   }
@@ -113,17 +101,17 @@ export class VendorsApiService {
   }
 
   createContact(vndrId: number, body: VendorContactSaveRequest): Observable<VendorContactDto> {
-    return this.http.post<VendorContactDto>(`${this.url}/${encodeURIComponent(vndrId)}/contacts`, body, { context: handledErrors() });
+    return this.http.post<VendorContactDto>(`${this.itemUrl(vndrId)}/contacts`, body, { context: handledErrors() });
   }
 
   updateContact(vndrId: number, contactId: number, body: VendorContactSaveRequest): Observable<VendorContactDto> {
-    return this.http.put<VendorContactDto>(`${this.url}/${encodeURIComponent(vndrId)}/contacts/${encodeURIComponent(contactId)}`, body, {
+    return this.http.put<VendorContactDto>(`${this.itemUrl(vndrId)}/contacts/${encodeURIComponent(contactId)}`, body, {
       context: handledErrors(),
     });
   }
 
   deleteContact(vndrId: number, contactId: number): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${encodeURIComponent(vndrId)}/contacts/${encodeURIComponent(contactId)}`, {
+    return this.http.delete<void>(`${this.itemUrl(vndrId)}/contacts/${encodeURIComponent(contactId)}`, {
       context: handledErrors(),
     });
   }

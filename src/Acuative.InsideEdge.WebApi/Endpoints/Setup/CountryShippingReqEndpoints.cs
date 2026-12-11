@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class CountryShippingReqEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{shippingReqId:int}", DeleteAsync)
-            .WithName("DeleteCountryShippingReq")
-            .WithSummary("Deactivate a Country Shipping Requirements record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.CountryShippingReq, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<CountryShippingReqDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class CountryShippingReqEndpoints : IEndpointGroup
     private static async Task<Results<Ok<CountryShippingReqDto>, ProblemHttpResult>> UpdateAsync(
         int shippingReqId, UpdateCountryShippingReqRequest request, ICountryShippingReqService service, CancellationToken ct) =>
         (await service.UpdateAsync([shippingReqId], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        int shippingReqId, [FromHeader(Name = "If-Match")] string? ifMatch, ICountryShippingReqService service, CancellationToken ct) =>
-        (await service.DeleteAsync([shippingReqId], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

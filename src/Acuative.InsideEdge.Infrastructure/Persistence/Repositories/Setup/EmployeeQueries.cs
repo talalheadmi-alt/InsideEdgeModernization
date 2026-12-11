@@ -1,62 +1,30 @@
 using System.Data;
 using System.Globalization;
+using System.Linq.Expressions;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Dapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
 /// <summary>
-/// Parameterized SQL of the Employees screen over the legacy employee tables (shared with the running WinForms
-/// application; no schema change). The search is legacy Employee_Search.sql, the form STR_EMP_DETAIL_SQL without the
-/// password and SSN columns, the history Employee_GetHistory.sql. The save calls usp_employee_i_u_employee_profile like
-/// the legacy screen, so the employee, emp_emp_type, warehouse and emp_chg rows are those of WinForms; the credit card
+/// Queries of the Employees screen over the legacy employee tables (shared with the running WinForms application; no
+/// schema change), as LINQ on the tables EF maps. The search is legacy Employee_Search.sql, the form STR_EMP_DETAIL_SQL
+/// without the password and SSN columns, the history Employee_GetHistory.sql. The save calls usp_employee_i_u_employee_profile
+/// like the legacy screen, so the employee, emp_emp_type, warehouse and emp_chg rows are those of WinForms; the credit card
 /// writes are the statements of usp_employee_i_u_emp_credit with curr_timestamp checks.
 /// </summary>
-public sealed class EmployeeQueries(IDapperContext dapper) : IEmployeeQueries, IEmployeeStore
+public sealed class EmployeeQueries(IDapperContext dapper, AppDbContext context) : IEmployeeQueries, IEmployeeStore
 {
     private const string SaveProcedure = "dbo.usp_employee_i_u_employee_profile";
 
-    /// <summary>The employee type of the employee (emp_emp_type allows several; the legacy screen shows the first).</summary>
-    private const string TypeApply =
-        "OUTER APPLY (SELECT TOP (1) x.[emp_type_cd] FROM [dbo].[emp_emp_type] x WHERE x.[emp_id] = e.[emp_id] ORDER BY x.[emp_type_cd]) t ";
-
-    /// <summary>The warehouse of the employee (not a depot when there are several).</summary>
-    private const string WarehouseApply =
-        "OUTER APPLY (SELECT TOP (1) w0.[whse_id] FROM [dbo].[warehouse] w0 WHERE w0.[emp_id] = e.[emp_id] " +
-        "ORDER BY CASE WHEN w0.[depot_ind] = 'Y' THEN 1 ELSE 0 END, w0.[whse_id]) w ";
-
-    private const string SearchWhere =
-        "WHERE (@employeeId IS NULL OR e.[emp_id] = @employeeId) " +
-        "AND (@lastName IS NULL OR e.[emp_last_name] LIKE @lastName ESCAPE '\\') " +
-        "AND (@firstName IS NULL OR e.[emp_first_name] LIKE @firstName ESCAPE '\\') " +
-        "AND (@lanId IS NULL OR e.[emp_lan_id] LIKE @lanId ESCAPE '\\') " +
-        "AND (@activeOnly = 0 OR e.[active_ind] = 'Y') ";
-
-    /// <summary>Some employment type descriptions end with a line break.</summary>
-    private const string EmploymentDescription = "RTRIM(REPLACE(REPLACE({0}.[emp_employment_type_desc], CHAR(13), ''), CHAR(10), ''))";
-
-    private static readonly Dictionary<string, string> SortColumns = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["employeeId"] = "e.[emp_id]",
-        ["lastName"] = "e.[emp_last_name]",
-        ["firstName"] = "e.[emp_first_name]",
-        ["employeeTypeDescription"] = "et.[emp_type_desc]",
-        ["employmentTypeDescription"] = "emt.[emp_employment_type_desc]",
-        ["departmentDescription"] = "d.[dept_desc]",
-        ["titleDescription"] = "ti.[emp_title_desc]",
-        ["officeDescription"] = "o.[office_desc]",
-        ["city"] = "e.[emp_city]",
-        ["state"] = "e.[emp_state]",
-        ["lanId"] = "e.[emp_lan_id]",
-        ["email"] = "e.[emp_email_addr]",
-        ["activeIndicator"] = "e.[active_ind]",
-        ["hireDate"] = "e.[hire_dt]",
-        ["termDate"] = "e.[term_dt]",
-    };
+    private const string ConflictMessage = "The credit card was changed or deleted since it was read.";
 
     // ---- Search and form ----
 
@@ -65,206 +33,310 @@ public sealed class EmployeeQueries(IDapperContext dapper) : IEmployeeQueries, I
     {
         ArgumentNullException.ThrowIfNull(filter);
 
-        var parameters = new
-        {
-            employeeId = filter.EmployeeId,
-            lastName = Prefix(filter.LastName, 30),
-            firstName = Prefix(filter.FirstName, 30),
-            lanId = Prefix(filter.LanId, 50),
-            activeOnly = filter.ActiveOnly ? 1 : 0,
-            skip = (page - 1) * pageSize,
-            take = pageSize
-        };
+        var employees = Filter(
+            context.Set<Employee>(), filter.EmployeeId, Prefix(filter.LastName), Prefix(filter.FirstName), Prefix(filter.LanId), filter.ActiveOnly);
 
-        var direction = descending ? "DESC" : "ASC";
-        var order = sortBy is not null && SortColumns.TryGetValue(sortBy, out var column)
-            ? $"{column} {direction}, e.[emp_id]"
-            : "e.[emp_last_name], e.[emp_first_name], e.[emp_id]";
+        var rows =
+            from e in employees
+            // The employee type of the employee (emp_emp_type allows several; the legacy screen shows the first).
+            from type in context.Set<EmployeeEmployeeType>().Where(x => x.EmployeeId == e.EmployeeId).OrderBy(x => x.EmployeeTypeCode).Take(1).DefaultIfEmpty()
+            let typeCode = type!.EmployeeTypeCode
+            from employeeType in context.Set<EmpType>().Where(t => t.EmpTypeCd == typeCode).DefaultIfEmpty()
+            from employmentType in context.Set<EmployeeEmploymentType>().Where(t => t.EmployeeEmploymentTypeCode == e.EmployeeEmploymentTypeCode).DefaultIfEmpty()
+            from department in context.Set<Department>().Where(d => d.DeptId == e.DepartmentId).DefaultIfEmpty()
+            from title in context.Set<EmpTitle>().Where(t => t.EmpTitleCd == e.TitleCode).DefaultIfEmpty()
+            from office in context.Set<Office>().Where(o => o.OfficeCd == e.OfficeCode).DefaultIfEmpty()
+            from manager in context.Set<Employee>().Where(r => r.EmployeeId == e.ReportsTo).DefaultIfEmpty()
+            select new SearchRow
+            {
+                Employee = e,
+                TypeCode = typeCode,
+                EmployeeType = employeeType,
+                EmploymentType = employmentType,
+                Department = department,
+                Title = title,
+                Office = office,
+                Manager = manager,
+            };
 
-        var total = await dapper.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM [dbo].[employee] e {SearchWhere};", parameters, ct: ct);
-        var items = await dapper.QueryAsync<EmployeeListItemDto>(
-            "SELECT e.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) AS LastName, RTRIM(e.[emp_first_name]) AS FirstName, " +
-            "RTRIM(t.[emp_type_cd]) AS EmployeeTypeCode, RTRIM(et.[emp_type_desc]) AS EmployeeTypeDescription, " +
-            string.Format(CultureInfo.InvariantCulture, EmploymentDescription, "emt") + " AS EmploymentTypeDescription, " +
-            "RTRIM(d.[dept_desc]) AS DepartmentDescription, RTRIM(ti.[emp_title_desc]) AS TitleDescription, RTRIM(o.[office_desc]) AS OfficeDescription, " +
-            "RTRIM(e.[emp_city]) AS City, RTRIM(e.[emp_state]) AS State, RTRIM(e.[emp_country]) AS Country, RTRIM(e.[emp_lan_id]) AS LanId, " +
-            "RTRIM(e.[emp_email_addr]) AS Email, e.[active_ind] AS ActiveIndicator, e.[consultant_ind] AS ConsultantIndicator, " +
-            "e.[hire_dt] AS HireDate, e.[term_dt] AS TermDate, " +
-            "CASE WHEN r.[emp_id] IS NULL THEN NULL ELSE RTRIM(r.[emp_last_name]) + ', ' + RTRIM(r.[emp_first_name]) END AS ReportsToName, " +
-            "w.[whse_id] AS WarehouseId " +
-            "FROM [dbo].[employee] e " + TypeApply +
-            "LEFT JOIN [dbo].[emp_type] et ON et.[emp_type_cd] = t.[emp_type_cd] " +
-            "LEFT JOIN [dbo].[emp_employment_type] emt ON emt.[emp_employment_type_cd] = e.[emp_employment_type_cd] " +
-            "LEFT JOIN [dbo].[department] d ON d.[dept_id] = e.[dept_id] " +
-            "LEFT JOIN [dbo].[emp_title] ti ON ti.[emp_title_cd] = e.[emp_title_cd] " +
-            "LEFT JOIN [dbo].[office] o ON o.[office_cd] = e.[office_cd] " +
-            "LEFT JOIN [dbo].[employee] r ON r.[emp_id] = e.[reports_to] " + WarehouseApply +
-            SearchWhere + $"ORDER BY {order} OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;",
-            parameters,
-            ct: ct);
+        var total = await employees.CountAsync(ct);
+        var items = await Order(rows, sortBy, descending)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(r => new EmployeeListItemDto
+            {
+                EmployeeId = r.Employee.EmployeeId,
+                LastName = r.Employee.LastName.TrimEnd(),
+                FirstName = r.Employee.FirstName.TrimEnd(),
+                EmployeeTypeCode = r.TypeCode!.TrimEnd(),
+                EmployeeTypeDescription = r.EmployeeType!.EmpTypeDesc.TrimEnd(),
+                EmploymentTypeDescription = r.EmploymentType!.EmployeeEmploymentTypeDescription.Replace("\r", "").Replace("\n", "").TrimEnd(),
+                DepartmentDescription = r.Department!.DeptDesc.TrimEnd(),
+                TitleDescription = r.Title!.EmpTitleDesc.TrimEnd(),
+                OfficeDescription = r.Office!.OfficeDesc.TrimEnd(),
+                City = r.Employee.City!.TrimEnd(),
+                State = r.Employee.State!.TrimEnd(),
+                Country = r.Employee.Country!.TrimEnd(),
+                LanId = r.Employee.LanId!.TrimEnd(),
+                Email = r.Employee.Email!.TrimEnd(),
+                ActiveIndicator = r.Employee.ActiveInd,
+                ConsultantIndicator = r.Employee.ConsultantIndicator,
+                HireDate = r.Employee.HireDate,
+                TermDate = r.Employee.TerminationDate,
+                ReportsToName = r.Manager == null ? null : r.Manager.LastName.TrimEnd() + ", " + r.Manager.FirstName.TrimEnd(),
+                // The warehouse of the employee (not a depot when there are several).
+                WarehouseId = context.Set<Warehouse>()
+                    .Where(w => w.EmpId == r.Employee.EmployeeId)
+                    .OrderBy(w => w.DepotInd == "Y" ? 1 : 0)
+                    .ThenBy(w => w.WhseId)
+                    .Select(w => (int?)w.WhseId)
+                    .FirstOrDefault(),
+            })
+            .ToListAsync(ct);
         return new PagedResult<EmployeeListItemDto>(items, page, pageSize, total);
     }
 
-    public async Task<EmployeeDto?> FindAsync(int employeeId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<EmployeeDto>(
-            "SELECT e.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) AS LastName, RTRIM(e.[emp_first_name]) AS FirstName, " +
-            "RTRIM(t.[emp_type_cd]) AS EmployeeTypeCode, RTRIM(et.[emp_type_desc]) AS EmployeeTypeDescription, " +
-            "RTRIM(e.[emp_employment_type_cd]) AS EmploymentTypeCode, " +
-            string.Format(CultureInfo.InvariantCulture, EmploymentDescription, "emt") + " AS EmploymentTypeDescription, " +
-            "RTRIM(e.[emp_title_cd]) AS TitleCode, RTRIM(ti.[emp_title_desc]) AS TitleDescription, " +
-            "RTRIM(e.[dept_id]) AS DepartmentId, RTRIM(d.[dept_desc]) AS DepartmentDescription, " +
-            "e.[reports_to] AS ReportsTo, " +
-            "CASE WHEN r.[emp_id] IS NULL THEN NULL ELSE RTRIM(r.[emp_last_name]) + ', ' + RTRIM(r.[emp_first_name]) END AS ReportsToName, " +
-            "RTRIM(e.[office_cd]) AS OfficeCode, RTRIM(o.[office_desc]) AS OfficeDescription, " +
-            "CAST(e.[zone] AS int) AS Region, CAST(e.[dispatch_zone] AS int) AS DispatchZone, " +
-            "RTRIM(e.[company]) AS Company, RTRIM(e.[emp_addr_1]) AS Address1, RTRIM(e.[emp_addr_2]) AS Address2, RTRIM(e.[emp_city]) AS City, " +
-            "RTRIM(e.[emp_state]) AS State, RTRIM(e.[emp_zip]) AS Zip, RTRIM(e.[emp_country]) AS Country, " +
-            "RTRIM(e.[emp_email_addr]) AS Email, RTRIM(e.[payroll_email_addr]) AS PayrollEmail, RTRIM(e.[emp_lan_id]) AS LanId, " +
-            "RTRIM(e.[payroll_id_num]) AS PayrollId, e.[hire_dt] AS HireDate, e.[term_dt] AS TermDate, " +
-            "e.[active_ind] AS ActiveIndicator, e.[consultant_ind] AS ConsultantIndicator, e.[ship_to_hold_loc_ind] AS ShipToHoldIndicator, " +
-            "e.[emp_360_valid_ind] AS ArsValidIndicator, e.[comments] AS Comments, " +
-            "RTRIM(e.[gps_source_cd]) AS GpsSourceCode, RTRIM(g.[source_desc]) AS GpsSourceDescription, " +
-            "e.[truck_id] AS TruckId, CAST(tr.[assigned_truck_num] AS int) AS AssignedTruckNumber, tr.[active_ind] AS TruckActiveIndicator, " +
-            "tr.[gps_enabled] AS TruckGpsEnabled, w.[whse_id] AS WarehouseId, " +
-            "e.[last_update_userid] AS LastUpdateUserId, e.[last_update_dt] AS LastUpdateDate, " +
-            "(SELECT CONVERT(varchar(11), u.[emp_id]) + ' - ' + RTRIM(u.[emp_last_name]) + ', ' + RTRIM(u.[emp_first_name]) " +
-            "FROM [dbo].[employee] u WHERE u.[emp_id] = e.[last_update_userid]) AS LastUpdateUserName, " +
-            "e.[curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[employee] e " + TypeApply +
-            "LEFT JOIN [dbo].[emp_type] et ON et.[emp_type_cd] = t.[emp_type_cd] " +
-            "LEFT JOIN [dbo].[emp_employment_type] emt ON emt.[emp_employment_type_cd] = e.[emp_employment_type_cd] " +
-            "LEFT JOIN [dbo].[emp_title] ti ON ti.[emp_title_cd] = e.[emp_title_cd] " +
-            "LEFT JOIN [dbo].[department] d ON d.[dept_id] = e.[dept_id] " +
-            "LEFT JOIN [dbo].[office] o ON o.[office_cd] = e.[office_cd] " +
-            "LEFT JOIN [dbo].[gps_source] g ON g.[gps_source_cd] = e.[gps_source_cd] " +
-            "LEFT JOIN [dbo].[v_trucks] tr ON tr.[truck_id] = e.[truck_id] " +
-            "LEFT JOIN [dbo].[employee] r ON r.[emp_id] = e.[reports_to] " + WarehouseApply +
-            "WHERE e.[emp_id] = @employeeId;",
-            new { employeeId },
-            ct: ct)).FirstOrDefault();
+    public Task<EmployeeDto?> FindAsync(int employeeId, CancellationToken ct = default) =>
+        (from e in context.Set<Employee>().Where(e => e.EmployeeId == employeeId)
+         // The employee type of the employee (emp_emp_type allows several; the legacy screen shows the first).
+         from type in context.Set<EmployeeEmployeeType>().Where(x => x.EmployeeId == e.EmployeeId).OrderBy(x => x.EmployeeTypeCode).Take(1).DefaultIfEmpty()
+         let typeCode = type!.EmployeeTypeCode
+         from employeeType in context.Set<EmpType>().Where(t => t.EmpTypeCd == typeCode).DefaultIfEmpty()
+         from employmentType in context.Set<EmployeeEmploymentType>().Where(t => t.EmployeeEmploymentTypeCode == e.EmployeeEmploymentTypeCode).DefaultIfEmpty()
+         from title in context.Set<EmpTitle>().Where(t => t.EmpTitleCd == e.TitleCode).DefaultIfEmpty()
+         from department in context.Set<Department>().Where(d => d.DeptId == e.DepartmentId).DefaultIfEmpty()
+         from office in context.Set<Office>().Where(o => o.OfficeCd == e.OfficeCode).DefaultIfEmpty()
+         from gpsSource in context.Set<GpsSource>().Where(g => g.GpsSourceCode == e.GpsSourceCode).DefaultIfEmpty()
+         from truck in context.Set<TruckView>().Where(t => t.TruckId == e.TruckId).DefaultIfEmpty()
+         from manager in context.Set<Employee>().Where(r => r.EmployeeId == e.ReportsTo).DefaultIfEmpty()
+         select new EmployeeDto
+         {
+             EmployeeId = e.EmployeeId,
+             LastName = e.LastName.TrimEnd(),
+             FirstName = e.FirstName.TrimEnd(),
+             EmployeeTypeCode = typeCode!.TrimEnd(),
+             EmployeeTypeDescription = employeeType!.EmpTypeDesc.TrimEnd(),
+             EmploymentTypeCode = e.EmployeeEmploymentTypeCode!.TrimEnd(),
+             EmploymentTypeDescription = employmentType!.EmployeeEmploymentTypeDescription.Replace("\r", "").Replace("\n", "").TrimEnd(),
+             TitleCode = e.TitleCode!.TrimEnd(),
+             TitleDescription = title!.EmpTitleDesc.TrimEnd(),
+             DepartmentId = e.DepartmentId!.TrimEnd(),
+             DepartmentDescription = department!.DeptDesc.TrimEnd(),
+             ReportsTo = e.ReportsTo,
+             ReportsToName = manager == null ? null : manager.LastName.TrimEnd() + ", " + manager.FirstName.TrimEnd(),
+             OfficeCode = e.OfficeCode!.TrimEnd(),
+             OfficeDescription = office!.OfficeDesc.TrimEnd(),
+             Region = (int?)e.Zone,
+             DispatchZone = (int?)e.DispatchZone,
+             Company = e.Company!.TrimEnd(),
+             Address1 = e.Address1!.TrimEnd(),
+             Address2 = e.Address2!.TrimEnd(),
+             City = e.City!.TrimEnd(),
+             State = e.State!.TrimEnd(),
+             Zip = e.Zip!.TrimEnd(),
+             Country = e.Country!.TrimEnd(),
+             Email = e.Email!.TrimEnd(),
+             PayrollEmail = e.PayrollEmailAddress!.TrimEnd(),
+             LanId = e.LanId!.TrimEnd(),
+             PayrollId = e.PayrollIdNumber!.TrimEnd(),
+             HireDate = e.HireDate,
+             TermDate = e.TerminationDate,
+             ActiveIndicator = e.ActiveInd,
+             ConsultantIndicator = e.ConsultantIndicator,
+             ShipToHoldIndicator = e.ShipToHoldLocationIndicator,
+             ArsValidIndicator = e.Employee360ValidIndicator,
+             Comments = e.Comments,
+             GpsSourceCode = e.GpsSourceCode.TrimEnd(),
+             GpsSourceDescription = gpsSource!.SourceDescription.TrimEnd(),
+             TruckId = e.TruckId,
+             AssignedTruckNumber = (int?)truck!.AssignedTruckNumber,
+             TruckActiveIndicator = truck!.ActiveIndicator,
+             TruckGpsEnabled = (bool?)truck!.GpsEnabled,
+             // The warehouse of the employee (not a depot when there are several).
+             WarehouseId = context.Set<Warehouse>()
+                 .Where(w => w.EmpId == e.EmployeeId)
+                 .OrderBy(w => w.DepotInd == "Y" ? 1 : 0)
+                 .ThenBy(w => w.WhseId)
+                 .Select(w => (int?)w.WhseId)
+                 .FirstOrDefault(),
+             LastUpdateUserId = e.LastUpdateUserId,
+             LastUpdateDate = e.LastUpdateDateTime,
+             LastUpdateUserName = context.Set<Employee>()
+                 .Where(u => u.EmployeeId == e.LastUpdateUserId)
+                 .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                 .FirstOrDefault(),
+             RowVersion = e.RowVersion,
+         }).FirstOrDefaultAsync(ct);
 
-    public async Task<bool> ExistsAsync(int employeeId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM [dbo].[employee] WHERE [emp_id] = @employeeId;", new { employeeId }, ct: ct) > 0;
+    public Task<bool> ExistsAsync(int employeeId, CancellationToken ct = default) =>
+        context.Set<Employee>().AnyAsync(e => e.EmployeeId == employeeId, ct);
 
-    public async Task<bool> NameExistsAsync(string lastName, string firstName, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int?>(
-            "SELECT TOP (1) 1 FROM [dbo].[employee] WHERE [emp_last_name] = @lastName AND [emp_first_name] = @firstName;",
-            new { lastName = Ansi(lastName, 30), firstName = Ansi(firstName, 30) },
-            ct: ct) is not null;
+    public async Task<bool> NameExistsAsync(string lastName, string firstName, CancellationToken ct = default)
+    {
+        // The legacy varchar(30) parameters cut longer input before the comparison.
+        var last = Truncate(lastName, 30);
+        var first = Truncate(firstName, 30);
+        return last is not null && first is not null
+            && await context.Set<Employee>().AnyAsync(e => e.LastName == last && e.FirstName == first, ct);
+    }
 
-    public async Task<EmployeeReportsToOption?> FindLanIdConflictAsync(int employeeId, string lanId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<EmployeeReportsToOption>(
-            "SELECT TOP (1) e.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) + ', ' + RTRIM(e.[emp_first_name]) AS Name, " +
-            "CAST(NULL AS varchar(35)) AS EmployeeTypeDescription FROM [dbo].[employee] e " +
-            "WHERE e.[emp_id] <> @employeeId AND e.[emp_lan_id] = @lanId AND e.[active_ind] = 'Y' ORDER BY e.[emp_id];",
-            new { employeeId, lanId = Ansi(lanId, 50) },
-            ct: ct)).FirstOrDefault();
+    public async Task<EmployeeReportsToOption?> FindLanIdConflictAsync(int employeeId, string lanId, CancellationToken ct = default)
+    {
+        // The legacy varchar(50) parameter cuts longer input; a NULL LAN id matches nothing with "=".
+        var lan = Truncate(lanId, 50);
+        return lan is null
+            ? null
+            : await context.Set<Employee>()
+                .Where(e => e.EmployeeId != employeeId && e.LanId == lan && e.ActiveInd == "Y")
+                .OrderBy(e => e.EmployeeId)
+                .Select(e => new EmployeeReportsToOption(e.EmployeeId, e.LastName.TrimEnd() + ", " + e.FirstName.TrimEnd(), null))
+                .FirstOrDefaultAsync(ct);
+    }
 
-    public Task<IReadOnlyList<EmployeeHistoryDto>> GetHistoryAsync(int employeeId, CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeHistoryDto>(
-            "SELECT c.[emp_id] AS EmployeeId, c.[last_changed_dt] AS LastChangedDate, " +
-            "RTRIM(etOld.[emp_type_desc]) AS OldEmployeeType, RTRIM(etNew.[emp_type_desc]) AS NewEmployeeType, RTRIM(r.[reason_desc]) AS Reason, " +
-            "c.[old_hire_dt] AS OldHireDate, c.[new_hire_dt] AS NewHireDate, c.[old_term_dt] AS OldTermDate, c.[new_term_dt] AS NewTermDate, " +
-            "c.[old_consultant_ind] AS OldConsultantIndicator, c.[new_consultant_ind] AS NewConsultantIndicator, " +
-            "ISNULL(CONVERT(varchar(11), lu.[emp_id]) + ' - ' + RTRIM(lu.[emp_last_name]) + ', ' + RTRIM(lu.[emp_first_name]), " +
-            "CONVERT(varchar(11), c.[last_update_userid])) AS LastUpdateUserName, " +
-            "c.[last_update_dt] AS LastUpdateDate, RTRIM(c.[comments]) AS Comments, " +
-            string.Format(CultureInfo.InvariantCulture, EmploymentDescription, "eetOld") + " AS OldEmploymentType, " +
-            string.Format(CultureInfo.InvariantCulture, EmploymentDescription, "eetNew") + " AS NewEmploymentType, " +
-            "c.[old_active_ind] AS OldActiveIndicator, c.[new_active_ind] AS NewActiveIndicator " +
-            "FROM [dbo].[emp_chg] c " +
-            "LEFT JOIN [dbo].[reason_cd] r ON r.[reason_cd] = c.[reason_cd] AND r.[reason_cd_type] = c.[reason_cd_type] " +
-            "LEFT JOIN [dbo].[emp_type] etOld ON etOld.[emp_type_cd] = c.[old_emp_type_cd] " +
-            "LEFT JOIN [dbo].[emp_type] etNew ON etNew.[emp_type_cd] = c.[new_emp_type_cd] " +
-            "LEFT JOIN [dbo].[emp_employment_type] eetOld ON eetOld.[emp_employment_type_cd] = c.[old_emp_employment_type_cd] " +
-            "LEFT JOIN [dbo].[emp_employment_type] eetNew ON eetNew.[emp_employment_type_cd] = c.[new_emp_employment_type_cd] " +
-            "LEFT JOIN [dbo].[employee] lu ON lu.[emp_id] = c.[last_update_userid] " +
-            "WHERE c.[emp_id] = @employeeId ORDER BY c.[last_changed_dt], c.[last_update_dt];",
-            new { employeeId },
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeHistoryDto>> GetHistoryAsync(int employeeId, CancellationToken ct = default) =>
+        await (from c in context.Set<EmployeeChange>().Where(c => c.EmployeeId == employeeId)
+               from reason in context.Set<ReasonCode>().Where(r => r.ReasonCd == c.ReasonCode && r.ReasonCdType == c.ReasonCodeType).DefaultIfEmpty()
+               from oldType in context.Set<EmpType>().Where(t => t.EmpTypeCd == c.OldEmployeeTypeCode).DefaultIfEmpty()
+               from newType in context.Set<EmpType>().Where(t => t.EmpTypeCd == c.NewEmployeeTypeCode).DefaultIfEmpty()
+               from oldEmployment in context.Set<EmployeeEmploymentType>().Where(t => t.EmployeeEmploymentTypeCode == c.OldEmployeeEmploymentTypeCode).DefaultIfEmpty()
+               from newEmployment in context.Set<EmployeeEmploymentType>().Where(t => t.EmployeeEmploymentTypeCode == c.NewEmployeeEmploymentTypeCode).DefaultIfEmpty()
+               from user in context.Set<Employee>().Where(u => u.EmployeeId == c.LastUpdateUserId).DefaultIfEmpty()
+               orderby c.LastChangedDateTime, c.LastUpdateDateTime
+               select new EmployeeHistoryDto
+               {
+                   EmployeeId = c.EmployeeId,
+                   LastChangedDate = c.LastChangedDateTime,
+                   OldEmployeeType = oldType!.EmpTypeDesc.TrimEnd(),
+                   NewEmployeeType = newType!.EmpTypeDesc.TrimEnd(),
+                   Reason = reason!.ReasonDesc.TrimEnd(),
+                   OldHireDate = c.OldHireDate,
+                   NewHireDate = c.NewHireDate,
+                   OldTermDate = c.OldTerminationDate,
+                   NewTermDate = c.NewTerminationDate,
+                   OldConsultantIndicator = c.OldConsultantIndicator,
+                   NewConsultantIndicator = c.NewConsultantIndicator,
+                   LastUpdateUserName = user == null
+                       ? c.LastUpdateUserId.ToString()
+                       : user.EmployeeId.ToString() + " - " + user.LastName.TrimEnd() + ", " + user.FirstName.TrimEnd(),
+                   LastUpdateDate = c.LastUpdateDateTime,
+                   Comments = c.Comments!.TrimEnd(),
+                   OldEmploymentType = oldEmployment!.EmployeeEmploymentTypeDescription.Replace("\r", "").Replace("\n", "").TrimEnd(),
+                   NewEmploymentType = newEmployment!.EmployeeEmploymentTypeDescription.Replace("\r", "").Replace("\n", "").TrimEnd(),
+                   OldActiveIndicator = c.OldActiveIndicator,
+                   NewActiveIndicator = c.NewActiveIndicator,
+               }).ToListAsync(ct);
 
     // ---- Lookups ----
 
-    public Task<IReadOnlyList<EmployeeTypeLookup>> GetEmployeeTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeTypeLookup>(
-            "SELECT RTRIM([emp_type_cd]) AS Code, RTRIM([emp_type_desc]) AS Description, ISNULL(RTRIM([zone_req_ind]), 'N') AS ZoneRequiredIndicator, " +
-            "ISNULL(RTRIM([dispatch_zone_req_ind]), 'N') AS DispatchZoneRequiredIndicator FROM [dbo].[emp_type] WHERE [active_ind] = 'Y' ORDER BY [emp_type_cd];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeTypeLookup>> GetEmployeeTypesAsync(CancellationToken ct = default) =>
+        await context.Set<EmpType>()
+            .Where(t => t.ActiveInd == "Y")
+            .OrderBy(t => t.EmpTypeCd)
+            .Select(t => new EmployeeTypeLookup(t.EmpTypeCd.TrimEnd(), t.EmpTypeDesc.TrimEnd(), t.ZoneReqInd.TrimEnd(), t.DispatchZoneReqInd!.TrimEnd() ?? "N"))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmploymentTypeLookup>> GetEmploymentTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmploymentTypeLookup>(
-            "SELECT RTRIM(t.[emp_employment_type_cd]) AS Code, " + string.Format(CultureInfo.InvariantCulture, EmploymentDescription, "t") + " AS Description, " +
-            "ISNULL(RTRIM(t.[consultant_ind]), 'N') AS ConsultantIndicator, RTRIM(t.[employment_type_ind]) AS EmploymentTypeIndicator, " +
-            "ISNULL(RTRIM(t.[payroll_email_ind]), 'N') AS PayrollEmailIndicator FROM [dbo].[emp_employment_type] t " +
-            "WHERE t.[active_ind] = 'Y' ORDER BY t.[emp_employment_type_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmploymentTypeLookup>> GetEmploymentTypesAsync(CancellationToken ct = default) =>
+        await context.Set<EmployeeEmploymentType>()
+            .Where(t => t.ActiveIndicator == "Y")
+            .OrderBy(t => t.EmployeeEmploymentTypeDescription)
+            .Select(t => new EmploymentTypeLookup(
+                t.EmployeeEmploymentTypeCode.TrimEnd(),
+                t.EmployeeEmploymentTypeDescription.Replace("\r", "").Replace("\n", "").TrimEnd(),
+                t.ConsultantIndicator.TrimEnd(),
+                t.EmploymentTypeIndicator!.TrimEnd(),
+                t.PayrollEmailIndicator.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeCodeOption>> GetTitlesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeCodeOption>(
-            "SELECT RTRIM([emp_title_cd]) AS Code, RTRIM([emp_title_desc]) AS Description FROM [dbo].[emp_title] WHERE [active_ind] = 'Y' ORDER BY [emp_title_desc], [emp_title_cd];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeCodeOption>> GetTitlesAsync(CancellationToken ct = default) =>
+        await context.Set<EmpTitle>()
+            .Where(t => t.ActiveInd == "Y")
+            .OrderBy(t => t.EmpTitleDesc)
+            .ThenBy(t => t.EmpTitleCd)
+            .Select(t => new EmployeeCodeOption(t.EmpTitleCd.TrimEnd(), t.EmpTitleDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeCodeOption>> GetDepartmentsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeCodeOption>(
-            "SELECT RTRIM([dept_id]) AS Code, RTRIM([dept_desc]) AS Description FROM [dbo].[department] WHERE [active_ind] = 'Y' ORDER BY [dept_desc], [dept_id];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeCodeOption>> GetDepartmentsAsync(CancellationToken ct = default) =>
+        await context.Set<Department>()
+            .Where(d => d.ActiveInd == "Y")
+            .OrderBy(d => d.DeptDesc)
+            .ThenBy(d => d.DeptId)
+            .Select(d => new EmployeeCodeOption(d.DeptId.TrimEnd(), d.DeptDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeCodeOption>> GetOfficesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeCodeOption>(
-            "SELECT RTRIM([office_cd]) AS Code, RTRIM([office_desc]) AS Description FROM [dbo].[office] WHERE [active_ind] = 'Y' ORDER BY [office_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeCodeOption>> GetOfficesAsync(CancellationToken ct = default) =>
+        await context.Set<Office>()
+            .Where(o => o.ActiveInd == "Y")
+            .OrderBy(o => o.OfficeDesc)
+            .Select(o => new EmployeeCodeOption(o.OfficeCd.TrimEnd(), o.OfficeDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeCodeOption>> GetGpsSourcesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeCodeOption>(
-            "SELECT RTRIM([gps_source_cd]) AS Code, RTRIM([source_desc]) AS Description FROM [dbo].[gps_source] WHERE [active_ind] = 'Y' ORDER BY [gui_sequence];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeCodeOption>> GetGpsSourcesAsync(CancellationToken ct = default) =>
+        await context.Set<GpsSource>()
+            .Where(g => g.ActiveIndicator == "Y")
+            .OrderBy(g => g.GuiSequence)
+            .Select(g => new EmployeeCodeOption(g.GpsSourceCode.TrimEnd(), g.SourceDescription.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeReasonOption>> GetReasonCodesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeReasonOption>(
-            "SELECT RTRIM([reason_cd]) AS Code, RTRIM([reason_desc]) AS Description, ISNULL(RTRIM([comments_req_ind]), 'N') AS CommentsRequiredIndicator " +
-            "FROM [dbo].[reason_cd] WHERE [reason_cd_type] = 'EMP' AND [active_ind] = 'Y' ORDER BY [reason_cd];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeReasonOption>> GetReasonCodesAsync(CancellationToken ct = default) =>
+        await context.Set<ReasonCode>()
+            .Where(r => r.ReasonCdType == "EMP" && r.ActiveInd == "Y")
+            .OrderBy(r => r.ReasonCd)
+            .Select(r => new EmployeeReasonOption(r.ReasonCd.TrimEnd(), r.ReasonDesc.TrimEnd(), r.CommentsReqInd.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeReportsToOption>> SearchReportsToAsync(
+    public async Task<IReadOnlyList<EmployeeReportsToOption>> SearchReportsToAsync(
         int? employeeId, string? lastNamePrefix, string? firstNamePrefix, int take, CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeReportsToOption>(
-            "SELECT TOP (@take) e.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) + ', ' + RTRIM(e.[emp_first_name]) AS Name, " +
-            "RTRIM(et.[emp_type_desc]) AS EmployeeTypeDescription FROM [dbo].[employee] e " +
-            "CROSS APPLY (SELECT TOP (1) x.[emp_type_cd] FROM [dbo].[emp_emp_type] x WHERE x.[emp_id] = e.[emp_id] ORDER BY x.[emp_type_cd]) t " +
-            "LEFT JOIN [dbo].[emp_type] et ON et.[emp_type_cd] = t.[emp_type_cd] " +
-            "WHERE e.[active_ind] = 'Y' AND (@employeeId IS NULL OR e.[emp_id] = @employeeId) " +
-            "AND (@lastName IS NULL OR e.[emp_last_name] LIKE @lastName ESCAPE '\\') " +
-            "AND (@firstName IS NULL OR e.[emp_first_name] LIKE @firstName ESCAPE '\\') " +
-            "ORDER BY e.[emp_last_name], e.[emp_first_name], e.[emp_id];",
-            new { take = Math.Clamp(take, 1, 200), employeeId, lastName = Prefix(lastNamePrefix, 30), firstName = Prefix(firstNamePrefix, 30) },
-            ct: ct);
+        await (from e in Filter(context.Set<Employee>(), employeeId, Prefix(lastNamePrefix), Prefix(firstNamePrefix), null, activeOnly: true)
+               from type in context.Set<EmployeeEmployeeType>().Where(x => x.EmployeeId == e.EmployeeId).OrderBy(x => x.EmployeeTypeCode).Take(1)
+               from employeeType in context.Set<EmpType>().Where(t => t.EmpTypeCd == type.EmployeeTypeCode).DefaultIfEmpty()
+               orderby e.LastName, e.FirstName, e.EmployeeId
+               select new EmployeeReportsToOption(e.EmployeeId, e.LastName.TrimEnd() + ", " + e.FirstName.TrimEnd(), employeeType!.EmpTypeDesc.TrimEnd()))
+            .Take(Math.Clamp(take, 1, 200))
+            .ToListAsync(ct);
 
     // ---- Skill Codes and Credit Cards tabs ----
 
-    public Task<IReadOnlyList<EmployeeSkillDto>> GetSkillsAsync(int employeeId, CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeSkillDto>(
-            "SELECT RTRIM(s.[emp_skill_cd]) AS SkillCode, RTRIM(ss.[emp_skill_desc]) AS SkillDescription, ss.[active_ind] AS SkillActiveIndicator, " +
-            "ISNULL(s.[emp_skill_proficiency], 1.0) AS Proficiency, s.[last_update_userid] AS LastUpdateUserId, s.[last_update_dt] AS LastUpdateDate, " +
-            "s.[curr_timestamp] AS RowVersion FROM [dbo].[emp_emp_skill_set] s " +
-            "INNER JOIN [dbo].[emp_skill_set] ss ON ss.[emp_skill_cd] = s.[emp_skill_cd] WHERE s.[emp_id] = @employeeId ORDER BY s.[emp_skill_cd];",
-            new { employeeId },
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeSkillDto>> GetSkillsAsync(int employeeId, CancellationToken ct = default) =>
+        await (from s in context.Set<EmployeeSkillAssignment>().Where(s => s.EmployeeId == employeeId)
+               join skill in context.Set<EmpSkillSet>() on s.SkillCode equals skill.EmpSkillCd
+               orderby s.SkillCode
+               select new EmployeeSkillDto
+               {
+                   SkillCode = s.SkillCode.TrimEnd(),
+                   SkillDescription = skill.EmpSkillDesc.TrimEnd(),
+                   SkillActiveIndicator = skill.ActiveInd,
+                   // emp_skill_proficiency allows NULL but the generated mapping does not, so EF would drop a plain
+                   // ISNULL; read through a scalar subquery, which EF treats as nullable.
+                   Proficiency = context.Set<EmployeeSkillAssignment>()
+                       .Where(p => p.EmployeeId == s.EmployeeId && p.SkillCode == s.SkillCode)
+                       .Select(p => (decimal?)p.Proficiency)
+                       .FirstOrDefault() ?? 1.0m,
+                   LastUpdateUserId = s.LastUpdateUserId,
+                   LastUpdateDate = s.LastUpdateDt,
+                   RowVersion = s.RowVersion,
+               }).ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeCreditCardDto>> GetCreditCardsAsync(int employeeId, CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeCreditCardDto>(
-            "SELECT RTRIM(c.[credit_card_type_cd]) AS CreditCardTypeCode, RTRIM(cc.[credit_card_desc]) AS CreditCardDescription, " +
-            "RTRIM(c.[credit_card_num]) AS CreditCardNumber, c.[expire_dt] AS ExpireDate, c.[last_update_userid] AS LastUpdateUserId, " +
-            "c.[last_update_dt] AS LastUpdateDate, c.[curr_timestamp] AS RowVersion FROM [dbo].[emp_credit] c " +
-            "INNER JOIN [dbo].[corp_credit_cards] cc ON cc.[credit_card_type_cd] = c.[credit_card_type_cd] " +
-            "WHERE c.[emp_id] = @employeeId ORDER BY c.[credit_card_type_cd], c.[credit_card_num];",
-            new { employeeId },
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeCreditCardDto>> GetCreditCardsAsync(int employeeId, CancellationToken ct = default) =>
+        await (from c in context.Set<EmployeeCreditCard>().Where(c => c.EmployeeId == employeeId)
+               join type in context.Set<CorpCreditCards>() on c.CreditCardTypeCode equals type.CreditCardTypeCd
+               orderby c.CreditCardTypeCode, c.CreditCardNumber
+               select new EmployeeCreditCardDto
+               {
+                   CreditCardTypeCode = c.CreditCardTypeCode.TrimEnd(),
+                   CreditCardDescription = type.CreditCardDesc.TrimEnd(),
+                   CreditCardNumber = c.CreditCardNumber.TrimEnd(),
+                   ExpireDate = c.ExpireDate,
+                   LastUpdateUserId = c.LastUpdateUserId,
+                   LastUpdateDate = c.LastUpdateDateTime,
+                   RowVersion = c.RowVersion,
+               }).ToListAsync(ct);
 
-    public Task<IReadOnlyList<EmployeeCodeOption>> GetCreditCardTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeCodeOption>(
-            "SELECT RTRIM([credit_card_type_cd]) AS Code, RTRIM([credit_card_desc]) AS Description FROM [dbo].[corp_credit_cards] " +
-            "WHERE [active_ind] = 'Y' ORDER BY [credit_card_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeCodeOption>> GetCreditCardTypesAsync(CancellationToken ct = default) =>
+        await context.Set<CorpCreditCards>()
+            .Where(c => c.ActiveInd == "Y")
+            .OrderBy(c => c.CreditCardDesc)
+            .Select(c => new EmployeeCodeOption(c.CreditCardTypeCd.TrimEnd(), c.CreditCardDesc.TrimEnd()))
+            .ToListAsync(ct);
 
     // ---- Writes ----
 
@@ -278,8 +350,10 @@ public sealed class EmployeeQueries(IDapperContext dapper) : IEmployeeQueries, I
             // Quota screen is kept instead of being reset.
             var commissionPayable = isAdd
                 ? "N"
-                : await dapper.ExecuteScalarAsync<string?>(
-                    "SELECT [comm_payable_ind] FROM [dbo].[employee] WHERE [emp_id] = @employeeId;", new { employeeId = values.EmployeeId }, ct: ct) ?? "N";
+                : await context.Set<Employee>()
+                    .Where(e => e.EmployeeId == values.EmployeeId)
+                    .Select(e => (string?)e.CommissionPayableIndicator)
+                    .FirstOrDefaultAsync(ct) ?? "N";
 
             var parameters = new DynamicParameters();
             parameters.Add("emp_id", values.EmployeeId ?? 0);
@@ -327,37 +401,55 @@ public sealed class EmployeeQueries(IDapperContext dapper) : IEmployeeQueries, I
         });
 
     public Task InsertCreditCardAsync(int employeeId, EmployeeCreditCardValues values, int userId, CancellationToken ct = default) =>
-        Translate(() => dapper.ExecuteAsync(
-            "INSERT INTO [dbo].[emp_credit] ([credit_card_type_cd], [credit_card_num], [emp_id], [expire_dt], [last_update_userid], [last_update_dt]) " +
-            "VALUES (@typeCode, @number, @employeeId, @expireDate, @userId, GETDATE());",
-            CardParameters(employeeId, values, userId),
-            ct: ct));
+        Translate(async () =>
+        {
+            var card = new EmployeeCreditCard
+            {
+                CreditCardTypeCode = Truncate(values.TypeCode, 10)!,
+                CreditCardNumber = Truncate(values.Number, 15)!,
+                EmployeeId = employeeId,
+                ExpireDate = values.ExpireDate.Date,
+                LastUpdateUserId = userId,
+                LastUpdateDateTime = DateTime.Now,
+            };
+            context.Add(card);
+            try
+            {
+                return await context.SaveChangesAsync(ct);
+            }
+            finally
+            {
+                context.Entry(card).State = EntityState.Detached;
+            }
+        });
 
     public Task UpdateCreditCardAsync(int employeeId, EmployeeCreditCardValues values, byte[] rowVersion, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
-            var parameters = CardParameters(employeeId, values, userId);
-            parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-            var updated = await dapper.ExecuteAsync(
-                "UPDATE [dbo].[emp_credit] SET [expire_dt] = @expireDate, [last_update_userid] = @userId, [last_update_dt] = GETDATE() " +
-                "WHERE [emp_id] = @employeeId AND [credit_card_type_cd] = @typeCode AND [credit_card_num] = @number AND [curr_timestamp] = @rowVersion;",
-                parameters,
-                ct: ct);
-            return updated > 0 ? updated : throw new ConcurrencyConflictException("The credit card was changed or deleted since it was read.");
+            var typeCode = Truncate(values.TypeCode, 10);
+            var number = Truncate(values.Number, 15);
+            var expireDate = values.ExpireDate.Date;
+            var updated = await context.Set<EmployeeCreditCard>()
+                .Where(c => c.EmployeeId == employeeId && c.CreditCardTypeCode == typeCode && c.CreditCardNumber == number && c.RowVersion == rowVersion)
+                .ExecuteUpdateAsync(
+                    setters => setters
+                        .SetProperty(c => c.ExpireDate, expireDate)
+                        .SetProperty(c => c.LastUpdateUserId, userId)
+                        .SetProperty(c => c.LastUpdateDateTime, c => DateTime.Now),
+                    ct);
+            return updated > 0 ? updated : throw new ConcurrencyConflictException(ConflictMessage);
         });
 
     public Task DeleteCreditCardAsync(int employeeId, string typeCode, byte[] rowVersion, CancellationToken ct = default) =>
         Translate(async () =>
         {
-            var parameters = new DynamicParameters(new { employeeId });
-            parameters.Add("typeCode", Ansi(typeCode, 10));
-            parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-            var deleted = await dapper.ExecuteAsync(
-                "DELETE FROM [dbo].[emp_credit] WHERE [emp_id] = @employeeId AND [credit_card_type_cd] = @typeCode AND [curr_timestamp] = @rowVersion;",
-                parameters,
-                ct: ct);
-            return deleted > 0 ? deleted : throw new ConcurrencyConflictException("The credit card was changed or deleted since it was read.");
+            var type = Truncate(typeCode, 10);
+            var deleted = await context.Set<EmployeeCreditCard>()
+                .Where(c => c.EmployeeId == employeeId && c.CreditCardTypeCode == type && c.RowVersion == rowVersion)
+                .ExecuteDeleteAsync(ct);
+            return deleted > 0 ? deleted : throw new ConcurrencyConflictException(ConflictMessage);
         });
+
 
     /// <summary>
     /// The message of a new employee ends with "&lt;{emp_id}&lt;{whse_id}" (legacy SaveEmployee splits it on '&lt;').
@@ -378,32 +470,76 @@ public sealed class EmployeeQueries(IDapperContext dapper) : IEmployeeQueries, I
     public static string? SqlDate(DateTime? value) =>
         value?.ToString("yyyyMMdd HH:mm", CultureInfo.InvariantCulture);
 
-    private static DynamicParameters CardParameters(int employeeId, EmployeeCreditCardValues values, int userId)
+    /// <summary>The employees of a search; a missing prefix or employee id is no filter.</summary>
+    private static IQueryable<Employee> Filter(
+        IQueryable<Employee> employees, int? employeeId, string? lastName, string? firstName, string? lanId, bool activeOnly)
     {
-        var parameters = new DynamicParameters();
-        parameters.Add("employeeId", employeeId);
-        parameters.Add("typeCode", Ansi(values.TypeCode, 10));
-        parameters.Add("number", Ansi(values.Number, 15));
-        parameters.Add("expireDate", values.ExpireDate.Date, DbType.DateTime);
-        parameters.Add("userId", userId);
-        return parameters;
+        if (employeeId is not null)
+        {
+            employees = employees.Where(e => e.EmployeeId == employeeId);
+        }
+
+        if (lastName is not null)
+        {
+            employees = employees.Where(e => EF.Functions.Like(e.LastName, lastName, "\\"));
+        }
+
+        if (firstName is not null)
+        {
+            employees = employees.Where(e => EF.Functions.Like(e.FirstName, firstName, "\\"));
+        }
+
+        if (lanId is not null)
+        {
+            employees = employees.Where(e => EF.Functions.Like(e.LanId!, lanId, "\\"));
+        }
+
+        return activeOnly ? employees.Where(e => e.ActiveInd == "Y") : employees;
     }
 
+    /// <summary>The sort column in the requested direction, then emp_id; the default order ignores the direction.</summary>
+    private static IQueryable<SearchRow> Order(IQueryable<SearchRow> rows, string? sortBy, bool descending) =>
+        sortBy?.ToUpperInvariant() switch
+        {
+            "EMPLOYEEID" => By(rows, r => r.Employee.EmployeeId, descending),
+            "LASTNAME" => By(rows, r => r.Employee.LastName, descending),
+            "FIRSTNAME" => By(rows, r => r.Employee.FirstName, descending),
+            "EMPLOYEETYPEDESCRIPTION" => By(rows, r => r.EmployeeType!.EmpTypeDesc, descending),
+            "EMPLOYMENTTYPEDESCRIPTION" => By(rows, r => r.EmploymentType!.EmployeeEmploymentTypeDescription, descending),
+            "DEPARTMENTDESCRIPTION" => By(rows, r => r.Department!.DeptDesc, descending),
+            "TITLEDESCRIPTION" => By(rows, r => r.Title!.EmpTitleDesc, descending),
+            "OFFICEDESCRIPTION" => By(rows, r => r.Office!.OfficeDesc, descending),
+            "CITY" => By(rows, r => r.Employee.City, descending),
+            "STATE" => By(rows, r => r.Employee.State, descending),
+            "LANID" => By(rows, r => r.Employee.LanId, descending),
+            "EMAIL" => By(rows, r => r.Employee.Email, descending),
+            "ACTIVEINDICATOR" => By(rows, r => r.Employee.ActiveInd, descending),
+            "HIREDATE" => By(rows, r => r.Employee.HireDate, descending),
+            "TERMDATE" => By(rows, r => r.Employee.TerminationDate, descending),
+            _ => rows.OrderBy(r => r.Employee.LastName).ThenBy(r => r.Employee.FirstName).ThenBy(r => r.Employee.EmployeeId),
+        };
+
+    private static IQueryable<SearchRow> By<TKey>(IQueryable<SearchRow> rows, Expression<Func<SearchRow, TKey>> key, bool descending) =>
+        (descending ? rows.OrderByDescending(key) : rows.OrderBy(key)).ThenBy(r => r.Employee.EmployeeId);
+
     /// <summary>LIKE 'text%' with the wildcard characters of the text escaped; null when there is no text.</summary>
-    private static DbString? Prefix(string? text, int length)
+    private static string? Prefix(string? text)
     {
         if (string.IsNullOrWhiteSpace(text))
         {
             return null;
         }
 
-        var escaped = text.Trim()
+        return text.Trim()
             .Replace("\\", "\\\\", StringComparison.Ordinal)
             .Replace("%", "\\%", StringComparison.Ordinal)
             .Replace("_", "\\_", StringComparison.Ordinal)
-            .Replace("[", "\\[", StringComparison.Ordinal);
-        return Ansi(escaped + "%", Math.Max(length * 2 + 1, escaped.Length + 1));
+            .Replace("[", "\\[", StringComparison.Ordinal) + "%";
     }
+
+    /// <summary>The value cut to the length of the legacy parameter, as SQL Server cuts a longer varchar parameter.</summary>
+    private static string? Truncate(string? value, int length) =>
+        value is { Length: var actual } && actual > length ? value[..length] : value;
 
     private static DbString Ansi(string? value, int length) => new() { Value = value, IsAnsi = true, Length = length };
 
@@ -414,13 +550,13 @@ public sealed class EmployeeQueries(IDapperContext dapper) : IEmployeeQueries, I
         {
             return await action();
         }
-        catch (SqlException ex) when (Is(ex, 2601, 2627))
+        catch (Exception ex) when (SqlError(ex) is { } sql && Is(sql, 2601, 2627))
         {
-            throw new DuplicateKeyException("A row with the same key already exists.", ex);
+            throw new DuplicateKeyException("A row with the same key already exists.", sql);
         }
-        catch (SqlException ex) when (Is(ex, 547))
+        catch (Exception ex) when (SqlError(ex) is { } sql && Is(sql, 547))
         {
-            throw new ReferenceConstraintException("A foreign key rejected the change.", ex);
+            throw new ReferenceConstraintException("A foreign key rejected the change.", sql);
         }
         catch (SqlException ex) when (ex.Message.Contains("50010", StringComparison.Ordinal))
         {
@@ -428,7 +564,31 @@ public sealed class EmployeeQueries(IDapperContext dapper) : IEmployeeQueries, I
         }
     }
 
+    /// <summary>The SQL Server error of a Dapper call, or the one inside an EF DbUpdateException.</summary>
+    private static SqlException? SqlError(Exception exception) =>
+        exception as SqlException ?? (exception as DbUpdateException)?.InnerException as SqlException;
+
     private static bool Is(SqlException exception, params int[] numbers) =>
         numbers.Contains(exception.Number)
         || numbers.Any(n => exception.Message.StartsWith(n.ToString(CultureInfo.InvariantCulture) + ":", StringComparison.Ordinal));
+
+    /// <summary>One employee of the list with the rows it is joined to, before the sort and the projection.</summary>
+    private sealed class SearchRow
+    {
+        public Employee Employee { get; init; } = null!;
+
+        public string? TypeCode { get; init; }
+
+        public EmpType? EmployeeType { get; init; }
+
+        public EmployeeEmploymentType? EmploymentType { get; init; }
+
+        public Department? Department { get; init; }
+
+        public EmpTitle? Title { get; init; }
+
+        public Office? Office { get; init; }
+
+        public Employee? Manager { get; init; }
+    }
 }

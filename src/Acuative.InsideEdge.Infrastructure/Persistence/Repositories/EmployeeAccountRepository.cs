@@ -4,9 +4,11 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Identity.Models;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Domain.Common;
-using Acuative.InsideEdge.Infrastructure.Persistence.Legacy;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Rows;
 using Microsoft.EntityFrameworkCore;
+using LoginActivity = Acuative.InsideEdge.Application.Identity.Models.LoginActivity;
+using LoginActivityRow = Acuative.InsideEdge.Infrastructure.Persistence.Tables.LoginActivity;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
 
@@ -14,10 +16,10 @@ public sealed class EmployeeAccountRepository(AppDbContext context, IDapperConte
 {
     private static readonly DateTime NoSuccessfulLogin = new(1900, 1, 1);
 
-    private IQueryable<LegacyEmployee> ActiveEmployees =>
-        context.Set<LegacyEmployee>().AsNoTracking().Where(e => e.ActiveInd == ActiveFlag.Yes);
+    private IQueryable<Employee> ActiveEmployees =>
+        context.Set<Employee>().AsNoTracking().Where(e => e.ActiveInd == ActiveFlag.Yes);
 
-    private IQueryable<LegacyLoginActivity> LoginActivity => context.Set<LegacyLoginActivity>().AsNoTracking();
+    private IQueryable<LoginActivityRow> LoginActivity => context.Set<LoginActivityRow>().AsNoTracking();
 
     public Task<EmployeeAccount?> FindActiveByIdAsync(int employeeId, CancellationToken ct = default) =>
         FirstAccountAsync(ActiveEmployees.Where(e => e.EmployeeId == employeeId), ct);
@@ -41,7 +43,7 @@ public sealed class EmployeeAccountRepository(AppDbContext context, IDapperConte
     }
 
     public async Task<DateTime> GetDatabaseTimeAsync(CancellationToken ct = default) =>
-        await context.Set<LegacyEmployee>().AsNoTracking().Select(_ => (DateTime?)DateTime.Now).FirstOrDefaultAsync(ct)
+        await context.Set<Employee>().AsNoTracking().Select(_ => (DateTime?)DateTime.Now).FirstOrDefaultAsync(ct)
         ?? timeProvider.GetLocalNow().DateTime;
 
     public async Task<bool> UpdatePasswordAsync(
@@ -148,9 +150,9 @@ public sealed class EmployeeAccountRepository(AppDbContext context, IDapperConte
         return row is null ? null : new LoginHistoryEntry(row.LastLoginDt, Clean(row.IpAddress));
     }
 
-    private async Task<EmployeeAccount?> FirstAccountAsync(IQueryable<LegacyEmployee> employees, CancellationToken ct)
+    private async Task<EmployeeAccount?> FirstAccountAsync(IQueryable<Employee> employees, CancellationToken ct)
     {
-        var groups = context.Set<LegacyWfmGroupDepartment>().AsNoTracking();
+        var groups = context.Set<WfmGroupDepartment>().AsNoTracking();
         var row = await employees
             .OrderBy(e => e.EmployeeId)
             .Select(e => new

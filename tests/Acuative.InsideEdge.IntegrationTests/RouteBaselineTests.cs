@@ -41,7 +41,9 @@ public sealed partial class RouteBaselineTests(ApiFactory factory)
         Assert.Contains("GET /api/vendor-types/{}", actual);
         Assert.Contains("POST /api/vendor-types", actual);
         Assert.Contains("PUT /api/vendor-types/{}", actual);
-        Assert.Contains("DELETE /api/vendor-types/{}", actual);
+        // Legacy code tables have no Delete (GenericMaintanceForm hides it); only the report tables delete rows.
+        Assert.DoesNotContain("DELETE /api/vendor-types/{}", actual);
+        Assert.Contains("DELETE /api/automated-reports/code-off/{:int}", actual);
         Assert.Contains("GET /api/warehouse-bins", actual);
         Assert.Contains("PUT /api/warehouse-bins/{:int}/{}/{:int:range(0,255)}/{}", actual);
         Assert.Contains("* /api/{**}", actual);

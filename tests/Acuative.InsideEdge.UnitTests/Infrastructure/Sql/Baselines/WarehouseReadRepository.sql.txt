@@ -1,0 +1,49 @@
+## page: empty
+Text: SELECT COUNT(*) FROM [dbo].[warehouse];
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+Text: SELECT [whse_id] AS [WhseId], RTRIM([active_ind]) AS [ActiveInd], [comments] AS [Comments], RTRIM([depot_ind]) AS [DepotInd], [emp_id] AS [EmpId], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [parent_whse_id] AS [ParentWhseId], [curr_timestamp] AS [RowVersion], RTRIM([testroom_ind]) AS [TestroomInd], [whse_addr_1] AS [WhseAddr1], [whse_addr_2] AS [WhseAddr2], [whse_city] AS [WhseCity], RTRIM([whse_country]) AS [WhseCountry], [whse_desc] AS [WhseDesc], [whse_location] AS [WhseLocation], RTRIM([whse_phone_num]) AS [WhsePhoneNum], RTRIM([whse_state]) AS [WhseState], RTRIM([whse_zip]) AS [WhseZip] FROM [dbo].[warehouse] ORDER BY [whse_id] ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## page: rows with an employee and a parent
+Text: SELECT COUNT(*) FROM [dbo].[warehouse];
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+Text: SELECT [whse_id] AS [WhseId], RTRIM([active_ind]) AS [ActiveInd], [comments] AS [Comments], RTRIM([depot_ind]) AS [DepotInd], [emp_id] AS [EmpId], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [parent_whse_id] AS [ParentWhseId], [curr_timestamp] AS [RowVersion], RTRIM([testroom_ind]) AS [TestroomInd], [whse_addr_1] AS [WhseAddr1], [whse_addr_2] AS [WhseAddr2], [whse_city] AS [WhseCity], RTRIM([whse_country]) AS [WhseCountry], [whse_desc] AS [WhseDesc], [whse_location] AS [WhseLocation], RTRIM([whse_phone_num]) AS [WhsePhoneNum], RTRIM([whse_state]) AS [WhseState], RTRIM([whse_zip]) AS [WhseZip] FROM [dbo].[warehouse] ORDER BY [whse_id] ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] IN (@distinct1, @distinct2, @distinct3)
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 99
+  @distinct2 Input Int size=0 precision=0 scale=0 = Int32 98
+  @distinct3 Input Int size=0 precision=0 scale=0 = Int32 15
+0: SELECT [w].[whse_id] AS [WhseId], [w].[whse_desc] AS [WhseDesc] FROM [dbo].[warehouse] AS [w] WHERE [w].[whse_id] = @parentIds1
+  @parentIds1 Input Int size=0 precision=0 scale=0 = Int32 100
+=> completes
+
+## page: rows without a parent
+Text: SELECT COUNT(*) FROM [dbo].[warehouse];
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+Text: SELECT [whse_id] AS [WhseId], RTRIM([active_ind]) AS [ActiveInd], [comments] AS [Comments], RTRIM([depot_ind]) AS [DepotInd], [emp_id] AS [EmpId], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [parent_whse_id] AS [ParentWhseId], [curr_timestamp] AS [RowVersion], RTRIM([testroom_ind]) AS [TestroomInd], [whse_addr_1] AS [WhseAddr1], [whse_addr_2] AS [WhseAddr2], [whse_city] AS [WhseCity], RTRIM([whse_country]) AS [WhseCountry], [whse_desc] AS [WhseDesc], [whse_location] AS [WhseLocation], RTRIM([whse_phone_num]) AS [WhsePhoneNum], RTRIM([whse_state]) AS [WhseState], RTRIM([whse_zip]) AS [WhseZip] FROM [dbo].[warehouse] ORDER BY [whse_id] ASC OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY;
+  skip Input Int size=0 precision=0 scale=0 = Int32 0
+  take Input Int size=0 precision=0 scale=0 = Int32 50
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @distinct1
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 98
+=> completes
+
+## key: not found
+Text: SELECT [whse_id] AS [WhseId], RTRIM([active_ind]) AS [ActiveInd], [comments] AS [Comments], RTRIM([depot_ind]) AS [DepotInd], [emp_id] AS [EmpId], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [parent_whse_id] AS [ParentWhseId], [curr_timestamp] AS [RowVersion], RTRIM([testroom_ind]) AS [TestroomInd], [whse_addr_1] AS [WhseAddr1], [whse_addr_2] AS [WhseAddr2], [whse_city] AS [WhseCity], RTRIM([whse_country]) AS [WhseCountry], [whse_desc] AS [WhseDesc], [whse_location] AS [WhseLocation], RTRIM([whse_phone_num]) AS [WhsePhoneNum], RTRIM([whse_state]) AS [WhseState], RTRIM([whse_zip]) AS [WhseZip] FROM [dbo].[warehouse] WHERE [whse_id] = @k0;
+  k0 Input Int size=0 precision=0 scale=0 = Int32 300
+=> completes
+
+## key: found
+Text: SELECT [whse_id] AS [WhseId], RTRIM([active_ind]) AS [ActiveInd], [comments] AS [Comments], RTRIM([depot_ind]) AS [DepotInd], [emp_id] AS [EmpId], [last_update_dt] AS [LastUpdateDt], [last_update_userid] AS [LastUpdateUserId], [parent_whse_id] AS [ParentWhseId], [curr_timestamp] AS [RowVersion], RTRIM([testroom_ind]) AS [TestroomInd], [whse_addr_1] AS [WhseAddr1], [whse_addr_2] AS [WhseAddr2], [whse_city] AS [WhseCity], RTRIM([whse_country]) AS [WhseCountry], [whse_desc] AS [WhseDesc], [whse_location] AS [WhseLocation], RTRIM([whse_phone_num]) AS [WhsePhoneNum], RTRIM([whse_state]) AS [WhseState], RTRIM([whse_zip]) AS [WhseZip] FROM [dbo].[warehouse] WHERE [whse_id] = @k0;
+  k0 Input Int size=0 precision=0 scale=0 = Int32 300
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] IN (@distinct1, @distinct2)
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 99
+  @distinct2 Input Int size=0 precision=0 scale=0 = Int32 15
+0: SELECT [w].[whse_id] AS [WhseId], [w].[whse_desc] AS [WhseDesc] FROM [dbo].[warehouse] AS [w] WHERE [w].[whse_id] = @parentIds1
+  @parentIds1 Input Int size=0 precision=0 scale=0 = Int32 100
+=> completes

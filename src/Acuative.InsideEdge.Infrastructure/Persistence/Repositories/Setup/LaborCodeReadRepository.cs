@@ -12,11 +12,11 @@ public sealed class LaborCodeReadRepository(AppDbContext context, IDapperContext
         var dto = await base.GetByKeyAsync<TDto>(keyValues, ct);
         if (dto is LaborCodeDto row)
         {
-            var queries = new LaborCodeQueries(Dapper);
+            var queries = new LaborCodeQueries(Context);
             row.LaborTypeDesc = (await queries.GetLaborTypeNamesAsync(ct)).GetValueOrDefault(row.LaborTypeCd.Trim());
             row.LaborClassDesc = row.LaborClassCd is { } laborClass ? (await queries.GetLaborClassNamesAsync(ct)).GetValueOrDefault(laborClass.Trim()) : null;
             row.TaxCdTypeDesc = row.TaxCdType is { } taxCode ? (await queries.GetTaxCodeTypeNamesAsync(ct)).GetValueOrDefault(taxCode.Trim()) : null;
-            var names = await EmployeeNames.LoadAsync(Dapper, [row.LastUpdateUserId], ct);
+            var names = await EmployeeNames.LoadAsync(Context, [row.LastUpdateUserId], ct);
             row.LastUpdateUserName = EmployeeNames.AuditName(row.LastUpdateUserId, names);
         }
 

@@ -1,7 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../core/config/api.config';
+import { EntityApiService } from '../../../../core/http/entity-api.service';
 import { handledErrors } from '../../../../core/http/http-context';
 import { PagedResult } from '../../../../core/setup/setup.models';
 import {
@@ -26,9 +26,10 @@ import {
 
 /** HTTP calls of the Sites screen and its Site Contacts, Site Comments and Site History popups. The only place that builds their URLs. */
 @Injectable({ providedIn: 'root' })
-export class SitesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly url = `${inject(API_BASE_URL)}/sites`;
+export class SitesApiService extends EntityApiService<{ dto: SiteDto; key: number; create: SiteSaveRequest; update: SiteUpdateRequest }> {
+  constructor() {
+    super('sites');
+  }
 
   /** One page of the sites a legacy Search By option finds. The page shows the errors itself. */
   search(query: SiteSearchQuery): Observable<PagedResult<SiteSummaryDto>> {
@@ -38,18 +39,6 @@ export class SitesApiService {
       if (query.desc) params = params.set('desc', true);
     }
     return this.http.get<PagedResult<SiteSummaryDto>>(this.url, { params, context: handledErrors() });
-  }
-
-  get(siteId: number): Observable<SiteDto> {
-    return this.http.get<SiteDto>(`${this.url}/${encodeURIComponent(siteId)}`, { context: handledErrors() });
-  }
-
-  create(body: SiteSaveRequest): Observable<SiteDto> {
-    return this.http.post<SiteDto>(this.url, body, { context: handledErrors() });
-  }
-
-  update(siteId: number, body: SiteUpdateRequest): Observable<SiteDto> {
-    return this.http.put<SiteDto>(`${this.url}/${encodeURIComponent(siteId)}`, body, { context: handledErrors() });
   }
 
   options(): Observable<SiteOptions> {
@@ -85,11 +74,11 @@ export class SitesApiService {
   }
 
   contacts(siteId: number): Observable<SiteContactSummary[]> {
-    return this.http.get<SiteContactSummary[]>(`${this.url}/${encodeURIComponent(siteId)}/contacts`, { context: handledErrors() });
+    return this.http.get<SiteContactSummary[]>(`${this.itemUrl(siteId)}/contacts`, { context: handledErrors() });
   }
 
   contact(siteId: number, contactId: number): Observable<SiteContactDto> {
-    return this.http.get<SiteContactDto>(`${this.url}/${encodeURIComponent(siteId)}/contacts/${encodeURIComponent(contactId)}`, {
+    return this.http.get<SiteContactDto>(`${this.itemUrl(siteId)}/contacts/${encodeURIComponent(contactId)}`, {
       context: handledErrors(),
     });
   }
@@ -99,37 +88,37 @@ export class SitesApiService {
   }
 
   createContact(siteId: number, body: SiteContactSaveRequest): Observable<SiteContactDto> {
-    return this.http.post<SiteContactDto>(`${this.url}/${encodeURIComponent(siteId)}/contacts`, body, { context: handledErrors() });
+    return this.http.post<SiteContactDto>(`${this.itemUrl(siteId)}/contacts`, body, { context: handledErrors() });
   }
 
   updateContact(siteId: number, contactId: number, body: SiteContactSaveRequest): Observable<SiteContactDto> {
-    return this.http.put<SiteContactDto>(`${this.url}/${encodeURIComponent(siteId)}/contacts/${encodeURIComponent(contactId)}`, body, {
+    return this.http.put<SiteContactDto>(`${this.itemUrl(siteId)}/contacts/${encodeURIComponent(contactId)}`, body, {
       context: handledErrors(),
     });
   }
 
   deleteContact(siteId: number, contactId: number): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${encodeURIComponent(siteId)}/contacts/${encodeURIComponent(contactId)}`, {
+    return this.http.delete<void>(`${this.itemUrl(siteId)}/contacts/${encodeURIComponent(contactId)}`, {
       context: handledErrors(),
     });
   }
 
   /** The comment of the site (no text and no rowVersion when it has none). */
   comment(siteId: number): Observable<SiteCommentDto> {
-    return this.http.get<SiteCommentDto>(`${this.url}/${encodeURIComponent(siteId)}/comments`, { context: handledErrors() });
+    return this.http.get<SiteCommentDto>(`${this.itemUrl(siteId)}/comments`, { context: handledErrors() });
   }
 
   /** Adds the comment of the site or changes it; returns the saved comment. */
   saveComment(siteId: number, body: SiteCommentSaveRequest): Observable<SiteCommentDto> {
-    return this.http.put<SiteCommentDto>(`${this.url}/${encodeURIComponent(siteId)}/comments`, body, { context: handledErrors() });
+    return this.http.put<SiteCommentDto>(`${this.itemUrl(siteId)}/comments`, body, { context: handledErrors() });
   }
 
   deleteComment(siteId: number): Observable<void> {
-    return this.http.delete<void>(`${this.url}/${encodeURIComponent(siteId)}/comments`, { context: handledErrors() });
+    return this.http.delete<void>(`${this.itemUrl(siteId)}/comments`, { context: handledErrors() });
   }
 
   /** The changes of the site (site_chg), oldest first. */
   history(siteId: number): Observable<SiteHistoryEntry[]> {
-    return this.http.get<SiteHistoryEntry[]>(`${this.url}/${encodeURIComponent(siteId)}/history`, { context: handledErrors() });
+    return this.http.get<SiteHistoryEntry[]>(`${this.itemUrl(siteId)}/history`, { context: handledErrors() });
   }
 }

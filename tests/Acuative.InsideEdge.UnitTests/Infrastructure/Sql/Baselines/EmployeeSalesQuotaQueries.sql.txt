@@ -1,0 +1,84 @@
+## employee
+0: SELECT TOP(1) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e1].[emp_type_desc]), RTRIM([e].[active_ind]), CASE WHEN RTRIM([e].[comm_payable_ind]) = '' THEN 'N' ELSE RTRIM([e].[comm_payable_ind]) END, [e].[last_update_userid], CASE WHEN [e2].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e2].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e2].[emp_first_name]), N'') END, [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[employee] AS [e] INNER JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] INNER JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] LEFT JOIN [dbo].[employee] AS [e2] ON [e].[last_update_userid] = [e2].[emp_id] WHERE [e].[emp_id] = @employeeId ORDER BY [e1].[emp_type_desc]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## quotas
+0: SELECT [e].[effective_dt], [e].[quota_amt], [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_quota_setup] AS [e] WHERE [e].[emp_id] = @employeeId ORDER BY [e].[effective_dt]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## percentages
+0: SELECT [e].[min_pct_value], [e].[max_pct_value], [e].[dollar_per_percentage_point], [e].[effective_dt], [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_quota_percentages] AS [e] WHERE [e].[emp_id] = @employeeId ORDER BY [e].[min_pct_value], [e].[max_pct_value], [e].[dollar_per_percentage_point]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## commission payable
+Text: DECLARE @changed TABLE ([emp_id] int); UPDATE [dbo].[employee] SET [comm_payable_ind] = @indicator, [last_update_dt] = GETDATE(), [last_update_userid] = @userId OUTPUT inserted.[emp_id] INTO @changed WHERE [emp_id] = @employeeId AND [curr_timestamp] = @rowVersion; SELECT COUNT(*) FROM @changed;
+  employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  indicator Input VarChar size=1 precision=0 scale=0 = "Y"
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes
+
+## commission payable: changed by another user
+Text: DECLARE @changed TABLE ([emp_id] int); UPDATE [dbo].[employee] SET [comm_payable_ind] = @indicator, [last_update_dt] = GETDATE(), [last_update_userid] = @userId OUTPUT inserted.[emp_id] INTO @changed WHERE [emp_id] = @employeeId AND [curr_timestamp] = @rowVersion; SELECT COUNT(*) FROM @changed;
+  employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  indicator Input VarChar size=1 precision=0 scale=0 = "N"
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  userId Input Int size=0 precision=0 scale=0 = Int32 99
+=> throws ConcurrencyConflictException
+
+## quota delete
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_quota_setup] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[effective_dt] = @effectiveDate AND [e].[curr_timestamp] = @rowVersion
+  @effectiveDate Input DateTime size=0 precision=0 scale=0 = DateTime 2026-04-01T00:00:00.0000000 Unspecified
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+=> completes
+
+## quota delete: changed by another user
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_quota_setup] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[effective_dt] = @effectiveDate AND [e].[curr_timestamp] = @rowVersion
+  @effectiveDate Input DateTime size=0 precision=0 scale=0 = DateTime 2026-04-01T00:00:00.0000000 Unspecified
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+=> throws ConcurrencyConflictException
+
+## quota insert
+0: SELECT TOP(1) GETDATE() FROM [dbo].[employee] AS [e]
+0: SET IMPLICIT_TRANSACTIONS OFF; SET NOCOUNT ON; INSERT INTO [dbo].[emp_quota_setup] ([effective_dt], [emp_id], [last_update_dt], [last_update_userid], [quota_amt]) OUTPUT INSERTED.[maint_growth_mult], INSERTED.[maint_new_client_mult], INSERTED.[maint_old_client_mult], INSERTED.[maint_vnet_mult], INSERTED.[maint_vnet_plus_mult], INSERTED.[curr_timestamp], INSERTED.[service_growth_mult], INSERTED.[service_new_client_mult], INSERTED.[service_old_client_mult] VALUES (@p0, @p1, @p2, @p3, @p4);
+  @p0 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-04-01T00:00:00.0000000 Unspecified
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 15
+  @p2 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-04-02T09:30:15.1230000 Unspecified
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p4 Input Decimal size=0 precision=13 scale=2 = Decimal 125000.5
+=> completes
+
+## percentage delete
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_quota_percentages] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[min_pct_value] = @key_MinimumPercentage AND [e].[max_pct_value] = @key_MaximumPercentage AND [e].[dollar_per_percentage_point] = @key_DollarsPerPercentagePoint AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @key_DollarsPerPercentagePoint Input Decimal size=0 precision=10 scale=2 = Decimal 12.5
+  @key_MaximumPercentage Input Decimal size=0 precision=10 scale=2 = Decimal 99.99
+  @key_MinimumPercentage Input Decimal size=0 precision=10 scale=2 = Decimal 0
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+=> completes
+
+## percentage delete: changed by another user
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_quota_percentages] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[min_pct_value] = @key_MinimumPercentage AND [e].[max_pct_value] = @key_MaximumPercentage AND [e].[dollar_per_percentage_point] = @key_DollarsPerPercentagePoint AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @key_DollarsPerPercentagePoint Input Decimal size=0 precision=10 scale=2 = Decimal 12.5
+  @key_MaximumPercentage Input Decimal size=0 precision=10 scale=2 = Decimal 99.99
+  @key_MinimumPercentage Input Decimal size=0 precision=10 scale=2 = Decimal 0
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+=> throws ConcurrencyConflictException
+
+## percentage insert
+0: SELECT TOP(1) GETDATE() FROM [dbo].[employee] AS [e]
+0: SET IMPLICIT_TRANSACTIONS OFF; SET NOCOUNT ON; INSERT INTO [dbo].[emp_quota_percentages] ([dollar_per_percentage_point], [emp_id], [max_pct_value], [min_pct_value], [effective_dt], [last_update_dt], [last_update_userid]) OUTPUT INSERTED.[curr_timestamp] VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+  @p0 Input Decimal size=0 precision=10 scale=2 = Decimal 25
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 15
+  @p2 Input Decimal size=0 precision=10 scale=2 = Decimal 149.99
+  @p3 Input Decimal size=0 precision=10 scale=2 = Decimal 100
+  @p4 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-04-01T00:00:00.0000000 Unspecified
+  @p5 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-04-02T09:30:15.1230000 Unspecified
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes

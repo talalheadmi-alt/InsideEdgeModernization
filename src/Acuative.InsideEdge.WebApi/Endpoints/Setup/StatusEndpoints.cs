@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class StatusEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{statusCd}/{statusTypeInd}", DeleteAsync)
-            .WithName("DeleteStatus")
-            .WithSummary("Deactivate a Status Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.Status, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<StatusDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class StatusEndpoints : IEndpointGroup
     private static async Task<Results<Ok<StatusDto>, ProblemHttpResult>> UpdateAsync(
         string statusCd, string statusTypeInd, UpdateStatusRequest request, IStatusService service, CancellationToken ct) =>
         (await service.UpdateAsync([statusCd, statusTypeInd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string statusCd, string statusTypeInd, [FromHeader(Name = "If-Match")] string? ifMatch, IStatusService service, CancellationToken ct) =>
-        (await service.DeleteAsync([statusCd, statusTypeInd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

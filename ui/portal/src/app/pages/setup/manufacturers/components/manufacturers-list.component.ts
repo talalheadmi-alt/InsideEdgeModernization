@@ -16,6 +16,7 @@ import { PaginationComponent } from '../../../../shared/components/ui/pagination
 import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
 import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
+import { DEACTIVATE_ACTION, RecordDeactivationService, inactiveCopy, isActiveFlag } from '../../state/record-deactivation';
 import {
   ManufacturerDialogMode,
   ManufacturerFormDialogComponent,
@@ -100,6 +101,7 @@ export class ManufacturersListComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(ManufacturersApiService);
+  private readonly deactivation = inject(RecordDeactivationService);
   private readonly dialogs = inject(DialogService);
   private readonly navigation = inject(NavigationService);
   private readonly permissions = inject(MenuPermissionService);
@@ -207,12 +209,26 @@ export class ManufacturersListComponent {
     this.refresh$.next();
   }
 
-  actionsFor(): RowActionItem[] {
-    return [{ id: 'open', label: this.canUpdate() ? 'Edit' : 'View', icon: this.canUpdate() ? 'edit' : 'view', testId: 'row-open' }];
+  actionsFor(row: Record<string, unknown>): RowActionItem[] {
+    const items: RowActionItem[] = [{ id: 'open', label: this.canUpdate() ? 'Edit' : 'View', icon: this.canUpdate() ? 'edit' : 'view', testId: 'row-open' }];
+    if (this.canUpdate() && isActiveFlag(row['activeInd'])) items.push(DEACTIVATE_ACTION);
+    return items;
   }
 
   onRowAction(id: string, row: Record<string, unknown>): void {
     if (id === 'open') this.openForm(this.canUpdate() ? 'edit' : 'view', Number(row['manufId']));
+    else if (id === 'deactivate') this.deactivate(Number(row['manufId']), String(row['manufName'] ?? ''));
+  }
+
+  private deactivate(manufId: number, name: string): void {
+    this.deactivation
+      .deactivate({
+        name: `Manufacturer ${name}`.trim(),
+        load: () => this.api.get(manufId),
+        save: (record) => this.api.update(manufId, inactiveCopy(record, 'activeInd')),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
   }
 
   create(): void {

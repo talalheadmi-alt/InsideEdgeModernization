@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class OfficeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{officeCd}", DeleteAsync)
-            .WithName("DeleteOffice")
-            .WithSummary("Deactivate a Office Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.Office, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<OfficeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class OfficeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<OfficeDto>, ProblemHttpResult>> UpdateAsync(
         string officeCd, UpdateOfficeRequest request, IOfficeService service, CancellationToken ct) =>
         (await service.UpdateAsync([officeCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string officeCd, [FromHeader(Name = "If-Match")] string? ifMatch, IOfficeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([officeCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

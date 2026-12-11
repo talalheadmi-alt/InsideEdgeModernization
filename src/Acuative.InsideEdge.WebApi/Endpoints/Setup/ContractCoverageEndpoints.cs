@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class ContractCoverageEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{contractCoverCd}", DeleteAsync)
-            .WithName("DeleteContractCoverage")
-            .WithSummary("Deactivate a Contract Coverage Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.ContractCoverage, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<ContractCoverageDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class ContractCoverageEndpoints : IEndpointGroup
     private static async Task<Results<Ok<ContractCoverageDto>, ProblemHttpResult>> UpdateAsync(
         string contractCoverCd, UpdateContractCoverageRequest request, IContractCoverageService service, CancellationToken ct) =>
         (await service.UpdateAsync([contractCoverCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string contractCoverCd, [FromHeader(Name = "If-Match")] string? ifMatch, IContractCoverageService service, CancellationToken ct) =>
-        (await service.DeleteAsync([contractCoverCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

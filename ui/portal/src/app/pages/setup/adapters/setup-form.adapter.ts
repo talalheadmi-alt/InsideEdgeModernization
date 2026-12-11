@@ -41,7 +41,7 @@ export function toFormFields(schema: SetupTableSchema, mode: RecordDialogMode, s
     .filter((field) => !field.isAudit)
     .map((field) => {
       const editable = mode === 'create' ? field.editableOnCreate : mode === 'edit' ? field.editableOnUpdate : false;
-      const hidden = mode === 'create' && !field.editableOnCreate;
+      const hidden = !!field.hidden || (mode === 'create' && !field.editableOnCreate);
       const kind = kindFor(field);
       return {
         name: field.name,

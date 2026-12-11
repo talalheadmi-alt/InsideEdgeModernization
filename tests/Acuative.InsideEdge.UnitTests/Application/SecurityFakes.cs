@@ -4,6 +4,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Caching;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
 
@@ -105,6 +106,9 @@ internal sealed class FakeSecurityDb : ISecurityQueries, ISecurityStore
     public Task<IReadOnlyList<RoleDto>> GetRolesAsync(CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<RoleDto>>(Roles.OrderBy(r => r.Name).Select(ToDto).ToList());
 
+    public Task<PagedResult<RoleDto>> GetRolePageAsync(string? search, int page, int pageSize, CancellationToken ct = default) =>
+        Page(Roles.Where(r => search is null || Matches(r.RoleId, search, r.Name, r.Desc)).OrderBy(r => r.Name).ThenBy(r => r.RoleId).Select(ToDto), page, pageSize);
+
     public Task<RoleDto?> FindRoleAsync(int roleId, CancellationToken ct = default) =>
         Task.FromResult(Roles.Where(r => r.RoleId == roleId).Select(ToDto).FirstOrDefault());
 
@@ -117,6 +121,13 @@ internal sealed class FakeSecurityDb : ISecurityQueries, ISecurityStore
     public Task<IReadOnlyList<MenuMasterDto>> GetMenusAsync(CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<MenuMasterDto>>(Menus.OrderBy(m => m.Name).Select(ToDto).ToList());
 
+    public Task<PagedResult<MenuMasterDto>> GetMenuPageAsync(string? search, int page, int pageSize, CancellationToken ct = default) =>
+        Page(
+            Menus.Where(m => search is null || Matches(m.MenuId, search, m.Name, m.Display, Menus.FirstOrDefault(p => p.MenuId == m.ParentId)?.Name))
+                .OrderBy(m => m.Name).ThenBy(m => m.MenuId).Select(ToDto),
+            page,
+            pageSize);
+
     public Task<MenuMasterDto?> FindMenuAsync(int menuId, CancellationToken ct = default) =>
         Task.FromResult(Menus.Where(m => m.MenuId == menuId).Select(ToDto).FirstOrDefault());
 
@@ -128,6 +139,15 @@ internal sealed class FakeSecurityDb : ISecurityQueries, ISecurityStore
 
     public Task<IReadOnlyList<OperationDto>> GetOperationsAsync(CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<OperationDto>>(Operations.Select(ToDto).ToList());
+
+    public Task<PagedResult<OperationDto>> GetOperationPageAsync(
+        string? search, bool includeMenuOperations, int page, int pageSize, CancellationToken ct = default) =>
+        Page(
+            Operations.Select(ToDto)
+                .Where(o => (includeMenuOperations || !o.IsMenuOperation) && (search is null || Matches(o.OperId, search, o.OperName, o.MenuName)))
+                .OrderBy(o => o.MenuName).ThenBy(o => o.OperName).ThenBy(o => o.OperId),
+            page,
+            pageSize);
 
     public Task<OperationDto?> FindOperationAsync(int operId, CancellationToken ct = default) =>
         Task.FromResult(Operations.Where(o => o.OperId == operId).Select(ToDto).FirstOrDefault());
@@ -349,6 +369,16 @@ internal sealed class FakeSecurityDb : ISecurityQueries, ISecurityStore
     {
         var menu = Menus.Single(m => m.MenuId == o.MenuId);
         return new OperationDto { OperId = o.OperId, MenuId = o.MenuId, MenuName = menu.Name, OperName = o.Name, ActiveInd = o.Active, RowVersion = o.Version, IsMenuOperation = Same(o.Name, menu.Name) };
+    }
+
+    private static bool Matches(int id, string search, params string?[] texts) =>
+        id.ToString(System.Globalization.CultureInfo.InvariantCulture) == search
+        || texts.Any(t => t is not null && t.Contains(search, StringComparison.OrdinalIgnoreCase));
+
+    private static Task<PagedResult<T>> Page<T>(IEnumerable<T> rows, int page, int pageSize)
+    {
+        var all = rows.ToList();
+        return Task.FromResult(new PagedResult<T>(all.Skip((page - 1) * pageSize).Take(pageSize).ToList(), page, pageSize, all.Count));
     }
 
     private static bool Same(string a, string b) => string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase);

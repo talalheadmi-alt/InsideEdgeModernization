@@ -1,55 +1,84 @@
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
-using Dapper;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
-/// <summary>Parameterized read-only SQL of the Client Site Lookups screen (legacy ClientSiteInfo and its procedures).</summary>
-public sealed class ClientSiteLookupQueries(IDapperContext dapper) : IClientSiteLookupQueries
+/// <summary>
+/// The reads of the Client Site Lookups screen (legacy ClientSiteInfo and its procedures), as LINQ queries on the legacy
+/// chw_approved_clients, site_type, client_site_type, status and client_site_status tables.
+/// </summary>
+public sealed class ClientSiteLookupQueries(AppDbContext context) : IClientSiteLookupQueries
 {
-    private const string ClientSelect =
-        "SELECT [client_id] AS ClientId, RTRIM([client_uid]) AS ClientUid, RTRIM([client_name]) AS ClientName, RTRIM([location_prefix]) AS LocationPrefix " +
-        "FROM [dbo].[chw_approved_clients] WHERE [active_ind] = 'Y'";
+    /// <summary>The size of client_uid; the legacy varchar(28) parameter cut a longer value to it before comparing.</summary>
+    private const int ClientUserIdLength = 28;
 
-    public Task<IReadOnlyList<CherwellClientOption>> GetCherwellClientsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<CherwellClientOption>($"{ClientSelect} ORDER BY [client_name], [client_uid];", ct: ct);
+    public async Task<IReadOnlyList<CherwellClientOption>> GetCherwellClientsAsync(CancellationToken ct = default) =>
+        await ActiveCherwellClients()
+            .OrderBy(c => c.ClientName)
+            .ThenBy(c => c.ClientUserId)
+            .Select(c => new CherwellClientOption(c.ClientId, c.ClientUserId.TrimEnd(), c.ClientName!.TrimEnd(), c.LocationPrefix.TrimEnd()))
+            .ToListAsync(ct);
 
-    public async Task<CherwellClientOption?> FindCherwellClientAsync(int clientId, string clientUid, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<CherwellClientOption>(
-            $"{ClientSelect} AND [client_id] = @clientId AND [client_uid] = @clientUid;",
-            new { clientId, clientUid = Uid(clientUid) },
-            ct: ct)).FirstOrDefault();
+    public async Task<CherwellClientOption?> FindCherwellClientAsync(int clientId, string clientUid, CancellationToken ct = default)
+    {
+        var clientUserId = TruncateClientUserId(clientUid);
+        return (await ActiveCherwellClients()
+                .Where(c => c.ClientId == clientId && c.ClientUserId == clientUserId)
+                .Select(c => new CherwellClientOption(c.ClientId, c.ClientUserId.TrimEnd(), c.ClientName!.TrimEnd(), c.LocationPrefix.TrimEnd()))
+                .ToListAsync(ct))
+            .FirstOrDefault();
+    }
 
-    public Task<IReadOnlyList<SiteLookupCodeDto>> GetSiteStatusesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteLookupCodeDto>(
-            "SELECT RTRIM([status_cd]) AS Code, RTRIM(ISNULL([status_desc], '')) AS Description, 'N' AS DefaultInd " +
-            "FROM [dbo].[status] WHERE [status_type_ind] = 'SITE' AND [active_ind] = 'Y' ORDER BY [status_cd];",
-            ct: ct);
+    public async Task<IReadOnlyList<SiteLookupCodeDto>> GetSiteStatusesAsync(CancellationToken ct = default) =>
+        await context.Set<Status>()
+            .Where(s => s.StatusTypeInd == "SITE" && s.ActiveInd == "Y")
+            .OrderBy(s => s.StatusCd)
+            .Select(s => new SiteLookupCodeDto(s.StatusCd.TrimEnd(), s.StatusDesc.TrimEnd(), "N"))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<SiteLookupCodeDto>> GetSiteTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteLookupCodeDto>(
-            "SELECT RTRIM([site_type_cd]) AS Code, RTRIM(ISNULL([site_type_desc], '')) AS Description, 'N' AS DefaultInd " +
-            "FROM [dbo].[site_type] WHERE [active_ind] = 'Y' ORDER BY [site_type_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<SiteLookupCodeDto>> GetSiteTypesAsync(CancellationToken ct = default) =>
+        await context.Set<SiteType>()
+            .Where(t => t.ActiveIndicator == "Y")
+            .OrderBy(t => t.SiteTypeDescription)
+            .Select(t => new SiteLookupCodeDto(t.SiteTypeCode.TrimEnd(), t.SiteTypeDescription.TrimEnd(), "N"))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<SiteLookupCodeDto>> GetClientStatusesAsync(int clientId, string clientUid, CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteLookupCodeDto>(
-            "SELECT RTRIM(s.[status_cd]) AS Code, RTRIM(ISNULL(s.[status_desc], '')) AS Description, ISNULL(RTRIM(css.[default_ind]), 'N') AS DefaultInd " +
-            "FROM [dbo].[status] s INNER JOIN [dbo].[client_site_status] css " +
-            "ON s.[status_cd] = css.[status_cd] AND s.[status_type_ind] = css.[status_type_ind] " +
-            "WHERE css.[client_id] = @clientId AND css.[client_uid] = @clientUid AND s.[status_type_ind] = 'SITE' " +
-            "AND s.[active_ind] = 'Y' AND css.[active_ind] = 'Y' ORDER BY s.[status_cd];",
-            new { clientId, clientUid = Uid(clientUid) },
-            ct: ct);
+    /// <summary>The active site statuses that are active for the client, with the client's default flag.</summary>
+    public async Task<IReadOnlyList<SiteLookupCodeDto>> GetClientStatusesAsync(int clientId, string clientUid, CancellationToken ct = default) =>
+        await (
+                from status in context.Set<Status>()
+                join clientStatus in context.Set<ClientSiteStatus>()
+                    on new { status.StatusCd, status.StatusTypeInd } equals new { clientStatus.StatusCd, clientStatus.StatusTypeInd }
+                where clientStatus.ClientId == clientId
+                      && clientStatus.ClientUid == clientUid
+                      && status.StatusTypeInd == "SITE"
+                      && status.ActiveInd == "Y"
+                      && clientStatus.ActiveInd == "Y"
+                orderby status.StatusCd
+                select new SiteLookupCodeDto(status.StatusCd.TrimEnd(), status.StatusDesc.TrimEnd(), clientStatus.DefaultInd.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<SiteLookupCodeDto>> GetClientTypesAsync(int clientId, string clientUid, CancellationToken ct = default) =>
-        dapper.QueryAsync<SiteLookupCodeDto>(
-            "SELECT RTRIM(st.[site_type_cd]) AS Code, RTRIM(ISNULL(st.[site_type_desc], '')) AS Description, ISNULL(RTRIM(cst.[default_ind]), 'N') AS DefaultInd " +
-            "FROM [dbo].[site_type] st INNER JOIN [dbo].[client_site_type] cst ON st.[site_type_cd] = cst.[site_type_cd] " +
-            "WHERE cst.[client_id] = @clientId AND cst.[client_uid] = @clientUid AND st.[active_ind] = 'Y' AND cst.[active_ind] = 'Y' " +
-            "ORDER BY st.[site_type_desc];",
-            new { clientId, clientUid = Uid(clientUid) },
-            ct: ct);
+    /// <summary>The active site types that are active for the client, with the client's default flag.</summary>
+    public async Task<IReadOnlyList<SiteLookupCodeDto>> GetClientTypesAsync(int clientId, string clientUid, CancellationToken ct = default)
+    {
+        var clientUserId = TruncateClientUserId(clientUid);
+        return await (
+                from siteType in context.Set<SiteType>()
+                join clientType in context.Set<ClientSiteType>() on siteType.SiteTypeCode equals clientType.SiteTypeCd
+                where clientType.ClientId == clientId
+                      && clientType.ClientUid == clientUserId
+                      && siteType.ActiveIndicator == "Y"
+                      && clientType.ActiveInd == "Y"
+                orderby siteType.SiteTypeDescription
+                select new SiteLookupCodeDto(siteType.SiteTypeCode.TrimEnd(), siteType.SiteTypeDescription.TrimEnd(), clientType.DefaultInd.TrimEnd()))
+            .ToListAsync(ct);
+    }
 
-    private static DbString Uid(string value) => new() { Value = value, IsAnsi = true, Length = 28 };
+    private IQueryable<CherwellApprovedClient> ActiveCherwellClients() =>
+        context.Set<CherwellApprovedClient>().Where(c => c.ActiveIndicator == "Y");
+
+    private static string TruncateClientUserId(string value) => value is { Length: > ClientUserIdLength } ? value[..ClientUserIdLength] : value;
 }

@@ -6,6 +6,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.Application.Setup.Services.Setup;
@@ -26,7 +27,12 @@ public sealed class OperationMasterService(
 {
     public const int NameMaxLength = 50;
 
-    public Task<IReadOnlyList<OperationDto>> GetAllAsync(CancellationToken ct = default) => queries.GetOperationsAsync(ct);
+    public Task<PagedResult<OperationDto>> GetPageAsync(PageRequest request, bool includeMenuOperations, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var page = request.Normalize();
+        return queries.GetOperationPageAsync(page.Search, includeMenuOperations, page.Page, page.PageSize, ct);
+    }
 
     public async Task<Result<OperationDto>> GetAsync(int operId, CancellationToken ct = default)
     {

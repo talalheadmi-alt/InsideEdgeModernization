@@ -1,21 +1,38 @@
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Dapper;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
 /// <summary>
-/// Parameterized SQL over dbo.cc_ship_method (no primary key) and its lookups. Rows are matched on
-/// client_id, ISNULL(contract_cd, '') and ship_cd, the WHERE clause of the legacy generic form; an empty contract is
-/// written as NULL like the legacy INSERT did.
+/// Data access for dbo.cc_ship_method (no primary key) and its lookups. Rows are matched on client_id,
+/// ISNULL(contract_cd, '') and ship_cd, the WHERE clause of the legacy generic form; an empty contract is written as NULL
+/// like the legacy INSERT did. The lookups are LINQ queries; the cc_ship_method statements stay inline SQL (see
+/// <see cref="MarkupKey"/>).
 /// </summary>
-public sealed class CcShipMethodQueries(IDapperContext dapper) : ICcShipMethodQueries
+public sealed class CcShipMethodQueries(IDapperContext dapper, AppDbContext context) : ICcShipMethodQueries
 {
-    private const string KeyCondition =
-        "[client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd";
+    /// <summary>
+    /// Raw SQL kept for cc_ship_method: contract_cd holds NULL for "every contract" but the generated CcShipMethod key
+    /// maps it non-nullable, so EF would drop the ISNULL and could neither match, read nor insert the NULL rows.
+    /// </summary>
+    internal const string MarkupKey = "[client_id] = @clientId AND ISNULL([contract_cd], '') = @contractCd AND [ship_cd] = @shipCd";
+
+    private const string CountMarkup = "SELECT COUNT(*) FROM [dbo].[cc_ship_method] WHERE " + MarkupKey + ";";
+
+    private const string InsertMarkup =
+        "INSERT INTO [dbo].[cc_ship_method] ([client_id], [contract_cd], [ship_cd], [markup_pct], [last_update_userid], [last_update_dt]) " +
+        "VALUES (@clientId, @contractValue, @shipCd, @markupPct, @userId, @updatedAt);";
+
+    private const string UpdateMarkup =
+        "UPDATE [dbo].[cc_ship_method] SET [markup_pct] = @markupPct, [last_update_userid] = @userId, [last_update_dt] = @updatedAt " +
+        "WHERE " + MarkupKey + " AND [curr_timestamp] = @rowVersion;";
 
     public async Task<bool> ExistsAsync(CcShipMethodKey key, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM [dbo].[cc_ship_method] WHERE {KeyCondition};", KeyParameters(key), ct: ct) > 0;
+        await dapper.ExecuteScalarAsync<int>(CountMarkup, KeyParameters(key), ct: ct) > 0;
 
     public Task<int> InsertAsync(CcShipMethodKey key, decimal markupPct, int lastUpdateUserId, DateTime lastUpdateDt, CancellationToken ct = default)
     {
@@ -24,11 +41,7 @@ public sealed class CcShipMethodQueries(IDapperContext dapper) : ICcShipMethodQu
         parameters.Add("markupPct", markupPct, System.Data.DbType.Decimal, precision: 5, scale: 2);
         parameters.Add("userId", lastUpdateUserId);
         parameters.Add("updatedAt", lastUpdateDt, System.Data.DbType.DateTime);
-        return dapper.ExecuteAsync(
-            "INSERT INTO [dbo].[cc_ship_method] ([client_id], [contract_cd], [ship_cd], [markup_pct], [last_update_userid], [last_update_dt]) " +
-            "VALUES (@clientId, @contractValue, @shipCd, @markupPct, @userId, @updatedAt);",
-            parameters,
-            ct: ct);
+        return dapper.ExecuteAsync(InsertMarkup, parameters, ct: ct);
     }
 
     public Task<int> UpdateMarkupAsync(
@@ -39,50 +52,42 @@ public sealed class CcShipMethodQueries(IDapperContext dapper) : ICcShipMethodQu
         parameters.Add("userId", lastUpdateUserId);
         parameters.Add("updatedAt", lastUpdateDt, System.Data.DbType.DateTime);
         parameters.Add("rowVersion", rowVersion, System.Data.DbType.Binary, size: 8);
-        return dapper.ExecuteAsync(
-            "UPDATE [dbo].[cc_ship_method] SET [markup_pct] = @markupPct, [last_update_userid] = @userId, [last_update_dt] = @updatedAt " +
-            $"WHERE {KeyCondition} AND [curr_timestamp] = @rowVersion;",
-            parameters,
-            ct: ct);
+        return dapper.ExecuteAsync(UpdateMarkup, parameters, ct: ct);
     }
 
-    public async Task<bool> ClientExistsAsync(int clientId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM [dbo].[client] WHERE [client_id] = @clientId;", new { clientId }, ct: ct) > 0;
+    public Task<bool> ClientExistsAsync(int clientId, CancellationToken ct = default) =>
+        context.Set<Client>().AnyAsync(c => c.ClientId == clientId, ct);
 
-    public async Task<bool> ContractExistsAsync(int clientId, string contractCd, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM [dbo].[client_contract] WHERE [client_id] = @clientId AND [contract_cd] = @contractCd;",
-            new { clientId, contractCd = Ansi(contractCd, 18) },
-            ct: ct) > 0;
+    public Task<bool> ContractExistsAsync(int clientId, string contractCd, CancellationToken ct = default) =>
+        context.Set<ClientContract>().AnyAsync(c => c.ClientId == clientId && c.ContractCode == contractCd, ct);
 
-    public async Task<bool> ShipMethodExistsAsync(string shipCd, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM [dbo].[ship_method] WHERE [ship_cd] = @shipCd;", new { shipCd = Ansi(shipCd, 3) }, ct: ct) > 0;
+    public Task<bool> ShipMethodExistsAsync(string shipCd, CancellationToken ct = default) =>
+        context.Set<ShipMethod>().AnyAsync(m => m.ShipCd == shipCd, ct);
 
     /// <summary>Legacy SQL_CLIENT_ID: active clients ordered by id.</summary>
-    public Task<IReadOnlyList<ShipMarkupClientOption>> GetClientsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<ShipMarkupClientOption>(
-            "SELECT [client_id] AS ClientId, RTRIM(ISNULL([client_name], '')) AS ClientName FROM [dbo].[client] " +
-            "WHERE [active_ind] = 'Y' ORDER BY [client_id], [client_name];",
-            ct: ct);
+    public async Task<IReadOnlyList<ShipMarkupClientOption>> GetClientsAsync(CancellationToken ct = default) =>
+        await context.Set<Client>()
+            .Where(c => c.ActiveIndicator == "Y")
+            .OrderBy(c => c.ClientId)
+            .ThenBy(c => c.ClientName)
+            .Select(c => new ShipMarkupClientOption(c.ClientId, c.ClientName.TrimEnd()))
+            .ToListAsync(ct);
 
     /// <summary>Legacy SQL_CONTRACT_NAME: contracts of active clients, optionally of one client.</summary>
-    public Task<IReadOnlyList<ShipMarkupContractOption>> GetContractsAsync(int? clientId, CancellationToken ct = default) =>
-        dapper.QueryAsync<ShipMarkupContractOption>(
-            "SELECT cc.[client_id] AS ClientId, RTRIM(ISNULL(c.[client_name], '')) AS ClientName, RTRIM(cc.[contract_cd]) AS ContractCd, " +
-            "cc.[contract_name] AS ContractName " +
-            "FROM [dbo].[client_contract] cc INNER JOIN [dbo].[client] c ON c.[client_id] = cc.[client_id] " +
-            "WHERE c.[active_ind] = 'Y' AND (@clientId IS NULL OR cc.[client_id] = @clientId) " +
-            "ORDER BY cc.[client_id], c.[client_name], cc.[contract_cd];",
-            new { clientId },
-            ct: ct);
+    public async Task<IReadOnlyList<ShipMarkupContractOption>> GetContractsAsync(int? clientId, CancellationToken ct = default) =>
+        await (from contract in context.Set<ClientContract>()
+               join client in context.Set<Client>() on contract.ClientId equals client.ClientId
+               where client.ActiveIndicator == "Y" && (clientId == null || contract.ClientId == clientId)
+               orderby contract.ClientId, client.ClientName, contract.ContractCode
+               select new ShipMarkupContractOption(contract.ClientId, client.ClientName.TrimEnd(), contract.ContractCode.TrimEnd(), contract.ContractName))
+            .ToListAsync(ct);
 
     /// <summary>Legacy SQL_ALL_SHIP_TO_CODE: every shipping method.</summary>
-    public Task<IReadOnlyList<ShipMarkupMethodOption>> GetShipMethodsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<ShipMarkupMethodOption>(
-            "SELECT RTRIM([ship_cd]) AS ShipCd, RTRIM(ISNULL([ship_desc], '')) AS ShipDesc, RTRIM([carrier_cd]) AS CarrierCd, " +
-            "ISNULL(RTRIM([active_ind]), 'N') AS ActiveInd FROM [dbo].[ship_method] ORDER BY [ship_cd];",
-            ct: ct);
+    public async Task<IReadOnlyList<ShipMarkupMethodOption>> GetShipMethodsAsync(CancellationToken ct = default) =>
+        await context.Set<ShipMethod>()
+            .OrderBy(m => m.ShipCd)
+            .Select(m => new ShipMarkupMethodOption(m.ShipCd.TrimEnd(), m.ShipDesc.TrimEnd(), m.CarrierCd!.TrimEnd(), m.ActiveInd.TrimEnd()))
+            .ToListAsync(ct);
 
     private static DynamicParameters KeyParameters(CcShipMethodKey key)
     {

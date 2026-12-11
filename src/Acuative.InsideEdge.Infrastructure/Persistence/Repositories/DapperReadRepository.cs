@@ -16,6 +16,9 @@ public class DapperReadRepository<TEntity>(AppDbContext context, IDapperContext 
 
     protected virtual IReadOnlyList<DefaultFilter> DefaultFilters => [];
 
+    /// <summary>Properties of the legacy list order (its ORDER BY) when it differs from the key order; the keys follow as tie-breakers.</summary>
+    protected virtual IReadOnlyList<string> DefaultOrder => [];
+
     public virtual async Task<Result<PagedResult<TDto>>> GetPageAsync<TDto>(PageRequest request, CancellationToken ct = default)
         where TDto : class
     {
@@ -69,7 +72,12 @@ public class DapperReadRepository<TEntity>(AppDbContext context, IDapperContext 
             conditions.Add($"{column.QuotedName} = @{parameter}");
         }
 
-        var orderBy = map.KeyColumns.Select(c => c.QuotedName + " ASC").ToList();
+        var orderBy = DefaultOrder
+            .Select(name => (map.FindByProperty(name) ?? throw new InvalidOperationException($"{name} is not a mapped property of {typeof(TEntity).Name}.")).QuotedName)
+            .Concat(map.KeyColumns.Select(c => c.QuotedName))
+            .Distinct(StringComparer.Ordinal)
+            .Select(name => name + " ASC")
+            .ToList();
         if (request.SortBy is { } sortBy)
         {
             var column = map.FindByProperty(sortBy);

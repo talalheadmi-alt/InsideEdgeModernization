@@ -6,6 +6,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.Application.Setup.Services.Setup;
@@ -30,7 +31,12 @@ public sealed class RoleService(
     public const int CommentsMaxLength = 1000;
     public const string Screen = "Role Master";
 
-    public Task<IReadOnlyList<RoleDto>> GetAllAsync(CancellationToken ct = default) => queries.GetRolesAsync(ct);
+    public Task<PagedResult<RoleDto>> GetPageAsync(PageRequest request, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var page = request.Normalize();
+        return queries.GetRolePageAsync(page.Search, page.Page, page.PageSize, ct);
+    }
 
     public async Task<Result<RoleDto>> GetAsync(int roleId, CancellationToken ct = default)
     {

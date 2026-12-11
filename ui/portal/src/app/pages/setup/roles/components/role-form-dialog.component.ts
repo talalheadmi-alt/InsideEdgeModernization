@@ -39,6 +39,9 @@ function trimmedOrNull(value: string): string | null {
   return text ? text : null;
 }
 
+/** Legacy message 10002 ({0} = Role). */
+export const SAVE_ROLE_MESSAGE = 'Do you want to save the role?';
+
 /** Add or edit one role (read-only without Update). Fields and rules of legacy Security\RoleMaster.cs. */
 @Component({
   selector: 'app-role-form-dialog',
@@ -146,6 +149,15 @@ export class RoleFormDialogComponent implements OnInit {
       return;
     }
     this.formError.set(null);
+    // Legacy RoleMaster asks message 10002 (SAVE_MESS) before saving; No leaves the form as it is.
+    this.confirmations
+      .confirm({ title: 'Save changes?', message: SAVE_ROLE_MESSAGE, confirmLabel: 'Save' })
+      .pipe(filter(Boolean), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.persist());
+  }
+
+  /** Sends the validated form to the API. */
+  private persist(): void {
     this.conflict.set(false);
     const payload = this.buildPayload();
     const record = this.record();

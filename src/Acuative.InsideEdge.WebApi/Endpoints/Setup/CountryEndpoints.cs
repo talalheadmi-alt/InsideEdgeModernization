@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class CountryEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{countryCode}", DeleteAsync)
-            .WithName("DeleteCountry")
-            .WithSummary("Deactivate a Country Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.Country, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<CountryDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class CountryEndpoints : IEndpointGroup
     private static async Task<Results<Ok<CountryDto>, ProblemHttpResult>> UpdateAsync(
         string countryCode, UpdateCountryRequest request, ICountryService service, CancellationToken ct) =>
         (await service.UpdateAsync([countryCode], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string countryCode, [FromHeader(Name = "If-Match")] string? ifMatch, ICountryService service, CancellationToken ct) =>
-        (await service.DeleteAsync([countryCode], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

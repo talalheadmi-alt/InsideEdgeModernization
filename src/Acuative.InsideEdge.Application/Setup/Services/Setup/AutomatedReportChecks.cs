@@ -154,7 +154,7 @@ internal static partial class AutomatedReportChecks
     public static string Format(string message, params object[] values) => string.Format(CultureInfo.CurrentCulture, message, values);
 
     /// <summary>Legacy rule: every non-blank address of the ';' separated list must be an e-mail address.</summary>
-    private static void CheckEmails(FieldErrors errors, string field, string? value)
+    internal static void CheckEmails(FieldErrors errors, string field, string? value)
     {
         if (value is null)
         {

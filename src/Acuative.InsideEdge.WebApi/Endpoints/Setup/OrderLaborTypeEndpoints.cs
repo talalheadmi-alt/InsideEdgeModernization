@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class OrderLaborTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{orderLaborTypeCd}", DeleteAsync)
-            .WithName("DeleteOrderLaborType")
-            .WithSummary("Deactivate a Labor Ticket Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.OrderLaborType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<OrderLaborTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class OrderLaborTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<OrderLaborTypeDto>, ProblemHttpResult>> UpdateAsync(
         string orderLaborTypeCd, UpdateOrderLaborTypeRequest request, IOrderLaborTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([orderLaborTypeCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string orderLaborTypeCd, [FromHeader(Name = "If-Match")] string? ifMatch, IOrderLaborTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([orderLaborTypeCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

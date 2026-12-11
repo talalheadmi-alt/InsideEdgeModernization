@@ -10,3 +10,11 @@ export const AUTH_RETRIED = new HttpContextToken<boolean>(() => false);
 export function handledErrors(context: HttpContext = new HttpContext()): HttpContext {
   return context.set(SKIP_ERROR_TOAST, true);
 }
+
+/** Set on a background request (token refresh, polling) so the top loading bar ignores it. */
+export const SKIP_LOADING_BAR = new HttpContextToken<boolean>(() => false);
+
+/** Context for background requests that should not show the top loading bar. */
+export function backgroundRequest(context: HttpContext = new HttpContext()): HttpContext {
+  return context.set(SKIP_LOADING_BAR, true);
+}

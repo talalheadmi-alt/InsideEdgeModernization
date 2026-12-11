@@ -3,6 +3,7 @@ using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
 using Acuative.InsideEdge.Application.Setup.Contracts;
 using Acuative.InsideEdge.Application.Setup.Services.Setup;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
@@ -57,6 +58,61 @@ public sealed class SecurityServiceTests
     private static string[] Errors(Result result, string field) => result.Error.ValidationErrors![field];
 
     private static string[] Errors<T>(Result<T> result, string field) => result.Error.ValidationErrors![field];
+
+    // ---- Lists (server-side pages) ----
+
+    [Fact]
+    public async Task The_role_list_is_paged_by_name_and_searched_by_id_name_or_description()
+    {
+        _db.AddRole(3, "Billing");
+
+        var first = await Roles().GetPageAsync(new PageRequest { Page = 1, PageSize = 2 });
+        Assert.Equal(3, first.TotalCount);
+        Assert.Equal(["Administrator", "Billing"], first.Items.Select(r => r.RoleName));
+
+        var second = await Roles().GetPageAsync(new PageRequest { Page = 2, PageSize = 2 });
+        Assert.Equal(["Clerk"], second.Items.Select(r => r.RoleName));
+
+        var byName = await Roles().GetPageAsync(new PageRequest { Search = "  cler " });
+        Assert.Equal([ClerkRole], byName.Items.Select(r => r.RoleId));
+
+        var byId = await Roles().GetPageAsync(new PageRequest { Search = "1" });
+        Assert.Equal([AdminRole], byId.Items.Select(r => r.RoleId));
+    }
+
+    [Fact]
+    public async Task A_page_out_of_range_is_clamped()
+    {
+        var page = await Menus().GetPageAsync(new PageRequest { Page = 0, PageSize = 100_000 });
+
+        Assert.Equal(1, page.Page);
+        Assert.Equal(PageRequest.MaxPageSize, page.PageSize);
+        Assert.Equal(page.TotalCount, page.Items.Count);
+    }
+
+    [Fact]
+    public async Task The_menu_list_is_searched_by_name_or_parent_name()
+    {
+        var byParent = await Menus().GetPageAsync(new PageRequest { Search = "system" });
+
+        Assert.Contains(byParent.Items, m => m.MenuName == LegacyMenus.RoleMaster);
+        Assert.Contains(byParent.Items, m => m.MenuName == "System");
+        Assert.DoesNotContain(byParent.Items, m => m.MenuName == "Site Search");
+    }
+
+    [Fact]
+    public async Task The_operation_list_leaves_out_the_menus_own_operations_unless_asked()
+    {
+        var withoutMenus = await Operations().GetPageAsync(new PageRequest(), includeMenuOperations: false);
+        var withMenus = await Operations().GetPageAsync(new PageRequest(), includeMenuOperations: true);
+
+        Assert.DoesNotContain(withoutMenus.Items, o => o.IsMenuOperation);
+        Assert.Contains(withoutMenus.Items, o => o.OperName == "SiteDelete");
+        Assert.True(withMenus.TotalCount >= withoutMenus.TotalCount);
+
+        var search = await Operations().GetPageAsync(new PageRequest { Search = "sitedel" }, includeMenuOperations: true);
+        Assert.Equal([5001], search.Items.Select(o => o.OperId));
+    }
 
     // ---- Role Master ----
 

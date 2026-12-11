@@ -1,0 +1,8 @@
+# Generic maintenance tables (legacy GenericMaintanceForm grids).
+ValueNotInList|Select a {PropertyName} from the list.|Legacy combo columns only offer the values of their BusinessData.xml list.
+InvalidTime|Please Enter Valid Time.|5020: Due Time of Appointment Types (mask ##:##:##).
+GlAccountTypeCodeInvalid|Enter a four-digit GL Acct Type Cd.|5026 (INVALID_GL): Client Account Types, GL mask 0000 with fewer than 4 digits.
+EndDateBeforeStartDate|End Date should be greater than Start Date.|5017 (INVALIDDATE): Billing Periods and Payroll Schedules.
+InvalidWebAddress|Enter a valid web address.|8014: Web Address of Shipping Carriers.
+NumberOutOfRange|Enter a number between {0} and {1}.|5030 (INVALID_INTEGER) / 5036: numeric columns of the generic grids (digits only, smallint or tinyint).
+NumberNotNegative|Enter a number of 0 or more.|Generic grids remove "-" from numeric and price columns.

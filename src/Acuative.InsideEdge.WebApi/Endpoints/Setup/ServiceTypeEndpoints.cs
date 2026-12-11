@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class ServiceTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{serviceTypeCd}", DeleteAsync)
-            .WithName("DeleteServiceType")
-            .WithSummary("Deactivate a Service Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.ServiceType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<ServiceTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class ServiceTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<ServiceTypeDto>, ProblemHttpResult>> UpdateAsync(
         string serviceTypeCd, UpdateServiceTypeRequest request, IServiceTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([serviceTypeCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string serviceTypeCd, [FromHeader(Name = "If-Match")] string? ifMatch, IServiceTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([serviceTypeCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

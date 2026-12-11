@@ -7,10 +7,12 @@ using FluentValidation;
 namespace Acuative.InsideEdge.Application.Setup.Services.Setup;
 
 public sealed class CcRptShippedService(
+    IBusinessDataStore businessData,
     IUnitOfWork unitOfWork,
     IReadRepository<CcRptShipped> reader,
     IValidator<CreateCcRptShippedRequest> createValidator,
     IValidator<UpdateCcRptShippedRequest> updateValidator)
     : GenericService<CcRptShipped, CcRptShippedDto, CreateCcRptShippedRequest, UpdateCcRptShippedRequest>(unitOfWork, reader, createValidator, updateValidator), ICcRptShippedService
 {
+    protected override IBusinessDataStore BusinessData => businessData;
 }

@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class ConfirmedApptmtEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{confirmedApptmtInd}", DeleteAsync)
-            .WithName("DeleteConfirmedApptmt")
-            .WithSummary("Deactivate a Appointment Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.ConfirmedApptmt, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<ConfirmedApptmtDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class ConfirmedApptmtEndpoints : IEndpointGroup
     private static async Task<Results<Ok<ConfirmedApptmtDto>, ProblemHttpResult>> UpdateAsync(
         string confirmedApptmtInd, UpdateConfirmedApptmtRequest request, IConfirmedApptmtService service, CancellationToken ct) =>
         (await service.UpdateAsync([confirmedApptmtInd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string confirmedApptmtInd, [FromHeader(Name = "If-Match")] string? ifMatch, IConfirmedApptmtService service, CancellationToken ct) =>
-        (await service.DeleteAsync([confirmedApptmtInd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

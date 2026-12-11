@@ -2,128 +2,156 @@ using System.Data;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Dapper;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
 /// <summary>
-/// Parameterized SQL of the Maintain > System > Security screens over the legacy tables role, menu, operation,
-/// role_oper_perm and role_emp (shared with the running WinForms application; no schema change). Menu and operation
-/// writes call the legacy usp_security_i_u_menu_operation so the rows look like the WinForms ones; the role and
-/// permission statements are the legacy RoleComponent / usp_u_assign_permission / usp_employee_role statements,
-/// parameterized and matching curr_timestamp where the row has one.
+/// Queries of the Maintain > System > Security screens over the legacy tables role, menu, operation, role_oper_perm
+/// and role_emp (shared with the running WinForms application; no schema change). Reads and role/permission writes are
+/// LINQ on the tables EF maps; menu and operation writes call the legacy usp_security_i_u_menu_operation so the rows
+/// look like the WinForms ones. Text values are cut to the column length first, as the fixed-length varchar parameters
+/// of the legacy statements did.
 /// </summary>
-public sealed class SecurityQueries(IDapperContext dapper) : ISecurityQueries, ISecurityStore
+public sealed class SecurityQueries(IDapperContext dapper, AppDbContext context) : ISecurityQueries, ISecurityStore
 {
-    private const string UserName =
-        "(SELECT CONVERT(varchar(11), u.[emp_id]) + ' - ' + RTRIM(u.[emp_last_name]) + ', ' + RTRIM(u.[emp_first_name]) FROM [dbo].[employee] u WHERE u.[emp_id] = {0}.[last_update_userid])";
-
-    private const string RoleSelect =
-        "SELECT CAST(r.[role_id] AS int) AS RoleId, RTRIM(r.[role_name]) AS RoleName, r.[role_desc] AS RoleDesc, r.[comments] AS Comments, " +
-        "r.[active_ind] AS ActiveInd, r.[last_update_userid] AS LastUpdateUserId, r.[last_update_dt] AS LastUpdateDt, " +
-        "{0} AS LastUpdateUserName, r.[curr_timestamp] AS RowVersion, " +
-        "(SELECT COUNT(*) FROM [dbo].[role_emp] re WHERE re.[role_id] = r.[role_id]) AS EmployeeCount FROM [dbo].[role] r ";
-
-    private const string MenuSelect =
-        "SELECT CAST(m.[menu_id] AS int) AS MenuId, RTRIM(m.[menu_name]) AS MenuName, m.[menu_desc] AS MenuDesc, RTRIM(m.[display_menu_name]) AS DisplayMenuName, " +
-        "CAST(m.[parent_menu_id] AS int) AS ParentMenuId, RTRIM(p.[menu_name]) AS ParentMenuName, m.[active_ind] AS ActiveInd, m.[display_ind] AS DisplayInd, " +
-        "m.[last_update_userid] AS LastUpdateUserId, m.[last_update_dt] AS LastUpdateDt, {0} AS LastUpdateUserName, m.[curr_timestamp] AS RowVersion, " +
-        "(SELECT COUNT(*) FROM [dbo].[menu] c WHERE c.[parent_menu_id] = m.[menu_id] AND c.[menu_id] <> m.[menu_id]) AS ChildCount " +
-        "FROM [dbo].[menu] m LEFT JOIN [dbo].[menu] p ON p.[menu_id] = m.[parent_menu_id] ";
-
-    private const string OperationSelect =
-        "SELECT o.[oper_id] AS OperId, CAST(o.[menu_id] AS int) AS MenuId, RTRIM(m.[menu_name]) AS MenuName, RTRIM(o.[oper_name]) AS OperName, " +
-        "ISNULL(o.[active_ind], 'N') AS ActiveInd, o.[last_update_userid] AS LastUpdateUserId, o.[last_update_dt] AS LastUpdateDt, {0} AS LastUpdateUserName, " +
-        "o.[curr_timestamp] AS RowVersion, CAST(CASE WHEN o.[oper_name] = m.[menu_name] THEN 1 ELSE 0 END AS bit) AS IsMenuOperation " +
-        "FROM [dbo].[operation] o INNER JOIN [dbo].[menu] m ON m.[menu_id] = o.[menu_id] ";
-
-    private const string EmployeeColumns =
-        "SELECT DISTINCT e.[emp_id] AS EmployeeId, RTRIM(e.[emp_first_name]) AS FirstName, RTRIM(e.[emp_last_name]) AS LastName, " +
-        "RTRIM(t.[emp_type_cd]) AS EmployeeTypeCode, RTRIM(e.[emp_title_cd]) AS EmployeeTitleCode, e.[active_ind] AS ActiveIndicator " +
-        "FROM [dbo].[employee] e LEFT JOIN [dbo].[emp_emp_type] t ON t.[emp_id] = e.[emp_id] ";
-
     private const string MenuOperationProcedure = "dbo.usp_security_i_u_menu_operation";
 
     // ---- Roles ----
 
-    public Task<IReadOnlyList<RoleDto>> GetRolesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<RoleDto>(string.Format(RoleSelect, string.Format(UserName, "r")) + "ORDER BY r.[role_name];", ct: ct);
+    public async Task<IReadOnlyList<RoleDto>> GetRolesAsync(CancellationToken ct = default) =>
+        await SelectRoles(context.Set<Role>().OrderBy(r => r.RoleName)).ToListAsync(ct);
 
-    public async Task<RoleDto?> FindRoleAsync(int roleId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<RoleDto>(string.Format(RoleSelect, string.Format(UserName, "r")) + "WHERE r.[role_id] = @roleId;", new { roleId }, ct: ct)).FirstOrDefault();
+    public Task<PagedResult<RoleDto>> GetRolePageAsync(string? search, int page, int pageSize, CancellationToken ct = default)
+    {
+        IQueryable<Role> roles = context.Set<Role>();
+        if (search is not null)
+        {
+            var id = IdOf(search, short.MaxValue);
+            roles = roles.Where(r => r.RoleId == id || r.RoleName.Contains(search) || (r.RoleDescription != null && r.RoleDescription.Contains(search)));
+        }
 
-    public async Task<bool> RoleNameExistsAsync(string roleName, int? excludeRoleId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>(
-            "SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[role] WHERE [role_name] = @name AND (@exclude IS NULL OR [role_id] <> @exclude)) THEN 1 ELSE 0 END;",
-            new { name = Ansi(roleName, 50), exclude = excludeRoleId },
-            ct: ct) == 1;
+        return PageAsync(SelectRoles(roles.OrderBy(r => r.RoleName).ThenBy(r => r.RoleId)), page, pageSize, ct);
+    }
 
-    public Task<IReadOnlyList<RoleOption>> GetRoleOptionsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<RoleOption>(
-            "SELECT CAST([role_id] AS int) AS RoleId, RTRIM([role_name]) AS RoleName, [role_desc] AS RoleDesc, [active_ind] AS ActiveInd FROM [dbo].[role] ORDER BY [role_name];",
-            ct: ct);
+    public Task<RoleDto?> FindRoleAsync(int roleId, CancellationToken ct = default) =>
+        SelectRoles(context.Set<Role>().Where(r => r.RoleId == SmallintKey(roleId))).FirstOrDefaultAsync(ct);
 
+    public Task<bool> RoleNameExistsAsync(string roleName, int? excludeRoleId, CancellationToken ct = default)
+    {
+        var name = Cut(roleName, 50);
+        return context.Set<Role>().AnyAsync(r => r.RoleName == name && (SmallintKey(excludeRoleId) == null || r.RoleId != SmallintKey(excludeRoleId)), ct);
+    }
+
+    public async Task<IReadOnlyList<RoleOption>> GetRoleOptionsAsync(CancellationToken ct = default) =>
+        await context.Set<Role>()
+            .OrderBy(r => r.RoleName)
+            .Select(r => new RoleOption { RoleId = r.RoleId, RoleName = r.RoleName.TrimEnd(), RoleDesc = r.RoleDescription, ActiveInd = r.ActiveIndicator })
+            .ToListAsync(ct);
+
+    /// <summary>The role, then a permission row 'N' for every operation, both stamped with the database time.</summary>
     public Task<int> InsertRoleAsync(RoleValues values, int userId, CancellationToken ct = default) =>
-        Translate(async () => (await dapper.QueryAsync<int>(
-            "DECLARE @role_id int; " +
-            "INSERT INTO [dbo].[role] ([role_name], [role_desc], [active_ind], [comments], [last_update_userid], [last_update_dt]) " +
-            "VALUES (@name, @description, @active, @comments, @userId, GETDATE()); " +
-            "SET @role_id = SCOPE_IDENTITY(); " +
-            "INSERT INTO [dbo].[role_oper_perm] ([role_id], [oper_id], [permission_ind], [last_update_userid], [last_update_dt]) " +
-            "SELECT @role_id, [oper_id], 'N', @userId, GETDATE() FROM [dbo].[operation]; " +
-            "SELECT @role_id;",
-            RoleParameters(values, userId),
-            ct: ct)).Single());
+        Translate(async () =>
+        {
+            var now = await DatabaseNowAsync(ct);
+            var role = new Role
+            {
+                RoleName = Cut(values.RoleName, 50)!,
+                RoleDescription = Cut(values.RoleDesc, 100),
+                ActiveIndicator = Cut(values.ActiveInd, 1)!,
+                Comments = Cut(values.Comments, 1000),
+                LastUpdateUserId = userId,
+                LastUpdateDateTime = now
+            };
+            await SaveAddedAsync([role], ct);
+
+            var operationIds = await context.Set<Operation>().Select(o => o.OperationId).ToListAsync(ct);
+            await SaveAddedAsync(
+                operationIds.Select(operationId => new RoleOperationPermission
+                {
+                    RoleId = role.RoleId,
+                    OperationId = operationId,
+                    PermissionInd = "N",
+                    LastUpdateUserId = userId,
+                    LastUpdateDateTime = now
+                }).ToList(),
+                ct);
+            return (int)role.RoleId;
+        });
 
     public Task UpdateRoleAsync(int roleId, RoleValues values, byte[] rowVersion, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
-            var parameters = new DynamicParameters(RoleParameters(values, userId));
-            parameters.Add("roleId", roleId);
-            parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-            var updated = await dapper.ExecuteAsync(
-                "UPDATE [dbo].[role] SET [role_name] = @name, [role_desc] = @description, [active_ind] = @active, [comments] = @comments, " +
-                "[last_update_userid] = @userId, [last_update_dt] = GETDATE() WHERE [role_id] = @roleId AND [curr_timestamp] = @rowVersion;",
-                parameters,
-                ct: ct);
+            var name = Cut(values.RoleName, 50)!;
+            var description = Cut(values.RoleDesc, 100);
+            var active = Cut(values.ActiveInd, 1)!;
+            var comments = Cut(values.Comments, 1000);
+            var updated = await context.Set<Role>()
+                .Where(r => r.RoleId == SmallintKey(roleId) && r.RowVersion == rowVersion)
+                .ExecuteUpdateAsync(
+                    setters => setters
+                        .SetProperty(r => r.RoleName, name)
+                        .SetProperty(r => r.RoleDescription, description)
+                        .SetProperty(r => r.ActiveIndicator, active)
+                        .SetProperty(r => r.Comments, comments)
+                        .SetProperty(r => r.LastUpdateUserId, userId)
+                        .SetProperty(r => r.LastUpdateDateTime, _ => DateTime.Now),
+                    ct);
             return updated > 0 ? updated : throw new ConcurrencyConflictException("The role was changed or deleted since it was read.");
         });
 
     public Task<bool> DeleteRoleAsync(int roleId, CancellationToken ct = default) =>
-        Translate(async () => await dapper.ExecuteScalarAsync<int>(
-            "DELETE FROM [dbo].[role_oper_perm] WHERE [role_id] = @roleId; " +
-            "DELETE FROM [dbo].[role_emp] WHERE [role_id] = @roleId; " +
-            "DELETE FROM [dbo].[role] WHERE [role_id] = @roleId; " +
-            "SELECT @@ROWCOUNT;",
-            new { roleId },
-            ct: ct) > 0);
+        Translate(async () =>
+        {
+            await context.Set<RoleOperationPermission>().Where(p => p.RoleId == SmallintKey(roleId)).ExecuteDeleteAsync(ct);
+            await context.Set<RoleEmployee>().Where(re => re.RoleId == SmallintKey(roleId)).ExecuteDeleteAsync(ct);
+            return await context.Set<Role>().Where(r => r.RoleId == SmallintKey(roleId)).ExecuteDeleteAsync(ct) > 0;
+        });
 
     // ---- Menus ----
 
-    public Task<IReadOnlyList<MenuMasterDto>> GetMenusAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<MenuMasterDto>(string.Format(MenuSelect, string.Format(UserName, "m")) + "ORDER BY m.[menu_name];", ct: ct);
+    public async Task<IReadOnlyList<MenuMasterDto>> GetMenusAsync(CancellationToken ct = default) =>
+        await SelectMenus(context.Set<Menu>().OrderBy(m => m.MenuName)).ToListAsync(ct);
 
-    public async Task<MenuMasterDto?> FindMenuAsync(int menuId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<MenuMasterDto>(string.Format(MenuSelect, string.Format(UserName, "m")) + "WHERE m.[menu_id] = @menuId;", new { menuId }, ct: ct)).FirstOrDefault();
+    public Task<PagedResult<MenuMasterDto>> GetMenuPageAsync(string? search, int page, int pageSize, CancellationToken ct = default)
+    {
+        var menus = SelectMenus(context.Set<Menu>());
+        if (search is not null)
+        {
+            var id = IdOf(search, short.MaxValue);
+            menus = menus.Where(m => m.MenuId == id || m.MenuName.Contains(search) || m.DisplayMenuName.Contains(search)
+                || (m.ParentMenuName != null && m.ParentMenuName.Contains(search)));
+        }
 
-    public Task<IReadOnlyList<MenuOption>> GetMenuOptionsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<MenuOption>(
-            "SELECT CAST([menu_id] AS int) AS MenuId, RTRIM(ISNULL([menu_name], '--')) AS MenuName, CAST([parent_menu_id] AS int) AS ParentMenuId FROM [dbo].[menu] ORDER BY [menu_name];",
-            ct: ct);
+        return PageAsync(menus.OrderBy(m => m.MenuName).ThenBy(m => m.MenuId), page, pageSize, ct);
+    }
 
-    public async Task<bool> MenuNameExistsAsync(string menuName, int? excludeMenuId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>(
-            "SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[menu] WHERE [menu_name] = @name AND (@exclude IS NULL OR [menu_id] <> @exclude)) THEN 1 ELSE 0 END;",
-            new { name = Ansi(menuName, 50), exclude = excludeMenuId },
-            ct: ct) == 1;
+    public Task<MenuMasterDto?> FindMenuAsync(int menuId, CancellationToken ct = default) =>
+        SelectMenus(context.Set<Menu>().Where(m => m.MenuId == SmallintKey(menuId))).FirstOrDefaultAsync(ct);
+
+    public async Task<IReadOnlyList<MenuOption>> GetMenuOptionsAsync(CancellationToken ct = default) =>
+        await context.Set<Menu>()
+            .OrderBy(m => m.MenuName)
+            .Select(m => new MenuOption { MenuId = m.MenuId, MenuName = m.MenuName.TrimEnd(), ParentMenuId = m.ParentMenuId })
+            .ToListAsync(ct);
+
+    public Task<bool> MenuNameExistsAsync(string menuName, int? excludeMenuId, CancellationToken ct = default)
+    {
+        var name = Cut(menuName, 50);
+        return context.Set<Menu>().AnyAsync(m => m.MenuName == name && (SmallintKey(excludeMenuId) == null || m.MenuId != SmallintKey(excludeMenuId)), ct);
+    }
 
     public Task<int> InsertMenuAsync(MenuValues values, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
             await dapper.ExecuteAsync(MenuOperationProcedure, MenuParameters(0, values, userId, null, "I"), CommandType.StoredProcedure, ct);
-            return await dapper.ExecuteScalarAsync<int>(
-                "SELECT CAST([menu_id] AS int) FROM [dbo].[menu] WHERE [menu_name] = @name;", new { name = Ansi(values.MenuName, 50) }, ct: ct);
+            var name = Cut(values.MenuName, 50);
+            return await context.Set<Menu>().Where(m => m.MenuName == name).Select(m => (int)m.MenuId).FirstOrDefaultAsync(ct);
         });
 
     public Task UpdateMenuAsync(int menuId, MenuValues values, byte[] rowVersion, int userId, CancellationToken ct = default) =>
@@ -142,24 +170,42 @@ public sealed class SecurityQueries(IDapperContext dapper) : ISecurityQueries, I
 
     // ---- Operations ----
 
-    public Task<IReadOnlyList<OperationDto>> GetOperationsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<OperationDto>(string.Format(OperationSelect, string.Format(UserName, "o")) + "ORDER BY m.[menu_name], o.[oper_name];", ct: ct);
+    public async Task<IReadOnlyList<OperationDto>> GetOperationsAsync(CancellationToken ct = default) =>
+        await SelectOperations(null).ToListAsync(ct);
 
-    public async Task<OperationDto?> FindOperationAsync(int operId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<OperationDto>(string.Format(OperationSelect, string.Format(UserName, "o")) + "WHERE o.[oper_id] = @operId;", new { operId }, ct: ct)).FirstOrDefault();
+    public Task<PagedResult<OperationDto>> GetOperationPageAsync(
+        string? search, bool includeMenuOperations, int page, int pageSize, CancellationToken ct = default)
+    {
+        var operations = SelectOperations(null);
+        if (!includeMenuOperations)
+        {
+            operations = operations.Where(o => !o.IsMenuOperation);
+        }
 
-    public async Task<bool> OperationNameExistsAsync(string operName, int? excludeOperId, CancellationToken ct = default) =>
-        await dapper.ExecuteScalarAsync<int>(
-            "SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[operation] WHERE [oper_name] = @name AND (@exclude IS NULL OR [oper_id] <> @exclude)) THEN 1 ELSE 0 END;",
-            new { name = Ansi(operName, 50), exclude = excludeOperId },
-            ct: ct) == 1;
+        if (search is not null)
+        {
+            var id = IdOf(search, int.MaxValue);
+            operations = operations.Where(o => o.OperId == id || o.OperName.Contains(search) || o.MenuName.Contains(search));
+        }
+
+        return PageAsync(operations.OrderBy(o => o.MenuName).ThenBy(o => o.OperName).ThenBy(o => o.OperId), page, pageSize, ct);
+    }
+
+    public Task<OperationDto?> FindOperationAsync(int operId, CancellationToken ct = default) =>
+        SelectOperations(operId).FirstOrDefaultAsync(ct);
+
+    public Task<bool> OperationNameExistsAsync(string operName, int? excludeOperId, CancellationToken ct = default)
+    {
+        var name = Cut(operName, 50);
+        return context.Set<Operation>().AnyAsync(o => o.OperationName == name && (excludeOperId == null || o.OperationId != excludeOperId), ct);
+    }
 
     public Task<int> InsertOperationAsync(OperationValues values, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
             await dapper.ExecuteAsync(MenuOperationProcedure, OperationParameters(0, values, userId, null, "I"), CommandType.StoredProcedure, ct);
-            return await dapper.ExecuteScalarAsync<int>(
-                "SELECT [oper_id] FROM [dbo].[operation] WHERE [oper_name] = @name;", new { name = Ansi(values.OperName, 50) }, ct: ct);
+            var name = Cut(values.OperName, 50);
+            return await context.Set<Operation>().Where(o => o.OperationName == name).Select(o => o.OperationId).FirstOrDefaultAsync(ct);
         });
 
     public Task UpdateOperationAsync(int operId, OperationValues values, byte[] rowVersion, int userId, CancellationToken ct = default) =>
@@ -178,113 +224,306 @@ public sealed class SecurityQueries(IDapperContext dapper) : ISecurityQueries, I
 
     // ---- Role permissions ----
 
-    public Task<IReadOnlyList<RolePermissionRow>> GetRolePermissionsAsync(int roleId, CancellationToken ct = default) =>
-        dapper.QueryAsync<RolePermissionRow>(
-            "SELECT p.[oper_id] AS OperId, CAST(o.[menu_id] AS int) AS MenuId, RTRIM(m.[menu_name]) AS MenuName, RTRIM(m.[display_menu_name]) AS DisplayMenuName, " +
-            "CAST(m.[parent_menu_id] AS int) AS ParentMenuId, RTRIM(o.[oper_name]) AS OperName, RTRIM(p.[permission_ind]) AS Permission, p.[curr_timestamp] AS RowVersion " +
-            "FROM [dbo].[role_oper_perm] p INNER JOIN [dbo].[operation] o ON o.[oper_id] = p.[oper_id] INNER JOIN [dbo].[menu] m ON m.[menu_id] = o.[menu_id] " +
-            "WHERE p.[role_id] = @roleId ORDER BY m.[menu_name], o.[oper_name];",
-            new { roleId },
-            ct: ct);
+    public async Task<IReadOnlyList<RolePermissionRow>> GetRolePermissionsAsync(int roleId, CancellationToken ct = default) =>
+        await (from p in context.Set<RoleOperationPermission>()
+               join o in context.Set<Operation>() on p.OperationId equals o.OperationId
+               join m in context.Set<Menu>() on o.MenuId equals (short?)m.MenuId
+               where p.RoleId == SmallintKey(roleId)
+               orderby m.MenuName, o.OperationName
+               select new RolePermissionRow
+               {
+                   OperId = p.OperationId,
+                   MenuId = (int)o.MenuId!,
+                   MenuName = m.MenuName.TrimEnd(),
+                   DisplayMenuName = m.DisplayMenuName.TrimEnd(),
+                   ParentMenuId = m.ParentMenuId,
+                   OperName = o.OperationName.TrimEnd(),
+                   Permission = p.PermissionInd.TrimEnd(),
+                   RowVersion = p.RowVersion
+               }).ToListAsync(ct);
 
     public Task UpdatePermissionAsync(int roleId, int operId, string permission, byte[] rowVersion, int userId, CancellationToken ct = default) =>
         Translate(async () =>
         {
-            var parameters = new DynamicParameters();
-            parameters.Add("roleId", roleId);
-            parameters.Add("operId", operId);
-            parameters.Add("permission", Ansi(permission, 1));
-            parameters.Add("userId", userId);
-            parameters.Add("rowVersion", rowVersion, DbType.Binary, size: 8);
-            var updated = await dapper.ExecuteAsync(
-                "UPDATE [dbo].[role_oper_perm] SET [permission_ind] = @permission, [last_update_userid] = @userId, [last_update_dt] = GETDATE() " +
-                "WHERE [role_id] = @roleId AND [oper_id] = @operId AND [curr_timestamp] = @rowVersion;",
-                parameters,
-                ct: ct);
+            var value = Cut(permission, 1)!;
+            var updated = await context.Set<RoleOperationPermission>()
+                .Where(p => p.RoleId == SmallintKey(roleId) && p.OperationId == operId && p.RowVersion == rowVersion)
+                .ExecuteUpdateAsync(
+                    setters => setters
+                        .SetProperty(p => p.PermissionInd, value)
+                        .SetProperty(p => p.LastUpdateUserId, userId)
+                        .SetProperty(p => p.LastUpdateDateTime, _ => DateTime.Now),
+                    ct);
             return updated > 0 ? updated : throw new ConcurrencyConflictException("The permission was changed since it was read.");
         });
 
     // ---- Employees of a role ----
 
-    public Task<IReadOnlyList<RoleEmployeeDto>> GetRoleMembersAsync(int roleId, CancellationToken ct = default) =>
-        dapper.QueryAsync<RoleEmployeeDto>(
-            EmployeeColumns + "INNER JOIN [dbo].[role_emp] re ON re.[emp_id] = e.[emp_id] WHERE re.[role_id] = @roleId ORDER BY LastName, FirstName, EmployeeId;",
-            new { roleId },
-            ct: ct);
+    public async Task<IReadOnlyList<RoleEmployeeDto>> GetRoleMembersAsync(int roleId, CancellationToken ct = default) =>
+        await SelectEmployees(
+            context.Set<Employee>().Where(e => context.Set<RoleEmployee>().Any(re => re.EmployeeId == e.EmployeeId && re.RoleId == SmallintKey(roleId))),
+            ct);
 
-    public Task<IReadOnlyList<RoleEmployeeDto>> GetRoleCandidatesAsync(int roleId, string? filterBy, string? code, CancellationToken ct = default) =>
-        dapper.QueryAsync<RoleEmployeeDto>(
-            EmployeeColumns +
-            "WHERE e.[active_ind] = 'Y' AND NOT EXISTS (SELECT 1 FROM [dbo].[role_emp] re WHERE re.[role_id] = @roleId AND re.[emp_id] = e.[emp_id]) " +
-            "AND (@filterBy IS NULL OR (@filterBy = 'type' AND t.[emp_type_cd] = @code) OR (@filterBy = 'title' AND e.[emp_title_cd] = @code)) " +
-            "ORDER BY LastName, FirstName, EmployeeId;",
-            new { roleId, filterBy = Ansi(filterBy, 5), code = Ansi(code, 5) },
-            ct: ct);
+    public async Task<IReadOnlyList<RoleEmployeeDto>> GetRoleCandidatesAsync(int roleId, string? filterBy, string? code, CancellationToken ct = default)
+    {
+        // @filterBy (varchar(5)) = 'type' / 'title' under the case-insensitive collation that ignores trailing spaces;
+        // a filter with a NULL code, or an unknown filter, matched no employee.
+        var filter = Cut(filterBy, 5)?.TrimEnd(' ');
+        var filterCode = Cut(code, 5);
+        var byType = string.Equals(filter, "type", StringComparison.OrdinalIgnoreCase);
+        var byTitle = string.Equals(filter, "title", StringComparison.OrdinalIgnoreCase);
+        if (filter is not null && (filterCode is null || (!byType && !byTitle)))
+        {
+            return [];
+        }
 
-    public Task<IReadOnlyList<EmployeeTitleOption>> GetEmployeeTitlesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeTitleOption>(
-            "SELECT RTRIM([emp_title_cd]) AS Code, RTRIM([emp_title_desc]) AS Description FROM [dbo].[emp_title] ORDER BY [emp_title_desc];",
-            ct: ct);
+        var employees = context.Set<Employee>()
+            .Where(e => e.ActiveInd == "Y" && !context.Set<RoleEmployee>().Any(re => re.RoleId == SmallintKey(roleId) && re.EmployeeId == e.EmployeeId));
+        if (byTitle)
+        {
+            employees = employees.Where(e => e.TitleCode == filterCode);
+        }
 
-    public Task<IReadOnlyList<int>> GetActiveEmployeeIdsAsync(IReadOnlyCollection<int> employeeIds, CancellationToken ct = default) =>
-        dapper.QueryAsync<int>("SELECT [emp_id] FROM [dbo].[employee] WHERE [active_ind] = 'Y' AND [emp_id] IN @ids;", new { ids = employeeIds.ToArray() }, ct: ct);
+        return await SelectEmployees(employees, ct, byType ? filterCode : null);
+    }
 
-    public async Task<EmployeeNameDto?> FindEmployeeAsync(int employeeId, CancellationToken ct = default) =>
-        (await dapper.QueryAsync<EmployeeNameDto>(
-            "SELECT [emp_id] AS EmployeeId, RTRIM([emp_last_name]) + ', ' + RTRIM([emp_first_name]) AS EmployeeName, [active_ind] AS ActiveIndicator " +
-            "FROM [dbo].[employee] WHERE [emp_id] = @employeeId;",
-            new { employeeId },
-            ct: ct)).FirstOrDefault();
+    public async Task<IReadOnlyList<EmployeeTitleOption>> GetEmployeeTitlesAsync(CancellationToken ct = default) =>
+        await context.Set<EmpTitle>()
+            .OrderBy(t => t.EmpTitleDesc)
+            .Select(t => new EmployeeTitleOption(t.EmpTitleCd.TrimEnd(), t.EmpTitleDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<RoleOption>> GetEmployeeRolesAsync(int employeeId, CancellationToken ct = default) =>
-        dapper.QueryAsync<RoleOption>(
-            "SELECT DISTINCT CAST(r.[role_id] AS int) AS RoleId, RTRIM(r.[role_name]) AS RoleName, r.[role_desc] AS RoleDesc, r.[active_ind] AS ActiveInd " +
-            "FROM [dbo].[role_emp] re INNER JOIN [dbo].[role] r ON r.[role_id] = re.[role_id] WHERE re.[emp_id] = @employeeId ORDER BY RoleName;",
-            new { employeeId },
-            ct: ct);
+    public async Task<IReadOnlyList<int>> GetActiveEmployeeIdsAsync(IReadOnlyCollection<int> employeeIds, CancellationToken ct = default)
+    {
+        var ids = employeeIds.ToArray();
+        return await context.Set<Employee>().Where(e => e.ActiveInd == "Y" && ids.Contains(e.EmployeeId)).Select(e => e.EmployeeId).ToListAsync(ct);
+    }
 
-    public Task<IReadOnlyList<RoleMenuNodeDto>> GetRoleMenuTreeAsync(int roleId, CancellationToken ct = default) =>
-        dapper.QueryAsync<RoleMenuNodeDto>(
-            "SELECT CAST(m.[menu_id] AS int) AS MenuId, CAST(m.[parent_menu_id] AS int) AS ParentMenuId, RTRIM(m.[menu_name]) AS MenuName, " +
-            "RTRIM(m.[display_menu_name]) AS DisplayMenuName, RTRIM(p.[permission_ind]) AS Permission " +
-            "FROM [dbo].[role_oper_perm] p INNER JOIN [dbo].[operation] o ON o.[oper_id] = p.[oper_id] " +
-            "INNER JOIN [dbo].[menu] m ON m.[menu_id] = o.[menu_id] AND o.[oper_name] = m.[menu_name] " +
-            "WHERE p.[role_id] = @roleId ORDER BY m.[menu_name];",
-            new { roleId },
-            ct: ct);
+    public Task<EmployeeNameDto?> FindEmployeeAsync(int employeeId, CancellationToken ct = default) =>
+        context.Set<Employee>()
+            .Where(e => e.EmployeeId == employeeId)
+            .Select(e => new EmployeeNameDto { EmployeeId = e.EmployeeId, EmployeeName = e.LastName.TrimEnd() + ", " + e.FirstName.TrimEnd(), ActiveIndicator = e.ActiveInd })
+            .FirstOrDefaultAsync(ct);
 
-    public Task<IReadOnlyList<int>> GetRoleEmployeeIdsAsync(int roleId, CancellationToken ct = default) =>
-        dapper.QueryAsync<int>("SELECT [emp_id] FROM [dbo].[role_emp] WHERE [role_id] = @roleId;", new { roleId }, ct: ct);
+    public async Task<IReadOnlyList<RoleOption>> GetEmployeeRolesAsync(int employeeId, CancellationToken ct = default) =>
+        await (from re in context.Set<RoleEmployee>()
+               join r in context.Set<Role>() on re.RoleId equals r.RoleId
+               where re.EmployeeId == employeeId
+               select new { RoleId = (int)r.RoleId, RoleName = r.RoleName.TrimEnd(), r.RoleDescription, r.ActiveIndicator })
+            .Distinct()
+            .OrderBy(r => r.RoleName)
+            .Select(r => new RoleOption { RoleId = r.RoleId, RoleName = r.RoleName, RoleDesc = r.RoleDescription, ActiveInd = r.ActiveIndicator })
+            .ToListAsync(ct);
 
+    public async Task<IReadOnlyList<RoleMenuNodeDto>> GetRoleMenuTreeAsync(int roleId, CancellationToken ct = default) =>
+        await (from p in context.Set<RoleOperationPermission>()
+               join o in context.Set<Operation>() on p.OperationId equals o.OperationId
+               join m in context.Set<Menu>() on new { MenuId = o.MenuId, Name = o.OperationName } equals new { MenuId = (short?)m.MenuId, Name = m.MenuName }
+               where p.RoleId == SmallintKey(roleId)
+               orderby m.MenuName
+               select new RoleMenuNodeDto
+               {
+                   MenuId = m.MenuId,
+                   ParentMenuId = m.ParentMenuId,
+                   MenuName = m.MenuName.TrimEnd(),
+                   DisplayMenuName = m.DisplayMenuName.TrimEnd(),
+                   Permission = p.PermissionInd.TrimEnd()
+               }).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<int>> GetRoleEmployeeIdsAsync(int roleId, CancellationToken ct = default) =>
+        await context.Set<RoleEmployee>().Where(re => re.RoleId == SmallintKey(roleId)).Select(re => re.EmployeeId).ToListAsync(ct);
+
+    /// <summary>Adds the member unless it is one already (false). A row added meanwhile by another user also gives false.</summary>
     public Task<bool> AddEmployeeRoleAsync(int roleId, int employeeId, int userId, CancellationToken ct = default) =>
-        Translate(async () => await dapper.ExecuteAsync(
-            "INSERT INTO [dbo].[role_emp] ([role_id], [emp_id], [last_update_userid], [last_update_dt]) " +
-            "SELECT @roleId, @employeeId, @userId, GETDATE() " +
-            "WHERE NOT EXISTS (SELECT 1 FROM [dbo].[role_emp] WITH (UPDLOCK, HOLDLOCK) WHERE [role_id] = @roleId AND [emp_id] = @employeeId);",
-            new { roleId, employeeId, userId },
-            ct: ct) > 0);
+        Translate(async () =>
+        {
+            if (await context.Set<RoleEmployee>().AnyAsync(re => re.RoleId == SmallintKey(roleId) && re.EmployeeId == employeeId, ct))
+            {
+                return false;
+            }
+
+            try
+            {
+                var member = new RoleEmployee
+                {
+                    RoleId = checked((short)roleId),
+                    EmployeeId = employeeId,
+                    LastUpdateUserId = userId,
+                    LastUpdateDateTime = await DatabaseNowAsync(ct)
+                };
+                await SaveAddedAsync([member], ct);
+                return true;
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is SqlException sql && Is(sql, 2601, 2627))
+            {
+                return false;
+            }
+        });
 
     public Task<bool> RemoveEmployeeRoleAsync(int roleId, int employeeId, CancellationToken ct = default) =>
-        Translate(async () => await dapper.ExecuteAsync(
-            "DELETE FROM [dbo].[role_emp] WHERE [role_id] = @roleId AND [emp_id] = @employeeId;",
-            new { roleId, employeeId },
-            ct: ct) > 0);
+        Translate(async () =>
+            await context.Set<RoleEmployee>().Where(re => re.RoleId == SmallintKey(roleId) && re.EmployeeId == employeeId).ExecuteDeleteAsync(ct) > 0);
 
     public async Task<string> GetFormPermissionAsync(int employeeId, string menuName, CancellationToken ct = default)
     {
-        var rank = await dapper.ExecuteScalarAsync<int>(
-            "SELECT ISNULL(MIN(CASE p.[permission_ind] WHEN 'U' THEN 0 WHEN 'V' THEN 1 ELSE 2 END), 2) " +
-            "FROM [dbo].[role_emp] re INNER JOIN [dbo].[role_oper_perm] p ON p.[role_id] = re.[role_id] " +
-            "INNER JOIN [dbo].[operation] o ON o.[oper_id] = p.[oper_id] INNER JOIN [dbo].[menu] m ON m.[menu_id] = o.[menu_id] " +
-            "WHERE re.[emp_id] = @employeeId AND m.[menu_name] = @menu AND o.[oper_name] = @menu;",
-            new { employeeId, menu = Ansi(menuName, 50) },
-            ct: ct);
+        var menu = Cut(menuName, 50);
+        var rank = await (from re in context.Set<RoleEmployee>()
+                          join p in context.Set<RoleOperationPermission>() on re.RoleId equals p.RoleId
+                          join o in context.Set<Operation>() on p.OperationId equals o.OperationId
+                          join m in context.Set<Menu>() on o.MenuId equals (short?)m.MenuId
+                          where re.EmployeeId == employeeId && m.MenuName == menu && o.OperationName == menu
+                          select (int?)(p.PermissionInd == "U" ? 0 : p.PermissionInd == "V" ? 1 : 2))
+            .MinAsync(ct) ?? 2;
         return rank switch { 0 => "U", 1 => "V", _ => "N" };
     }
 
     // ---- Helpers ----
 
-    /// <summary>Locks the row and checks that it still has the version the user read (the procedure's own check is not reliable: RAISERROR 50010 has no sys.messages row).</summary>
+    /// <summary>The search as an exact id up to <paramref name="max"/> (the column type), or -1 (no row has it) otherwise.</summary>
+    private static int IdOf(string search, int max) => int.TryParse(search, out var id) && id >= 0 && id <= max ? id : -1;
+
+    private static async Task<PagedResult<T>> PageAsync<T>(IQueryable<T> rows, int page, int pageSize, CancellationToken ct)
+    {
+        var total = await rows.CountAsync(ct);
+        var items = await rows.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(ct);
+        return new PagedResult<T>(items, page, pageSize, total);
+    }
+
+    private IQueryable<RoleDto> SelectRoles(IQueryable<Role> roles) =>
+        roles.Select(r => new RoleDto
+        {
+            RoleId = r.RoleId,
+            RoleName = r.RoleName.TrimEnd(),
+            RoleDesc = r.RoleDescription,
+            Comments = r.Comments,
+            ActiveInd = r.ActiveIndicator,
+            LastUpdateUserId = r.LastUpdateUserId,
+            LastUpdateDt = r.LastUpdateDateTime,
+            LastUpdateUserName = context.Set<Employee>()
+                .Where(u => u.EmployeeId == r.LastUpdateUserId)
+                .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                .FirstOrDefault(),
+            RowVersion = r.RowVersion,
+            EmployeeCount = context.Set<RoleEmployee>().Count(re => re.RoleId == r.RoleId)
+        });
+
+    private IQueryable<MenuMasterDto> SelectMenus(IQueryable<Menu> menus) =>
+        from m in menus
+        join parent in context.Set<Menu>() on m.ParentMenuId equals (short?)parent.MenuId into parents
+        from p in parents.DefaultIfEmpty()
+        select new MenuMasterDto
+        {
+            MenuId = m.MenuId,
+            MenuName = m.MenuName.TrimEnd(),
+            MenuDesc = m.MenuDescription,
+            DisplayMenuName = m.DisplayMenuName.TrimEnd(),
+            ParentMenuId = m.ParentMenuId,
+            ParentMenuName = p.MenuName.TrimEnd(),
+            ActiveInd = m.ActiveInd,
+            DisplayInd = m.DisplayInd,
+            LastUpdateUserId = m.LastUpdateUserId,
+            LastUpdateDt = m.LastUpdateDateTime,
+            LastUpdateUserName = context.Set<Employee>()
+                .Where(u => u.EmployeeId == m.LastUpdateUserId)
+                .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                .FirstOrDefault(),
+            RowVersion = m.RowVersion,
+            ChildCount = context.Set<Menu>().Count(c => c.ParentMenuId == m.MenuId && c.MenuId != m.MenuId)
+        };
+
+    /// <summary>Operations of an existing menu (inner join), every one ordered by menu and name, or the one asked for.</summary>
+    private IQueryable<OperationDto> SelectOperations(int? operationId)
+    {
+        var rows = from o in context.Set<Operation>()
+                   join m in context.Set<Menu>() on o.MenuId equals (short?)m.MenuId
+                   select new { o, m };
+        rows = operationId is { } id
+            ? rows.Where(x => x.o.OperationId == id)
+            : rows.OrderBy(x => x.m.MenuName).ThenBy(x => x.o.OperationName);
+        return rows.Select(x => new OperationDto
+        {
+            OperId = x.o.OperationId,
+            MenuId = (int)x.o.MenuId!,
+            MenuName = x.m.MenuName.TrimEnd(),
+            OperName = x.o.OperationName.TrimEnd(),
+            ActiveInd = x.o.ActiveInd,
+            LastUpdateUserId = x.o.LastUpdateUserId,
+            LastUpdateDt = x.o.LastUpdateDateTime,
+            LastUpdateUserName = context.Set<Employee>()
+                .Where(u => u.EmployeeId == x.o.LastUpdateUserId)
+                .Select(u => u.EmployeeId.ToString() + " - " + u.LastName.TrimEnd() + ", " + u.FirstName.TrimEnd())
+                .FirstOrDefault(),
+            RowVersion = x.o.RowVersion,
+            IsMenuOperation = x.o.OperationName == x.m.MenuName
+        });
+    }
+
+    /// <summary>
+    /// The employees with each of their types (left join to emp_emp_type, DISTINCT), ordered by last name, first name
+    /// and id; with a type code only the rows of that type.
+    /// </summary>
+    private async Task<IReadOnlyList<RoleEmployeeDto>> SelectEmployees(IQueryable<Employee> employees, CancellationToken ct, string? typeCode = null)
+    {
+        var rows = from e in employees
+                   join type in context.Set<EmployeeEmployeeType>() on e.EmployeeId equals type.EmployeeId into types
+                   from t in types.DefaultIfEmpty()
+                   select new { e, t };
+        if (typeCode is not null)
+        {
+            rows = rows.Where(x => x.t.EmployeeTypeCode == typeCode);
+        }
+
+        return await rows
+            .Select(x => new
+            {
+                x.e.EmployeeId,
+                FirstName = x.e.FirstName.TrimEnd(),
+                LastName = x.e.LastName.TrimEnd(),
+                EmployeeTypeCode = x.t.EmployeeTypeCode.TrimEnd(),
+                EmployeeTitleCode = x.e.TitleCode!.TrimEnd(),
+                ActiveIndicator = x.e.ActiveInd
+            })
+            .Distinct()
+            .OrderBy(x => x.LastName).ThenBy(x => x.FirstName).ThenBy(x => x.EmployeeId)
+            .Select(x => new RoleEmployeeDto
+            {
+                EmployeeId = x.EmployeeId,
+                FirstName = x.FirstName,
+                LastName = x.LastName,
+                EmployeeTypeCode = x.EmployeeTypeCode,
+                EmployeeTitleCode = x.EmployeeTitleCode,
+                ActiveIndicator = x.ActiveIndicator
+            })
+            .ToListAsync(ct);
+    }
+
+    /// <summary>The database time (GETDATE()), which the legacy statements stamped on the rows they inserted.</summary>
+    private async Task<DateTime> DatabaseNowAsync(CancellationToken ct) =>
+        await context.Set<Employee>().Select(_ => (DateTime?)DateTime.Now).FirstOrDefaultAsync(ct) ?? DateTime.Now;
+
+    /// <summary>Inserts the rows and detaches them afterwards (also on failure) so the request's shared context does not keep them.</summary>
+    private async Task SaveAddedAsync<T>(IReadOnlyList<T> rows, CancellationToken ct)
+        where T : class
+    {
+        try
+        {
+            context.Set<T>().AddRange(rows);
+            await context.SaveChangesAsync(ct);
+        }
+        finally
+        {
+            foreach (var row in rows)
+            {
+                context.Entry(row).State = EntityState.Detached;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Locks the row and checks that it still has the version the user read (the procedure's own check is not reliable:
+    /// RAISERROR 50010 has no sys.messages row). Raw SQL because EF Core cannot express the UPDLOCK, HOLDLOCK table hints
+    /// that hold the row until the procedure has run.
+    /// </summary>
     private async Task LockVersionAsync(string table, string keyColumn, int key, byte[] rowVersion, CancellationToken ct)
     {
         var parameters = new DynamicParameters();
@@ -299,15 +538,6 @@ public sealed class SecurityQueries(IDapperContext dapper) : ISecurityQueries, I
             throw new ConcurrencyConflictException($"The {table} row was changed or deleted since it was read.");
         }
     }
-
-    private static object RoleParameters(RoleValues values, int userId) => new
-    {
-        name = Ansi(values.RoleName, 50),
-        description = Ansi(values.RoleDesc, 100),
-        active = Ansi(values.ActiveInd, 1),
-        comments = Ansi(values.Comments, 1000),
-        userId
-    };
 
     private static DynamicParameters MenuParameters(int menuId, MenuValues values, int userId, byte[]? rowVersion, string mode)
     {
@@ -349,9 +579,19 @@ public sealed class SecurityQueries(IDapperContext dapper) : ISecurityQueries, I
 
     private static DbString Ansi(string? value, int length) => new() { Value = value, IsAnsi = true, Length = length };
 
+    /// <summary>The value cut to the column length, as SqlClient cut the legacy statements' fixed-length parameters.</summary>
+    private static string? Cut(string? value, int length) => value is { Length: var actual } && actual > length ? value[..length] : value;
+
     /// <summary>
-    /// SQL errors as the application's exceptions. usp_handle_exception re-raises a procedure's error as "2601: ..." with
-    /// error number 50000, so the original number is read from the message too.
+    /// A role_id / menu_id (smallint) key. EF sends it as a smallint parameter, so an id outside that range becomes NULL,
+    /// which matches no row, as the int comparison of the legacy statements did.
+    /// </summary>
+    private static short? SmallintKey(int? value) => value is >= short.MinValue and <= short.MaxValue ? (short?)value : null;
+
+    /// <summary>
+    /// SQL errors (thrown directly, or by SaveChanges inside a DbUpdateException) as the application's exceptions.
+    /// usp_handle_exception re-raises a procedure's error as "2601: ..." with error number 50000, so the original
+    /// number is read from the message too.
     /// </summary>
     private static async Task<T> Translate<T>(Func<Task<T>> action)
     {
@@ -359,18 +599,30 @@ public sealed class SecurityQueries(IDapperContext dapper) : ISecurityQueries, I
         {
             return await action();
         }
-        catch (SqlException ex) when (Is(ex, 2601, 2627) || ex.Message.Contains("ndx_", StringComparison.OrdinalIgnoreCase))
+        catch (Exception ex) when (Unwrap(ex) is { } sql && Map(sql) is { } mapped)
         {
-            throw new DuplicateKeyException("A row with the same name already exists.", ex);
+            throw mapped;
         }
-        catch (SqlException ex) when (Is(ex, 547))
+    }
+
+    private static SqlException? Unwrap(Exception exception) =>
+        exception as SqlException ?? (exception as DbUpdateException)?.InnerException as SqlException;
+
+    private static Exception? Map(SqlException ex)
+    {
+        if (Is(ex, 2601, 2627) || ex.Message.Contains("ndx_", StringComparison.OrdinalIgnoreCase))
         {
-            throw new ReferenceConstraintException("A foreign key rejected the change.", ex);
+            return new DuplicateKeyException("A row with the same name already exists.", ex);
         }
-        catch (SqlException ex) when (ex.Message.Contains("50010", StringComparison.Ordinal))
+
+        if (Is(ex, 547))
         {
-            throw new ConcurrencyConflictException("The row was changed since it was read.", ex);
+            return new ReferenceConstraintException("A foreign key rejected the change.", ex);
         }
+
+        return ex.Message.Contains("50010", StringComparison.Ordinal)
+            ? new ConcurrencyConflictException("The row was changed since it was read.", ex)
+            : null;
     }
 
     private static bool Is(SqlException exception, params int[] numbers) =>

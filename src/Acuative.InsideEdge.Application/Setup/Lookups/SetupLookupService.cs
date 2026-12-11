@@ -1,3 +1,4 @@
+using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
 using Acuative.InsideEdge.SharedKernel.Results;
 
@@ -20,12 +21,22 @@ public interface ISetupLookupService
 /// Dropdown options for setup forms. Any signed-in user may read them (a user who edits offices needs the
 /// country list without access to the Country Codes screen); only the configured lookup tables are served.
 /// </summary>
-public sealed class SetupLookupService(ILookupReader reader) : ISetupLookupService
+public sealed class SetupLookupService(ILookupReader reader, IBusinessDataStore businessData) : ISetupLookupService
 {
     public static readonly Error NotALookup = Error.NotFound("setup.lookup_not_found", "This table is not available as a lookup.");
 
     public async Task<Result<IReadOnlyList<LookupItem>>> GetAsync(string route, string? search, string? value, int? take, CancellationToken ct = default)
     {
+        if (BusinessDataList.FromRoute(route) is { } list)
+        {
+            return await GetListAsync(list, search, value, take, ct);
+        }
+
+        if (SetupLookups.FindFixed(route) is { } fixedList)
+        {
+            return Result<IReadOnlyList<LookupItem>>.Success(Filter(fixedList.Values.Select(code => new LookupItem(code, code)), search, value, take));
+        }
+
         var target = SetupLookups.FindTarget(route);
         var table = target is null ? null : SetupCatalog.FindByRoute(target.Route);
         if (target is null || table is null)
@@ -42,5 +53,35 @@ public sealed class SetupLookupService(ILookupReader reader) : ISetupLookupServi
         var limit = Math.Clamp(take ?? SetupLookups.DefaultTake, 1, SetupLookups.MaxTake);
         var items = await reader.ReadAsync(table, target, search?.Trim(), string.IsNullOrWhiteSpace(value) ? null : value.Trim(), limit, ct);
         return Result<IReadOnlyList<LookupItem>>.Success(items);
+    }
+
+    private async Task<Result<IReadOnlyList<LookupItem>>> GetListAsync(BusinessDataList list, string? search, string? value, int? take, CancellationToken ct)
+    {
+        var items = await BusinessDataLists.ReadAsync(businessData, list, ct);
+        if (items is null)
+        {
+            return NotALookup;
+        }
+
+        return Result<IReadOnlyList<LookupItem>>.Success(Filter(items, search, value, take));
+    }
+
+    /// <summary>Filters an in-memory list like the table lookups: one value, or a search on value and label.</summary>
+    private static List<LookupItem> Filter(IEnumerable<LookupItem> items, string? search, string? value, int? take)
+    {
+        var limit = Math.Clamp(take ?? SetupLookups.MaxTake, 1, SetupLookups.MaxTake);
+        var matches = items;
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            matches = matches.Where(item => string.Equals(item.Value.ToString(), value.Trim(), StringComparison.OrdinalIgnoreCase));
+        }
+        else if (!string.IsNullOrWhiteSpace(search))
+        {
+            var text = search.Trim();
+            matches = matches.Where(item => item.Label.Contains(text, StringComparison.OrdinalIgnoreCase)
+                || (item.Value.ToString() ?? string.Empty).Contains(text, StringComparison.OrdinalIgnoreCase));
+        }
+
+        return matches.Take(limit).ToList();
     }
 }

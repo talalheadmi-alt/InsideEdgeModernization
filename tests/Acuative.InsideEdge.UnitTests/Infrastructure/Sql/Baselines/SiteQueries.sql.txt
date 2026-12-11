@@ -1,0 +1,378 @@
+## count: SiteId
+0: SELECT COUNT(*) FROM [dbo].[site] AS [s] WHERE [s].[site_id] = @siteId
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## search: SiteId
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_id] = @siteId ORDER BY [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## count: AssignedClient
+0: SELECT COUNT(*) FROM [dbo].[site_client] AS [s] INNER JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] WHERE [s].[client_uid] = @clientUserId
+  @clientUserId Input VarChar size=40 precision=0 scale=0 = "A_1%"
+=> completes
+
+## search: AssignedClient
+0: SELECT [s0].[site_id] AS [SiteId], RTRIM([s0].[site_name]) AS [SiteName], RTRIM([s0].[site_addr_1]) AS [SiteAddr1], RTRIM([s0].[site_addr_2]) AS [SiteAddr2], RTRIM([s0].[site_city]) AS [SiteCity], RTRIM([s0].[site_state]) AS [SiteState], RTRIM([s0].[site_zip]) AS [SiteZip], RTRIM([s0].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s0].[site_phone_num]) AS [SitePhoneNum], RTRIM([s0].[store_num]) AS [StoreNum], RTRIM([s0].[cust_site_cd]) AS [CustSiteCd], [s0].[active_ind] AS [ActiveInd], [s0].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], RTRIM([s].[client_uid]) AS [ClientUid], RTRIM([s].[ca_location_cd]) AS [CaLocationCd] FROM [dbo].[site_client] AS [s] INNER JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] LEFT JOIN [dbo].[country] AS [c] ON [s0].[site_country] = [c].[country] WHERE [s].[client_uid] = @clientUserId ORDER BY [s0].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @clientUserId Input VarChar size=40 precision=0 scale=0 = "A_1%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## count: LocationCode
+0: SELECT COUNT(*) FROM [dbo].[site_client] AS [s] INNER JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] WHERE [s].[ca_location_cd] LIKE @locationPattern ESCAPE '\'
+  @locationPattern Input VarChar size=50 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## search: LocationCode
+0: SELECT [s0].[site_id] AS [SiteId], RTRIM([s0].[site_name]) AS [SiteName], RTRIM([s0].[site_addr_1]) AS [SiteAddr1], RTRIM([s0].[site_addr_2]) AS [SiteAddr2], RTRIM([s0].[site_city]) AS [SiteCity], RTRIM([s0].[site_state]) AS [SiteState], RTRIM([s0].[site_zip]) AS [SiteZip], RTRIM([s0].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s0].[site_phone_num]) AS [SitePhoneNum], RTRIM([s0].[store_num]) AS [StoreNum], RTRIM([s0].[cust_site_cd]) AS [CustSiteCd], [s0].[active_ind] AS [ActiveInd], [s0].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], RTRIM([s].[client_uid]) AS [ClientUid], RTRIM([s].[ca_location_cd]) AS [CaLocationCd] FROM [dbo].[site_client] AS [s] INNER JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] LEFT JOIN [dbo].[country] AS [c] ON [s0].[site_country] = [c].[country] WHERE [s].[ca_location_cd] LIKE @locationPattern ESCAPE '\' ORDER BY [s].[ca_location_cd], [s0].[store_num], [s0].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @locationPattern Input VarChar size=50 precision=0 scale=0 = "A\\_1\\%%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## count: SiteCode
+0: SELECT COUNT(*) FROM [dbo].[site_client] AS [s] INNER JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] WHERE [s].[cust_site_cd] LIKE @codePattern ESCAPE '\'
+  @codePattern Input VarChar size=20 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## search: SiteCode
+0: SELECT [s0].[site_id] AS [SiteId], RTRIM([s0].[site_name]) AS [SiteName], RTRIM([s0].[site_addr_1]) AS [SiteAddr1], RTRIM([s0].[site_addr_2]) AS [SiteAddr2], RTRIM([s0].[site_city]) AS [SiteCity], RTRIM([s0].[site_state]) AS [SiteState], RTRIM([s0].[site_zip]) AS [SiteZip], RTRIM([s0].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s0].[site_phone_num]) AS [SitePhoneNum], RTRIM([s0].[store_num]) AS [StoreNum], RTRIM([s0].[cust_site_cd]) AS [CustSiteCd], [s0].[active_ind] AS [ActiveInd], [s0].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], RTRIM([s].[client_uid]) AS [ClientUid], RTRIM([s].[ca_location_cd]) AS [CaLocationCd] FROM [dbo].[site_client] AS [s] INNER JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] LEFT JOIN [dbo].[country] AS [c] ON [s0].[site_country] = [c].[country] WHERE [s].[cust_site_cd] LIKE @codePattern ESCAPE '\' ORDER BY [s].[cust_site_cd], [s0].[store_num], [s0].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @codePattern Input VarChar size=20 precision=0 scale=0 = "A\\_1\\%%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## count: SiteCountry
+0: SELECT COUNT(*) FROM [dbo].[site] AS [s] WHERE [s].[site_country] = @country
+  @country Input Char size=3 precision=0 scale=0 = "A_1"
+=> completes
+
+## search: SiteCountry
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_country] = @country ORDER BY [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @country Input Char size=3 precision=0 scale=0 = "A_1"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## count: SiteName
+0: SELECT COUNT(*) FROM [dbo].[site] AS [s] WHERE [s].[site_name] LIKE @namePattern ESCAPE '\'
+  @namePattern Input VarChar size=50 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## search: SiteName
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_name] LIKE @namePattern ESCAPE '\' ORDER BY [s].[site_name], [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @namePattern Input VarChar size=50 precision=0 scale=0 = "A\\_1\\%%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## count: SitePhone
+0: SELECT COUNT(*) FROM [dbo].[site] AS [s] WHERE [s].[site_phone_num] LIKE @phonePattern ESCAPE '\' AND ([s].[site_phone_num] <> '' OR [s].[site_phone_num] IS NULL)
+  @phonePattern Input VarChar size=20 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## search: SitePhone
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_phone_num] LIKE @phonePattern ESCAPE '\' AND ([s].[site_phone_num] <> '' OR [s].[site_phone_num] IS NULL) ORDER BY [s].[site_phone_num], [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+  @phonePattern Input VarChar size=20 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## count: SiteZip
+0: SELECT COUNT(*) FROM [dbo].[site] AS [s] WHERE [s].[site_zip] LIKE @zipPattern ESCAPE '\'
+  @zipPattern Input VarChar size=9 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## search: SiteZip
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_zip] LIKE @zipPattern ESCAPE '\' ORDER BY [s].[site_zip], [s].[site_name], [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+  @zipPattern Input VarChar size=9 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## count: StoreNumber
+0: SELECT COUNT(*) FROM [dbo].[site] AS [s] WHERE [s].[store_num] LIKE @storePattern ESCAPE '\' AND ([s].[store_num] <> '' OR [s].[store_num] IS NULL)
+  @storePattern Input VarChar size=15 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## search: StoreNumber
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[store_num] LIKE @storePattern ESCAPE '\' AND ([s].[store_num] <> '' OR [s].[store_num] IS NULL) ORDER BY [s].[store_num], [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+  @storePattern Input VarChar size=15 precision=0 scale=0 = "A\\_1\\%%"
+=> completes
+
+## search: site id not a number
+=> throws FormatException
+
+## search: sorted by name descending
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_country] = @country ORDER BY [s].[site_name] DESC, [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @country Input VarChar size=3 precision=0 scale=0 = "US"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by an unknown key
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_country] = @country ORDER BY [s].[site_id] DESC OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @country Input VarChar size=3 precision=0 scale=0 = "US"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: client join sorted by store
+0: SELECT [s0].[site_id] AS [SiteId], RTRIM([s0].[site_name]) AS [SiteName], RTRIM([s0].[site_addr_1]) AS [SiteAddr1], RTRIM([s0].[site_addr_2]) AS [SiteAddr2], RTRIM([s0].[site_city]) AS [SiteCity], RTRIM([s0].[site_state]) AS [SiteState], RTRIM([s0].[site_zip]) AS [SiteZip], RTRIM([s0].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s0].[site_phone_num]) AS [SitePhoneNum], RTRIM([s0].[store_num]) AS [StoreNum], RTRIM([s0].[cust_site_cd]) AS [CustSiteCd], [s0].[active_ind] AS [ActiveInd], [s0].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], RTRIM([s].[client_uid]) AS [ClientUid], RTRIM([s].[ca_location_cd]) AS [CaLocationCd] FROM [dbo].[site_client] AS [s] INNER JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] LEFT JOIN [dbo].[country] AS [c] ON [s0].[site_country] = [c].[country] WHERE [s].[client_uid] = @clientUserId ORDER BY [s0].[store_num], [s0].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @clientUserId Input VarChar size=40 precision=0 scale=0 = "ACME"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: page enriched with the site client
+0: SELECT [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], NULL AS [ClientUid] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] WHERE [s].[site_country] = @country ORDER BY [s].[site_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @country Input VarChar size=3 precision=0 scale=0 = "US"
+  @p Input Int size=0 precision=0 scale=0 = Int32 25
+0: SELECT [s].[site_id], RTRIM([s].[client_uid]), RTRIM([s].[ca_location_cd]) FROM [dbo].[site_client] AS [s] WHERE [s].[site_id] = @ids1 ORDER BY [s].[site_id], [s].[client_uid]
+  @ids1 Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## site
+0: SELECT TOP(1) [s].[site_id] AS [SiteId], RTRIM([s].[site_name]) AS [SiteName], RTRIM([s].[site_addr_1]) AS [SiteAddr1], RTRIM([s].[site_addr_2]) AS [SiteAddr2], RTRIM([s].[site_city]) AS [SiteCity], RTRIM([s].[site_state]) AS [SiteState], RTRIM([s].[site_zip]) AS [SiteZip], RTRIM([s].[site_country]) AS [SiteCountry], RTRIM([c].[country_name]) AS [CountryName], COALESCE(NULLIF(RTRIM([c].[us_territory_ind]), ''), 'N') AS [UsTerritoryInd], NULLIF(RTRIM([c].[zip_mask]), '') AS [ZipMask], NULLIF(RTRIM([c].[phone_mask]), '') AS [PhoneMask], RTRIM([s].[site_phone_num]) AS [SitePhoneNum], RTRIM([s].[store_num]) AS [StoreNum], RTRIM([s].[cust_site_cd]) AS [CustSiteCd], RTRIM([s].[nickname]) AS [Nickname], RTRIM([s].[status_cd]) AS [StatusCd], RTRIM([s0].[status_desc]) AS [StatusDesc], RTRIM([s].[site_type_cd]) AS [SiteTypeCd], RTRIM([s1].[site_type_desc]) AS [SiteTypeDesc], [s].[site_business_id] AS [SiteBusinessId], RTRIM([s2].[site_business_desc]) AS [SiteBusinessDesc], [s].[active_ind] AS [ActiveInd], [s].[site_locked_ind] AS [SiteLockedInd], RTRIM([s5].[client_uid]) AS [ClientUid], [c2].[client_id] AS [ClientId], RTRIM([c2].[client_name]) AS [ClientName], RTRIM([s5].[ca_location_cd]) AS [CaLocationCd], [s5].[incident_emails] AS [IncidentEmails], CAST([s].[zone] AS int) AS [Zone], RTRIM([z].[zone_desc]) AS [ZoneDesc], CAST([s].[dispatch_zone] AS int) AS [DispatchZone], CASE WHEN [s].[latitude] IS NULL THEN NULL ELSE COALESCE(CONVERT(varchar(100), [s].[latitude]), '') END AS [Latitude], CASE WHEN [s].[longitude] IS NULL THEN NULL ELSE COALESCE(CONVERT(varchar(100), [s].[longitude]), '') END AS [Longitude], [s].[entered_by] AS [EnteredBy], [s].[created_dt] AS [CreatedDt], [s].[last_update_userid] AS [LastUpdateUserId], [s].[last_update_dt] AS [LastUpdateDt], [s].[curr_timestamp] AS [RowVersion] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[country] AS [c] ON [s].[site_country] = [c].[country] LEFT JOIN [dbo].[status] AS [s0] ON [s].[status_cd] = [s0].[status_cd] AND [s].[status_type_ind] = [s0].[status_type_ind] LEFT JOIN [dbo].[site_type] AS [s1] ON [s].[site_type_cd] = [s1].[site_type_cd] LEFT JOIN [dbo].[site_business] AS [s2] ON [s].[site_business_id] = [s2].[site_business_id] LEFT JOIN [dbo].[zone] AS [z] ON [s].[zone] = [z].[zone] LEFT JOIN (SELECT [s4].[client_uid], [s4].[ca_location_cd], [s4].[incident_emails], [s4].[site_id0] FROM (SELECT [s3].[client_uid], [s3].[ca_location_cd], [s3].[incident_emails], [s3].[site_id] AS [site_id0], ROW_NUMBER() OVER(PARTITION BY [s3].[site_id] ORDER BY [s3].[client_uid]) AS [row] FROM [dbo].[site_client] AS [s3] WHERE [s3].[site_id] = @siteId) AS [s4] WHERE [s4].[row] <= 1) AS [s5] ON [s].[site_id] = [s5].[site_id0] LEFT JOIN (SELECT [c1].[client_id], [c1].[client_name], [c1].[client_uid0] FROM (SELECT [c0].[client_id], [c0].[client_name], [c0].[client_uid] AS [client_uid0], ROW_NUMBER() OVER(PARTITION BY [c0].[client_uid] ORDER BY CASE WHEN [c0].[active_ind] = 'Y' THEN 0 ELSE 1 END, [c0].[rec_id]) AS [row] FROM [dbo].[chw_approved_clients] AS [c0]) AS [c1] WHERE [c1].[row] <= 1) AS [c2] ON [s5].[client_uid] = [c2].[client_uid0] WHERE [s].[site_id] = @siteId
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## site locked indicator
+0: SELECT TOP(2) [s].[site_locked_ind] FROM [dbo].[site] AS [s] WHERE [s].[site_id] = @siteId
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## country
+0: SELECT TOP(1) RTRIM([c].[country]), NULLIF(RTRIM([c].[zip_mask]), ''), NULLIF(RTRIM([c].[phone_mask]), ''), COALESCE(NULLIF(RTRIM([c].[us_territory_ind]), ''), 'N'), CASE WHEN [c].[active_ind] = 'Y' THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[country] AS [c] WHERE [c].[country] = @code
+  @code Input VarChar size=3 precision=0 scale=0 = "US"
+=> completes
+
+## countries
+0: SELECT RTRIM([c].[country]), RTRIM([c].[country_name]), NULLIF(RTRIM([c].[zip_mask]), ''), NULLIF(RTRIM([c].[phone_mask]), ''), COALESCE(NULLIF(RTRIM([c].[us_territory_ind]), ''), 'N') FROM [dbo].[country] AS [c] WHERE [c].[active_ind] = 'Y' ORDER BY [c].[country_name], [c].[country]
+=> completes
+
+## search countries
+0: SELECT RTRIM([c].[country]), RTRIM([c].[country_name]) FROM [dbo].[country] AS [c] WHERE EXISTS (SELECT 1 FROM [dbo].[site] AS [s] WHERE [s].[site_country] = [c].[country]) ORDER BY [c].[country_name], [c].[country]
+=> completes
+
+## clients
+0: SELECT [c].[client_id], RTRIM([c].[client_uid]), RTRIM([c].[client_name]), RTRIM([c].[location_prefix]) FROM [dbo].[chw_approved_clients] AS [c] WHERE [c].[active_ind] = 'Y' ORDER BY [c].[client_name], [c].[client_uid]
+=> completes
+
+## client
+0: SELECT TOP(1) [c].[client_id], RTRIM([c].[client_uid]), RTRIM([c].[client_name]), CASE WHEN [c].[active_ind] = 'Y' THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[chw_approved_clients] AS [c] WHERE [c].[client_uid] = @code ORDER BY CASE WHEN [c].[active_ind] = 'Y' THEN 0 ELSE 1 END, [c].[rec_id]
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+=> completes
+
+## statuses: client list
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[client_site_status] AS [c] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @code AND [c].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 3
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+0: SELECT RTRIM([s].[status_cd]), RTRIM([s].[status_desc]), RTRIM([c].[default_ind]) FROM [dbo].[status] AS [s] INNER JOIN [dbo].[client_site_status] AS [c] ON [s].[status_cd] = [c].[status_cd] AND [s].[status_type_ind] = [c].[status_type_ind] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @code AND [s].[status_type_ind] = 'SITE' AND [s].[active_ind] = 'Y' AND [c].[active_ind] = 'Y' ORDER BY [s].[status_desc]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 3
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+=> completes
+
+## statuses: fallback
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[client_site_status] AS [c] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @code AND [c].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 3
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+0: SELECT RTRIM([s].[status_cd]), RTRIM([s].[status_desc]) FROM [dbo].[status] AS [s] WHERE [s].[active_ind] = 'Y' AND [s].[status_type_ind] = 'SITE' ORDER BY [s].[status_desc]
+=> completes
+
+## site types: client list
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[client_site_type] AS [c] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @code AND [c].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 3
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+0: SELECT RTRIM([s].[site_type_cd]), RTRIM([s].[site_type_desc]), RTRIM([c].[default_ind]) FROM [dbo].[site_type] AS [s] INNER JOIN [dbo].[client_site_type] AS [c] ON [s].[site_type_cd] = [c].[site_type_cd] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @code AND [s].[active_ind] = 'Y' AND [c].[active_ind] = 'Y' ORDER BY [s].[site_type_desc]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 3
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+=> completes
+
+## site types: fallback
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[client_site_type] AS [c] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @code AND [c].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 3
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+0: SELECT RTRIM([s].[site_type_cd]), RTRIM([s].[site_type_desc]) FROM [dbo].[site_type] AS [s] WHERE [s].[active_ind] = 'Y' ORDER BY [s].[site_type_desc]
+=> completes
+
+## businesses
+0: SELECT [c].[site_business_id], RTRIM([s].[site_business_desc]) FROM [dbo].[client_site_business] AS [c] INNER JOIN [dbo].[site_business] AS [s] ON [c].[site_business_id] = [s].[site_business_id] WHERE [c].[client_id] = @clientId AND [c].[client_uid] = @code AND [c].[active_ind] = 'Y' ORDER BY [s].[site_business_desc]
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 3
+  @code Input VarChar size=28 precision=0 scale=0 = "ACME"
+=> completes
+
+## cities: United States
+0: SELECT RTRIM([z].[city]), RTRIM([z].[state]), CASE WHEN [z].[last_line] = 'L' AND [z].[last_line] IS NOT NULL THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = @usZip ORDER BY [z].[city]
+  @usZip Input Char size=5 precision=0 scale=0 = "44301"
+=> completes
+
+## cities: Canada
+0: SELECT RTRIM([z].[city]), RTRIM([z].[state]) FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = @canadaZip ORDER BY [z].[city]
+  @canadaZip Input Char size=6 precision=0 scale=0 = "M5V3L9"
+=> completes
+
+## zone
+0: SELECT TOP(1) CAST([dbo].[f_get_region](@zipCode, @countryCode) AS int) AS [Zone], (SELECT TOP(1) RTRIM([z].[zone_desc]) FROM [dbo].[zone] AS [z] WHERE [z].[zone] = [dbo].[f_get_region](@zipCode, @countryCode)) AS [ZoneDescription], CAST([dbo].[f_get_dispatch_zone](@zipCode, @countryCode) AS int) AS [DispatchZone] FROM (SELECT 1 AS [Value]) AS [s]
+  @countryCode Input NVarChar size=4000 precision=0 scale=0 = "US"
+  @zipCode Input NVarChar size=4000 precision=0 scale=0 = "44301"
+=> completes
+
+## location code
+0: SELECT TOP(1) [s].[site_id], RTRIM([s0].[site_name]) FROM [dbo].[site_client] AS [s] LEFT JOIN [dbo].[site] AS [s0] ON [s].[site_id] = [s0].[site_id] WHERE [s].[ca_location_cd] = @code AND [s].[site_id] <> @excludeSiteId ORDER BY [s].[site_id]
+  @code Input VarChar size=50 precision=0 scale=0 = "LOC-1"
+  @excludeSiteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## contacts
+0: SELECT [c].[contact_id], RTRIM(CASE WHEN [c].[contact_first_name] IS NULL AND [c].[contact_last_name] IS NULL THEN [c].[contact_name] ELSE [c].[contact_first_name] END), RTRIM([c].[contact_last_name]), RTRIM([c].[title_desc]), RTRIM([c].[vndr_user_id]), RTRIM([c].[contact_type_cd]), RTRIM([c0].[contact_type_desc]), [c].[contact_email_addr], COALESCE([c].[active_ind], 'Y') FROM [dbo].[site_contact] AS [s] INNER JOIN [dbo].[contact] AS [c] ON [s].[contact_id] = [c].[contact_id] INNER JOIN [dbo].[contact_type] AS [c0] ON [c].[contact_type_cd] = [c0].[contact_type_cd] WHERE [s].[site_id] = @siteId ORDER BY [c].[contact_id]
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## contact: not found
+0: SELECT TOP(1) [c].[contact_id] AS [ContactId], [s].[site_id] AS [SiteId], RTRIM(CASE WHEN [c].[contact_first_name] IS NULL AND [c].[contact_last_name] IS NULL THEN [c].[contact_name] ELSE [c].[contact_first_name] END) AS [ContactFirstName], RTRIM([c].[contact_last_name]) AS [ContactLastName], RTRIM([c].[contact_type_cd]) AS [ContactTypeCd], RTRIM([c].[title_desc]) AS [TitleDesc], RTRIM([c].[vndr_user_id]) AS [VndrUserId], [c].[contact_email_addr] AS [ContactEmailAddr], [c].[contact_addr_1] AS [ContactAddr1], [c].[contact_addr_2] AS [ContactAddr2], [c].[contact_city] AS [ContactCity], RTRIM([c].[contact_state]) AS [ContactState], RTRIM([c].[contact_zip]) AS [ContactZip], RTRIM([c].[contact_country]) AS [ContactCountry], COALESCE([c].[active_ind], 'Y') AS [ActiveInd], [c].[last_update_userid] AS [LastUpdateUserId], [c].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [c].[last_update_userid]) AS [LastUpdateUserName], [c].[curr_timestamp] AS [RowVersion] FROM [dbo].[site_contact] AS [s] INNER JOIN [dbo].[contact] AS [c] ON [s].[contact_id] = [c].[contact_id] WHERE [s].[site_id] = @siteId AND [s].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## contact: found, with its phones
+0: SELECT TOP(1) [c].[contact_id] AS [ContactId], [s].[site_id] AS [SiteId], RTRIM(CASE WHEN [c].[contact_first_name] IS NULL AND [c].[contact_last_name] IS NULL THEN [c].[contact_name] ELSE [c].[contact_first_name] END) AS [ContactFirstName], RTRIM([c].[contact_last_name]) AS [ContactLastName], RTRIM([c].[contact_type_cd]) AS [ContactTypeCd], RTRIM([c].[title_desc]) AS [TitleDesc], RTRIM([c].[vndr_user_id]) AS [VndrUserId], [c].[contact_email_addr] AS [ContactEmailAddr], [c].[contact_addr_1] AS [ContactAddr1], [c].[contact_addr_2] AS [ContactAddr2], [c].[contact_city] AS [ContactCity], RTRIM([c].[contact_state]) AS [ContactState], RTRIM([c].[contact_zip]) AS [ContactZip], RTRIM([c].[contact_country]) AS [ContactCountry], COALESCE([c].[active_ind], 'Y') AS [ActiveInd], [c].[last_update_userid] AS [LastUpdateUserId], [c].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [c].[last_update_userid]) AS [LastUpdateUserName], [c].[curr_timestamp] AS [RowVersion] FROM [dbo].[site_contact] AS [s] INNER JOIN [dbo].[contact] AS [c] ON [s].[contact_id] = [c].[contact_id] WHERE [s].[site_id] = @siteId AND [s].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+0: SELECT [c].[contact_phone_num_id] AS [ContactPhoneNumId], RTRIM([c].[contact_phone_type_ind]) AS [ContactPhoneTypeInd], RTRIM([c].[contact_phone_num]) AS [ContactPhoneNum], RTRIM([c].[contact_phone_ext]) AS [ContactPhoneExt], [c].[curr_timestamp] AS [RowVersion] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId ORDER BY [c].[contact_phone_num_id]
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+=> completes
+
+## contact types
+0: SELECT RTRIM([c].[contact_type_cd]), RTRIM([c].[contact_type_desc]) FROM [dbo].[contact_type] AS [c] WHERE [c].[active_ind] = 'Y' AND [c].[contact_type_cd] NOT IN ('O-P', 'O-T', 'O-R') ORDER BY [c].[contact_type_cd]
+=> completes
+
+## comment
+0: SELECT TOP(1) [v].[site_id] AS [SiteId], [v].[comments] AS [Comments], [v].[last_update_userid] AS [LastUpdateUserId], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [v].[last_update_userid]) AS [LastUpdateUserName], [v].[last_update_dt] AS [LastUpdateDt], [v].[curr_timestamp] AS [RowVersion] FROM [dbo].[v_site_comments] AS [v] WHERE [v].[site_id] = @siteId ORDER BY [v].[comment_type_cd]
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## history
+0: SELECT [s].[last_changed_dt] AS [LastChangedDt], RTRIM([s].[old_site_name]) AS [OldSiteName], RTRIM([s].[new_site_name]) AS [NewSiteName], RTRIM([s].[old_site_addr_1]) AS [OldSiteAddr1], RTRIM([s].[new_site_addr_1]) AS [NewSiteAddr1], RTRIM([s].[old_site_city]) AS [OldSiteCity], RTRIM([s].[new_site_city]) AS [NewSiteCity], RTRIM([s].[old_site_state]) AS [OldSiteState], RTRIM([s].[new_site_state]) AS [NewSiteState], RTRIM([s].[old_site_zip]) AS [OldSiteZip], RTRIM([s].[new_site_zip]) AS [NewSiteZip], RTRIM([s].[old_store_num]) AS [OldStoreNum], RTRIM([s].[new_store_num]) AS [NewStoreNum], RTRIM([s].[old_site_phone_num]) AS [OldSitePhoneNum], RTRIM([s].[new_site_phone_num]) AS [NewSitePhoneNum], RTRIM([s].[old_site_country]) AS [OldSiteCountry], RTRIM([s].[new_site_country]) AS [NewSiteCountry], RTRIM([s].[old_status_cd]) AS [OldStatusCd], RTRIM([s].[new_status_cd]) AS [NewStatusCd], RTRIM([s].[reason_cd]) AS [ReasonCd], [s].[last_update_userid] AS [LastUpdateUserId], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [s].[last_update_userid]) AS [LastUpdatedBy], [s].[last_update_dt] AS [LastUpdateDt], [s].[old_active_ind] AS [OldActiveInd], [s].[new_active_ind] AS [NewActiveInd] FROM [dbo].[site_chg] AS [s] WHERE [s].[site_id] = @siteId ORDER BY [s].[last_changed_dt]
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## save site
+Text: DECLARE @sql_message varchar(100), @final_site_id int, @now datetime = GETDATE(); EXEC [dbo].[usp_site] @site_id = @siteId, @site_name = @siteName, @site_addr_1 = @addr1, @site_addr_2 = @addr2, @site_city = @city, @site_state = @state, @site_zip = @zip, @site_phone_num = @phone, @site_country = @country, @store_num = @storeNum, @zone = 0, @entered_by = @userId, @status_cd = @statusCd, @status_type_ind = 'SITE', @last_update_userid = @userId, @last_update_dt = @now, @curr_timestamp = @rowVersion, @sql_message = @sql_message OUTPUT, @final_site_id = @final_site_id OUTPUT, @active_ind = @active, @dispatch_zone = 0, @site_business_id = @businessId, @ca_location_cd = @locationCd, @site_type_cd = @typeCd, @site_locked_ind = @locked, @client_uid = @clientUid, @nickname = @nickname, @cust_site_cd = @custSiteCd, @incident_emails = @incidentEmails; SELECT @final_site_id AS SiteId, RTRIM(@sql_message) AS Message;
+  active Input VarChar size=1 precision=0 scale=0 = "Y"
+  addr1 Input VarChar size=100 precision=0 scale=0 = "1 MAIN"
+  addr2 Input VarChar size=100 precision=0 scale=0 = ""
+  businessId Input Int size=0 precision=0 scale=0 = Int32 0
+  city Input VarChar size=35 precision=0 scale=0 = "AKRON"
+  clientUid Input VarChar size=40 precision=0 scale=0 = "ACME"
+  country Input VarChar size=3 precision=0 scale=0 = "US"
+  custSiteCd Input VarChar size=20 precision=0 scale=0 = ""
+  incidentEmails Input VarChar size=200 precision=0 scale=0 = ""
+  locationCd Input VarChar size=50 precision=0 scale=0 = "LOC-1"
+  locked Input VarChar size=1 precision=0 scale=0 = "N"
+  nickname Input VarChar size=50 precision=0 scale=0 = ""
+  phone Input VarChar size=20 precision=0 scale=0 = ""
+  rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+  siteId Input Int size=0 precision=0 scale=0 = Int32 12
+  siteName Input VarChar size=50 precision=0 scale=0 = "STORE"
+  state Input VarChar size=3 precision=0 scale=0 = "OH"
+  statusCd Input VarChar size=3 precision=0 scale=0 = "A"
+  storeNum Input VarChar size=15 precision=0 scale=0 = "12"
+  typeCd Input VarChar size=3 precision=0 scale=0 = "STE"
+  userId Input Int size=0 precision=0 scale=0 = Int32 7
+  zip Input VarChar size=9 precision=0 scale=0 = "44301"
+=> completes
+
+## update contact
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_first_name] = @p, [c].[contact_last_name] = @p3, [c].[contact_country] = @p4, [c].[contact_addr_1] = @p5, [c].[contact_type_cd] = @p6, [c].[contact_addr_2] = NULL, [c].[contact_city] = @p8, [c].[contact_state] = @p9, [c].[contact_zip] = @p10, [c].[contact_email_addr] = @p11, [c].[title_desc] = @p12, [c].[last_update_userid] = @p13, [c].[last_update_dt] = GETDATE(), [c].[vndr_user_id] = NULL, [c].[active_ind] = @p15 FROM [dbo].[contact] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @p Input VarChar size=30 precision=0 scale=0 = "ANN"
+  @p10 Input VarChar size=9 precision=0 scale=0 = "44301"
+  @p11 Input VarChar size=50 precision=0 scale=0 = "ann@example.com"
+  @p12 Input VarChar size=50 precision=0 scale=0 = "MANAGER"
+  @p13 Input Int size=0 precision=0 scale=0 = Int32 7
+  @p15 Input VarChar size=1 precision=0 scale=0 = "Y"
+  @p3 Input VarChar size=30 precision=0 scale=0 = "LEE"
+  @p4 Input VarChar size=3 precision=0 scale=0 = "US"
+  @p5 Input VarChar size=100 precision=0 scale=0 = "1 MAIN"
+  @p6 Input Char size=3 precision=0 scale=0 = "S-P"
+  @p8 Input VarChar size=35 precision=0 scale=0 = "AKRON"
+  @p9 Input VarChar size=3 precision=0 scale=0 = "OH"
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> completes
+
+## update contact: changed since read
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_first_name] = @p, [c].[contact_last_name] = @p3, [c].[contact_country] = @p4, [c].[contact_addr_1] = @p5, [c].[contact_type_cd] = @p6, [c].[contact_addr_2] = NULL, [c].[contact_city] = @p8, [c].[contact_state] = @p9, [c].[contact_zip] = @p10, [c].[contact_email_addr] = @p11, [c].[title_desc] = @p12, [c].[last_update_userid] = @p13, [c].[last_update_dt] = GETDATE(), [c].[vndr_user_id] = NULL, [c].[active_ind] = @p15 FROM [dbo].[contact] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @p Input VarChar size=30 precision=0 scale=0 = "ANN"
+  @p10 Input VarChar size=9 precision=0 scale=0 = "44301"
+  @p11 Input VarChar size=50 precision=0 scale=0 = "ann@example.com"
+  @p12 Input VarChar size=50 precision=0 scale=0 = "MANAGER"
+  @p13 Input Int size=0 precision=0 scale=0 = Int32 7
+  @p15 Input VarChar size=1 precision=0 scale=0 = "Y"
+  @p3 Input VarChar size=30 precision=0 scale=0 = "LEE"
+  @p4 Input VarChar size=3 precision=0 scale=0 = "US"
+  @p5 Input VarChar size=100 precision=0 scale=0 = "1 MAIN"
+  @p6 Input Char size=3 precision=0 scale=0 = "S-P"
+  @p8 Input VarChar size=35 precision=0 scale=0 = "AKRON"
+  @p9 Input VarChar size=3 precision=0 scale=0 = "OH"
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> throws ConcurrencyConflictException
+
+## delete contact
+0: SET NOCOUNT OFF; DELETE FROM [s] FROM [dbo].[site_contact] AS [s] WHERE [s].[site_id] = @siteId AND [s].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 12
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact] AS [c] WHERE [c].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+=> completes
+
+## phones: keep and change
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[contact_phone_num_id] <> @keep1
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @keep1 Input Int size=0 precision=0 scale=0 = Int32 5
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_phone_num] = @p, [c].[contact_phone_type_ind] = @p4, [c].[contact_phone_ext] = NULL, [c].[last_update_userid] = @p6, [c].[last_update_dt] = GETDATE() FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_phone_num_id] = @id AND [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @id Input Int size=0 precision=0 scale=0 = Int32 5
+  @p Input VarChar size=20 precision=0 scale=0 = "3305550100"
+  @p4 Input VarChar size=3 precision=0 scale=0 = "P"
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 7
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> completes
+
+## phones: none kept
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+=> completes
+
+## phones: changed since read
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[contact_phone_num_id] <> @keep1
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @keep1 Input Int size=0 precision=0 scale=0 = Int32 5
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_phone_num] = @p, [c].[contact_phone_type_ind] = @p4, [c].[contact_phone_ext] = @p5, [c].[last_update_userid] = @p6, [c].[last_update_dt] = GETDATE() FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_phone_num_id] = @id AND [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @id Input Int size=0 precision=0 scale=0 = Int32 5
+  @p Input VarChar size=20 precision=0 scale=0 = "3305550100"
+  @p4 Input VarChar size=3 precision=0 scale=0 = "P"
+  @p5 Input VarChar size=10 precision=0 scale=0 = "12"
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 7
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> throws ConcurrencyConflictException
+
+## save comment
+StoredProcedure: dbo.usp_site_comments
+  Mode Input VarChar size=1 precision=0 scale=0 = "A"
+  comment_type_cd Input VarChar size=16 precision=0 scale=0 = "SITE"
+  comments Input VarChar size=3000 precision=0 scale=0 = "Gate code 1234"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 7
+  site_id Input Int size=0 precision=0 scale=0 = Int32 12
+  sql_message Output VarChar size=100 precision=0 scale=0 = DBNull
+=> throws InvalidOperationException
+
+## delete comment
+StoredProcedure: dbo.usp_site_comments
+  Mode Input VarChar size=1 precision=0 scale=0 = "D"
+  comment_type_cd Input VarChar size=16 precision=0 scale=0 = "SITE"
+  comments Input VarChar size=3000 precision=0 scale=0 = ""
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = DBNull
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 7
+  site_id Input Int size=0 precision=0 scale=0 = Int32 12
+  sql_message Output VarChar size=100 precision=0 scale=0 = DBNull
+=> throws InvalidOperationException

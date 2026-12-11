@@ -3,6 +3,7 @@ import { Directionality } from '@angular/cdk/bidi';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { TitleStrategy, provideRouter, withInMemoryScrolling } from '@angular/router';
 
+import { loadingInterceptor } from './core/http/loading.interceptor';
 import { routes } from './app.routes';
 import { AuthService } from './core/auth/auth.service';
 import { PageTitleStrategy } from './core/config/page-title.strategy';
@@ -15,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
     // errorInterceptor is outermost so it only sees the final error, after the auth retry.
-    provideHttpClient(withInterceptors([errorInterceptor, authInterceptor])),
+    provideHttpClient(withInterceptors([loadingInterceptor, errorInterceptor, authInterceptor])),
     provideAppInitializer(() => inject(AuthService).restoreSession()),
     { provide: TitleStrategy, useClass: PageTitleStrategy },
     { provide: Directionality, useClass: LiveDirectionality },

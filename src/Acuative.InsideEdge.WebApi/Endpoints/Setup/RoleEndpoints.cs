@@ -2,6 +2,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Setup.Contracts;
 using Acuative.InsideEdge.Application.Setup.Services;
 using Acuative.InsideEdge.Domain.Identity;
+using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -24,9 +25,9 @@ internal sealed class RoleEndpoints : IEndpointGroup
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
-        group.MapGet("", GetAllAsync)
+        group.MapGet("", GetPageAsync)
             .WithName("GetRoles")
-            .WithSummary("All roles ordered by name, with the number of employees in each.")
+            .WithSummary("A page of the roles ordered by name, with the number of employees in each (?search=&page=&pageSize=).")
             .RequirePermission(Menu, PermissionLevel.View);
 
         group.MapGet("{roleId:int}", GetAsync)
@@ -57,8 +58,9 @@ internal sealed class RoleEndpoints : IEndpointGroup
             .ProducesProblem(StatusCodes.Status404NotFound);
     }
 
-    private static async Task<Ok<IReadOnlyList<RoleDto>>> GetAllAsync(IRoleService service, CancellationToken ct) =>
-        TypedResults.Ok(await service.GetAllAsync(ct));
+    private static async Task<Ok<PagedResult<RoleDto>>> GetPageAsync(
+        string? search, int? page, int? pageSize, IRoleService service, CancellationToken ct) =>
+        TypedResults.Ok(await service.GetPageAsync(new PageRequest { Page = page ?? 1, PageSize = pageSize ?? PageRequest.DefaultPageSize, Search = search }, ct));
 
     private static async Task<Results<Ok<RoleDto>, ProblemHttpResult>> GetAsync(int roleId, IRoleService service, CancellationToken ct) =>
         (await service.GetAsync(roleId, ct)).ToOk();

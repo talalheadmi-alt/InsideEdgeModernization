@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class ProdTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{prodTypeCd}/{clientOwnedInd}", DeleteAsync)
-            .WithName("DeleteProdType")
-            .WithSummary("Deactivate a Product Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.ProdType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<ProdTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class ProdTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<ProdTypeDto>, ProblemHttpResult>> UpdateAsync(
         string prodTypeCd, string clientOwnedInd, UpdateProdTypeRequest request, IProdTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([prodTypeCd, clientOwnedInd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string prodTypeCd, string clientOwnedInd, [FromHeader(Name = "If-Match")] string? ifMatch, IProdTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([prodTypeCd, clientOwnedInd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

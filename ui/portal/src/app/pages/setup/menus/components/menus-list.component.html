@@ -33,4 +33,16 @@
       </div>
     </ng-template>
   </app-data-table>
+
+  @if (result(); as page) {
+    <app-pagination
+      class="mt-4 shrink-0"
+      [page]="page.page"
+      [pageSize]="page.pageSize"
+      [totalCount]="page.totalCount"
+      [pageSizeOptions]="pageSizeOptions"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+    />
+  }
 </div>

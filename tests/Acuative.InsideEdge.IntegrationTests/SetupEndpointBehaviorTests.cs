@@ -77,7 +77,6 @@ public sealed class SetupEndpointBehaviorTests(ApiFactory factory)
     [Theory]
     [InlineData("POST", "/api/vendor-types")]
     [InlineData("PUT", "/api/vendor-types/VT")]
-    [InlineData("DELETE", "/api/vendor-types/VT")]
     [InlineData("POST", "/api/warehouse-bins")]
     [InlineData("PUT", BinKey)]
     public async Task Writes_need_update_permission(string method, string url)

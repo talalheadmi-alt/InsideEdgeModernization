@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ContentChild, ContentChildren, Directive, EventEmitter, Input, Output, QueryList, TemplateRef, inject } from '@angular/core';
 import { ExportMenuComponent } from '../export-menu/export-menu.component';
+import { SpinnerComponent } from '../spinner/spinner.component';
 import { formatDate, formatDateTime, formatDecimal } from '../../../utils/format';
 
 export type DataTableCellKind = 'text' | 'integer' | 'decimal' | 'flag' | 'boolean' | 'date' | 'dateTime';
@@ -76,7 +77,7 @@ export function truthOf(value: unknown): boolean | null {
  */
 @Component({
   selector: 'app-data-table',
-  imports: [NgTemplateOutlet, ExportMenuComponent],
+  imports: [NgTemplateOutlet, ExportMenuComponent, SpinnerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-0 flex-col' },
   template: `
@@ -84,7 +85,7 @@ export function truthOf(value: unknown): boolean | null {
       <div class="mb-3 flex shrink-0 items-center justify-between gap-3" data-testid="table-toolbar">
         <p class="text-theme-sm text-gray-500 dark:text-gray-400">
           @if (loading && !rows.length) {
-            Loading...
+<span class="inline-flex items-center gap-2 text-brand-500"><app-spinner size="xs" /><span class="text-gray-500 dark:text-gray-400">Loading records</span></span>
           } @else {
             <span class="font-medium text-gray-800 dark:text-white/90">{{ rows.length }}</span> {{ rows.length === 1 ? 'record' : 'records' }} shown
           }
@@ -92,7 +93,12 @@ export function truthOf(value: unknown): boolean | null {
         <app-export-menu [title]="exportTitle" [columns]="columns" [rows]="rows" [disabled]="loading && !rows.length" />
       </div>
     }
-    <div class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+    <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+      @if (loading && rows.length) {
+        <div class="absolute inset-x-0 top-0 z-20 h-0.5 overflow-hidden bg-brand-500/10" data-testid="table-refreshing" aria-hidden="true">
+          <div class="progress-indeterminate h-full w-full rounded-full bg-brand-500"></div>
+        </div>
+      }
       <div class="custom-scrollbar max-h-[70dvh] min-h-0 flex-1 overflow-auto xl:max-h-none">
         <table class="min-w-full" [attr.aria-busy]="loading">
           <thead class="sticky top-0 z-10 border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
@@ -138,10 +144,10 @@ export function truthOf(value: unknown): boolean | null {
               @for (placeholder of skeletonRows; track placeholder) {
                 <tr data-testid="skeleton-row">
                   @for (column of columns; track column.key) {
-                    <td class="px-5 py-4 sm:px-6"><div class="h-4 w-24 animate-pulse rounded bg-gray-100 dark:bg-white/5"></div></td>
+                    <td class="px-5 py-4 sm:px-6"><div class="skeleton h-3.5" [class]="skeletonWidth(placeholder, $index)"></div></td>
                   }
                   @if (actionsTemplate) {
-                    <td class="w-px py-4 ps-2 pe-3 sm:pe-4"></td>
+                    <td class="w-px py-4 ps-2 pe-3 sm:pe-4"><div class="skeleton ms-auto size-6 rounded-full"></div></td>
                   }
                 </tr>
               }
@@ -222,7 +228,15 @@ export class DataTableComponent {
   @ContentChild('rowActions', { read: TemplateRef }) actionsTemplate?: TemplateRef<RowActionsContext<Row>>;
   @ContentChildren(DataTableCellDirective) projectedCellTemplates?: QueryList<DataTableCellDirective>;
 
-  readonly skeletonRows = [1, 2, 3, 4, 5];
+  readonly skeletonRows = [1, 2, 3, 4, 5, 6];
+
+  private static readonly skeletonWidths = ['w-24', 'w-32', 'w-16', 'w-28', 'w-20', 'w-36'];
+
+  /** Varied placeholder widths so skeleton rows read like real data. */
+  skeletonWidth(row: number, column: number): string {
+    const widths = DataTableComponent.skeletonWidths;
+    return widths[(row * 3 + column * 5) % widths.length];
+  }
 
   /** The custom template of a column, or null for the default rendering by kind. */
   cellTemplate(key: string): TemplateRef<DataTableCellContext> | null {

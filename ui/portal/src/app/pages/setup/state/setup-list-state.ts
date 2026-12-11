@@ -4,7 +4,10 @@ import { SetupListQuery, SetupTableSchema } from '../../../core/setup/setup.mode
 export const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 export const DEFAULT_PAGE_SIZE = 25;
 
-/** What the list shows, kept in the page URL (?page=2&size=50&q=abc&sort=-name&inactive=1). */
+/**
+ * What the list shows, kept in the page URL (?page=2&size=50&q=abc&sort=-name&inactive=0). Like the legacy grids, the
+ * list shows active and inactive rows; inactive=0 hides the inactive ones.
+ */
 export interface SetupListState {
   page: number;
   pageSize: number;
@@ -28,7 +31,7 @@ export function readListState(params: ParamMap, schema: SetupTableSchema): Setup
     search: (params.get('q') ?? '').slice(0, 200),
     sortBy: sortable ? sortName : null,
     desc: sortable && desc,
-    showInactive: schema.hasActiveFlag && params.get('inactive') === '1',
+    showInactive: !schema.hasActiveFlag || params.get('inactive') !== '0',
   };
 }
 
@@ -39,7 +42,7 @@ export function toQueryParams(state: SetupListState): Params {
     size: state.pageSize !== DEFAULT_PAGE_SIZE ? state.pageSize : null,
     q: state.search || null,
     sort: state.sortBy ? (state.desc ? '-' : '') + state.sortBy : null,
-    inactive: state.showInactive ? '1' : null,
+    inactive: state.showInactive ? null : '0',
   };
 }
 

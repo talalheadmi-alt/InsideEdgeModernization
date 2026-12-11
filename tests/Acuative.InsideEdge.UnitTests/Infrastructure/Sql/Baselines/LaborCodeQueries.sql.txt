@@ -1,0 +1,184 @@
+## search: defaults
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: defaults, with rows
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] IN (@distinct1, @distinct2)
+  @distinct1 Input Int size=0 precision=0 scale=0 = Int32 99
+  @distinct2 Input Int size=0 precision=0 scale=0 = Int32 98
+=> completes
+
+## search: code with LIKE characters
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l] WHERE [l].[labor_cd] LIKE @text ESCAPE '\'
+  @text Input VarChar size=24 precision=0 scale=0 = "O'Br\\_\\%\\[x\\\\%"
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] WHERE [l].[labor_cd] LIKE @text ESCAPE '\' ORDER BY [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+  @text Input VarChar size=24 precision=0 scale=0 = "O'Br\\_\\%\\[x\\\\%"
+=> completes
+
+## search: description, active only, page 3 of 25
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l] WHERE [l].[labor_desc] LIKE @text ESCAPE '\' AND [l].[active_ind] = 'Y'
+  @text Input VarChar size=80 precision=0 scale=0 = "Install%"
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] WHERE [l].[labor_desc] LIKE @text ESCAPE '\' AND [l].[active_ind] = 'Y' ORDER BY [l].[labor_desc], [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 25
+  @text Input VarChar size=80 precision=0 scale=0 = "Install%"
+=> completes
+
+## search: description without text
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_desc], [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: class
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l] WHERE [l].[labor_class_cd] = @laborClass
+  @laborClass Input VarChar size=3 precision=0 scale=0 = "IN"
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] WHERE [l].[labor_class_cd] = @laborClass ORDER BY [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY
+  @laborClass Input VarChar size=3 precision=0 scale=0 = "IN"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p2 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: class without a class
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by laborCd descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_cd] DESC OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by laborDesc descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_desc] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by laborTypeDesc descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l0].[labor_type_desc] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by laborClassDesc descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l1].[labor_class_desc] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by taxCdType descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[tax_cd_type] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by listPrice descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[list_price] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by etc descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[etc] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by numOfTrips descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[num_of_trips] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by activeInd descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[active_ind] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by commonInd descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[common_ind] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by restrictedInd descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[restricted_ind] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by lastUpdateDt descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[last_update_dt] DESC, [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by notAColumn descending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: sorted by laborDesc ascending
+0: SELECT COUNT(*) FROM [dbo].[labor] AS [l]
+0: SELECT [l].[labor_cd] AS [LaborCd], [l].[labor_desc] AS [LaborDesc], RTRIM([l].[labor_type_cd]) AS [LaborTypeCd], RTRIM([l0].[labor_type_desc]) AS [LaborTypeDesc], RTRIM([l].[labor_class_cd]) AS [LaborClassCd], RTRIM([l1].[labor_class_desc]) AS [LaborClassDesc], RTRIM([l].[tax_cd_type]) AS [TaxCdType], [l].[list_price] AS [ListPrice], [l].[etc] AS [Etc], [l].[num_of_trips] AS [NumOfTrips], RTRIM([l].[active_ind]) AS [ActiveInd], RTRIM([l].[common_ind]) AS [CommonInd], RTRIM([l].[restricted_ind]) AS [RestrictedInd], [l].[last_update_userid] AS [LastUpdateUserId], [l].[last_update_dt] AS [LastUpdateDt] FROM [dbo].[labor] AS [l] LEFT JOIN [dbo].[labor_type] AS [l0] ON [l].[labor_type_cd] = [l0].[labor_type_cd] LEFT JOIN [dbo].[labor_class] AS [l1] ON [l].[labor_class_cd] = [l1].[labor_class_cd] ORDER BY [l].[labor_desc], [l].[labor_cd] OFFSET @p ROWS FETCH NEXT @p1 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p1 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[labor] AS [l] WHERE [l].[labor_cd] = @laborCd) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @laborCd Input VarChar size=24 precision=0 scale=0 = "INST"
+=> completes
+
+## active labor types
+0: SELECT RTRIM([l].[labor_type_cd]), RTRIM([l].[labor_type_desc]) FROM [dbo].[labor_type] AS [l] WHERE [l].[active_ind] = 'Y' ORDER BY [l].[labor_type_desc]
+=> completes
+
+## active labor classes
+0: SELECT RTRIM([l].[labor_class_cd]), RTRIM([l].[labor_class_desc]) FROM [dbo].[labor_class] AS [l] WHERE [l].[active_ind] = 'Y' ORDER BY [l].[labor_class_cd]
+=> completes
+
+## active tax codes
+0: SELECT RTRIM([t].[tax_cd_type]), RTRIM([t].[tax_cd]), RTRIM([t0].[tax_cd_type_desc]) FROM [dbo].[tax_code] AS [t] INNER JOIN [dbo].[tax_code_type] AS [t0] ON [t].[tax_cd_type] = [t0].[tax_cd_type] WHERE [t].[active_ind] = 'Y' ORDER BY [t].[tax_cd_type], [t].[tax_cd]
+=> completes
+
+## labor type names
+0: SELECT RTRIM([l].[labor_type_cd]), RTRIM([l].[labor_type_desc]) FROM [dbo].[labor_type] AS [l]
+=> completes
+
+## labor class names
+0: SELECT RTRIM([l].[labor_class_cd]), RTRIM([l].[labor_class_desc]) FROM [dbo].[labor_class] AS [l]
+=> completes
+
+## tax code type names
+0: SELECT RTRIM([t].[tax_cd_type]), RTRIM(COALESCE([t].[tax_cd_type_desc], '')) FROM [dbo].[tax_code_type] AS [t]
+=> completes

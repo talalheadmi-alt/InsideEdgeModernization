@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class StateEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{stateCode}", DeleteAsync)
-            .WithName("DeleteState")
-            .WithSummary("Deactivate a State Codes record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.State, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<StateDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class StateEndpoints : IEndpointGroup
     private static async Task<Results<Ok<StateDto>, ProblemHttpResult>> UpdateAsync(
         string stateCode, UpdateStateRequest request, IStateService service, CancellationToken ct) =>
         (await service.UpdateAsync([stateCode], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string stateCode, [FromHeader(Name = "If-Match")] string? ifMatch, IStateService service, CancellationToken ct) =>
-        (await service.DeleteAsync([stateCode], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

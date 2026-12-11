@@ -7,7 +7,6 @@ using Acuative.InsideEdge.WebApi.Authorization;
 using Acuative.InsideEdge.WebApi.Http;
 using Acuative.InsideEdge.WebApi.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;
 
@@ -48,14 +47,6 @@ internal sealed class LaborTypeEndpoints : IEndpointGroup
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapDelete("{laborTypeCd}", DeleteAsync)
-            .WithName("DeleteLaborType")
-            .WithSummary("Deactivate a Labor Code Types record (active flag set to N). Send its rowVersion in If-Match.")
-            .RequirePermission(LegacyMenus.LaborType, PermissionLevel.Update)
-            .ProducesValidationProblem()
-            .ProducesProblem(StatusCodes.Status404NotFound)
-            .ProducesProblem(StatusCodes.Status409Conflict);
     }
 
     private static async Task<Results<Ok<PagedResult<LaborTypeDto>>, ProblemHttpResult>> GetListAsync(
@@ -73,8 +64,4 @@ internal sealed class LaborTypeEndpoints : IEndpointGroup
     private static async Task<Results<Ok<LaborTypeDto>, ProblemHttpResult>> UpdateAsync(
         string laborTypeCd, UpdateLaborTypeRequest request, ILaborTypeService service, CancellationToken ct) =>
         (await service.UpdateAsync([laborTypeCd], request, ct)).ToOk();
-
-    private static async Task<Results<NoContent, ProblemHttpResult>> DeleteAsync(
-        string laborTypeCd, [FromHeader(Name = "If-Match")] string? ifMatch, ILaborTypeService service, CancellationToken ct) =>
-        (await service.DeleteAsync([laborTypeCd], RowVersionHeader.Parse(ifMatch), ct)).ToNoContent();
 }

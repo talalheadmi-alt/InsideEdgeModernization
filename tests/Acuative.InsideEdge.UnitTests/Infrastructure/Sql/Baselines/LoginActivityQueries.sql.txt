@@ -1,0 +1,158 @@
+## search: everything
+0: SELECT COUNT(*) FROM (SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code7) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code12) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code17) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code22)) AS [u2]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "ALL"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code12 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code17 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code22 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code7 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+0: SELECT [u3].[ActivityId], [u3].[EmployeeId], CASE WHEN [e4].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e4].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e4].[emp_first_name]), N'') END, [u3].[LastLoginDate], [u3].[IpAddress], [u3].[Label], [u3].[Comments], CASE WHEN [e5].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e5].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e5].[emp_first_name]), N'') END, [u3].[LastUpdateUserId], [u3].[LastUpdateDate] FROM (SELECT [u2].[ActivityId], [u2].[EmployeeId], [u2].[LastLoginDate], [u2].[IpAddress], [u2].[Code], [u2].[Label], [u2].[Comments], [u2].[LastUpdateUserId], [u2].[LastUpdateDate] FROM (SELECT [e].[activity_id] AS [ActivityId], [e].[emp_id] AS [EmployeeId], [e].[last_login_dt] AS [LastLoginDate], [e].[ip_address] AS [IpAddress], @code AS [Code], @label AS [Label], [e].[comments] AS [Comments], [e].[last_update_userid] AS [LastUpdateUserId], [e].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT [e0].[activity_id] AS [ActivityId], [e0].[emp_id] AS [EmployeeId], [e0].[last_login_dt] AS [LastLoginDate], [e0].[ip_address] AS [IpAddress], @code7 AS [Code], @label9 AS [Label], [e0].[comments] AS [Comments], [e0].[last_update_userid] AS [LastUpdateUserId], [e0].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code7) UNION ALL SELECT [e1].[activity_id] AS [ActivityId], [e1].[emp_id] AS [EmployeeId], [e1].[last_login_dt] AS [LastLoginDate], [e1].[ip_address] AS [IpAddress], @code12 AS [Code], @label14 AS [Label], [e1].[comments] AS [Comments], [e1].[last_update_userid] AS [LastUpdateUserId], [e1].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code12) UNION ALL SELECT [e2].[activity_id] AS [ActivityId], [e2].[emp_id] AS [EmployeeId], [e2].[last_login_dt] AS [LastLoginDate], [e2].[ip_address] AS [IpAddress], @code17 AS [Code], @label19 AS [Label], [e2].[comments] AS [Comments], [e2].[last_update_userid] AS [LastUpdateUserId], [e2].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code17) UNION ALL SELECT [e3].[activity_id] AS [ActivityId], [e3].[emp_id] AS [EmployeeId], [e3].[last_login_dt] AS [LastLoginDate], [e3].[ip_address] AS [IpAddress], @code22 AS [Code], @label24 AS [Label], [e3].[comments] AS [Comments], [e3].[last_update_userid] AS [LastUpdateUserId], [e3].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code22)) AS [u2] ORDER BY [u2].[LastLoginDate] DESC, [u2].[ActivityId] DESC, [u2].[Code] OFFSET @p ROWS FETCH NEXT @p26 ROWS ONLY) AS [u3] LEFT JOIN [dbo].[employee] AS [e4] ON [u3].[EmployeeId] = [e4].[emp_id] LEFT JOIN [dbo].[employee] AS [e5] ON [u3].[LastUpdateUserId] = [e5].[emp_id] ORDER BY [u3].[LastLoginDate] DESC, [u3].[ActivityId] DESC, [u3].[Code]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "ALL"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code12 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code17 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code22 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code7 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+  @label Input NVarChar size=4000 precision=0 scale=0 = "Changed Password"
+  @label14 Input NVarChar size=4000 precision=0 scale=0 = "Successful Login"
+  @label19 Input NVarChar size=4000 precision=0 scale=0 = "Reset Password by Admin"
+  @label24 Input NVarChar size=4000 precision=0 scale=0 = "Failed Login"
+  @label9 Input NVarChar size=4000 precision=0 scale=0 = "Forgot Password"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p26 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## search: employee, type and dates, page 3 of 25
+0: SELECT COUNT(*) FROM (SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[last_login_dt] >= @startDate AND [e].[last_login_dt] < @endExclusive AND [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[emp_id] = @employeeId AND [e0].[last_login_dt] >= @startDate AND [e0].[last_login_dt] < @endExclusive AND [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code13) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[emp_id] = @employeeId AND [e1].[last_login_dt] >= @startDate AND [e1].[last_login_dt] < @endExclusive AND [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code21) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[emp_id] = @employeeId AND [e2].[last_login_dt] >= @startDate AND [e2].[last_login_dt] < @endExclusive AND [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code29) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[emp_id] = @employeeId AND [e3].[last_login_dt] >= @startDate AND [e3].[last_login_dt] < @endExclusive AND [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code37)) AS [u2]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code13 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+  @code21 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code29 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code37 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @endExclusive Input DateTime size=0 precision=0 scale=0 = DateTime 2026-02-04T00:00:00.0000000 Unspecified
+  @startDate Input DateTime size=0 precision=0 scale=0 = DateTime 2026-01-02T00:00:00.0000000 Unspecified
+0: SELECT [u3].[ActivityId], [u3].[EmployeeId], CASE WHEN [e4].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e4].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e4].[emp_first_name]), N'') END, [u3].[LastLoginDate], [u3].[IpAddress], [u3].[Label], [u3].[Comments], CASE WHEN [e5].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e5].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e5].[emp_first_name]), N'') END, [u3].[LastUpdateUserId], [u3].[LastUpdateDate] FROM (SELECT [u2].[ActivityId], [u2].[EmployeeId], [u2].[LastLoginDate], [u2].[IpAddress], [u2].[Code], [u2].[Label], [u2].[Comments], [u2].[LastUpdateUserId], [u2].[LastUpdateDate] FROM (SELECT [e].[activity_id] AS [ActivityId], [e].[emp_id] AS [EmployeeId], [e].[last_login_dt] AS [LastLoginDate], [e].[ip_address] AS [IpAddress], @code AS [Code], @label AS [Label], [e].[comments] AS [Comments], [e].[last_update_userid] AS [LastUpdateUserId], [e].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[last_login_dt] >= @startDate AND [e].[last_login_dt] < @endExclusive AND [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT [e0].[activity_id] AS [ActivityId], [e0].[emp_id] AS [EmployeeId], [e0].[last_login_dt] AS [LastLoginDate], [e0].[ip_address] AS [IpAddress], @code13 AS [Code], @label15 AS [Label], [e0].[comments] AS [Comments], [e0].[last_update_userid] AS [LastUpdateUserId], [e0].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[emp_id] = @employeeId AND [e0].[last_login_dt] >= @startDate AND [e0].[last_login_dt] < @endExclusive AND [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code13) UNION ALL SELECT [e1].[activity_id] AS [ActivityId], [e1].[emp_id] AS [EmployeeId], [e1].[last_login_dt] AS [LastLoginDate], [e1].[ip_address] AS [IpAddress], @code21 AS [Code], @label23 AS [Label], [e1].[comments] AS [Comments], [e1].[last_update_userid] AS [LastUpdateUserId], [e1].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[emp_id] = @employeeId AND [e1].[last_login_dt] >= @startDate AND [e1].[last_login_dt] < @endExclusive AND [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code21) UNION ALL SELECT [e2].[activity_id] AS [ActivityId], [e2].[emp_id] AS [EmployeeId], [e2].[last_login_dt] AS [LastLoginDate], [e2].[ip_address] AS [IpAddress], @code29 AS [Code], @label31 AS [Label], [e2].[comments] AS [Comments], [e2].[last_update_userid] AS [LastUpdateUserId], [e2].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[emp_id] = @employeeId AND [e2].[last_login_dt] >= @startDate AND [e2].[last_login_dt] < @endExclusive AND [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code29) UNION ALL SELECT [e3].[activity_id] AS [ActivityId], [e3].[emp_id] AS [EmployeeId], [e3].[last_login_dt] AS [LastLoginDate], [e3].[ip_address] AS [IpAddress], @code37 AS [Code], @label39 AS [Label], [e3].[comments] AS [Comments], [e3].[last_update_userid] AS [LastUpdateUserId], [e3].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[emp_id] = @employeeId AND [e3].[last_login_dt] >= @startDate AND [e3].[last_login_dt] < @endExclusive AND [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code37)) AS [u2] ORDER BY [u2].[LastLoginDate] DESC, [u2].[ActivityId] DESC, [u2].[Code] OFFSET @p ROWS FETCH NEXT @p41 ROWS ONLY) AS [u3] LEFT JOIN [dbo].[employee] AS [e4] ON [u3].[EmployeeId] = [e4].[emp_id] LEFT JOIN [dbo].[employee] AS [e5] ON [u3].[LastUpdateUserId] = [e5].[emp_id] ORDER BY [u3].[LastLoginDate] DESC, [u3].[ActivityId] DESC, [u3].[Code]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code13 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+  @code21 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code29 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code37 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @endExclusive Input DateTime size=0 precision=0 scale=0 = DateTime 2026-02-04T00:00:00.0000000 Unspecified
+  @label Input NVarChar size=4000 precision=0 scale=0 = "Changed Password"
+  @label15 Input NVarChar size=4000 precision=0 scale=0 = "Forgot Password"
+  @label23 Input NVarChar size=4000 precision=0 scale=0 = "Successful Login"
+  @label31 Input NVarChar size=4000 precision=0 scale=0 = "Reset Password by Admin"
+  @label39 Input NVarChar size=4000 precision=0 scale=0 = "Failed Login"
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @p41 Input Int size=0 precision=0 scale=0 = Int32 25
+  @startDate Input DateTime size=0 precision=0 scale=0 = DateTime 2026-01-02T00:00:00.0000000 Unspecified
+=> completes
+
+## search: start date only
+0: SELECT COUNT(*) FROM (SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[last_login_dt] >= @startDate AND [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[last_login_dt] >= @startDate AND [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code9) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[last_login_dt] >= @startDate AND [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code15) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[last_login_dt] >= @startDate AND [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code21) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[last_login_dt] >= @startDate AND [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code27)) AS [u2]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code15 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code21 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code27 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code9 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+  @startDate Input DateTime size=0 precision=0 scale=0 = DateTime 2026-01-02T00:00:00.0000000 Unspecified
+0: SELECT [u3].[ActivityId], [u3].[EmployeeId], CASE WHEN [e4].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e4].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e4].[emp_first_name]), N'') END, [u3].[LastLoginDate], [u3].[IpAddress], [u3].[Label], [u3].[Comments], CASE WHEN [e5].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e5].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e5].[emp_first_name]), N'') END, [u3].[LastUpdateUserId], [u3].[LastUpdateDate] FROM (SELECT [u2].[ActivityId], [u2].[EmployeeId], [u2].[LastLoginDate], [u2].[IpAddress], [u2].[Code], [u2].[Label], [u2].[Comments], [u2].[LastUpdateUserId], [u2].[LastUpdateDate] FROM (SELECT [e].[activity_id] AS [ActivityId], [e].[emp_id] AS [EmployeeId], [e].[last_login_dt] AS [LastLoginDate], [e].[ip_address] AS [IpAddress], @code AS [Code], @label AS [Label], [e].[comments] AS [Comments], [e].[last_update_userid] AS [LastUpdateUserId], [e].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[last_login_dt] >= @startDate AND [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT [e0].[activity_id] AS [ActivityId], [e0].[emp_id] AS [EmployeeId], [e0].[last_login_dt] AS [LastLoginDate], [e0].[ip_address] AS [IpAddress], @code9 AS [Code], @label11 AS [Label], [e0].[comments] AS [Comments], [e0].[last_update_userid] AS [LastUpdateUserId], [e0].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[last_login_dt] >= @startDate AND [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code9) UNION ALL SELECT [e1].[activity_id] AS [ActivityId], [e1].[emp_id] AS [EmployeeId], [e1].[last_login_dt] AS [LastLoginDate], [e1].[ip_address] AS [IpAddress], @code15 AS [Code], @label17 AS [Label], [e1].[comments] AS [Comments], [e1].[last_update_userid] AS [LastUpdateUserId], [e1].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[last_login_dt] >= @startDate AND [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code15) UNION ALL SELECT [e2].[activity_id] AS [ActivityId], [e2].[emp_id] AS [EmployeeId], [e2].[last_login_dt] AS [LastLoginDate], [e2].[ip_address] AS [IpAddress], @code21 AS [Code], @label23 AS [Label], [e2].[comments] AS [Comments], [e2].[last_update_userid] AS [LastUpdateUserId], [e2].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[last_login_dt] >= @startDate AND [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code21) UNION ALL SELECT [e3].[activity_id] AS [ActivityId], [e3].[emp_id] AS [EmployeeId], [e3].[last_login_dt] AS [LastLoginDate], [e3].[ip_address] AS [IpAddress], @code27 AS [Code], @label29 AS [Label], [e3].[comments] AS [Comments], [e3].[last_update_userid] AS [LastUpdateUserId], [e3].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[last_login_dt] >= @startDate AND [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code27)) AS [u2] ORDER BY [u2].[LastLoginDate] DESC, [u2].[ActivityId] DESC, [u2].[Code] OFFSET @p ROWS FETCH NEXT @p31 ROWS ONLY) AS [u3] LEFT JOIN [dbo].[employee] AS [e4] ON [u3].[EmployeeId] = [e4].[emp_id] LEFT JOIN [dbo].[employee] AS [e5] ON [u3].[LastUpdateUserId] = [e5].[emp_id] ORDER BY [u3].[LastLoginDate] DESC, [u3].[ActivityId] DESC, [u3].[Code]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code15 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code21 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code27 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code9 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+  @label Input NVarChar size=4000 precision=0 scale=0 = "Changed Password"
+  @label11 Input NVarChar size=4000 precision=0 scale=0 = "Forgot Password"
+  @label17 Input NVarChar size=4000 precision=0 scale=0 = "Successful Login"
+  @label23 Input NVarChar size=4000 precision=0 scale=0 = "Reset Password by Admin"
+  @label29 Input NVarChar size=4000 precision=0 scale=0 = "Failed Login"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p31 Input Int size=0 precision=0 scale=0 = Int32 50
+  @startDate Input DateTime size=0 precision=0 scale=0 = DateTime 2026-01-02T00:00:00.0000000 Unspecified
+=> completes
+
+## search: end date only
+0: SELECT COUNT(*) FROM (SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[last_login_dt] < @endExclusive AND [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[last_login_dt] < @endExclusive AND [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code9) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[last_login_dt] < @endExclusive AND [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code15) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[last_login_dt] < @endExclusive AND [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code21) UNION ALL SELECT 1 AS empty FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[last_login_dt] < @endExclusive AND [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code27)) AS [u2]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code15 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code21 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code27 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code9 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+  @endExclusive Input DateTime size=0 precision=0 scale=0 = DateTime 2026-02-04T00:00:00.0000000 Unspecified
+0: SELECT [u3].[ActivityId], [u3].[EmployeeId], CASE WHEN [e4].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e4].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e4].[emp_first_name]), N'') END, [u3].[LastLoginDate], [u3].[IpAddress], [u3].[Label], [u3].[Comments], CASE WHEN [e5].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e5].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e5].[emp_first_name]), N'') END, [u3].[LastUpdateUserId], [u3].[LastUpdateDate] FROM (SELECT [u2].[ActivityId], [u2].[EmployeeId], [u2].[LastLoginDate], [u2].[IpAddress], [u2].[Code], [u2].[Label], [u2].[Comments], [u2].[LastUpdateUserId], [u2].[LastUpdateDate] FROM (SELECT [e].[activity_id] AS [ActivityId], [e].[emp_id] AS [EmployeeId], [e].[last_login_dt] AS [LastLoginDate], [e].[ip_address] AS [IpAddress], @code AS [Code], @label AS [Label], [e].[comments] AS [Comments], [e].[last_update_userid] AS [LastUpdateUserId], [e].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e] WHERE [e].[last_login_dt] < @endExclusive AND [e].[changed_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code) UNION ALL SELECT [e0].[activity_id] AS [ActivityId], [e0].[emp_id] AS [EmployeeId], [e0].[last_login_dt] AS [LastLoginDate], [e0].[ip_address] AS [IpAddress], @code9 AS [Code], @label11 AS [Label], [e0].[comments] AS [Comments], [e0].[last_update_userid] AS [LastUpdateUserId], [e0].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e0] WHERE [e0].[last_login_dt] < @endExclusive AND [e0].[forgot_pw] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code9) UNION ALL SELECT [e1].[activity_id] AS [ActivityId], [e1].[emp_id] AS [EmployeeId], [e1].[last_login_dt] AS [LastLoginDate], [e1].[ip_address] AS [IpAddress], @code15 AS [Code], @label17 AS [Label], [e1].[comments] AS [Comments], [e1].[last_update_userid] AS [LastUpdateUserId], [e1].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e1] WHERE [e1].[last_login_dt] < @endExclusive AND [e1].[successful_login] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code15) UNION ALL SELECT [e2].[activity_id] AS [ActivityId], [e2].[emp_id] AS [EmployeeId], [e2].[last_login_dt] AS [LastLoginDate], [e2].[ip_address] AS [IpAddress], @code21 AS [Code], @label23 AS [Label], [e2].[comments] AS [Comments], [e2].[last_update_userid] AS [LastUpdateUserId], [e2].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e2] WHERE [e2].[last_login_dt] < @endExclusive AND [e2].[reset_pw_by_admin] = 'Y' AND (@activityType = N'ALL' OR @activityType = @code21) UNION ALL SELECT [e3].[activity_id] AS [ActivityId], [e3].[emp_id] AS [EmployeeId], [e3].[last_login_dt] AS [LastLoginDate], [e3].[ip_address] AS [IpAddress], @code27 AS [Code], @label29 AS [Label], [e3].[comments] AS [Comments], [e3].[last_update_userid] AS [LastUpdateUserId], [e3].[last_update_dt] AS [LastUpdateDate] FROM [dbo].[emp_login_activity] AS [e3] WHERE [e3].[last_login_dt] < @endExclusive AND [e3].[activity_error] = 'Y' AND COALESCE([e3].[successful_login], 'N') = 'N' AND COALESCE([e3].[changed_pw], 'N') <> 'Y' AND (@activityType = N'ALL' OR @activityType = @code27)) AS [u2] ORDER BY [u2].[LastLoginDate] DESC, [u2].[ActivityId] DESC, [u2].[Code] OFFSET @p ROWS FETCH NEXT @p31 ROWS ONLY) AS [u3] LEFT JOIN [dbo].[employee] AS [e4] ON [u3].[EmployeeId] = [e4].[emp_id] LEFT JOIN [dbo].[employee] AS [e5] ON [u3].[LastUpdateUserId] = [e5].[emp_id] ORDER BY [u3].[LastLoginDate] DESC, [u3].[ActivityId] DESC, [u3].[Code]
+  @activityType Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code Input NVarChar size=4000 precision=0 scale=0 = "CP"
+  @code15 Input NVarChar size=4000 precision=0 scale=0 = "SL"
+  @code21 Input NVarChar size=4000 precision=0 scale=0 = "RP"
+  @code27 Input NVarChar size=4000 precision=0 scale=0 = "FL"
+  @code9 Input NVarChar size=4000 precision=0 scale=0 = "FP"
+  @endExclusive Input DateTime size=0 precision=0 scale=0 = DateTime 2026-02-04T00:00:00.0000000 Unspecified
+  @label Input NVarChar size=4000 precision=0 scale=0 = "Changed Password"
+  @label11 Input NVarChar size=4000 precision=0 scale=0 = "Forgot Password"
+  @label17 Input NVarChar size=4000 precision=0 scale=0 = "Successful Login"
+  @label23 Input NVarChar size=4000 precision=0 scale=0 = "Reset Password by Admin"
+  @label29 Input NVarChar size=4000 precision=0 scale=0 = "Failed Login"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p31 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## employee
+0: SELECT TOP(1) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), NULLIF(RTRIM([e].[emp_email_addr]), ''), [e].[active_ind], [e].[last_update_dt], [e].[last_update_userid], (SELECT TOP(1) RTRIM([e0].[emp_last_name]) + N', ' + RTRIM([e0].[emp_first_name]) FROM [dbo].[employee] AS [e0] WHERE [e0].[emp_id] = [e].[last_update_userid]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## mark today's change as reset
+StoredProcedure: dbo.usp_employee_u_emp_login_activity
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 15
+  last_updated_userid Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes
+
+## administrator reset
+StoredProcedure: dbo.usp_employee_i_emp_login_activity
+  activity_error Input VarChar size=1 precision=0 scale=0 = "N"
+  changed_pw Input VarChar size=1 precision=0 scale=0 = "N"
+  comments Input VarChar size=500 precision=0 scale=0 = "Reset by the administrator"
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 15
+  forgot_pw Input VarChar size=1 precision=0 scale=0 = "Y"
+  ip_address Input VarChar size=50 precision=0 scale=0 = "10.0.0.1"
+  last_updated_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  reset_pw_by_admin Input VarChar size=1 precision=0 scale=0 = "Y"
+  successful_login Input VarChar size=1 precision=0 scale=0 = "N"
+  web_pw_history Input VarChar size=100 precision=0 scale=0 = DBNull
+=> completes
+
+## administrator reset: no address
+StoredProcedure: dbo.usp_employee_i_emp_login_activity
+  activity_error Input VarChar size=1 precision=0 scale=0 = "N"
+  changed_pw Input VarChar size=1 precision=0 scale=0 = "N"
+  comments Input VarChar size=500 precision=0 scale=0 = ""
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 15
+  forgot_pw Input VarChar size=1 precision=0 scale=0 = "Y"
+  ip_address Input VarChar size=50 precision=0 scale=0 = DBNull
+  last_updated_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  reset_pw_by_admin Input VarChar size=1 precision=0 scale=0 = "Y"
+  successful_login Input VarChar size=1 precision=0 scale=0 = "N"
+  web_pw_history Input VarChar size=100 precision=0 scale=0 = DBNull
+=> completes
+
+## administrator reset: long address and comments cut
+StoredProcedure: dbo.usp_employee_i_emp_login_activity
+  activity_error Input VarChar size=1 precision=0 scale=0 = "N"
+  changed_pw Input VarChar size=1 precision=0 scale=0 = "N"
+  comments Input VarChar size=500 precision=0 scale=0 = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 15
+  forgot_pw Input VarChar size=1 precision=0 scale=0 = "Y"
+  ip_address Input VarChar size=50 precision=0 scale=0 = "11111111111111111111111111111111111111111111111111"
+  last_updated_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  reset_pw_by_admin Input VarChar size=1 precision=0 scale=0 = "Y"
+  successful_login Input VarChar size=1 precision=0 scale=0 = "N"
+  web_pw_history Input VarChar size=100 precision=0 scale=0 = DBNull
+=> completes

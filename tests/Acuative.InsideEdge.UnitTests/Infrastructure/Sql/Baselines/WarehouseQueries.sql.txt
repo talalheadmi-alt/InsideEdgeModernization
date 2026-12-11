@@ -1,0 +1,98 @@
+## active country
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[country] AS [c] WHERE [c].[country] = @country AND [c].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @country Input Char size=3 precision=0 scale=0 = "USA"
+=> completes
+
+## employee: not found
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @empId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## employee: found
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @empId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+0: SELECT RTRIM([e].[emp_type_cd]) FROM [dbo].[emp_emp_type] AS [e] WHERE [e].[emp_id] = @empId
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## other non-depot warehouse
+0: SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = @empId AND [w].[depot_ind] = 'N' ORDER BY [w].[whse_id]
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## other non-depot warehouse: one excluded
+0: SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = @empId AND [w].[depot_ind] = 'N' AND [w].[whse_id] <> @excludeWhseId ORDER BY [w].[whse_id]
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+  @excludeWhseId Input Int size=0 precision=0 scale=0 = Int32 300
+=> completes
+
+## test rooms
+0: SELECT COUNT(*) FROM [dbo].[warehouse] AS [w] WHERE [w].[parent_whse_id] = @parentWhseId AND [w].[testroom_ind] = 'Y'
+  @parentWhseId Input Int size=0 precision=0 scale=0 = Int32 300
+=> completes
+
+## test rooms: one excluded
+0: SELECT COUNT(*) FROM [dbo].[warehouse] AS [w] WHERE [w].[parent_whse_id] = @parentWhseId AND [w].[testroom_ind] = 'Y' AND [w].[whse_id] <> @excludeWhseId
+  @excludeWhseId Input Int size=0 precision=0 scale=0 = Int32 301
+  @parentWhseId Input Int size=0 precision=0 scale=0 = Int32 300
+=> completes
+
+## warehouse
+0: SELECT TOP(2) [w].[whse_id], RTRIM([w].[active_ind]), [w].[emp_id], [w].[parent_whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[whse_id] = @whseId
+  @whseId Input Int size=0 precision=0 scale=0 = Int32 300
+=> completes
+
+## bin exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[bin] AS [b] WHERE [b].[rack] = @rack AND [b].[upright] = @upright AND [b].[shelf] = @shelf) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @rack Input Char size=1 precision=0 scale=0 = "A"
+  @shelf Input Char size=1 precision=0 scale=0 = "B"
+  @upright Input TinyInt size=1 precision=0 scale=0 = Byte 3
+=> completes
+
+## sub-warehouses
+0: SELECT [w].[whse_id], [w].[whse_desc], CASE WHEN RTRIM([w].[testroom_ind]) = '' THEN 'N' ELSE RTRIM([w].[testroom_ind]) END, RTRIM([w].[whse_phone_num]) FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] IS NULL AND [w].[parent_whse_id] = @parentWhseId ORDER BY [w].[whse_id]
+  @parentWhseId Input Int size=0 precision=0 scale=0 = Int32 300
+=> completes
+
+## parent warehouses
+0: SELECT [w].[whse_id], [w].[whse_desc], [w].[whse_addr_1], [w].[whse_city], RTRIM([w].[whse_state]), RTRIM([w].[whse_zip]) FROM [dbo].[warehouse] AS [w] WHERE [w].[active_ind] = 'Y' AND [w].[emp_id] IS NULL AND [w].[parent_whse_id] IS NULL ORDER BY [w].[whse_id]
+=> completes
+
+## employees
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([e0].[emp_type_cd]), RTRIM([e].[active_ind]) FROM [dbo].[employee] AS [e] INNER JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE [e].[emp_last_name] <> '' ORDER BY [e].[emp_id], [e0].[emp_type_cd]
+=> completes
+
+## countries
+0: SELECT RTRIM([c].[country]), [c].[country_name], [c].[zip_mask], [c].[phone_mask], RTRIM([c].[state_req_ind]) FROM [dbo].[country] AS [c] WHERE [c].[active_ind] = 'Y' ORDER BY [c].[country_name], [c].[country]
+=> completes
+
+## states: every country
+0: SELECT RTRIM([s].[state]), [s].[state_name], RTRIM([s].[country]) FROM [dbo].[state] AS [s] WHERE [s].[active_ind] = 'Y' ORDER BY [s].[state_name], [s].[state]
+=> completes
+
+## states: one country
+0: SELECT RTRIM([s].[state]), [s].[state_name], RTRIM([s].[country]) FROM [dbo].[state] AS [s] WHERE [s].[active_ind] = 'Y' AND [s].[country] = @country ORDER BY [s].[state_name], [s].[state]
+  @country Input Char size=3 precision=0 scale=0 = "USA"
+=> completes
+
+## bin racks
+0: SELECT [b0].[c] FROM (SELECT DISTINCT RTRIM([b].[rack]) AS [c] FROM [dbo].[bin] AS [b]) AS [b0] ORDER BY [b0].[c]
+=> completes
+
+## bin uprights
+0: SELECT [b0].[upright] FROM (SELECT DISTINCT [b].[upright] FROM [dbo].[bin] AS [b]) AS [b0] ORDER BY [b0].[upright]
+=> completes
+
+## bin shelves
+0: SELECT [b0].[c] FROM (SELECT DISTINCT RTRIM([b].[shelf]) AS [c] FROM [dbo].[bin] AS [b]) AS [b0] ORDER BY [b0].[c]
+=> completes
+
+## bin locations: all
+0: SELECT RTRIM([b].[rack]), [b].[upright], RTRIM([b].[shelf]) FROM [dbo].[bin] AS [b] ORDER BY [b].[rack], [b].[upright], [b].[shelf]
+=> completes
+
+## bin locations: rack and upright
+0: SELECT RTRIM([b].[rack]), [b].[upright], RTRIM([b].[shelf]) FROM [dbo].[bin] AS [b] WHERE [b].[rack] = @rack AND [b].[upright] = @upright ORDER BY [b].[rack], [b].[upright], [b].[shelf]
+  @rack Input Char size=1 precision=0 scale=0 = "A"
+  @upright Input TinyInt size=1 precision=0 scale=0 = Byte 3
+=> completes

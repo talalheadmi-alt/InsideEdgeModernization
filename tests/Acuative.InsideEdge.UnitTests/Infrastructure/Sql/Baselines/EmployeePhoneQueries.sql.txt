@@ -1,0 +1,64 @@
+## employees: no filter
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] INNER JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] INNER JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] WHERE [e0].[emp_id] = [e].[emp_id])
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), RTRIM([e].[office_cd]), CAST([e].[zone] AS int), [e].[consultant_ind], [e].[active_ind], NULLIF(RTRIM([c].[phone_mask]), ''), NULLIF(RTRIM([c].[us_territory_ind]), '') FROM [dbo].[employee] AS [e] INNER JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] INNER JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] WHERE [e0].[emp_id] = [e].[emp_id]) ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## employees: every filter, page 2 of 25, with rows
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] INNER JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] INNER JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = @typeCode) AND [e].[emp_id] = @employeeId AND [e].[zone] = @p AND [e].[active_ind] = 'Y'
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  @typeCode Input Char size=4 precision=0 scale=0 = "TECH"
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), RTRIM([e].[office_cd]), CAST([e].[zone] AS int), [e].[consultant_ind], [e].[active_ind], NULLIF(RTRIM([c].[phone_mask]), ''), NULLIF(RTRIM([c].[us_territory_ind]), '') FROM [dbo].[employee] AS [e] INNER JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] WHERE EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] INNER JOIN [dbo].[emp_type] AS [e1] ON [e0].[emp_type_cd] = [e1].[emp_type_cd] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = @typeCode) AND [e].[emp_id] = @employeeId AND [e].[zone] = @p AND [e].[active_ind] = 'Y' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p5 ROWS FETCH NEXT @p5 ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input SmallInt size=0 precision=0 scale=0 = Int16 3
+  @p5 Input Int size=0 precision=0 scale=0 = Int32 25
+  @typeCode Input Char size=4 precision=0 scale=0 = "TECH"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e0].[emp_type_desc]) AS [Description] FROM [dbo].[emp_emp_type] AS [e] INNER JOIN [dbo].[emp_type] AS [e0] ON [e].[emp_type_cd] = [e0].[emp_type_cd] WHERE [e].[emp_id] IN (@employeeIds1, @employeeIds2) ORDER BY [e0].[emp_type_desc]
+  @employeeIds1 Input Int size=0 precision=0 scale=0 = Int32 15
+  @employeeIds2 Input Int size=0 precision=0 scale=0 = Int32 16
+=> completes
+
+## employee: not found
+0: SELECT TOP(1) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), RTRIM([e].[office_cd]), CAST([e].[zone] AS int), [e].[consultant_ind], [e].[active_ind], NULLIF(RTRIM([c].[phone_mask]), ''), NULLIF(RTRIM([c].[us_territory_ind]), '') FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## employee: found
+0: SELECT TOP(1) [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), RTRIM([e].[emp_city]), RTRIM([e].[emp_state]), RTRIM([e].[emp_zip]), RTRIM([e].[emp_country]), RTRIM([e].[office_cd]), CAST([e].[zone] AS int), [e].[consultant_ind], [e].[active_ind], NULLIF(RTRIM([c].[phone_mask]), ''), NULLIF(RTRIM([c].[us_territory_ind]), '') FROM [dbo].[employee] AS [e] LEFT JOIN [dbo].[country] AS [c] ON [e].[emp_country] = [c].[country] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e0].[emp_type_desc]) AS [Description] FROM [dbo].[emp_emp_type] AS [e] INNER JOIN [dbo].[emp_type] AS [e0] ON [e].[emp_type_cd] = [e0].[emp_type_cd] WHERE [e].[emp_id] = @employeeIds1 ORDER BY [e0].[emp_type_desc]
+  @employeeIds1 Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## phones
+0: SELECT [e].[emp_phone_num_id], [e].[emp_id], RTRIM([e0].[emp_phone_type_cd]), RTRIM([e0].[emp_phone_type_desc]), RTRIM([e].[emp_phone_num]), NULLIF(RTRIM([e].[emp_phone_ext]), ''), [e].[carrier_id], RTRIM([c].[carrier_name]), CAST([e].[priority] AS int), [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_phone_num] AS [e] INNER JOIN [dbo].[emp_phone_type] AS [e0] ON [e].[emp_phone_type_cd] = [e0].[emp_phone_type_cd] LEFT JOIN [dbo].[carrier] AS [c] ON [e].[carrier_id] = [c].[carrier_id] WHERE [e].[emp_id] = @employeeId ORDER BY ISNULL([e].[priority], CAST(255 AS tinyint)), [e0].[emp_phone_type_desc]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## phone
+0: SELECT TOP(1) [e].[emp_phone_num_id], [e].[emp_id], RTRIM([e0].[emp_phone_type_cd]), RTRIM([e0].[emp_phone_type_desc]), RTRIM([e].[emp_phone_num]), NULLIF(RTRIM([e].[emp_phone_ext]), ''), [e].[carrier_id], RTRIM([c].[carrier_name]), CAST([e].[priority] AS int), [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_phone_num] AS [e] INNER JOIN [dbo].[emp_phone_type] AS [e0] ON [e].[emp_phone_type_cd] = [e0].[emp_phone_type_cd] LEFT JOIN [dbo].[carrier] AS [c] ON [e].[carrier_id] = [c].[carrier_id] WHERE [e].[emp_phone_num_id] = @phoneId
+  @phoneId Input Int size=0 precision=0 scale=0 = Int32 7
+=> completes
+
+## phone types
+0: SELECT RTRIM([e].[emp_phone_type_cd]), RTRIM([e].[emp_phone_type_desc]) FROM [dbo].[emp_phone_type] AS [e] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[emp_phone_type_desc]
+=> completes
+
+## carriers
+0: SELECT [c].[carrier_id], RTRIM([c].[carrier_name]), NULLIF(RTRIM([c].[text_msg_addr]), '') FROM [dbo].[carrier] AS [c] ORDER BY [c].[carrier_name]
+=> completes
+
+## phone of type
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_phone_num] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_phone_type_cd] = @typeCode) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @typeCode Input Char size=3 precision=0 scale=0 = "PRI"
+=> completes
+
+## phone of type: one excluded
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_phone_num] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_phone_type_cd] = @typeCode AND [e].[emp_phone_num_id] <> @excludePhoneId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @excludePhoneId Input Int size=0 precision=0 scale=0 = Int32 7
+  @typeCode Input Char size=3 precision=0 scale=0 = "CEL"
+=> completes

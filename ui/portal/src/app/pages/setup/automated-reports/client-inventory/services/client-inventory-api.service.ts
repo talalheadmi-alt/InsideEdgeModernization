@@ -1,9 +1,8 @@
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpHeaders, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_BASE_URL } from '../../../../../core/config/api.config';
+import { PagedEntityApiService } from '../../../../../core/http/entity-api.service';
 import { handledErrors } from '../../../../../core/http/http-context';
-import { PagedResult } from '../../../../../core/setup/setup.models';
 import { ReportClientOption, ReportCodeOption, ReportContractOption, ReportLookupOption, ReportOptions, SerialAttributeOption } from '../../shared/automated-report.shared';
 import {
   ClientInventoryListQuery,
@@ -14,37 +13,21 @@ import {
 
 /** HTTP calls of the Client Inventory Report screen. The only place that builds its URLs. */
 @Injectable({ providedIn: 'root' })
-export class ClientInventoryApiService {
-  private readonly http = inject(HttpClient);
-  private readonly url = `${inject(API_BASE_URL)}/automated-reports/client-inventory`;
-
-  list(query: ClientInventoryListQuery): Observable<PagedResult<ClientInventoryReportDto>> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
-    if (query.search?.trim()) params = params.set('search', query.search.trim());
-    if (query.sortBy) {
-      params = params.set('sortBy', query.sortBy);
-      if (query.desc) params = params.set('desc', true);
-    }
-    if (query.activeOnly) params = params.set('activeOnly', true);
-    return this.http.get<PagedResult<ClientInventoryReportDto>>(this.url, { params });
-  }
-
-  get(recordId: number): Observable<ClientInventoryReportDto> {
-    return this.http.get<ClientInventoryReportDto>(`${this.url}/${encodeURIComponent(recordId)}`, { context: handledErrors() });
-  }
-
-  create(body: ClientInventoryReportRequest): Observable<ClientInventoryReportDto> {
-    return this.http.post<ClientInventoryReportDto>(this.url, body, { context: handledErrors() });
-  }
-
-  update(recordId: number, body: ClientInventoryReportUpdateRequest): Observable<ClientInventoryReportDto> {
-    return this.http.put<ClientInventoryReportDto>(`${this.url}/${encodeURIComponent(recordId)}`, body, { context: handledErrors() });
+export class ClientInventoryApiService extends PagedEntityApiService<{
+  dto: ClientInventoryReportDto;
+  key: number;
+  create: ClientInventoryReportRequest;
+  update: ClientInventoryReportUpdateRequest;
+  query: ClientInventoryListQuery;
+}> {
+  constructor() {
+    super('automated-reports/client-inventory');
   }
 
   /** Legacy Delete button: removes the row. The row version goes in If-Match. */
   delete(recordId: number, rowVersion: string): Observable<void> {
     const headers = new HttpHeaders({ 'If-Match': `"${rowVersion}"` });
-    return this.http.delete<void>(`${this.url}/${encodeURIComponent(recordId)}`, { headers, context: handledErrors() });
+    return this.http.delete<void>(this.itemUrl(recordId), { headers, context: handledErrors() });
   }
 
   options(): Observable<ReportOptions> {

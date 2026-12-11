@@ -1,15 +1,25 @@
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Contracts;
-using Dapper;
+using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
+using Microsoft.EntityFrameworkCore;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
 
-/// <summary>Parameterized read-only SQL of the employee search and combos of the employee screens (legacy EmployeeComponent queries).</summary>
-public sealed class EmployeeSearchQueries(IDapperContext dapper) : IEmployeeSearchQueries
+/// <summary>The employee search and combos of the employee screens (legacy EmployeeComponent queries), as LINQ queries.</summary>
+public sealed class EmployeeSearchQueries(AppDbContext context) : IEmployeeSearchQueries
 {
-    private const int MaxSearchRows = 200;
+    /// <summary>The most rows a search returns.</summary>
+    private const int MaxResults = 200;
 
-    public Task<IReadOnlyList<EmployeeSearchResult>> SearchByLastNameAsync(string lastNamePrefix, CancellationToken ct = default)
+    /// <summary>The longest LIKE pattern: a longer one is cut to it, as the former varchar(70) parameter was.</summary>
+    private const int PatternLength = 70;
+
+    /// <summary>
+    /// At most 200 employees whose last name starts with the prefix, with their employee type and region: an employee
+    /// with several types is one row per type.
+    /// </summary>
+    public async Task<IReadOnlyList<EmployeeSearchResult>> SearchByLastNameAsync(string lastNamePrefix, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(lastNamePrefix);
 
@@ -18,32 +28,50 @@ public sealed class EmployeeSearchQueries(IDapperContext dapper) : IEmployeeSear
             .Replace("%", "\\%", StringComparison.Ordinal)
             .Replace("_", "\\_", StringComparison.Ordinal)
             .Replace("[", "\\[", StringComparison.Ordinal) + "%";
+        if (pattern.Length > PatternLength)
+        {
+            pattern = pattern[..PatternLength];
+        }
 
-        return dapper.QueryAsync<EmployeeSearchResult>(
-            $"SELECT TOP ({MaxSearchRows}) e.[emp_id] AS EmployeeId, RTRIM(e.[emp_last_name]) AS LastName, RTRIM(e.[emp_first_name]) AS FirstName, " +
-            "RTRIM(et.[emp_type_desc]) AS EmployeeTypeDescription, e.[active_ind] AS ActiveIndicator, RTRIM(z.[zone_desc]) AS RegionDescription " +
-            "FROM [dbo].[employee] e " +
-            "LEFT JOIN [dbo].[emp_emp_type] eet ON eet.[emp_id] = e.[emp_id] " +
-            "LEFT JOIN [dbo].[emp_type] et ON et.[emp_type_cd] = eet.[emp_type_cd] " +
-            "LEFT JOIN [dbo].[zone] z ON z.[zone] = e.[zone] " +
-            "WHERE e.[emp_last_name] LIKE @pattern ESCAPE '\\' " +
-            "ORDER BY e.[emp_last_name], e.[emp_first_name], e.[emp_id];",
-            new { pattern = new DbString { Value = pattern, IsAnsi = true, Length = 70 } },
-            ct: ct);
+        return await (
+            from employee in context.Set<Employee>()
+            join employeeType in context.Set<EmployeeEmployeeType>() on employee.EmployeeId equals employeeType.EmployeeId into employeeTypes
+            from employeeType in employeeTypes.DefaultIfEmpty()
+            join type in context.Set<EmpType>() on employeeType!.EmployeeTypeCode equals type.EmpTypeCd into types
+            from type in types.DefaultIfEmpty()
+            join zone in context.Set<Zone>() on employee.Zone equals (short?)zone.ZoneId into zones
+            from zone in zones.DefaultIfEmpty()
+            where EF.Functions.Like(employee.LastName, pattern, "\\")
+            orderby employee.LastName, employee.FirstName, employee.EmployeeId
+            select new EmployeeSearchResult(
+                employee.EmployeeId,
+                employee.LastName.TrimEnd(),
+                employee.FirstName.TrimEnd(),
+                type!.EmpTypeDesc.TrimEnd(),
+                employee.ActiveInd,
+                zone!.ZoneDesc.TrimEnd()))
+            .Take(MaxResults)
+            .ToListAsync(ct);
     }
 
-    public Task<IReadOnlyList<EmployeeTypeOption>> GetEmployeeTypesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<EmployeeTypeOption>(
-            "SELECT RTRIM([emp_type_cd]) AS Code, RTRIM([emp_type_desc]) AS Description FROM [dbo].[emp_type] WHERE [active_ind] = 'Y' ORDER BY [emp_type_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<EmployeeTypeOption>> GetEmployeeTypesAsync(CancellationToken ct = default) =>
+        await context.Set<EmpType>()
+            .Where(t => t.ActiveInd == "Y")
+            .OrderBy(t => t.EmpTypeDesc)
+            .Select(t => new EmployeeTypeOption(t.EmpTypeCd.TrimEnd(), t.EmpTypeDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<RegionOption>> GetRegionsAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<RegionOption>(
-            "SELECT CAST([zone] AS int) AS Region, RTRIM([zone_desc]) AS Description FROM [dbo].[zone] WHERE [active_ind] = 'Y' ORDER BY [zone_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<RegionOption>> GetRegionsAsync(CancellationToken ct = default) =>
+        await context.Set<Zone>()
+            .Where(z => z.ActiveInd == "Y")
+            .OrderBy(z => z.ZoneDesc)
+            .Select(z => new RegionOption(z.ZoneId, z.ZoneDesc.TrimEnd()))
+            .ToListAsync(ct);
 
-    public Task<IReadOnlyList<DispatchZoneOption>> GetDispatchZonesAsync(CancellationToken ct = default) =>
-        dapper.QueryAsync<DispatchZoneOption>(
-            "SELECT CAST([dispatch_zone] AS int) AS DispatchZone, RTRIM([dispatch_zone_desc]) AS Description FROM [dbo].[dispatch_zone] WHERE [active_ind] = 'Y' ORDER BY [dispatch_zone_desc];",
-            ct: ct);
+    public async Task<IReadOnlyList<DispatchZoneOption>> GetDispatchZonesAsync(CancellationToken ct = default) =>
+        await context.Set<DispatchZone>()
+            .Where(z => z.ActiveIndicator == "Y")
+            .OrderBy(z => z.DispatchZoneDescription)
+            .Select(z => new DispatchZoneOption(z.Zone, z.DispatchZoneDescription.TrimEnd()))
+            .ToListAsync(ct);
 }

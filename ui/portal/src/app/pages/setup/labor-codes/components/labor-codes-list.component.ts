@@ -17,6 +17,7 @@ import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/compo
 import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
 import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
+import { DEACTIVATE_ACTION, RecordDeactivationService, inactiveCopy, isActiveFlag } from '../../state/record-deactivation';
 import { LaborCodeDialogMode, LaborCodeFormDialogComponent, LaborCodeFormDialogData, LaborCodeFormDialogResult } from './labor-code-form-dialog.component';
 import { LaborCodesApiService } from '../services/labor-codes-api.service';
 import {
@@ -141,6 +142,7 @@ export class LaborCodesListComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(LaborCodesApiService);
+  private readonly deactivation = inject(RecordDeactivationService);
   private readonly dialogs = inject(DialogService);
   private readonly navigation = inject(NavigationService);
   private readonly permissions = inject(MenuPermissionService);
@@ -289,12 +291,26 @@ export class LaborCodesListComponent {
     this.refresh$.next();
   }
 
-  actionsFor(): RowActionItem[] {
-    return [{ id: 'open', label: this.canUpdate() ? 'Edit' : 'View', icon: this.canUpdate() ? 'edit' : 'view', testId: 'row-open' }];
+  actionsFor(row: Record<string, unknown>): RowActionItem[] {
+    const items: RowActionItem[] = [{ id: 'open', label: this.canUpdate() ? 'Edit' : 'View', icon: this.canUpdate() ? 'edit' : 'view', testId: 'row-open' }];
+    if (this.canUpdate() && isActiveFlag(row['activeInd'])) items.push(DEACTIVATE_ACTION);
+    return items;
   }
 
   onRowAction(id: string, row: Record<string, unknown>): void {
     if (id === 'open') this.openForm(this.canUpdate() ? 'edit' : 'view', String(row['laborCd']));
+    else if (id === 'deactivate') this.deactivate(String(row['laborCd']));
+  }
+
+  private deactivate(laborCd: string): void {
+    this.deactivation
+      .deactivate({
+        name: `Labor code ${laborCd}`,
+        load: () => this.api.get(laborCd),
+        save: (record) => this.api.update(laborCd, inactiveCopy(record, 'activeInd')),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
   }
 
   /** Legacy btnNew (Update only). */

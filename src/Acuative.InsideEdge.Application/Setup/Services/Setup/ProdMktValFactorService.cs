@@ -7,10 +7,12 @@ using FluentValidation;
 namespace Acuative.InsideEdge.Application.Setup.Services.Setup;
 
 public sealed class ProdMktValFactorService(
+    IBusinessDataStore businessData,
     IUnitOfWork unitOfWork,
     IReadRepository<ProdMktValFactor> reader,
     IValidator<CreateProdMktValFactorRequest> createValidator,
     IValidator<UpdateProdMktValFactorRequest> updateValidator)
     : GenericService<ProdMktValFactor, ProdMktValFactorDto, CreateProdMktValFactorRequest, UpdateProdMktValFactorRequest>(unitOfWork, reader, createValidator, updateValidator), IProdMktValFactorService
 {
+    protected override IBusinessDataStore BusinessData => businessData;
 }

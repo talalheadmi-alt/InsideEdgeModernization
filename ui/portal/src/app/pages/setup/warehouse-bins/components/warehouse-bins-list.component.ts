@@ -18,6 +18,7 @@ import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/compo
 import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
 import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
 import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
+import { DEACTIVATE_ACTION, RecordDeactivationService, inactiveCopy, isActiveFlag } from '../../state/record-deactivation';
 import {
   WarehouseBinDialogMode,
   WarehouseBinFormDialogComponent,
@@ -25,7 +26,7 @@ import {
   WarehouseBinFormDialogResult,
 } from './warehouse-bin-form-dialog.component';
 import { WarehouseBinsApiService } from '../services/warehouse-bins-api.service';
-import { WAREHOUSE_BIN_DEFAULT_SORT, WAREHOUSE_BIN_MENU, WarehouseLookup, WhseBinDto } from '../models/warehouse-bins.models';
+import { WAREHOUSE_BIN_DEFAULT_SORT, WAREHOUSE_BIN_MENU, WarehouseLookup, WhseBinDto, WhseBinKey } from '../models/warehouse-bins.models';
 
 /** Value of the "All" option of the filter dropdowns. */
 export const ALL = 'ALL';
@@ -114,6 +115,7 @@ export class WarehouseBinsListComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(WarehouseBinsApiService);
+  private readonly deactivation = inject(RecordDeactivationService);
   private readonly dialogs = inject(DialogService);
   private readonly navigation = inject(NavigationService);
   private readonly permissions = inject(MenuPermissionService);
@@ -248,18 +250,32 @@ export class WarehouseBinsListComponent {
     this.refresh$.next();
   }
 
-  actionsFor(): RowActionItem[] {
-    return [{ id: 'open', label: this.canUpdate() ? 'Edit' : 'View', icon: this.canUpdate() ? 'edit' : 'view', testId: 'row-open' }];
+  actionsFor(row: Record<string, unknown>): RowActionItem[] {
+    const items: RowActionItem[] = [{ id: 'open', label: this.canUpdate() ? 'Edit' : 'View', icon: this.canUpdate() ? 'edit' : 'view', testId: 'row-open' }];
+    if (this.canUpdate() && isActiveFlag(row['activeInd'])) items.push(DEACTIVATE_ACTION);
+    return items;
   }
 
   onRowAction(id: string, row: Record<string, unknown>): void {
-    if (id !== 'open') return;
-    this.openForm(this.canUpdate() ? 'edit' : 'view', {
+    const key: WhseBinKey = {
       whseId: Number(row['whseId']),
       rack: String(row['rack']),
       upright: Number(row['upright']),
       shelf: String(row['shelf']),
-    });
+    };
+    if (id === 'open') this.openForm(this.canUpdate() ? 'edit' : 'view', key);
+    else if (id === 'deactivate') this.deactivate(key);
+  }
+
+  private deactivate(key: WhseBinKey): void {
+    this.deactivation
+      .deactivate({
+        name: `Bin ${key.rack}-${key.upright}-${key.shelf}`,
+        load: () => this.api.get(key),
+        save: (record) => this.api.update(key, inactiveCopy(record, 'activeInd')),
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.refresh());
   }
 
   create(): void {

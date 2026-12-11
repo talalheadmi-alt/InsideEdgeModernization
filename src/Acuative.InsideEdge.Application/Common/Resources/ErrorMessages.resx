@@ -1098,4 +1098,32 @@
     <value>Enter a valid node name (letters, digits, '_', '-' or '.', starting with a letter or '_').</value>
     <comment>Not in legacy: the root name becomes an XML element name (legacy would corrupt the file)</comment>
   </data>
+  <data name="ValueNotInList" xml:space="preserve">
+    <value>Select a {PropertyName} from the list.</value>
+    <comment>Legacy combo columns only offer the values of their BusinessData.xml list.</comment>
+  </data>
+  <data name="InvalidTime" xml:space="preserve">
+    <value>Please Enter Valid Time.</value>
+    <comment>5020: Due Time of Appointment Types (mask ##:##:##).</comment>
+  </data>
+  <data name="GlAccountTypeCodeInvalid" xml:space="preserve">
+    <value>Enter a four-digit GL Acct Type Cd.</value>
+    <comment>5026 (INVALID_GL): Client Account Types, GL mask 0000 with fewer than 4 digits.</comment>
+  </data>
+  <data name="EndDateBeforeStartDate" xml:space="preserve">
+    <value>End Date should be greater than Start Date.</value>
+    <comment>5017 (INVALIDDATE): Billing Periods and Payroll Schedules.</comment>
+  </data>
+  <data name="InvalidWebAddress" xml:space="preserve">
+    <value>Enter a valid web address.</value>
+    <comment>8014: Web Address of Shipping Carriers.</comment>
+  </data>
+  <data name="NumberOutOfRange" xml:space="preserve">
+    <value>Enter a number between {0} and {1}.</value>
+    <comment>5030 (INVALID_INTEGER) / 5036: numeric columns of the generic grids (digits only, smallint or tinyint).</comment>
+  </data>
+  <data name="NumberNotNegative" xml:space="preserve">
+    <value>Enter a number of 0 or more.</value>
+    <comment>Generic grids remove "-" from numeric and price columns.</comment>
+  </data>
 </root>

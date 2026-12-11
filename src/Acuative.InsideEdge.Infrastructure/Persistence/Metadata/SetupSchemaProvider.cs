@@ -95,7 +95,8 @@ public sealed class SetupSchemaProvider(AppDbContext context) : ISetupSchemaProv
             PropertyName = name,
             Name = ToCamel(name),
             Label = SetupLabels.For(table.Route, name, property.ClrType),
-            Required = annotated?.GetCustomAttribute<RequiredAttribute>() is not null,
+            Required = annotated?.GetCustomAttribute<RequiredAttribute>() is not null || SetupFieldOverrides.IsRequired(table.Route, name),
+            Hidden = SetupFieldOverrides.IsHidden(table.Route, name),
             IsKey = isKey,
             KeyOrder = isKey ? keyIndex + 1 : null,
             IsGenerated = isKey && !editableOnCreate,
@@ -150,7 +151,22 @@ public sealed class SetupSchemaProvider(AppDbContext context) : ISetupSchemaProv
             draft.Multiline = draft.MaxLength > 255 || storeType.Contains("(max)", StringComparison.Ordinal) || storeType is "text" or "ntext";
         }
 
-        if (editableOnCreate && defaults is not null && clr == typeof(string)
+        if (SetupFieldOverrides.RangeFor(table.Route, name) is { } range)
+        {
+            draft.Min = range.Min;
+            draft.Max = range.Max ?? draft.Max;
+        }
+
+        if (SetupFieldOverrides.MaxLengthFor(table.Route, name) is { } maxLength)
+        {
+            draft.MaxLength = maxLength;
+        }
+
+        if (editableOnCreate && SetupFieldOverrides.DefaultFor(table.Route, name) is { } legacyDefault)
+        {
+            draft.DefaultValue = legacyDefault;
+        }
+        else if (editableOnCreate && defaults is not null && clr == typeof(string)
             && table.EntityType.GetProperty(name)?.GetValue(defaults) is string { Length: > 0 } defaultValue)
         {
             draft.DefaultValue = defaultValue;
@@ -187,7 +203,7 @@ public sealed class SetupSchemaProvider(AppDbContext context) : ISetupSchemaProv
         var shown = 0;
         foreach (var field in ordered)
         {
-            if (field == active || field.IsAudit || field.Multiline || shown >= budget)
+            if (field == active || field.IsAudit || field.Hidden || field.Multiline || shown >= budget)
             {
                 continue;
             }
@@ -196,7 +212,7 @@ public sealed class SetupSchemaProvider(AppDbContext context) : ISetupSchemaProv
             shown++;
         }
 
-        if (active is not null)
+        if (active is { Hidden: false })
         {
             active.ShowInList = true;
         }
@@ -238,10 +254,11 @@ public sealed class SetupSchemaProvider(AppDbContext context) : ISetupSchemaProv
         public int? Scale { get; set; }
         public string? DefaultValue { get; set; }
         public string? LookupRoute { get; init; }
+        public bool Hidden { get; init; }
 
         public SetupFieldSchema ToSchema() => new(
             Name, Label, Type, MaxLength, Required, IsKey, KeyOrder, IsGenerated, EditableOnCreate, EditableOnUpdate,
             ReadOnly, IsAudit, ShowInList, Sortable, Multiline, Min, Max, MinDate, MaxDate, Precision, Scale, DefaultValue,
-            LookupRoute is null ? null : new SetupLookup(LookupRoute));
+            LookupRoute is null ? null : new SetupLookup(LookupRoute), Hidden);
     }
 }

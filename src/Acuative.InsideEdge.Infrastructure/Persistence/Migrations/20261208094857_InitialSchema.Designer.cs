@@ -4269,7 +4269,7 @@ partial class _20261208094857_InitialSchema
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyEmployee", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Employee", b =>
             {
                 var employeeId = b.Property<int>("EmployeeId")
                     .ValueGeneratedOnAdd()
@@ -4327,7 +4327,7 @@ partial class _20261208094857_InitialSchema
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyLoginActivity", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.LoginActivity", b =>
             {
                 var activityId = b.Property<int>("ActivityId")
                     .ValueGeneratedOnAdd()
@@ -4386,7 +4386,7 @@ partial class _20261208094857_InitialSchema
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyMenu", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Menu", b =>
             {
                 var menuId = b.Property<short>("MenuId")
                     .ValueGeneratedOnAdd()
@@ -4437,7 +4437,7 @@ partial class _20261208094857_InitialSchema
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyOperation", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.Operation", b =>
             {
                 var operationId = b.Property<int>("OperationId")
                     .ValueGeneratedOnAdd()
@@ -4473,7 +4473,7 @@ partial class _20261208094857_InitialSchema
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyRoleEmployee", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.RoleEmployee", b =>
             {
                 b.Property<short>("RoleId")
                     .HasColumnType("smallint")
@@ -4491,7 +4491,7 @@ partial class _20261208094857_InitialSchema
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyRoleOperationPermission", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.RoleOperationPermission", b =>
             {
                 b.Property<short>("RoleId")
                     .HasColumnType("smallint")
@@ -4517,7 +4517,7 @@ partial class _20261208094857_InitialSchema
                     });
             });
 
-        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Legacy.LegacyWfmGroupDepartment", b =>
+        modelBuilder.Entity("Acuative.InsideEdge.Infrastructure.Persistence.Tables.WfmGroupDepartment", b =>
             {
                 b.Property<string>("WfmGroupCode")
                     .HasMaxLength(4)

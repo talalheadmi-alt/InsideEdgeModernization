@@ -1,0 +1,409 @@
+## search: defaults
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e]
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p8 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p8 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: id, prefixes with LIKE characters, active only, page 3 of 10
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' AND [e].[active_ind] = 'Y'
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "O'Br\\_\\%\\[x\\\\%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_id] = @employeeId AND [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' AND [e].[active_ind] = 'Y' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p15 ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "O'Br\\_\\%\\[x\\\\%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 20
+  @p15 Input Int size=0 precision=0 scale=0 = Int32 10
+=> completes
+
+## search: sorted by employeeId descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_id] DESC OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by lastName descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_last_name] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by firstName descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_first_name] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by employeeTypeDescription descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e3].[emp_type_desc] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by employmentTypeDescription descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e4].[emp_employment_type_desc] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by departmentDescription descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [d].[dept_desc] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by titleDescription descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e5].[emp_title_desc] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by officeDescription descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [o].[office_desc] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by city descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_city] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by state descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_state] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by lanId descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_lan_id] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by email descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_email_addr] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by activeIndicator descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[active_ind] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by hireDate descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[hire_dt] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by termDate descending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[term_dt] DESC, [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: sorted by lastName ascending
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## search: unknown sort key
+0: SELECT COUNT(*) FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\'
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+0: SELECT [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([d].[dept_desc]) AS [DepartmentDescription], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([o].[office_desc]) AS [OfficeDescription], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[emp_email_addr]) AS [Email], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[emp_lan_id] LIKE @lanId ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p14 ROWS ONLY
+  @firstName Input VarChar size=30 precision=0 scale=0 = "Jo%"
+  @lanId Input VarChar size=50 precision=0 scale=0 = "j\\_s\\%%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 25
+=> completes
+
+## find
+0: SELECT TOP(1) [e].[emp_id] AS [EmployeeId], RTRIM([e].[emp_last_name]) AS [LastName], RTRIM([e].[emp_first_name]) AS [FirstName], RTRIM([e2].[emp_type_cd]) AS [EmployeeTypeCode], RTRIM([e3].[emp_type_desc]) AS [EmployeeTypeDescription], RTRIM([e].[emp_employment_type_cd]) AS [EmploymentTypeCode], RTRIM(REPLACE(REPLACE([e4].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [EmploymentTypeDescription], RTRIM([e].[emp_title_cd]) AS [TitleCode], RTRIM([e5].[emp_title_desc]) AS [TitleDescription], RTRIM([e].[dept_id]) AS [DepartmentId], RTRIM([d].[dept_desc]) AS [DepartmentDescription], [e].[reports_to] AS [ReportsTo], CASE WHEN [e6].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e6].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e6].[emp_first_name]), N'') END AS [ReportsToName], RTRIM([e].[office_cd]) AS [OfficeCode], RTRIM([o].[office_desc]) AS [OfficeDescription], CAST([e].[zone] AS int) AS [Region], CAST([e].[dispatch_zone] AS int) AS [DispatchZone], RTRIM([e].[company]) AS [Company], RTRIM([e].[emp_addr_1]) AS [Address1], RTRIM([e].[emp_addr_2]) AS [Address2], RTRIM([e].[emp_city]) AS [City], RTRIM([e].[emp_state]) AS [State], RTRIM([e].[emp_zip]) AS [Zip], RTRIM([e].[emp_country]) AS [Country], RTRIM([e].[emp_email_addr]) AS [Email], RTRIM([e].[payroll_email_addr]) AS [PayrollEmail], RTRIM([e].[emp_lan_id]) AS [LanId], RTRIM([e].[payroll_id_num]) AS [PayrollId], [e].[hire_dt] AS [HireDate], [e].[term_dt] AS [TermDate], [e].[active_ind] AS [ActiveIndicator], [e].[consultant_ind] AS [ConsultantIndicator], [e].[ship_to_hold_loc_ind] AS [ShipToHoldIndicator], [e].[emp_360_valid_ind] AS [ArsValidIndicator], [e].[comments] AS [Comments], RTRIM([e].[gps_source_cd]) AS [GpsSourceCode], RTRIM([g].[source_desc]) AS [GpsSourceDescription], [e].[truck_id] AS [TruckId], CAST([v].[assigned_truck_num] AS int) AS [AssignedTruckNumber], [v].[active_ind] AS [TruckActiveIndicator], [v].[gps_enabled] AS [TruckGpsEnabled], (SELECT TOP(1) [w].[whse_id] FROM [dbo].[warehouse] AS [w] WHERE [w].[emp_id] = [e].[emp_id] ORDER BY CASE WHEN [w].[depot_ind] = 'Y' THEN 1 ELSE 0 END, [w].[whse_id]) AS [WarehouseId], [e].[last_update_userid] AS [LastUpdateUserId], [e].[last_update_dt] AS [LastUpdateDate], (SELECT TOP(1) CONVERT(varchar(11), [e7].[emp_id]) + N' - ' + RTRIM([e7].[emp_last_name]) + N', ' + RTRIM([e7].[emp_first_name]) FROM [dbo].[employee] AS [e7] WHERE [e7].[emp_id] = [e].[last_update_userid]) AS [LastUpdateUserName], [e].[curr_timestamp] AS [RowVersion] FROM [dbo].[employee] AS [e] LEFT JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id0] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id] AS [emp_id0], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id0] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e4] ON [e].[emp_employment_type_cd] = [e4].[emp_employment_type_cd] LEFT JOIN [dbo].[emp_title] AS [e5] ON [e].[emp_title_cd] = [e5].[emp_title_cd] LEFT JOIN [dbo].[department] AS [d] ON [e].[dept_id] = [d].[dept_id] LEFT JOIN [dbo].[office] AS [o] ON [e].[office_cd] = [o].[office_cd] LEFT JOIN [dbo].[gps_source] AS [g] ON [e].[gps_source_cd] = [g].[gps_source_cd] LEFT JOIN [dbo].[v_trucks] AS [v] ON [e].[truck_id] = [v].[truck_id] LEFT JOIN [dbo].[employee] AS [e6] ON [e].[reports_to] = [e6].[emp_id] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+=> completes
+
+## exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @employeeId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+=> completes
+
+## name exists
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] = @last AND [e].[emp_first_name] = @first) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @first Input VarChar size=30 precision=0 scale=0 = "John"
+  @last Input VarChar size=30 precision=0 scale=0 = "Smith"
+=> completes
+
+## name exists: longer than the column
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[employee] AS [e] WHERE [e].[emp_last_name] = @last AND [e].[emp_first_name] = @first) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @first Input VarChar size=30 precision=0 scale=0 = "John"
+  @last Input VarChar size=30 precision=0 scale=0 = "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+=> completes
+
+## LAN id conflict
+0: SELECT TOP(1) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] <> @employeeId AND [e].[emp_lan_id] = @lan AND [e].[active_ind] = 'Y' ORDER BY [e].[emp_id]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @lan Input VarChar size=50 precision=0 scale=0 = "jsmith"
+=> completes
+
+## history
+0: SELECT [e].[emp_id] AS [EmployeeId], [e].[last_changed_dt] AS [LastChangedDate], RTRIM([e0].[emp_type_desc]) AS [OldEmployeeType], RTRIM([e1].[emp_type_desc]) AS [NewEmployeeType], RTRIM([r].[reason_desc]) AS [Reason], [e].[old_hire_dt] AS [OldHireDate], [e].[new_hire_dt] AS [NewHireDate], [e].[old_term_dt] AS [OldTermDate], [e].[new_term_dt] AS [NewTermDate], [e].[old_consultant_ind] AS [OldConsultantIndicator], [e].[new_consultant_ind] AS [NewConsultantIndicator], CASE WHEN [e4].[emp_id] IS NULL THEN CONVERT(varchar(11), [e].[last_update_userid]) ELSE COALESCE(CONVERT(varchar(11), [e4].[emp_id]), '') + N' - ' + COALESCE(RTRIM([e4].[emp_last_name]), N'') + N', ' + COALESCE(RTRIM([e4].[emp_first_name]), N'') END AS [LastUpdateUserName], [e].[last_update_dt] AS [LastUpdateDate], RTRIM([e].[comments]) AS [Comments], RTRIM(REPLACE(REPLACE([e2].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [OldEmploymentType], RTRIM(REPLACE(REPLACE([e3].[emp_employment_type_desc], char(13), ''), char(10), '')) AS [NewEmploymentType], [e].[old_active_ind] AS [OldActiveIndicator], [e].[new_active_ind] AS [NewActiveIndicator] FROM [dbo].[emp_chg] AS [e] LEFT JOIN [dbo].[reason_cd] AS [r] ON [e].[reason_cd] = [r].[reason_cd] AND [e].[reason_cd_type] = [r].[reason_cd_type] LEFT JOIN [dbo].[emp_type] AS [e0] ON [e].[old_emp_type_cd] = [e0].[emp_type_cd] LEFT JOIN [dbo].[emp_type] AS [e1] ON [e].[new_emp_type_cd] = [e1].[emp_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e2] ON [e].[old_emp_employment_type_cd] = [e2].[emp_employment_type_cd] LEFT JOIN [dbo].[emp_employment_type] AS [e3] ON [e].[new_emp_employment_type_cd] = [e3].[emp_employment_type_cd] LEFT JOIN [dbo].[employee] AS [e4] ON [e].[last_update_userid] = [e4].[emp_id] WHERE [e].[emp_id] = @employeeId ORDER BY [e].[last_changed_dt], [e].[last_update_dt]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+=> completes
+
+## employee types
+0: SELECT RTRIM([e].[emp_type_cd]), RTRIM([e].[emp_type_desc]), RTRIM([e].[zone_req_ind]), COALESCE(RTRIM([e].[dispatch_zone_req_ind]), 'N') FROM [dbo].[emp_type] AS [e] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[emp_type_cd]
+=> completes
+
+## employment types
+0: SELECT RTRIM([e].[emp_employment_type_cd]), RTRIM(REPLACE(REPLACE([e].[emp_employment_type_desc], char(13), ''), char(10), '')), RTRIM([e].[consultant_ind]), RTRIM([e].[employment_type_ind]), RTRIM([e].[payroll_email_ind]) FROM [dbo].[emp_employment_type] AS [e] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[emp_employment_type_desc]
+=> completes
+
+## titles
+0: SELECT RTRIM([e].[emp_title_cd]), RTRIM([e].[emp_title_desc]) FROM [dbo].[emp_title] AS [e] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[emp_title_desc], [e].[emp_title_cd]
+=> completes
+
+## departments
+0: SELECT RTRIM([d].[dept_id]), RTRIM([d].[dept_desc]) FROM [dbo].[department] AS [d] WHERE [d].[active_ind] = 'Y' ORDER BY [d].[dept_desc], [d].[dept_id]
+=> completes
+
+## offices
+0: SELECT RTRIM([o].[office_cd]), RTRIM([o].[office_desc]) FROM [dbo].[office] AS [o] WHERE [o].[active_ind] = 'Y' ORDER BY [o].[office_desc]
+=> completes
+
+## GPS sources
+0: SELECT RTRIM([g].[gps_source_cd]), RTRIM([g].[source_desc]) FROM [dbo].[gps_source] AS [g] WHERE [g].[active_ind] = 'Y' ORDER BY [g].[gui_sequence]
+=> completes
+
+## reason codes
+0: SELECT RTRIM([r].[reason_cd]), RTRIM([r].[reason_desc]), RTRIM([r].[comments_req_ind]) FROM [dbo].[reason_cd] AS [r] WHERE [r].[reason_cd_type] = 'EMP' AND [r].[active_ind] = 'Y' ORDER BY [r].[reason_cd]
+=> completes
+
+## reports to: no filter
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([e3].[emp_type_desc]) FROM [dbo].[employee] AS [e] INNER JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] WHERE [e].[active_ind] = 'Y' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 1
+=> completes
+
+## reports to: id and prefixes
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([e3].[emp_type_desc]) FROM [dbo].[employee] AS [e] INNER JOIN (SELECT [e1].[emp_type_cd], [e1].[emp_id] FROM (SELECT [e0].[emp_type_cd], [e0].[emp_id], ROW_NUMBER() OVER(PARTITION BY [e0].[emp_id] ORDER BY [e0].[emp_type_cd]) AS [row] FROM [dbo].[emp_emp_type] AS [e0]) AS [e1] WHERE [e1].[row] <= 1) AS [e2] ON [e].[emp_id] = [e2].[emp_id] LEFT JOIN [dbo].[emp_type] AS [e3] ON [e2].[emp_type_cd] = [e3].[emp_type_cd] WHERE [e].[emp_id] = @employeeId AND [e].[emp_last_name] LIKE @lastName ESCAPE '\' AND [e].[emp_first_name] LIKE @firstName ESCAPE '\' AND [e].[active_ind] = 'Y' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @firstName Input VarChar size=30 precision=0 scale=0 = "J\\_%"
+  @lastName Input VarChar size=30 precision=0 scale=0 = "Sm%"
+  @p Input Int size=0 precision=0 scale=0 = Int32 200
+=> completes
+
+## skills
+0: SELECT RTRIM([e].[emp_skill_cd]) AS [SkillCode], RTRIM([e0].[emp_skill_desc]) AS [SkillDescription], [e0].[active_ind] AS [SkillActiveIndicator], COALESCE((SELECT TOP(1) [e1].[emp_skill_proficiency] FROM [dbo].[emp_emp_skill_set] AS [e1] WHERE [e1].[emp_id] = [e].[emp_id] AND [e1].[emp_skill_cd] = [e].[emp_skill_cd]), 1.0) AS [Proficiency], [e].[last_update_userid] AS [LastUpdateUserId], [e].[last_update_dt] AS [LastUpdateDate], [e].[curr_timestamp] AS [RowVersion] FROM [dbo].[emp_emp_skill_set] AS [e] INNER JOIN [dbo].[emp_skill_set] AS [e0] ON [e].[emp_skill_cd] = [e0].[emp_skill_cd] WHERE [e].[emp_id] = @employeeId ORDER BY [e].[emp_skill_cd]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+=> completes
+
+## credit cards
+0: SELECT RTRIM([e].[credit_card_type_cd]) AS [CreditCardTypeCode], RTRIM([c].[credit_card_desc]) AS [CreditCardDescription], RTRIM([e].[credit_card_num]) AS [CreditCardNumber], [e].[expire_dt] AS [ExpireDate], [e].[last_update_userid] AS [LastUpdateUserId], [e].[last_update_dt] AS [LastUpdateDate], [e].[curr_timestamp] AS [RowVersion] FROM [dbo].[emp_credit] AS [e] INNER JOIN [dbo].[corp_credit_cards] AS [c] ON [e].[credit_card_type_cd] = [c].[credit_card_type_cd] WHERE [e].[emp_id] = @employeeId ORDER BY [e].[credit_card_type_cd], [e].[credit_card_num]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+=> completes
+
+## credit card types
+0: SELECT RTRIM([c].[credit_card_type_cd]), RTRIM([c].[credit_card_desc]) FROM [dbo].[corp_credit_cards] AS [c] WHERE [c].[active_ind] = 'Y' ORDER BY [c].[credit_card_desc]
+=> completes
+
+## save: update reads the commission flag
+0: SELECT TOP(1) [e].[comm_payable_ind] FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @values_EmployeeId
+  @values_EmployeeId Input Int size=0 precision=0 scale=0 = Int32 42
+StoredProcedure: dbo.usp_employee_i_u_employee_profile
+  active_ind Input VarChar size=1 precision=0 scale=0 = "Y"
+  comm_payable_ind Input VarChar size=1 precision=0 scale=0 = "N"
+  comments Input VarChar size=255 precision=0 scale=0 = DBNull
+  company Input VarChar size=35 precision=0 scale=0 = DBNull
+  consultant_ind Input VarChar size=1 precision=0 scale=0 = "N"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = DBNull
+  dept_id Input VarChar size=6 precision=0 scale=0 = DBNull
+  dispatch_zone Input SmallInt size=0 precision=0 scale=0 = DBNull
+  emp_LAN_ID Input VarChar size=50 precision=0 scale=0 = DBNull
+  emp_addr_1 Input VarChar size=100 precision=0 scale=0 = DBNull
+  emp_addr_2 Input VarChar size=100 precision=0 scale=0 = DBNull
+  emp_city Input VarChar size=35 precision=0 scale=0 = DBNull
+  emp_country Input VarChar size=3 precision=0 scale=0 = ""
+  emp_email_addr Input VarChar size=50 precision=0 scale=0 = DBNull
+  emp_employment_type_cd Input VarChar size=3 precision=0 scale=0 = DBNull
+  emp_first_name Input VarChar size=30 precision=0 scale=0 = ""
+  emp_hire_dt Input VarChar size=30 precision=0 scale=0 = DBNull
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 42
+  emp_last_name Input VarChar size=30 precision=0 scale=0 = ""
+  emp_state Input VarChar size=3 precision=0 scale=0 = DBNull
+  emp_term_dt Input VarChar size=30 precision=0 scale=0 = DBNull
+  emp_title_cd Input VarChar size=5 precision=0 scale=0 = DBNull
+  emp_type_code Input VarChar size=4 precision=0 scale=0 = ""
+  emp_zip Input VarChar size=9 precision=0 scale=0 = DBNull
+  gps_enabled Input Bit size=0 precision=0 scale=0 = false
+  gps_source_cd Input VarChar size=2 precision=0 scale=0 = "N"
+  isAdd Input VarChar size=1 precision=0 scale=0 = "N"
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 7
+  office_cd Input VarChar size=3 precision=0 scale=0 = ""
+  payroll_email_addr Input VarChar size=50 precision=0 scale=0 = DBNull
+  payroll_id_num Input VarChar size=35 precision=0 scale=0 = DBNull
+  reason_cd Input VarChar size=8 precision=0 scale=0 = DBNull
+  reason_cd_type Input VarChar size=3 precision=0 scale=0 = DBNull
+  reason_comment Input VarChar size=255 precision=0 scale=0 = DBNull
+  reports_to Input VarChar size=10 precision=0 scale=0 = DBNull
+  ship_to_hold_loc_ind Input VarChar size=1 precision=0 scale=0 = "N"
+  sp_Message Output VarChar size=5000 precision=0 scale=0 = DBNull
+  whse_id Input Int size=0 precision=0 scale=0 = Int32 0
+  zone Input SmallInt size=0 precision=0 scale=0 = DBNull
+=> completes
+
+## update credit card
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[expire_dt] = @p, [e].[last_update_userid] = @p5, [e].[last_update_dt] = GETDATE() FROM [dbo].[emp_credit] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[credit_card_type_cd] = @typeCode AND [e].[credit_card_num] = @number AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @number Input VarChar size=15 precision=0 scale=0 = "4111"
+  @p Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2028-01-15T00:00:00.0000000 Unspecified
+  @p5 Input Int size=0 precision=0 scale=0 = Int32 7
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+  @typeCode Input VarChar size=10 precision=0 scale=0 = "VISA"
+=> completes
+
+## update credit card: nothing updated
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[expire_dt] = @p, [e].[last_update_userid] = @p5, [e].[last_update_dt] = GETDATE() FROM [dbo].[emp_credit] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[credit_card_type_cd] = @typeCode AND [e].[credit_card_num] = @number AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @number Input Char size=15 precision=0 scale=0 = "123456789012345"
+  @p Input SmallDateTime size=0 precision=0 scale=0 = DateTime 2028-01-15T00:00:00.0000000 Unspecified
+  @p5 Input Int size=0 precision=0 scale=0 = Int32 7
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+  @typeCode Input VarChar size=10 precision=0 scale=0 = "VISA"
+=> throws ConcurrencyConflictException
+
+## delete credit card
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_credit] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[credit_card_type_cd] = @type AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+  @type Input VarChar size=10 precision=0 scale=0 = "VISA"
+=> completes
+
+## delete credit card: nothing deleted
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_credit] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[credit_card_type_cd] = @type AND [e].[curr_timestamp] = @rowVersion
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 42
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x0000000000000009
+  @type Input VarChar size=10 precision=0 scale=0 = "VISA"
+=> throws ConcurrencyConflictException

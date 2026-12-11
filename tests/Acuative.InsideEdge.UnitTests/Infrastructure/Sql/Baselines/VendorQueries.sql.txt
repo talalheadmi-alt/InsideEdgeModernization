@@ -1,0 +1,205 @@
+## country
+0: SELECT TOP(1) RTRIM([c].[country]), NULLIF(RTRIM([c].[zip_mask]), ''), NULLIF(RTRIM([c].[phone_mask]), ''), NULLIF(RTRIM([c].[us_territory_ind]), ''), CASE WHEN [c].[active_ind] = 'Y' THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[country] AS [c] WHERE [c].[country] = @code
+  @code Input VarChar size=3 precision=0 scale=0 = "US"
+=> completes
+
+## country: over-long code
+0: SELECT TOP(1) RTRIM([c].[country]), NULLIF(RTRIM([c].[zip_mask]), ''), NULLIF(RTRIM([c].[phone_mask]), ''), NULLIF(RTRIM([c].[us_territory_ind]), ''), CASE WHEN [c].[active_ind] = 'Y' THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[country] AS [c] WHERE [c].[country] = @code
+  @code Input Char size=3 precision=0 scale=0 = "USA"
+=> completes
+
+## vendor types
+0: SELECT RTRIM([v].[vndr_type_cd]), RTRIM([v].[vndr_type_desc]) FROM [dbo].[vndr_type] AS [v] WHERE [v].[active_ind] = 'Y' ORDER BY [v].[vndr_type_desc]
+=> completes
+
+## terms
+0: SELECT RTRIM([t].[terms_cd]), RTRIM([t].[terms_cd_desc]) FROM [dbo].[terms_of_billing] AS [t] WHERE [t].[active_ind] = 'Y' ORDER BY [t].[terms_cd]
+=> completes
+
+## vendor type names
+0: SELECT RTRIM([v].[vndr_type_cd]), RTRIM([v].[vndr_type_desc]) FROM [dbo].[vndr_type] AS [v]
+=> completes
+
+## terms names
+0: SELECT RTRIM([t].[terms_cd]), RTRIM([t].[terms_cd_desc]) FROM [dbo].[terms_of_billing] AS [t]
+=> completes
+
+## vendor type of a vendor
+0: SELECT TOP(2) RTRIM([v].[vndr_type_cd]) FROM [dbo].[vendor] AS [v] WHERE [v].[vndr_id] = @vndrId
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## employee count
+0: SELECT COUNT(*) FROM [dbo].[vndr_emp] AS [v] WHERE [v].[vndr_id] = @vndrId
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## vendor employees
+0: SELECT [v].[vndr_id], [v].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), (SELECT TOP(1) RTRIM([e0].[emp_type_cd]) FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [v].[emp_id] ORDER BY CASE WHEN [e0].[emp_type_cd] IN ('TECH', 'TS') THEN 0 ELSE 1 END, [e0].[emp_type_cd]), [v].[last_update_userid], [v].[last_update_dt], (SELECT TOP(1) CONVERT(varchar(11), [e1].[emp_id]) + N' - ' + RTRIM([e1].[emp_last_name]) + N', ' + RTRIM([e1].[emp_first_name]) FROM [dbo].[employee] AS [e1] WHERE [e1].[emp_id] = [v].[last_update_userid]), [v].[curr_timestamp] FROM [dbo].[vndr_emp] AS [v] LEFT JOIN [dbo].[employee] AS [e] ON [v].[emp_id] = [e].[emp_id] WHERE [v].[vndr_id] = @vndrId ORDER BY [v].[emp_id]
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## employee candidates
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]), (SELECT TOP(1) RTRIM([e1].[emp_type_cd]) FROM [dbo].[emp_emp_type] AS [e1] WHERE [e1].[emp_id] = [e].[emp_id] AND [e1].[emp_type_cd] IN ('TECH', 'TS') ORDER BY [e1].[emp_type_cd]), (SELECT TOP(1) [v].[vndr_id] FROM [dbo].[vndr_emp] AS [v] WHERE [v].[emp_id] = [e].[emp_id] ORDER BY [v].[vndr_id]) FROM [dbo].[employee] AS [e] WHERE [e].[active_ind] = 'Y' AND [e].[consultant_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] IN ('TECH', 'TS')) ORDER BY [e].[emp_id]
+=> completes
+
+## eligible employee
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = @empId AND [e].[active_ind] = 'Y' AND [e].[consultant_ind] = 'Y' AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] IN ('TECH', 'TS'))) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## vendor of an employee
+0: SELECT TOP(1) [v].[vndr_id] FROM [dbo].[vndr_emp] AS [v] WHERE [v].[emp_id] = @empId ORDER BY [v].[vndr_id]
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## vendors by employee: no name
+=> throws InvalidOperationException
+
+## vendors by last name
+0: SELECT TOP(@p) [v0].[vndr_id], RTRIM([v0].[vndr_name]), [v].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]) FROM [dbo].[vndr_emp] AS [v] INNER JOIN [dbo].[vendor] AS [v0] ON [v].[vndr_id] = [v0].[vndr_id] INNER JOIN [dbo].[employee] AS [e] ON [v].[emp_id] = [e].[emp_id] WHERE [e].[emp_last_name] LIKE @pattern ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [v0].[vndr_name]
+  @p Input Int size=0 precision=0 scale=0 = Int32 200
+  @pattern Input VarChar size=30 precision=0 scale=0 = "Sm%"
+=> completes
+
+## vendors by employee and LIKE characters
+0: SELECT TOP(@p) [v0].[vndr_id], RTRIM([v0].[vndr_name]), [v].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]) FROM [dbo].[vndr_emp] AS [v] INNER JOIN [dbo].[vendor] AS [v0] ON [v].[vndr_id] = [v0].[vndr_id] INNER JOIN [dbo].[employee] AS [e] ON [v].[emp_id] = [e].[emp_id] WHERE [v].[emp_id] = @id AND [e].[emp_last_name] LIKE @pattern ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [v0].[vndr_name]
+  @id Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Int size=0 precision=0 scale=0 = Int32 200
+  @pattern Input VarChar size=30 precision=0 scale=0 = "O'B\\_\\%\\[x\\\\%"
+=> completes
+
+## vendors by an over-long last name
+0: SELECT TOP(@p) [v0].[vndr_id], RTRIM([v0].[vndr_name]), [v].[emp_id], RTRIM([e].[emp_last_name]), RTRIM([e].[emp_first_name]) FROM [dbo].[vndr_emp] AS [v] INNER JOIN [dbo].[vendor] AS [v0] ON [v].[vndr_id] = [v0].[vndr_id] INNER JOIN [dbo].[employee] AS [e] ON [v].[emp_id] = [e].[emp_id] WHERE [e].[emp_last_name] LIKE @pattern ESCAPE '\' ORDER BY [e].[emp_last_name], [e].[emp_first_name], [v0].[vndr_name]
+  @p Input Int size=0 precision=0 scale=0 = Int32 200
+  @pattern Input VarChar size=8000 precision=0 scale=0 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+=> completes
+
+## delete employee
+0: SET NOCOUNT OFF; DELETE FROM [v] FROM [dbo].[vndr_emp] AS [v] WHERE [v].[vndr_id] = @vndrId AND [v].[emp_id] = @empId AND [v].[curr_timestamp] = @rowVersion
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## delete employee: stale
+0: SET NOCOUNT OFF; DELETE FROM [v] FROM [dbo].[vndr_emp] AS [v] WHERE [v].[vndr_id] = @vndrId AND [v].[emp_id] = @empId AND [v].[curr_timestamp] = @rowVersion
+  @empId Input Int size=0 precision=0 scale=0 = Int32 15
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+=> throws ConcurrencyConflictException
+
+## contacts
+0: SELECT [c].[contact_id], RTRIM(CASE WHEN [c].[contact_first_name] IS NULL AND [c].[contact_last_name] IS NULL THEN [c].[contact_name] ELSE [c].[contact_first_name] END), RTRIM([c].[contact_last_name]), RTRIM([c].[title_desc]), RTRIM([c].[vndr_user_id]), RTRIM([c].[contact_type_cd]), RTRIM([c0].[contact_type_desc]), [c].[contact_email_addr], [c].[contact_email_addr_external], (SELECT TOP(1) RTRIM([c1].[contact_phone_num]) FROM [dbo].[contact_phone_num] AS [c1] WHERE [c1].[contact_id] = [c].[contact_id] AND [c1].[contact_phone_type_ind] = 'P' ORDER BY [c1].[contact_phone_num_id]), COALESCE([c].[active_ind], 'Y') FROM [dbo].[vndr_contact] AS [v] INNER JOIN [dbo].[contact] AS [c] ON [v].[contact_id] = [c].[contact_id] LEFT JOIN [dbo].[contact_type] AS [c0] ON [c].[contact_type_cd] = [c0].[contact_type_cd] WHERE [v].[vndr_id] = @vndrId AND [c].[contact_type_cd] <> 'V-R' ORDER BY [c].[contact_last_name], [c].[contact_first_name], [c].[contact_id]
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## contact: not found
+0: SELECT TOP(1) [c].[contact_id] AS [ContactId], [v].[vndr_id] AS [VndrId], RTRIM(CASE WHEN [c].[contact_first_name] IS NULL AND [c].[contact_last_name] IS NULL THEN [c].[contact_name] ELSE [c].[contact_first_name] END) AS [ContactFirstName], RTRIM([c].[contact_last_name]) AS [ContactLastName], RTRIM([c].[contact_type_cd]) AS [ContactTypeCd], RTRIM([c].[title_desc]) AS [TitleDesc], RTRIM([c].[vndr_user_id]) AS [VndrUserId], [c].[contact_email_addr] AS [ContactEmailAddr], [c].[contact_email_addr_external] AS [ContactEmailAddrExternal], [c].[contact_addr_1] AS [ContactAddr1], [c].[contact_addr_2] AS [ContactAddr2], [c].[contact_city] AS [ContactCity], RTRIM([c].[contact_state]) AS [ContactState], RTRIM([c].[contact_zip]) AS [ContactZip], RTRIM([c].[contact_country]) AS [ContactCountry], COALESCE([c].[active_ind], 'Y') AS [ActiveInd], [c].[last_update_userid] AS [LastUpdateUserId], [c].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [c].[last_update_userid]) AS [LastUpdateUserName], [c].[curr_timestamp] AS [RowVersion] FROM [dbo].[vndr_contact] AS [v] INNER JOIN [dbo].[contact] AS [c] ON [v].[contact_id] = [c].[contact_id] WHERE [v].[vndr_id] = @vndrId AND [v].[contact_id] = @contactId AND [c].[contact_type_cd] <> 'V-R'
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+=> completes
+
+## contact: found
+0: SELECT TOP(1) [c].[contact_id] AS [ContactId], [v].[vndr_id] AS [VndrId], RTRIM(CASE WHEN [c].[contact_first_name] IS NULL AND [c].[contact_last_name] IS NULL THEN [c].[contact_name] ELSE [c].[contact_first_name] END) AS [ContactFirstName], RTRIM([c].[contact_last_name]) AS [ContactLastName], RTRIM([c].[contact_type_cd]) AS [ContactTypeCd], RTRIM([c].[title_desc]) AS [TitleDesc], RTRIM([c].[vndr_user_id]) AS [VndrUserId], [c].[contact_email_addr] AS [ContactEmailAddr], [c].[contact_email_addr_external] AS [ContactEmailAddrExternal], [c].[contact_addr_1] AS [ContactAddr1], [c].[contact_addr_2] AS [ContactAddr2], [c].[contact_city] AS [ContactCity], RTRIM([c].[contact_state]) AS [ContactState], RTRIM([c].[contact_zip]) AS [ContactZip], RTRIM([c].[contact_country]) AS [ContactCountry], COALESCE([c].[active_ind], 'Y') AS [ActiveInd], [c].[last_update_userid] AS [LastUpdateUserId], [c].[last_update_dt] AS [LastUpdateDt], (SELECT TOP(1) CONVERT(varchar(11), [e].[emp_id]) + N' - ' + RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]) FROM [dbo].[employee] AS [e] WHERE [e].[emp_id] = [c].[last_update_userid]) AS [LastUpdateUserName], [c].[curr_timestamp] AS [RowVersion] FROM [dbo].[vndr_contact] AS [v] INNER JOIN [dbo].[contact] AS [c] ON [v].[contact_id] = [c].[contact_id] WHERE [v].[vndr_id] = @vndrId AND [v].[contact_id] = @contactId AND [c].[contact_type_cd] <> 'V-R'
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+0: SELECT [c].[contact_phone_num_id] AS [ContactPhoneNumId], RTRIM([c].[contact_phone_type_ind]) AS [ContactPhoneTypeInd], RTRIM([c].[contact_phone_num]) AS [ContactPhoneNum], RTRIM([c].[contact_phone_ext]) AS [ContactPhoneExt], [c].[curr_timestamp] AS [RowVersion] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId ORDER BY [c].[contact_phone_num_id]
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+=> completes
+
+## contact types
+0: SELECT RTRIM([c].[contact_type_cd]), RTRIM([c].[contact_type_desc]) FROM [dbo].[contact_type] AS [c] WHERE [c].[active_ind] = 'Y' AND [c].[contact_type_cd] NOT IN ('O-P', 'O-T', 'O-R') ORDER BY [c].[contact_type_desc]
+=> completes
+
+## update contact
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_first_name] = @p, [c].[contact_last_name] = @p3, [c].[vndr_user_id] = @p4, [c].[contact_country] = @p5, [c].[contact_addr_1] = @p6, [c].[contact_type_cd] = @p7, [c].[contact_addr_2] = NULL, [c].[contact_city] = @p9, [c].[contact_state] = @p10, [c].[contact_zip] = @p11, [c].[contact_email_addr] = @p12, [c].[title_desc] = @p13, [c].[last_update_userid] = @p14, [c].[last_update_dt] = GETDATE(), [c].[active_ind] = @p15, [c].[contact_email_addr_external] = NULL FROM [dbo].[contact] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @p Input VarChar size=30 precision=0 scale=0 = "Ann"
+  @p10 Input VarChar size=3 precision=0 scale=0 = "GA"
+  @p11 Input VarChar size=9 precision=0 scale=0 = "30301"
+  @p12 Input VarChar size=50 precision=0 scale=0 = "ann@example.com"
+  @p13 Input VarChar size=50 precision=0 scale=0 = "Buyer"
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p15 Input VarChar size=1 precision=0 scale=0 = "Y"
+  @p3 Input VarChar size=30 precision=0 scale=0 = "Lee"
+  @p4 Input VarChar size=20 precision=0 scale=0 = "alee"
+  @p5 Input VarChar size=3 precision=0 scale=0 = "US"
+  @p6 Input VarChar size=100 precision=0 scale=0 = "1 Main St"
+  @p7 Input Char size=3 precision=0 scale=0 = "V-P"
+  @p9 Input VarChar size=35 precision=0 scale=0 = "Atlanta"
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> completes
+
+## update contact: over-long values, stale
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_first_name] = @p, [c].[contact_last_name] = @p3, [c].[vndr_user_id] = @p4, [c].[contact_country] = @p5, [c].[contact_addr_1] = @p6, [c].[contact_type_cd] = @p7, [c].[contact_addr_2] = NULL, [c].[contact_city] = @p9, [c].[contact_state] = @p10, [c].[contact_zip] = @p11, [c].[contact_email_addr] = @p12, [c].[title_desc] = @p13, [c].[last_update_userid] = @p14, [c].[last_update_dt] = GETDATE(), [c].[active_ind] = @p15, [c].[contact_email_addr_external] = NULL FROM [dbo].[contact] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @p Input VarChar size=30 precision=0 scale=0 = "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+  @p10 Input VarChar size=3 precision=0 scale=0 = "GA"
+  @p11 Input VarChar size=9 precision=0 scale=0 = "30301"
+  @p12 Input VarChar size=50 precision=0 scale=0 = "ann@example.com"
+  @p13 Input VarChar size=50 precision=0 scale=0 = "Buyer"
+  @p14 Input Int size=0 precision=0 scale=0 = Int32 99
+  @p15 Input VarChar size=1 precision=0 scale=0 = "Y"
+  @p3 Input VarChar size=30 precision=0 scale=0 = "Lee"
+  @p4 Input VarChar size=20 precision=0 scale=0 = "alee"
+  @p5 Input Char size=3 precision=0 scale=0 = "US "
+  @p6 Input VarChar size=100 precision=0 scale=0 = "1 Main St"
+  @p7 Input Char size=3 precision=0 scale=0 = "V-P"
+  @p9 Input VarChar size=35 precision=0 scale=0 = "Atlanta"
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> throws ConcurrencyConflictException
+
+## delete contact: used by purchase orders
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[purchase_order] AS [p] WHERE [p].[contact_id] = @contactId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+=> completes
+
+## delete contact
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[purchase_order] AS [p] WHERE [p].[contact_id] = @contactId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+0: SET NOCOUNT OFF; DELETE FROM [v] FROM [dbo].[vndr_contact] AS [v] WHERE [v].[vndr_id] = @vndrId AND [v].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @vndrId Input Int size=0 precision=0 scale=0 = Int32 12
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact] AS [c] WHERE [c].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+=> completes
+
+## save phones: none
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+=> completes
+
+## save phones: keep and update two
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[contact_phone_num_id] NOT IN (@keep1, @keep2)
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @keep1 Input Int size=0 precision=0 scale=0 = Int32 7
+  @keep2 Input Int size=0 precision=0 scale=0 = Int32 8
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_phone_num] = @p, [c].[contact_phone_type_ind] = @p4, [c].[contact_phone_ext] = @p5, [c].[last_update_userid] = @p6, [c].[last_update_dt] = GETDATE() FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_phone_num_id] = @phoneId AND [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @p Input VarChar size=20 precision=0 scale=0 = "404-555-0100"
+  @p4 Input VarChar size=3 precision=0 scale=0 = "P"
+  @p5 Input VarChar size=10 precision=0 scale=0 = "12"
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 99
+  @phoneId Input Int size=0 precision=0 scale=0 = Int32 7
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_phone_num] = @p, [c].[contact_phone_type_ind] = @p4, [c].[contact_phone_ext] = NULL, [c].[last_update_userid] = @p6, [c].[last_update_dt] = GETDATE() FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_phone_num_id] = @phoneId AND [c].[contact_id] = @contactId AND [c].[curr_timestamp] = @rowVersion
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @p Input Char size=20 precision=0 scale=0 = "99999999999999999999"
+  @p4 Input VarChar size=3 precision=0 scale=0 = "F"
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 99
+  @phoneId Input Int size=0 precision=0 scale=0 = Int32 8
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> completes
+
+## save phones: stale
+0: SET NOCOUNT OFF; DELETE FROM [c] FROM [dbo].[contact_phone_num] AS [c] WHERE [c].[contact_id] = @contactId AND [c].[contact_phone_num_id] <> @keep1
+  @contactId Input Int size=0 precision=0 scale=0 = Int32 40
+  @keep1 Input Int size=0 precision=0 scale=0 = Int32 7
+0: SET NOCOUNT OFF; UPDATE [c] SET [c].[contact_phone_num] = @p, [c].[contact_phone_type_ind] = @p4, [c].[contact_phone_ext] = NULL, [c].[last_update_userid] = @p6, [c].[last_update_dt] = GETDATE() FROM [dbo].[contact_phone_num] AS [c] WHERE 0 = 1
+  @p Input VarChar size=20 precision=0 scale=0 = "404-555-0100"
+  @p4 Input VarChar size=3 precision=0 scale=0 = "P"
+  @p6 Input Int size=0 precision=0 scale=0 = Int32 99
+=> throws ConcurrencyConflictException

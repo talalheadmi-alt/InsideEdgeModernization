@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_BASE_URL } from '../config/api.config';
-import { handledErrors } from '../http/http-context';
+import { backgroundRequest, handledErrors } from '../http/http-context';
 import { AuthResponse, ChangePasswordRequest, CurrentUserResponse, LoginRequest } from './auth.models';
 
 /** HTTP calls of /api/auth and /api/me. Callers handle the errors of the sign-in flows themselves. */
@@ -16,7 +16,7 @@ export class AuthApiService {
   }
 
   refresh(refreshToken: string): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/auth/refresh`, { refreshToken }, { context: handledErrors() });
+    return this.http.post<AuthResponse>(`${this.baseUrl}/auth/refresh`, { refreshToken }, { context: backgroundRequest(handledErrors()) });
   }
 
   logout(refreshToken: string): Observable<void> {

@@ -1,0 +1,414 @@
+## technicians: no ids
+=> completes
+
+## technicians: all
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([e].[emp_state]), CAST([e].[zone] AS int) FROM [dbo].[employee] AS [e] WHERE [e].[active_ind] = 'Y' AND [e].[emp_last_name] <> '' AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 1000
+=> completes
+
+## technicians: id prefix
+0: SELECT TOP(@p) [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([e].[emp_state]), CAST([e].[zone] AS int) FROM [dbo].[employee] AS [e] WHERE [e].[active_ind] = 'Y' AND [e].[emp_last_name] <> '' AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND CONVERT(varchar(11), [e].[emp_id]) LIKE @pattern ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @p Input Int size=0 precision=0 scale=0 = Int32 1000
+  @pattern Input VarChar size=11 precision=0 scale=0 = "101%"
+=> completes
+
+## technicians: ids and prefix
+0: SELECT [e].[emp_id], RTRIM([e].[emp_last_name]) + N', ' + RTRIM([e].[emp_first_name]), RTRIM([e].[emp_state]), CAST([e].[zone] AS int) FROM [dbo].[employee] AS [e] WHERE [e].[active_ind] = 'Y' AND [e].[emp_last_name] <> '' AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') AND CONVERT(varchar(11), [e].[emp_id]) LIKE @pattern AND [e].[emp_id] IN (@ids1, @ids2) ORDER BY [e].[emp_last_name], [e].[emp_first_name], [e].[emp_id]
+  @ids1 Input Int size=0 precision=0 scale=0 = Int32 7
+  @ids2 Input Int size=0 precision=0 scale=0 = Int32 9
+  @pattern Input VarChar size=11 precision=0 scale=0 = "1%"
+=> completes
+
+## area codes: US
+0: SELECT [z0].[c] FROM (SELECT DISTINCT RTRIM([z].[area_cd]) AS [c] FROM [dbo].[zipcode_us] AS [z] WHERE [z].[state] = @state AND [z].[area_cd] <> '') AS [z0] ORDER BY [z0].[c]
+  @state Input VarChar size=3 precision=0 scale=0 = "NC"
+=> completes
+
+## area codes: Canada
+0: SELECT [z0].[c] FROM (SELECT DISTINCT RTRIM([z].[area_cd]) AS [c] FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[state] = @state AND [z].[area_cd] IS NOT NULL AND [z].[area_cd] <> '') AS [z0] ORDER BY [z0].[c]
+  @state Input Char size=2 precision=0 scale=0 = "ON"
+=> completes
+
+## counties
+0: SELECT [s].[c] FROM (SELECT DISTINCT RTRIM([f].[county]) AS [c] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @state) AS [s] ORDER BY [s].[c]
+  @state Input VarChar size=3 precision=0 scale=0 = "NC"
+=> completes
+
+## cities: US
+0: SELECT [z0].[c] FROM (SELECT DISTINCT RTRIM([z].[city]) AS [c] FROM [dbo].[zipcode_us] AS [z] WHERE [z].[state] = @state) AS [z0] ORDER BY [z0].[c]
+  @state Input VarChar size=3 precision=0 scale=0 = "NC"
+=> completes
+
+## cities: Canada
+0: SELECT [z0].[c] FROM (SELECT DISTINCT RTRIM([z].[city]) AS [c] FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[state] = @state) AS [z0] ORDER BY [z0].[c]
+  @state Input Char size=2 precision=0 scale=0 = "ON"
+=> completes
+
+## assigned: US by zip descending
+0: SELECT COUNT(*) FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+0: SELECT RTRIM([e].[zip]), RTRIM([e].[state]), RTRIM([e].[fips]), RTRIM([f].[county]), RTRIM(NULL), RTRIM([z1].[area_cd]), CAST([f].[zone] AS int), [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_zip] AS [e] LEFT JOIN [dbo].[fips] AS [f] ON [e].[fips] = [f].[fips] OUTER APPLY (SELECT TOP(1) [z0].[area_cd] FROM [dbo].[zipcode_us] AS [z0] WHERE [z0].[zip] = [e].[zip] ORDER BY CASE WHEN [z0].[state] = [e].[state] AND [z0].[fips] = [e].[fips] THEN 0 ELSE 1 END, [z0].[area_cd]) AS [z1] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip]) ORDER BY [e].[zip] DESC OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## assigned: US by area code
+0: SELECT COUNT(*) FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+0: SELECT RTRIM([e].[zip]), RTRIM([e].[state]), RTRIM([e].[fips]), RTRIM([f].[county]), RTRIM(NULL), RTRIM([z1].[area_cd]), CAST([f].[zone] AS int), [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_zip] AS [e] LEFT JOIN [dbo].[fips] AS [f] ON [e].[fips] = [f].[fips] OUTER APPLY (SELECT TOP(1) [z0].[area_cd] FROM [dbo].[zipcode_us] AS [z0] WHERE [z0].[zip] = [e].[zip] ORDER BY CASE WHEN [z0].[state] = [e].[state] AND [z0].[fips] = [e].[fips] THEN 0 ELSE 1 END, [z0].[area_cd]) AS [z1] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip]) ORDER BY [z1].[area_cd], [e].[zip] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## assigned: US by county
+0: SELECT COUNT(*) FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+0: SELECT RTRIM([e].[zip]), RTRIM([e].[state]), RTRIM([e].[fips]), RTRIM([f].[county]), RTRIM(NULL), RTRIM([z1].[area_cd]), CAST([f].[zone] AS int), [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_zip] AS [e] LEFT JOIN [dbo].[fips] AS [f] ON [e].[fips] = [f].[fips] OUTER APPLY (SELECT TOP(1) [z0].[area_cd] FROM [dbo].[zipcode_us] AS [z0] WHERE [z0].[zip] = [e].[zip] ORDER BY CASE WHEN [z0].[state] = [e].[state] AND [z0].[fips] = [e].[fips] THEN 0 ELSE 1 END, [z0].[area_cd]) AS [z1] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip]) ORDER BY [f].[county], [e].[zip] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## assigned: Canada by city descending
+0: SELECT COUNT(*) FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+0: SELECT RTRIM([e].[zip]), RTRIM([e].[state]), RTRIM(NULL), RTRIM([z1].[city]), RTRIM([z1].[area_cd]), CAST([e0].[zone] AS int), [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_zip] AS [e] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] OUTER APPLY (SELECT TOP(1) [z0].[city], [z0].[area_cd] FROM [dbo].[zipcode_canada] AS [z0] WHERE [z0].[zip] = [e].[zip] ORDER BY CASE WHEN [z0].[state] = [e].[state] THEN 0 ELSE 1 END, [z0].[city]) AS [z1] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip]) ORDER BY [z1].[city] DESC, [e].[zip] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## assigned: Canada by zone
+0: SELECT COUNT(*) FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+0: SELECT RTRIM([e].[zip]), RTRIM([e].[state]), RTRIM(NULL), RTRIM([z1].[city]), RTRIM([z1].[area_cd]), CAST([e0].[zone] AS int), [e].[last_update_userid], [e].[last_update_dt], [e].[curr_timestamp] FROM [dbo].[emp_zip] AS [e] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] OUTER APPLY (SELECT TOP(1) [z0].[city], [z0].[area_cd] FROM [dbo].[zipcode_canada] AS [z0] WHERE [z0].[zip] = [e].[zip] ORDER BY CASE WHEN [z0].[state] = [e].[state] THEN 0 ELSE 1 END, [z0].[city]) AS [z1] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip]) ORDER BY [e0].[zone], [e].[zip] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## candidates: US state by zip
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state]
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), RTRIM([s].[County]), RTRIM([s].[City]), RTRIM([s].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[County], [s].[AreaCode], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p2 Input Int size=0 precision=0 scale=0 = Int32 50
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+=> completes
+
+## candidates: US state by state descending
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state]
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), RTRIM([s].[County]), RTRIM([s].[City]), RTRIM([s].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [s].[State] DESC, [s].[Zip], [s].[Fips], [s].[County], [s].[AreaCode], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p2 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p2 Input Int size=0 precision=0 scale=0 = Int32 50
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+=> completes
+
+## candidates: US hostile city
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1 AND [z].[city] = @cities1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state]
+  @cities1 Input VarChar size=35 precision=0 scale=0 = "TX'); DELETE FROM emp_zip; --"
+  @states1 Input VarChar size=8000 precision=0 scale=0 = "TX'); DELETE FROM emp_zip; --"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), RTRIM([s].[County]), RTRIM([s].[City]), RTRIM([s].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1 AND [z].[city] = @cities1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[County], [s].[AreaCode], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p ROWS ONLY
+  @cities1 Input VarChar size=35 precision=0 scale=0 = "TX'); DELETE FROM emp_zip; --"
+  @p Input Int size=0 precision=0 scale=0 = Int32 50
+  @states1 Input VarChar size=8000 precision=0 scale=0 = "TX'); DELETE FROM emp_zip; --"
+=> completes
+
+## candidates: US area code by zone
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1 AND [z].[area_cd] = @areaCodes1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state]
+  @areaCodes1 Input VarChar size=8000 precision=0 scale=0 = "DALLAS"
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), RTRIM([s].[County]), RTRIM([s].[City]), RTRIM([s].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1 AND [z].[area_cd] = @areaCodes1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [e0].[zone], [s].[Zip], [s].[State], [s].[Fips], [s].[County], [s].[AreaCode], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @areaCodes1 Input VarChar size=8000 precision=0 scale=0 = "DALLAS"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+=> completes
+
+## candidates: US county by employee name
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1 AND [f].[county] = @counties1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state]
+  @counties1 Input VarChar size=25 precision=0 scale=0 = "DALLAS"
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), RTRIM([s].[County]), RTRIM([s].[City]), RTRIM([s].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[state] = @states1 AND [f].[county] = @counties1) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [e0].[emp_last_name] DESC, [s].[Zip], [s].[State], [s].[Fips], [s].[County], [s].[AreaCode], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @counties1 Input VarChar size=25 precision=0 scale=0 = "DALLAS"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+=> completes
+
+## candidates: US zip block by employee id
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[zip] >= @zipFrom AND [z].[zip] <= @zipThru) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state]
+  @zipFrom Input Char size=5 precision=0 scale=0 = "75001"
+  @zipThru Input Char size=5 precision=0 scale=0 = "75099"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), RTRIM([s].[County]), RTRIM([s].[City]), RTRIM([s].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[zip] >= @zipFrom AND [z].[zip] <= @zipThru) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [e].[emp_id], [s].[Zip], [s].[State], [s].[Fips], [s].[County], [s].[AreaCode] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+  @zipFrom Input Char size=5 precision=0 scale=0 = "75001"
+  @zipThru Input Char size=5 precision=0 scale=0 = "75099"
+=> completes
+
+## candidates: Canada city by fips (falls back to zip)
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], [z].[city] AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[state] = @states1 AND [z].[city] = @cities1) AS [z0] LEFT JOIN [dbo].[emp_zip] AS [e] ON [z0].[Zip] = [e].[zip] AND [z0].[State] = [e].[state]
+  @cities1 Input VarChar size=35 precision=0 scale=0 = "TORONTO"
+  @states1 Input Char size=2 precision=0 scale=0 = "ON"
+0: SELECT RTRIM([z0].[Zip]), RTRIM([z0].[State]), RTRIM([z0].[Fips]), RTRIM([z0].[City]), RTRIM([z0].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], [z].[city] AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[state] = @states1 AND [z].[city] = @cities1) AS [z0] LEFT JOIN [dbo].[emp_zip] AS [e] ON [z0].[Zip] = [e].[zip] AND [z0].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [z0].[Zip], [z0].[State], [z0].[City], [z0].[AreaCode], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @cities1 Input VarChar size=35 precision=0 scale=0 = "TORONTO"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+  @states1 Input Char size=2 precision=0 scale=0 = "ON"
+=> completes
+
+## candidates: Canada area code by city
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], [z].[city] AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[state] = @states1 AND [z].[area_cd] = @areaCodes1) AS [z0] LEFT JOIN [dbo].[emp_zip] AS [e] ON [z0].[Zip] = [e].[zip] AND [z0].[State] = [e].[state]
+  @areaCodes1 Input Char size=3 precision=0 scale=0 = "416"
+  @states1 Input Char size=2 precision=0 scale=0 = "ON"
+0: SELECT RTRIM([z0].[Zip]), RTRIM([z0].[State]), RTRIM([z0].[Fips]), RTRIM([z0].[City]), RTRIM([z0].[AreaCode]), CAST([e0].[zone] AS int), [e].[emp_id], CASE WHEN [e].[emp_id] IS NULL THEN NULL ELSE COALESCE(RTRIM([e0].[emp_last_name]), N'') + N',' + COALESCE(RTRIM([e0].[emp_first_name]), N'') END FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], [z].[city] AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[state] = @states1 AND [z].[area_cd] = @areaCodes1) AS [z0] LEFT JOIN [dbo].[emp_zip] AS [e] ON [z0].[Zip] = [e].[zip] AND [z0].[State] = [e].[state] LEFT JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] ORDER BY [z0].[City], [z0].[Zip], [z0].[State], [z0].[AreaCode], [e].[emp_id] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @areaCodes1 Input Char size=3 precision=0 scale=0 = "416"
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+  @states1 Input Char size=2 precision=0 scale=0 = "ON"
+=> completes
+
+## candidates: Canada county
+=> throws ArgumentException
+
+## unassigned: US
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH'))) AS [s]
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), [s].[Zone], RTRIM([s].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH'))) AS [s] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[AreaCode] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 100
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## unassigned: US zone
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [f].[zone] >= @value) AS [s]
+  @value Input SmallInt size=0 precision=0 scale=0 = Int32 4
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), [s].[Zone], RTRIM([s].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [f].[zone] >= @value) AS [s] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[AreaCode] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+  @value Input SmallInt size=0 precision=0 scale=0 = Int32 4
+=> completes
+
+## unassigned: US hostile state
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[state] <> @value) AS [s]
+  @value Input VarChar size=8000 precision=0 scale=0 = "TX'); DELETE FROM emp_zip; --"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), [s].[Zone], RTRIM([s].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[state] <> @value) AS [s] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[AreaCode] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+  @value Input VarChar size=8000 precision=0 scale=0 = "TX'); DELETE FROM emp_zip; --"
+=> completes
+
+## unassigned: US zone above the smallint range
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE 0 = 1) AS [s]
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), [s].[Zone], RTRIM([s].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE 0 = 1) AS [s] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[AreaCode] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## unassigned: US zone below a number above the smallint range
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH'))) AS [s]
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), [s].[Zone], RTRIM([s].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH'))) AS [s] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[AreaCode] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## unassigned: US zip
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[zip] < @value) AS [s]
+  @value Input Char size=5 precision=0 scale=0 = "75001"
+0: SELECT RTRIM([s].[Zip]), RTRIM([s].[State]), RTRIM([s].[Fips]), [s].[Zone], RTRIM([s].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], CAST([f].[zone] AS int) AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[zip] < @value) AS [s] ORDER BY [s].[Zip], [s].[State], [s].[Fips], [s].[AreaCode] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+  @value Input Char size=5 precision=0 scale=0 = "75001"
+=> completes
+
+## unassigned: Canada
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], NULL AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH'))) AS [z0]
+0: SELECT RTRIM([z0].[Zip]), RTRIM([z0].[State]), RTRIM([z0].[Fips]), [z0].[Zone], RTRIM([z0].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], NULL AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH'))) AS [z0] ORDER BY [z0].[Zip], [z0].[State], [z0].[AreaCode] OFFSET @p ROWS FETCH NEXT @p3 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 50
+=> completes
+
+## unassigned: Canada city
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], NULL AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[city] = @value) AS [z0]
+  @value Input VarChar size=35 precision=0 scale=0 = "TORONTO"
+0: SELECT RTRIM([z0].[Zip]), RTRIM([z0].[State]), RTRIM([z0].[Fips]), [z0].[Zone], RTRIM([z0].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], NULL AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[city] = @value) AS [z0] ORDER BY [z0].[Zip], [z0].[State], [z0].[AreaCode] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+  @value Input VarChar size=35 precision=0 scale=0 = "TORONTO"
+=> completes
+
+## unassigned: Canada area code
+0: SELECT COUNT(*) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], NULL AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[area_cd] IS NOT NULL AND [z].[area_cd] <> @value) AS [z0]
+  @value Input Char size=3 precision=0 scale=0 = "416"
+0: SELECT RTRIM([z0].[Zip]), RTRIM([z0].[State]), RTRIM([z0].[Fips]), [z0].[Zone], RTRIM([z0].[AreaCode]) FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], NULL AS [Fips], NULL AS [Zone], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_canada] AS [z] WHERE NOT EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = [z].[zip] AND EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH')) AND [z].[area_cd] IS NOT NULL AND [z].[area_cd] <> @value) AS [z0] ORDER BY [z0].[Zip], [z0].[State], [z0].[AreaCode] OFFSET @p ROWS FETCH NEXT @p4 ROWS ONLY
+  @p Input Int size=0 precision=0 scale=0 = Int32 0
+  @p4 Input Int size=0 precision=0 scale=0 = Int32 50
+  @value Input Char size=3 precision=0 scale=0 = "416"
+=> completes
+
+## unassigned: Canada zone
+=> throws ArgumentException
+
+## assign: unknown zip
+0: SELECT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips] FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = @chunk1
+  @chunk1 Input Char size=5 precision=0 scale=0 = "750<1"
+=> completes
+
+## assign: Canada unknown zip
+0: SELECT [z].[zip] AS [Zip], [z].[state] AS [State] FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = @chunk1
+  @chunk1 Input Char size=6 precision=0 scale=0 = "K1A0B1"
+=> completes
+
+## assign: changed
+0: SELECT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips] FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = @chunk1
+  @chunk1 Input Char size=5 precision=0 scale=0 = "75001"
+0: SELECT [e].[zip], [e].[emp_id], CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = @chunk1
+  @chunk1 Input VarChar size=9 precision=0 scale=0 = "75001"
+=> completes
+
+## assign: move one row, remove the second
+0: SELECT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips] FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = @chunk1
+  @chunk1 Input Char size=5 precision=0 scale=0 = "75001"
+0: SELECT [e].[zip], [e].[emp_id], CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = @chunk1
+  @chunk1 Input VarChar size=9 precision=0 scale=0 = "75001"
+0: SELECT TOP(1) GETDATE() FROM [dbo].[fips] AS [f]
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @holder AND [e].[zip] = @zips1
+  @holder Input Int size=0 precision=0 scale=0 = Int32 10
+  @zips1 Input Char size=9 precision=0 scale=0 = "75001    "
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[emp_id] = @p, [e].[last_update_userid] = @p3, [e].[last_update_dt] = @p4 FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @holder AND [e].[zip] = @zips1
+  @holder Input Int size=0 precision=0 scale=0 = Int32 9
+  @p Input Int size=0 precision=0 scale=0 = Int32 7
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 1
+  @p4 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-01-02T03:04:05.0000000 Unspecified
+  @zips1 Input Char size=9 precision=0 scale=0 = "75001    "
+=> completes
+
+## assign matching: zip block
+0: SELECT DISTINCT [s].[Zip], [s].[State], [s].[Fips], [e].[emp_id] AS [EmployeeId] FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[zip] >= @zipFrom AND [z].[zip] <= @zipThru) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e] ON [s].[Zip] = [e].[zip] AND [s].[State] = [e].[state]
+  @zipFrom Input Char size=5 precision=0 scale=0 = "75001"
+  @zipThru Input Char size=5 precision=0 scale=0 = "75099"
+0: SELECT [e].[zip] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM (SELECT DISTINCT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips], [f].[county] AS [County], NULL AS [City], [z].[area_cd] AS [AreaCode] FROM [dbo].[zipcode_us] AS [z] INNER JOIN [dbo].[fips] AS [f] ON [z].[fips] = [f].[fips] WHERE [z].[zip] >= @zipFrom AND [z].[zip] <= @zipThru) AS [s] LEFT JOIN [dbo].[emp_zip] AS [e0] ON [s].[Zip] = [e0].[zip] AND [s].[State] = [e0].[state] WHERE [s].[Zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @zipFrom Input Char size=5 precision=0 scale=0 = "75001"
+  @zipThru Input Char size=5 precision=0 scale=0 = "75099"
+0: SELECT TOP(1) GETDATE() FROM [dbo].[fips] AS [f]
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[emp_id] = @p, [e].[last_update_userid] = @p3, [e].[last_update_dt] = @p4 FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @holder AND [e].[zip] = @zips1
+  @holder Input Int size=0 precision=0 scale=0 = Int32 9
+  @p Input Int size=0 precision=0 scale=0 = Int32 7
+  @p3 Input Int size=0 precision=0 scale=0 = Int32 1
+  @p4 Input DateTime size=0 precision=0 scale=0 = DateTime 2026-01-02T03:04:05.0000000 Unspecified
+  @zips1 Input VarChar size=9 precision=0 scale=0 = "75001"
+=> completes
+
+## reassign: nothing assigned
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+=> completes
+
+## reassign: changed
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[curr_timestamp] = @rowVersion) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+=> completes
+
+## reassign
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[curr_timestamp] = @rowVersion) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @rowVersion Input VarBinary size=8 precision=0 scale=0 = 0x00000000000007D1
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[emp_zip] AS [e0] WHERE [e0].[zip] = [e].[zip] AND [e0].[emp_id] = @newEmployeeId)
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @newEmployeeId Input Int size=0 precision=0 scale=0 = Int32 9
+0: SET NOCOUNT OFF; UPDATE [e] SET [e].[emp_id] = @p, [e].[last_update_userid] = @p2, [e].[last_update_dt] = GETDATE() FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @p Input Int size=0 precision=0 scale=0 = Int32 9
+  @p2 Input Int size=0 precision=0 scale=0 = Int32 1
+=> completes
+
+## add unassigned: unknown zip
+0: SELECT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips] FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = @chunk1
+  @chunk1 Input Char size=5 precision=0 scale=0 = "75001"
+=> completes
+
+## add unassigned: changed
+0: SELECT [z].[zip] AS [Zip], [z].[state] AS [State], [z].[fips] AS [Fips] FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = @chunk1
+  @chunk1 Input Char size=5 precision=0 scale=0 = "75001"
+0: SELECT [e].[zip], [e].[emp_id], CASE WHEN EXISTS (SELECT 1 FROM [dbo].[emp_emp_type] AS [e0] WHERE [e0].[emp_id] = [e].[emp_id] AND [e0].[emp_type_cd] = 'TECH') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END FROM [dbo].[emp_zip] AS [e] WHERE [e].[zip] = @chunk1
+  @chunk1 Input VarChar size=9 precision=0 scale=0 = "75001"
+=> completes
+
+## erase: all US
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+=> completes
+
+## erase: all Canada
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+=> completes
+
+## erase: state
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[state] = @states1
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @states1 Input VarChar size=8000 precision=0 scale=0 = "TX'); DELETE FROM emp_zip; --"
+=> completes
+
+## erase: area code
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[state] = @states1 AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip] AND [z].[state] = @states2 AND [z].[area_cd] = @areaCodes1)
+  @areaCodes1 Input VarChar size=8000 precision=0 scale=0 = "DALLAS"
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+  @states2 Input VarChar size=3 precision=0 scale=0 = "TX"
+=> completes
+
+## erase: Canada area code
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[state] = @states1 AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip] AND [z].[state] = @states2 AND [z].[area_cd] = @areaCodes1)
+  @areaCodes1 Input Char size=3 precision=0 scale=0 = "416"
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @states1 Input VarChar size=3 precision=0 scale=0 = "ON"
+  @states2 Input Char size=2 precision=0 scale=0 = "ON"
+=> completes
+
+## erase: county
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[state] = @states1 AND EXISTS (SELECT 1 FROM [dbo].[fips] AS [f] WHERE [f].[fips] = [e].[fips] AND [f].[county] = @counties1)
+  @counties1 Input VarChar size=25 precision=0 scale=0 = "DALLAS"
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+=> completes
+
+## erase: city
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[state] = @states1 AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip] AND [z].[state] = @states2 AND [z].[city] = @cities1)
+  @cities1 Input VarChar size=35 precision=0 scale=0 = "DALLAS"
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @states1 Input VarChar size=3 precision=0 scale=0 = "TX"
+  @states2 Input VarChar size=3 precision=0 scale=0 = "TX"
+=> completes
+
+## erase: Canada city
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[state] = @states1 AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip] AND [z].[state] = @states2 AND [z].[city] = @cities1)
+  @cities1 Input VarChar size=35 precision=0 scale=0 = "TORONTO"
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @states1 Input VarChar size=3 precision=0 scale=0 = "ON"
+  @states2 Input Char size=2 precision=0 scale=0 = "ON"
+=> completes
+
+## erase: zip block
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[zip] >= @zipFrom AND [e].[zip] <= @zipThru AND EXISTS (SELECT 1 FROM [dbo].[zipcode_us] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @zipFrom Input VarChar size=9 precision=0 scale=0 = "75001"
+  @zipThru Input VarChar size=9 precision=0 scale=0 = "75099"
+=> completes
+
+## erase: Canada zip block
+0: SET NOCOUNT OFF; DELETE FROM [e] FROM [dbo].[emp_zip] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[zip] >= @zipFrom AND [e].[zip] <= @zipThru AND EXISTS (SELECT 1 FROM [dbo].[zipcode_canada] AS [z] WHERE [z].[zip] = [e].[zip])
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 7
+  @zipFrom Input VarChar size=9 precision=0 scale=0 = "75001"
+  @zipThru Input VarChar size=9 precision=0 scale=0 = "75099"
+=> completes
+
+## erase: unknown option
+=> throws ArgumentException

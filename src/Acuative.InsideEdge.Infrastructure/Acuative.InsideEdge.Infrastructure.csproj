@@ -12,9 +12,11 @@
 
   <ItemGroup>
     <EmbeddedResource Include="BusinessData\BusinessData.seed.xml" LogicalName="BusinessData.seed.xml" />
+    <!-- SQL of the query classes, read by Persistence/Sql/SqlScripts.cs as "Folder/Name". -->
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Acuative.InsideEdge.IntegrationTests" />
+    <InternalsVisibleTo Include="Acuative.InsideEdge.UnitTests" />
   </ItemGroup>
 
   <ItemGroup>

@@ -2,8 +2,10 @@ using Acuative.InsideEdge.Application.Identity.Profile;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Domain.Common;
 using Acuative.InsideEdge.Domain.Setup;
-using Acuative.InsideEdge.Infrastructure.Persistence.Legacy;
+using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Microsoft.EntityFrameworkCore;
+using EmployeePhone = Acuative.InsideEdge.Application.Identity.Profile.EmployeePhone;
+using EmployeePhoneRow = Acuative.InsideEdge.Infrastructure.Persistence.Tables.EmployeePhone;
 
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
 
@@ -13,7 +15,7 @@ public sealed class ProfileRepository(AppDbContext context) : IProfileRepository
     public async Task<EmployeeProfile?> GetAsync(int employeeId, CancellationToken ct = default)
     {
         var employee = await (
-                from e in context.Set<LegacyEmployee>().AsNoTracking()
+                from e in context.Set<Employee>().AsNoTracking()
                 where e.EmployeeId == employeeId && e.ActiveInd == ActiveFlag.Yes
                 join t in context.Set<EmpTitle>() on e.TitleCode equals t.EmpTitleCd into titles
                 from title in titles.DefaultIfEmpty()
@@ -45,7 +47,7 @@ public sealed class ProfileRepository(AppDbContext context) : IProfileRepository
         }
 
         var phones = await (
-                from p in context.Set<LegacyEmployeePhone>().AsNoTracking()
+                from p in context.Set<EmployeePhoneRow>().AsNoTracking()
                 where p.EmployeeId == employeeId
                 join t in context.Set<EmpPhoneType>() on p.TypeCode equals t.EmpPhoneTypeCd into types
                 from type in types.DefaultIfEmpty()
@@ -72,7 +74,7 @@ public sealed class ProfileRepository(AppDbContext context) : IProfileRepository
         ArgumentNullException.ThrowIfNull(changes);
 
         var ids = changes.Select(c => c.PhoneId).ToList();
-        var rows = await context.Set<LegacyEmployeePhone>()
+        var rows = await context.Set<EmployeePhoneRow>()
             .Where(p => p.EmployeeId == employeeId && ids.Contains(p.PhoneId))
             .ToListAsync(ct);
 
