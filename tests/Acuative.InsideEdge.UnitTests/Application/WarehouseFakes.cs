@@ -23,6 +23,8 @@ internal sealed class FakeWarehouseQueries : IWarehouseQueries
 
     public Dictionary<int, WarehouseFacts> Warehouses { get; } = new();
 
+    public List<ParentWarehouseOption> ParentWarehouses { get; } = [];
+
     public HashSet<(string Rack, byte Upright, string Shelf)> Bins { get; } = [];
 
     public List<(string Rack, byte Upright, string Shelf)> BinChecks { get; } = [];
@@ -50,7 +52,8 @@ internal sealed class FakeWarehouseQueries : IWarehouseQueries
     public Task<IReadOnlyList<SubWarehouseDto>> GetSubWarehousesAsync(int parentWhseId, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<SubWarehouseDto>>([new SubWarehouseDto(99, "TEST ROOM", "Y", "5551234")]);
 
-    public Task<IReadOnlyList<ParentWarehouseOption>> GetParentWarehousesAsync(CancellationToken ct = default) => throw new NotSupportedException();
+    public Task<IReadOnlyList<ParentWarehouseOption>> GetParentWarehousesAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<ParentWarehouseOption>>(ParentWarehouses);
 
     public Task<IReadOnlyList<WarehouseEmployeeOption>> GetEmployeesAsync(CancellationToken ct = default) => throw new NotSupportedException();
 

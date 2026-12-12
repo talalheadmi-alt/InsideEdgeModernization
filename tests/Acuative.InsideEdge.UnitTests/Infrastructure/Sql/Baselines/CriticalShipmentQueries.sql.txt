@@ -1,0 +1,9 @@
+## today
+StoredProcedure: dbo.usp_CriticalShip_GetShipmentToday
+  WhseId Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes
+
+## late
+StoredProcedure: dbo.usp_CriticalShip_GetLateShipment
+  WhseId Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes

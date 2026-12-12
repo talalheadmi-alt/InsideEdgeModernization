@@ -1,0 +1,47 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <app-scrolling-toolbar
+    [warehouses]="warehouses()"
+    [warehouseId]="warehouseId()"
+    [loading]="loading()"
+    [refreshSeconds]="refreshSeconds()"
+    [canStopRefresh]="canStopRefresh()"
+    [running]="refresh.running()"
+    [stopped]="refresh.stopped()"
+    [remainingText]="refresh.remainingText()"
+    (warehouseChange)="selectWarehouse($event)"
+    (retrieve)="retrieve()"
+    (stoppedChange)="refresh.setStopped($event)"
+  >
+    <button app-button variant="outline" size="sm" type="button" [disabled]="!retrievedAt()" (click)="print()" data-testid="print">Print Report</button>
+  </app-scrolling-toolbar>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="critical-error" />
+  }
+
+  @if (retrievedAt()) {
+    <h2 class="text-base font-semibold text-gray-800 dark:text-white/90" data-testid="critical-heading">Immediate Shipment for: {{ retrievedWarehouse() }}</h2>
+  }
+
+  <section [attr.aria-label]="todayHeading()" class="space-y-3">
+    <h3 class="text-sm font-semibold text-gray-800 dark:text-white/90" data-testid="today-heading">{{ todayHeading() }}</h3>
+    <app-data-table [exportTitle]="'Shipments for Today'" [columns]="todayColumns" [rows]="todayRows()" [loading]="loading()" [rowKey]="rowKey" [rowClass]="rowClass" emptyText="No shipments for today.">
+      <ng-template appDataTableCell="stage" let-value>
+        <span [class]="value === 'Yes' ? 'font-bold text-error-600 dark:text-error-400' : ''">{{ value }}</span>
+      </ng-template>
+    </app-data-table>
+  </section>
+
+  <section aria-label="Late Shipments" class="space-y-3">
+    <h3 class="text-sm font-semibold text-gray-800 dark:text-white/90">Late Shipments</h3>
+    <app-data-table [exportTitle]="'Late Shipments'" [columns]="lateColumns" [rows]="lateRows()" [loading]="loading()" [rowKey]="rowKey" [rowClass]="rowClass" emptyText="No late shipments.">
+      <ng-template appDataTableCell="stage" let-value>
+        <span [class]="value === 'Yes' ? 'font-bold text-error-600 dark:text-error-400' : ''">{{ value }}</span>
+      </ng-template>
+      <ng-template appDataTableCell="daysLate" let-value>
+        <span class="font-bold text-error-600 dark:text-error-400">{{ value }}</span>
+      </ng-template>
+    </app-data-table>
+  </section>
+</div>

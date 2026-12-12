@@ -1073,6 +1073,9 @@ table dbo.order_labor_comments
   column work_dt | smalldatetime | NULL
   column work_hrs | decimal(5,2) | NOT NULL
   column workflow_status_cd | char(3) | NULL
+table dbo.order_labor_seg
+  column labor_cd | varchar(24) | NOT NULL | PK 2
+  column ols_tkt_num | int | NOT NULL | PK 1
 table dbo.order_labor_type
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL
@@ -1080,6 +1083,20 @@ table dbo.order_labor_type
   column last_update_userid | int | NOT NULL
   column order_labor_type_cd | char(3) | NOT NULL | PK 1
   column order_labor_type_desc | varchar(35) | NOT NULL
+table dbo.order_prod_chg
+  column last_changed_dt | datetime | NOT NULL | PK 2
+  column ops_tkt_num | int | NOT NULL | PK 1
+  column reason_cd | char(8) | NULL
+  column reason_cd_type | char(3) | NULL
+table dbo.order_prod_seg
+  column client_id | int | NULL
+  column client_owned_ind | char(1) | NOT NULL | PK 4
+  column contract_cd | varchar(18) | NULL
+  column manuf_id | int | NOT NULL | PK 3
+  column ops_tkt_num | int | NOT NULL | PK 1
+  column prod_type_cd | char(2) | NOT NULL | PK 5
+  column product_id | varchar(36) | NOT NULL | PK 2
+  column rental_years | smallint | NOT NULL | PK 6
 table dbo.order_prod_seg_ser
   column client_owned_ind | char(1) | NOT NULL | PK 5
   column created_dt | datetime2 | NOT NULL
@@ -1159,10 +1176,13 @@ table dbo.order_product
   column wf_ready_ind | char(1) | NULL
   column whse_id | int | NOT NULL
 table dbo.orders
+  column client_id | int | NULL
+  column contract_cd | varchar(18) | NULL
   column curr_timestamp | rowversion | NOT NULL
   column order_num | int | NOT NULL | PK 1
   column site_addr_1 | varchar(100) | NOT NULL
   column site_city | varchar(35) | NOT NULL
+  column site_country | char(3) | NOT NULL
   column site_name | varchar(50) | NOT NULL
   column site_state | char(3) | NULL
   column site_zip | char(9) | NOT NULL
@@ -1427,6 +1447,25 @@ table dbo.reason_cd
   column reason_cd_type | char(3) | NOT NULL | PK 2
   column reason_desc | varchar(35) | NOT NULL
   column sort_order | int | NULL
+table dbo.receiving
+  column received_dt | smalldatetime | NOT NULL
+  column receiving_num | int | NOT NULL | PK 1
+  column whse_id | int | NULL
+table dbo.recv_seg
+  column client_id | int | NULL
+  column client_owned_ind | char(1) | NOT NULL | PK 4
+  column contract_cd | varchar(18) | NULL
+  column line_item_num | smallint | NOT NULL | PK 5
+  column manuf_id | int | NOT NULL | PK 3
+  column product_id | varchar(36) | NOT NULL | PK 2
+  column receiving_num | int | NOT NULL | PK 1
+table dbo.recv_seg_ser
+  column client_owned_ind | char(1) | NOT NULL | PK 4
+  column line_item_num | smallint | NOT NULL | PK 5
+  column manuf_id | int | NOT NULL | PK 3
+  column product_id | varchar(36) | NOT NULL | PK 2
+  column receiving_num | int | NOT NULL | PK 1
+  column serial_num | char(50) | NOT NULL | PK 6
 table dbo.role
   column active_ind | char(1) | NOT NULL
   column comments | varchar(1000) | NULL

@@ -1384,6 +1384,24 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The data has been updated by other user.Please reload the data..
+        /// </summary>
+        public static string ScrollingDataChanged {
+            get {
+                return ResourceManager.GetString("ScrollingDataChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please select Warehouse..
+        /// </summary>
+        public static string ScrollingSelectWarehouse {
+            get {
+                return ResourceManager.GetString("ScrollingSelectWarehouse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Can not add duplicate record..
         /// </summary>
         public static string SecurityDuplicateRecord {

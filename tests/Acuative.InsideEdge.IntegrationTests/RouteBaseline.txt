@@ -243,6 +243,18 @@ GET /api/role-permissions/roles
 GET /api/role-permissions/{:int}
 GET /api/roles
 GET /api/roles/{:int}
+GET /api/scrolling-reports/critical-shipments
+GET /api/scrolling-reports/critical-shipments/options
+GET /api/scrolling-reports/open-staging-tickets
+GET /api/scrolling-reports/open-staging-tickets/options
+GET /api/scrolling-reports/pending-cabinet-assemblies
+GET /api/scrolling-reports/pending-cabinet-assemblies/contracts
+GET /api/scrolling-reports/pending-cabinet-assemblies/options
+GET /api/scrolling-reports/pending-cabinet-assemblies/products/{:int}
+GET /api/scrolling-reports/released-product-tickets
+GET /api/scrolling-reports/released-product-tickets/after-5pm
+GET /api/scrolling-reports/released-product-tickets/options
+GET /api/scrolling-reports/released-product-tickets/picking-tickets/{:int}
 GET /api/service-types
 GET /api/service-types/{}
 GET /api/setup/lookups/{**}
@@ -421,6 +433,7 @@ POST /api/products
 POST /api/products/{:int}/comments
 POST /api/reason-codes
 POST /api/roles
+POST /api/scrolling-reports/released-product-tickets/picking-tickets
 POST /api/service-types
 POST /api/severity-levels
 POST /api/shift-templates/technicians/{:int}/add-template

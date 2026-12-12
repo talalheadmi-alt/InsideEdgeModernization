@@ -1218,4 +1218,12 @@
     <value>{0} tracking did not answer. Try again later.</value>
     <comment>Not in legacy text: the legacy grid showed the exception message with status PROGRAM_ERROR</comment>
   </data>
+  <data name="ScrollingSelectWarehouse" xml:space="preserve">
+    <value>Please select Warehouse.</value>
+    <comment>Legacy message 234</comment>
+  </data>
+  <data name="ScrollingDataChanged" xml:space="preserve">
+    <value>The data has been updated by other user.Please reload the data.</value>
+    <comment>Legacy message 20001 (usp_releasedprodttkt_u_order_product raises 50010 when a ticket is no longer released)</comment>
+  </data>
 </root>

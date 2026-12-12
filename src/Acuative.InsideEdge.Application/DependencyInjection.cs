@@ -6,6 +6,7 @@ using Acuative.InsideEdge.Application.Identity.Profile;
 using Acuative.InsideEdge.Application.Setup.Lookups;
 using Acuative.InsideEdge.Application.Setup.Metadata;
 using Acuative.InsideEdge.Application.Setup.Registration;
+using Acuative.InsideEdge.Application.ScrollingReports.Registration;
 using Acuative.InsideEdge.Application.Utilities.Registration;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -58,6 +59,7 @@ public static class DependencyInjection
         services.AddZipCodeAssignmentScreen();
         services.AddShiftTemplateScreen();
         services.AddUtilitiesScreens();
+        services.AddScrollingReportsScreens();
 
         return services;
     }

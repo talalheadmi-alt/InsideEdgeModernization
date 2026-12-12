@@ -1,0 +1,3 @@
+# Scrolling Reports menu (legacy menu 98). Texts are the legacy app_error_msg rows (number in the comment).
+ScrollingSelectWarehouse|Please select Warehouse.|Legacy message 234
+ScrollingDataChanged|The data has been updated by other user.Please reload the data.|Legacy message 20001 (usp_releasedprodttkt_u_order_product raises 50010 when a ticket is no longer released)

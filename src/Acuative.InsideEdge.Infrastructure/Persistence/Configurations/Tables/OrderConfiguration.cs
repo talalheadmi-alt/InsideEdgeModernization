@@ -17,6 +17,9 @@ internal sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(e => e.SiteCity).HasColumnName("site_city").HasColumnType("varchar(35)").HasMaxLength(35).IsUnicode(false).IsRequired();
         builder.Property(e => e.SiteState).HasColumnName("site_state").HasColumnType("char(3)").HasMaxLength(3).IsUnicode(false).IsFixedLength();
         builder.Property(e => e.SiteZip).HasColumnName("site_zip").HasColumnType("char(9)").HasMaxLength(9).IsUnicode(false).IsFixedLength().IsRequired();
+        builder.Property(e => e.SiteCountry).HasColumnName("site_country").HasColumnType("char(3)").HasMaxLength(3).IsUnicode(false).IsFixedLength().IsRequired();
+        builder.Property(e => e.ClientId).HasColumnName("client_id").HasColumnType("int");
+        builder.Property(e => e.ContractCode).HasColumnName("contract_cd").HasColumnType("varchar(18)").HasMaxLength(18).IsUnicode(false);
         builder.Property(e => e.RowVersion).HasColumnName("curr_timestamp").IsRowVersion();
     }
 }

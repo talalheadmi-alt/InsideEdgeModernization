@@ -1,0 +1,48 @@
+## tickets
+StoredProcedure: dbo.usp_ReleasedProdtTkt_Get_ReleasedProdtTktDetails
+  whse_id Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes
+
+## picking tickets: released
+StoredProcedure: dbo.usp_ReleasedProdtTkt_Get_RptReleasedProdtTktDetail
+  mode Input Char size=1 precision=0 scale=0 = "R"
+  ops_tkt_num Input Int size=0 precision=0 scale=0 = Int32 0
+  whse_id Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes
+
+## picking tickets: one
+StoredProcedure: dbo.usp_ReleasedProdtTkt_Get_RptReleasedProdtTktDetail
+  mode Input Char size=1 precision=0 scale=0 = "O"
+  ops_tkt_num Input Int size=0 precision=0 scale=0 = Int32 7001
+  whse_id Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes
+
+## picking products
+StoredProcedure: dbo.usp_ReleasedProdtTkt_Get_RptOpsTktNumProdtTktDetail
+  mode Input Char size=1 precision=0 scale=0 = "R"
+  ops_tkt_num Input VarChar size=-1 precision=0 scale=0 = "7001,7002"
+  whse_id Input Int size=0 precision=0 scale=0 = Int32 6668
+=> throws InvalidOperationException
+
+## bins
+StoredProcedure: dbo.usp_Receiving_Rpt_ProdWhseBinDetails
+  ProdId Input VarChar size=5000 precision=0 scale=0 = "P1,P2,"
+  WhseId Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes
+
+## after 5 pm tickets
+StoredProcedure: dbo.usp_ReleasedProdtTkt_Get_RptAfter5PMDetails
+  whse_id Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes
+
+## after 5 pm products
+StoredProcedure: dbo.usp_ReleasedProdtTkt_Get_RptAfter5PMProdtDetails
+  ops_tkt_num Input VarChar size=-1 precision=0 scale=0 = "7001,7002"
+=> completes
+
+## mark picked
+StoredProcedure: dbo.usp_releasedprodttkt_u_order_product
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  ops_tkt_num Input VarChar size=-1 precision=0 scale=0 = "7001,7002"
+  status_cd Input Char size=3 precision=0 scale=0 = "P"
+=> completes

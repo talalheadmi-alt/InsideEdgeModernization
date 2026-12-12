@@ -248,5 +248,11 @@ public sealed class LaborCodeDapperReadTests
             Commands.Add((sql, param));
             return Task.FromResult(0);
         }
+
+        public Task<IReadOnlyList<IReadOnlyList<dynamic>>> QueryResultSetsAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default)
+        {
+            Commands.Add((sql, param));
+            return Task.FromResult<IReadOnlyList<IReadOnlyList<dynamic>>>([]);
+        }
     }
 }

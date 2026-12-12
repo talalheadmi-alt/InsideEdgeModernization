@@ -15,11 +15,11 @@
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
       <div>
         <label for="tracking-from" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">From Ship Date: <span class="text-error-500" aria-hidden="true">*</span></label>
-        <app-date-input inputId="tracking-from" [ngModel]="fromDate()" (ngModelChange)="onDate('fromDate', $event)" data-testid="from-date" />
+        <app-date-input inputId="tracking-from" name="fromDate" [ngModel]="fromDate()" (ngModelChange)="onDate('fromDate', $event)" data-testid="from-date" />
       </div>
       <div>
         <label for="tracking-to" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">To Ship Date:</label>
-        <app-date-input inputId="tracking-to" [ngModel]="toDate()" (ngModelChange)="onDate('toDate', $event)" data-testid="to-date" />
+        <app-date-input inputId="tracking-to" name="toDate" [ngModel]="toDate()" (ngModelChange)="onDate('toDate', $event)" data-testid="to-date" />
       </div>
       <div>
         <label for="tracking-ticket" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Product Ticket #:</label>

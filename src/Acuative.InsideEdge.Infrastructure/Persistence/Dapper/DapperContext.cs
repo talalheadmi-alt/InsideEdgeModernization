@@ -22,6 +22,18 @@ public sealed class DapperContext(AppDbContext context, IOptions<DatabaseOptions
     public Task<int> ExecuteAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default) =>
         Connection.ExecuteAsync(Command(sql, param, commandType, ct));
 
+    public async Task<IReadOnlyList<IReadOnlyList<dynamic>>> QueryResultSetsAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default)
+    {
+        await using var grid = await Connection.QueryMultipleAsync(Command(sql, param, commandType, ct));
+        var sets = new List<IReadOnlyList<dynamic>>();
+        while (!grid.IsConsumed)
+        {
+            sets.Add((await grid.ReadAsync()).AsList());
+        }
+
+        return sets;
+    }
+
     private DbConnection Connection => context.Database.GetDbConnection();
 
     private CommandDefinition Command(string sql, object? param, CommandType commandType, CancellationToken ct) =>

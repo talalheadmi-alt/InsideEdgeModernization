@@ -177,6 +177,9 @@ public sealed class EmployeeQueriesWriteDatabaseTests
         public Task<T?> ExecuteScalarAsync<T>(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default) =>
             inner.ExecuteScalarAsync<T>(sql, param, commandType, ct);
 
+        public Task<IReadOnlyList<IReadOnlyList<dynamic>>> QueryResultSetsAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default) =>
+            inner.QueryResultSetsAsync(sql, param, commandType, ct);
+
         public Task<int> ExecuteAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default)
         {
             if (commandType != CommandType.StoredProcedure)

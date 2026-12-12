@@ -6,6 +6,7 @@ import { NotFoundComponent } from './pages/other-page/not-found/not-found.compon
 import { AppLayoutComponent } from './layout/shell/app-layout/app-layout.component';
 import { SignInComponent } from './pages/auth-pages/sign-in/sign-in.component';
 import { SETUP_ROUTES } from './pages/setup/setup.routes';
+import { SCROLLING_REPORTS_ROUTES } from './pages/scrolling-reports/scrolling-reports.routes';
 import { UTILITIES_ROUTES } from './pages/utilities/utilities.routes';
 
 export const routes: Routes = [
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: 'profile', component: ProfileComponent, title: 'My Profile' },
       // Setup tables: /setup/{route}. Hand-built screens go here too, listed in core/navigation/menu-screens.ts.
       ...UTILITIES_ROUTES,
+      ...SCROLLING_REPORTS_ROUTES,
       ...SETUP_ROUTES,
     ],
   },

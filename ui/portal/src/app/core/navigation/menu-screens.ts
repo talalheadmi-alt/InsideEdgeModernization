@@ -36,4 +36,8 @@ export const MENU_SCREENS: Readonly<Record<string, string>> = {
   payrollexport: '/setup/utilities/payroll-export',
   shipmenttracking: '/setup/utilities/shipment-tracking',
   siteutility: '/setup/utilities/site-utility',
+  criticalshipments: '/setup/scrolling-reports/critical-shipments',
+  'staging tickets': '/setup/scrolling-reports/open-staging-tickets',
+  pendingcabinetassemblies: '/setup/scrolling-reports/pending-cabinet-assemblies',
+  'released product tickets': '/setup/scrolling-reports/released-product-tickets',
 };

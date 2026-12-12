@@ -17,7 +17,7 @@ internal sealed record RecordedCommand(string Text, CommandType Type, IReadOnlyL
 /// An IDapperContext that makes the same Dapper calls as DapperContext, against a connection that runs nothing. Dapper
 /// still builds every command (text, type, SqlParameters with their types, sizes and values), and each one is recorded.
 /// Each command takes the next of the given results, if any: a DataTable is the rows of a read (its first cell for a
-/// scalar), another value is the scalar, the count of rows a write changed, or the one row of a read (the count or
+/// scalar), a DataSet the result sets of a read of several, another value is the scalar, the count of rows a write changed, or the one row of a read (the count or
 /// flag of a LINQ query). Otherwise reads return no rows, scalars are null and writes change 0 rows.
 /// </summary>
 internal sealed class RecordingDapperContext(IEnumerable<object?>? results = null) : IDapperContext
@@ -43,6 +43,18 @@ internal sealed class RecordingDapperContext(IEnumerable<object?>? results = nul
 
     public Task<int> ExecuteAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default) =>
         _connection.ExecuteAsync(Command(sql, param, commandType, ct));
+
+    public async Task<IReadOnlyList<IReadOnlyList<dynamic>>> QueryResultSetsAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default)
+    {
+        await using var grid = await _connection.QueryMultipleAsync(Command(sql, param, commandType, ct));
+        var sets = new List<IReadOnlyList<dynamic>>();
+        while (!grid.IsConsumed)
+        {
+            sets.Add((await grid.ReadAsync()).AsList());
+        }
+
+        return sets;
+    }
 
     private static CommandDefinition Command(string sql, object? param, CommandType commandType, CancellationToken ct) =>
         new(sql, param, null, null, commandType, cancellationToken: ct);
@@ -124,7 +136,11 @@ internal sealed class RecordingDapperContext(IEnumerable<object?>? results = nul
 
         protected override DbParameter CreateDbParameter() => new SqlParameter();
 
-        protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior) => Rows(Next()).CreateDataReader();
+        protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior) => Next() switch
+        {
+            DataSet sets => sets.CreateDataReader(),
+            var result => Rows(result).CreateDataReader(),
+        };
 
         protected override void Dispose(bool disposing)
         {

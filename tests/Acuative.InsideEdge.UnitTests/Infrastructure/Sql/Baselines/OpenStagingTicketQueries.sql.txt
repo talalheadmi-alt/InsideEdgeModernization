@@ -1,0 +1,4 @@
+## tickets
+StoredProcedure: dbo.usp_OpenStagingTickets_Get_Data
+  whse_id Input Int size=0 precision=0 scale=0 = Int32 6668
+=> completes

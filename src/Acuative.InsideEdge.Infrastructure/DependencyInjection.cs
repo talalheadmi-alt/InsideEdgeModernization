@@ -130,6 +130,7 @@ public static class DependencyInjection
         services.AddZipCodeAssignmentPersistence();
         services.AddShiftTemplatePersistence();
         services.AddUtilitiesPersistence();
+        services.AddScrollingReportsPersistence();
     }
 
     private static void AddIdentity(IServiceCollection services)

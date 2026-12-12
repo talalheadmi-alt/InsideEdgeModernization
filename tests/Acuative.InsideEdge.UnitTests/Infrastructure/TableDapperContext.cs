@@ -51,6 +51,9 @@ internal sealed partial class TableDapperContext : IDapperContext
     public Task<int> ExecuteAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default) =>
         throw new NotSupportedException("Reads only.");
 
+    public Task<IReadOnlyList<IReadOnlyList<dynamic>>> QueryResultSetsAsync(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default) =>
+        throw new NotSupportedException("Single result sets only.");
+
     private List<T> Read<T>(string sql)
     {
         Statements.Add(sql);
