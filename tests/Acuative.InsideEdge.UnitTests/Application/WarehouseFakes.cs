@@ -2,7 +2,8 @@ using System.Data;
 using System.Linq.Expressions;
 using System.Reflection;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
+using Acuative.InsideEdge.Application.Setup.Inventory.Persistence;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 

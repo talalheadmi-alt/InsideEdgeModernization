@@ -1,5 +1,5 @@
 using System.Data;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.ScrollingReports;
+using Acuative.InsideEdge.Infrastructure.Persistence.ScrollingReports.Queries;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;
 

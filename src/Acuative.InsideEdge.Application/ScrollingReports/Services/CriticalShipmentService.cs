@@ -1,8 +1,9 @@
 using Acuative.InsideEdge.Application.Common.Validation;
 using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.ScrollingReports.Contracts;
+using Acuative.InsideEdge.Application.ScrollingReports.Persistence;
+using Acuative.InsideEdge.Application.Setup.Inventory.Persistence;
 using Acuative.InsideEdge.SharedKernel.Results;
 using Microsoft.Extensions.Options;
 

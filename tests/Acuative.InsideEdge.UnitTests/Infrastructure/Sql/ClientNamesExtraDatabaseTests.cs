@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Application.Setup.AutomatedReports.Contracts;
+using Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.AutomatedReports.Repositories;
 using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;

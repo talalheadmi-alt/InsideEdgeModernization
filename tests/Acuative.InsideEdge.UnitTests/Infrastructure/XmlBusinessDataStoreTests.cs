@@ -1,4 +1,4 @@
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Administration.Contracts;
 using Acuative.InsideEdge.Infrastructure.BusinessData;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;

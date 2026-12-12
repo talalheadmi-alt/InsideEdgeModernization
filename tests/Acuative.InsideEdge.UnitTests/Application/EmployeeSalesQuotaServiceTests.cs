@@ -1,6 +1,6 @@
 using Acuative.InsideEdge.Application.Common.Exceptions;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Services;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

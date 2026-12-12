@@ -1,8 +1,9 @@
 using Acuative.InsideEdge.Application.Identity;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Persistence;
+using Acuative.InsideEdge.Application.Setup.Security.Contracts;
+using Acuative.InsideEdge.Application.Setup.Security.Services;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 

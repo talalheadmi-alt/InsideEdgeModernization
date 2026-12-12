@@ -1,10 +1,11 @@
 using Acuative.InsideEdge.Application;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
-using Acuative.InsideEdge.Application.Setup.Validators;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
+using Acuative.InsideEdge.Application.Setup.Inventory.Persistence;
+using Acuative.InsideEdge.Application.Setup.Inventory.Services;
+using Acuative.InsideEdge.Application.Setup.Inventory.Validators;
+using Acuative.InsideEdge.Domain.Setup.Geography;
+using Acuative.InsideEdge.Domain.Setup.Inventory;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

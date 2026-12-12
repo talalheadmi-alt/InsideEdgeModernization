@@ -1,5 +1,5 @@
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Application.Setup.Shipping.Persistence;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Shipping.Queries;
 using Inputs = Acuative.InsideEdge.UnitTests.Infrastructure.Sql.CcShipMethodQueriesExtraDatabaseTests.Inputs;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;

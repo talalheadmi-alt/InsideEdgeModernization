@@ -1,5 +1,6 @@
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Inventory.Queries;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Inventory.Repositories;
 using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;

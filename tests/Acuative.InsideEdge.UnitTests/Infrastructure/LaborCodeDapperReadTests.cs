@@ -1,8 +1,9 @@
 using System.Data;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Application.Setup.Labor.Contracts;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Labor.Queries;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Labor.Repositories;
 using Acuative.InsideEdge.UnitTests.Infrastructure.Sql;
 using Dapper;
 

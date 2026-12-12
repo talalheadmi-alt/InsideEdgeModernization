@@ -5,7 +5,10 @@
   in the old repository).
   Entities, configurations, contracts and LegacyMenus are regenerated on every run, and so are the FluentValidation
   validators of the contracts (Generate-SetupValidators.ps1 runs after the contracts are written).
-  Entity services (Interfaces\Setup\I<Entity>Service.cs and Setup\Services\Setup\<Entity>Service.cs) are only created
+  Every file of a table goes to its business module (G in the table list): Domain\Setup\<Module>,
+  Application\Setup\<Module>\{Contracts,Services,Validators}, Infrastructure\Persistence\Setup\<Module>\Configurations
+  and WebApi\Endpoints\Setup\<Module>; the namespaces follow the folders.
+  Entity services (Application\Setup\<Module>\Services\I<Entity>Service.cs and <Entity>Service.cs) are only created
   when missing and are never overwritten.
   Endpoint groups are only created when missing; use -Force to overwrite them.
 
@@ -22,80 +25,80 @@ $ErrorActionPreference = 'Stop'
 if (-not $SolutionRoot) { $SolutionRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path) }
 
 $src = Join-Path $SolutionRoot 'src'
-$domainDir = Join-Path $src 'Acuative.InsideEdge.Domain\Setup'
-$contractsDir = Join-Path $src 'Acuative.InsideEdge.Application\Setup\Contracts'
-$configDir = Join-Path $src 'Acuative.InsideEdge.Infrastructure\Persistence\Configurations\Setup'
+$domainRoot = Join-Path $src 'Acuative.InsideEdge.Domain\Setup'
+$persistenceRoot = Join-Path $src 'Acuative.InsideEdge.Infrastructure\Persistence\Setup'
 $menusFile = Join-Path $src 'Acuative.InsideEdge.Application\Identity\LegacyMenus.cs'
-$serviceInterfacesDir = Join-Path $src 'Acuative.InsideEdge.Application\Interfaces\Setup'
-$servicesDir = Join-Path $src 'Acuative.InsideEdge.Application\Setup\Services\Setup'
-$endpointsDir = Join-Path $src 'Acuative.InsideEdge.WebApi\Endpoints\Setup'
+$applicationRoot = Join-Path $src 'Acuative.InsideEdge.Application\Setup'
+$endpointsRoot = Join-Path $src 'Acuative.InsideEdge.WebApi\Endpoints\Setup'
 
 # Tables maintained by the legacy GenericMaintanceForm. M = menu_name (the permission key),
-# D = display_menu_name, R = API route. adjustment (no menu) and cc_ship_method (no primary key) are left out.
+# D = display_menu_name, R = API route, G = business module: the folder and namespace segment of every file of the
+# table in each layer (Domain\Setup\<G>, Application\Setup\<G>\..., Infrastructure\Persistence\Setup\<G>\...,
+# WebApi\Endpoints\Setup\<G>). adjustment (no menu) and cc_ship_method (no primary key) are left out.
 $tables = @(
-    @{ T = 'terms_of_billing';         M = 'Billing Terms';                D = 'Billing Terms';                  R = 'billing-terms' },
-    @{ T = 'service_type';             M = 'Client Service Type';          D = 'Service Types';                  R = 'service-types' },
-    @{ T = 'comment_type';             M = 'Comment Type';                 D = 'Comment Types';                  R = 'comment-types' },
-    @{ T = 'contact_type';             M = 'Contact Type Codes';           D = 'Contact Types';                  R = 'contact-types' },
-    @{ T = 'country';                  M = 'Country Codes';                D = 'Country Codes';                  R = 'countries' },
-    @{ T = 'package';                  M = 'Package';                      D = 'Packages';                       R = 'packages' },
-    @{ T = 'period';                   M = 'Periods';                      D = 'Billing Periods';                R = 'billing-periods' },
-    @{ T = 'reason_cd';                M = 'Reason Codes';                 D = 'Reason Codes';                   R = 'reason-codes' },
-    @{ T = 'state';                    M = 'State Codes';                  D = 'State Codes';                    R = 'states' },
-    @{ T = 'status';                   M = 'Status';                       D = 'Status Codes';                   R = 'status-codes' },
-    @{ T = 'office';                   M = 'Telsource Office';             D = 'Office Codes';                   R = 'offices' },
-    @{ T = 'zone';                     M = 'Zone';                         D = 'Regions';                        R = 'zones' },
-    @{ T = 'equip_mounting';           M = 'Equipment Mounting';           D = 'Equipment Mounting';             R = 'equipment-mountings' },
-    @{ T = 'contract_approval';        M = 'Contract Approval Codes';      D = 'Contract Approval Codes';        R = 'contract-approvals' },
-    @{ T = 'contract_coverage';        M = 'Contract Coverage Codes';      D = 'Contract Coverage Codes';        R = 'contract-coverages' },
-    @{ T = 'client_acct_type';         M = 'Client Account Type';          D = 'Client Account Types';           R = 'client-account-types' },
-    @{ T = 'client_billing_freq';      M = 'Client Billing Frequency';     D = 'Client Billing Frequency';       R = 'client-billing-frequencies' },
-    @{ T = 'client_billing_type';      M = 'Client Billing Type';          D = 'Client Billing Types';           R = 'client-billing-types' },
-    @{ T = 'client_bus_type';          M = 'Client Bus Type';              D = 'Client Business Types';          R = 'client-business-types' },
-    @{ T = 'department';               M = 'Department Codes';             D = 'Department Codes';               R = 'departments' },
-    @{ T = 'emp_phone_type';           M = 'Employee Phone Type';          D = 'Employee Phone Types';           R = 'employee-phone-types' },
-    @{ T = 'emp_skill_set';            M = 'Employee Skill Codes';         D = 'Employee Skill Codes';           R = 'employee-skills' },
-    @{ T = 'emp_title';                M = 'Employee Title Codes';         D = 'Employee Title Codes';           R = 'employee-titles' },
-    @{ T = 'emp_type';                 M = 'Employee Type Codes';          D = 'Employee Types';                 R = 'employee-types' },
-    @{ T = 'corp_credit_cards';        M = 'Corporate Credit Cards';       D = 'Credit Card Types';              R = 'credit-card-types' },
-    @{ T = 'confirmed_apptmt';         M = 'Confirmed Appointment';        D = 'Appointment Types';              R = 'appointment-types' },
-    @{ T = 'labor_class';              M = 'Labor Class';                  D = 'Labor Class Codes';              R = 'labor-classes' },
-    @{ T = 'labor_type';               M = 'Labor Type';                   D = 'Labor Code Types';               R = 'labor-types' },
-    @{ T = 'order_labor_type';         M = 'Order Labor Types';            D = 'Labor Ticket Types';             R = 'labor-ticket-types' },
-    @{ T = 'severity_level';           M = 'SeverityLevels';               D = 'Severity Levels';                R = 'severity-levels' },
-    @{ T = 'prod_class';               M = 'Product Class Codes';          D = 'Product Class Codes';            R = 'product-classes' },
-    @{ T = 'prod_inv_type';            M = 'Product Inventory Type';       D = 'Inventory Tracking Codes';       R = 'inventory-tracking-codes' },
-    @{ T = 'prod_type';                M = 'Product Type';                 D = 'Product Types';                  R = 'product-types' },
-    @{ T = 'stocking_status';          M = 'Stocking Status Codes';        D = 'Stocking Codes';                 R = 'stocking-codes' },
-    @{ T = 'carrier';                  M = 'Carrier';                      D = 'Carriers';                       R = 'carriers' },
-    @{ T = 'circuit_interface_type';   M = 'Circuit Interface Types';      D = 'Circuit Interface Types';        R = 'circuit-interface-types' },
-    @{ T = 'circuit_signaling_type';   M = 'Circuit Signaling Types';      D = 'Circuit Signaling Types';        R = 'circuit-signaling-types' },
-    @{ T = 'line_num_option';          M = 'Line Number Option';           D = 'Line Number Options';            R = 'line-number-options' },
-    @{ T = 'line_type';                M = 'Line Types';                   D = 'Line Types';                     R = 'line-types' },
-    @{ T = 'carrier_pic_cd';           M = 'Carrier Pic Codes';            D = 'Carrier Pic Codes';              R = 'carrier-pic-codes' },
-    @{ T = 'vndr_type';                M = 'Vendor Type';                  D = 'Vendor Types';                   R = 'vendor-types' },
-    @{ T = 'bin';                      M = 'Bin';                          D = 'Bins';                           R = 'bins' },
-    @{ T = 'whse_bin';                 M = 'WareHouse Bin';                D = 'Warehouse Bin Locations';        R = 'warehouse-bins' },
-    @{ T = 'ship_carrier';             M = 'Ship Carrier Desc';            D = 'Shipping Carriers';              R = 'shipping-carriers' },
-    @{ T = 'ship_method';              M = 'Ship Method';                  D = 'Shipping Methods';               R = 'shipping-methods' },
-    @{ T = 'ship_to_location';         M = 'Ship to Location';             D = 'Ship To Locations';              R = 'ship-to-locations' },
-    @{ T = 'ship_via';                 M = 'Ship Via';                     D = 'Ship Via';                       R = 'ship-via' },
-    @{ T = 'country_ship_method';      M = 'Country Ship Method';          D = 'Country Shipping Methods';       R = 'country-shipping-methods' },
-    @{ T = 'country_shipping_req';     M = 'Country Shipping Requirement'; D = 'Country Shipping Requirements';  R = 'country-shipping-requirements' },
-    @{ T = 'compensation';             M = 'Compensation';                 D = 'Compensation Types';             R = 'compensation-types' },
-    @{ T = 'holiday';                  M = 'Holiday';                      D = 'Holidays';                       R = 'holidays' },
-    @{ T = 'payroll_schedule';         M = 'Payroll Schedule';             D = 'Payroll Schedules';              R = 'payroll-schedules' },
-    @{ T = 'sched_activity_type';      M = 'SchedActivityType';            D = 'Private Activity Types';         R = 'activity-types' },
-    @{ T = 'version';                  M = 'Versions';                     D = 'Versions';                       R = 'versions' },
-    @{ T = 'app_resource';             M = 'App Resource';                 D = 'Application Resources';          R = 'app-resources' },
-    @{ T = 'email';                    M = 'Email';                        D = 'Application Email Format';       R = 'email-formats' },
-    @{ T = 'prod_mkt_val_factor';      M = 'Product Market Value Factor';  D = 'Product Market Value Factor';    R = 'product-market-value-factors' },
-    @{ T = 'unit_cost_adj';            M = 'Unit Cost Adjustment';         D = 'Unit Cost Adjustment Codes';     R = 'unit-cost-adjustments' },
-    @{ T = 'cc_rpt_client_inv_levels'; M = 'Client Inventory Levels';      D = 'Client Inventory Levels Report'; R = 'automated-reports/client-inventory-levels' },
-    @{ T = 'cc_rpt_code_off';          M = 'Code Off Report';              D = 'Code Off Report';                R = 'automated-reports/code-off' },
-    @{ T = 'cc_rpt_open_labor';        M = 'Open Labor';                   D = 'Open Labor Report';              R = 'automated-reports/open-labor' },
-    @{ T = 'cc_rpt_project_status';    M = 'Project Status';               D = 'Project Status Report';          R = 'automated-reports/project-status' },
-    @{ T = 'cc_rpt_shipped';           M = 'Shipped';                      D = 'Shipped Report';                 R = 'automated-reports/shipped' }
+    @{ T = 'terms_of_billing';         M = 'Billing Terms';                D = 'Billing Terms';                  R = 'billing-terms'; G = 'Clients' },
+    @{ T = 'service_type';             M = 'Client Service Type';          D = 'Service Types';                  R = 'service-types'; G = 'Clients' },
+    @{ T = 'comment_type';             M = 'Comment Type';                 D = 'Comment Types';                  R = 'comment-types'; G = 'ReferenceCodes' },
+    @{ T = 'contact_type';             M = 'Contact Type Codes';           D = 'Contact Types';                  R = 'contact-types'; G = 'ReferenceCodes' },
+    @{ T = 'country';                  M = 'Country Codes';                D = 'Country Codes';                  R = 'countries'; G = 'Geography' },
+    @{ T = 'package';                  M = 'Package';                      D = 'Packages';                       R = 'packages'; G = 'Shipping' },
+    @{ T = 'period';                   M = 'Periods';                      D = 'Billing Periods';                R = 'billing-periods'; G = 'Clients' },
+    @{ T = 'reason_cd';                M = 'Reason Codes';                 D = 'Reason Codes';                   R = 'reason-codes'; G = 'ReferenceCodes' },
+    @{ T = 'state';                    M = 'State Codes';                  D = 'State Codes';                    R = 'states'; G = 'Geography' },
+    @{ T = 'status';                   M = 'Status';                       D = 'Status Codes';                   R = 'status-codes'; G = 'ReferenceCodes' },
+    @{ T = 'office';                   M = 'Telsource Office';             D = 'Office Codes';                   R = 'offices'; G = 'Employees' },
+    @{ T = 'zone';                     M = 'Zone';                         D = 'Regions';                        R = 'zones'; G = 'Geography' },
+    @{ T = 'equip_mounting';           M = 'Equipment Mounting';           D = 'Equipment Mounting';             R = 'equipment-mountings'; G = 'Products' },
+    @{ T = 'contract_approval';        M = 'Contract Approval Codes';      D = 'Contract Approval Codes';        R = 'contract-approvals'; G = 'Clients' },
+    @{ T = 'contract_coverage';        M = 'Contract Coverage Codes';      D = 'Contract Coverage Codes';        R = 'contract-coverages'; G = 'Clients' },
+    @{ T = 'client_acct_type';         M = 'Client Account Type';          D = 'Client Account Types';           R = 'client-account-types'; G = 'Clients' },
+    @{ T = 'client_billing_freq';      M = 'Client Billing Frequency';     D = 'Client Billing Frequency';       R = 'client-billing-frequencies'; G = 'Clients' },
+    @{ T = 'client_billing_type';      M = 'Client Billing Type';          D = 'Client Billing Types';           R = 'client-billing-types'; G = 'Clients' },
+    @{ T = 'client_bus_type';          M = 'Client Bus Type';              D = 'Client Business Types';          R = 'client-business-types'; G = 'Clients' },
+    @{ T = 'department';               M = 'Department Codes';             D = 'Department Codes';               R = 'departments'; G = 'Employees' },
+    @{ T = 'emp_phone_type';           M = 'Employee Phone Type';          D = 'Employee Phone Types';           R = 'employee-phone-types'; G = 'Employees' },
+    @{ T = 'emp_skill_set';            M = 'Employee Skill Codes';         D = 'Employee Skill Codes';           R = 'employee-skills'; G = 'Employees' },
+    @{ T = 'emp_title';                M = 'Employee Title Codes';         D = 'Employee Title Codes';           R = 'employee-titles'; G = 'Employees' },
+    @{ T = 'emp_type';                 M = 'Employee Type Codes';          D = 'Employee Types';                 R = 'employee-types'; G = 'Employees' },
+    @{ T = 'corp_credit_cards';        M = 'Corporate Credit Cards';       D = 'Credit Card Types';              R = 'credit-card-types'; G = 'Employees' },
+    @{ T = 'confirmed_apptmt';         M = 'Confirmed Appointment';        D = 'Appointment Types';              R = 'appointment-types'; G = 'Scheduling' },
+    @{ T = 'labor_class';              M = 'Labor Class';                  D = 'Labor Class Codes';              R = 'labor-classes'; G = 'Labor' },
+    @{ T = 'labor_type';               M = 'Labor Type';                   D = 'Labor Code Types';               R = 'labor-types'; G = 'Labor' },
+    @{ T = 'order_labor_type';         M = 'Order Labor Types';            D = 'Labor Ticket Types';             R = 'labor-ticket-types'; G = 'Labor' },
+    @{ T = 'severity_level';           M = 'SeverityLevels';               D = 'Severity Levels';                R = 'severity-levels'; G = 'ReferenceCodes' },
+    @{ T = 'prod_class';               M = 'Product Class Codes';          D = 'Product Class Codes';            R = 'product-classes'; G = 'Products' },
+    @{ T = 'prod_inv_type';            M = 'Product Inventory Type';       D = 'Inventory Tracking Codes';       R = 'inventory-tracking-codes'; G = 'Products' },
+    @{ T = 'prod_type';                M = 'Product Type';                 D = 'Product Types';                  R = 'product-types'; G = 'Products' },
+    @{ T = 'stocking_status';          M = 'Stocking Status Codes';        D = 'Stocking Codes';                 R = 'stocking-codes'; G = 'Products' },
+    @{ T = 'carrier';                  M = 'Carrier';                      D = 'Carriers';                       R = 'carriers'; G = 'Telecom' },
+    @{ T = 'circuit_interface_type';   M = 'Circuit Interface Types';      D = 'Circuit Interface Types';        R = 'circuit-interface-types'; G = 'Telecom' },
+    @{ T = 'circuit_signaling_type';   M = 'Circuit Signaling Types';      D = 'Circuit Signaling Types';        R = 'circuit-signaling-types'; G = 'Telecom' },
+    @{ T = 'line_num_option';          M = 'Line Number Option';           D = 'Line Number Options';            R = 'line-number-options'; G = 'Telecom' },
+    @{ T = 'line_type';                M = 'Line Types';                   D = 'Line Types';                     R = 'line-types'; G = 'Telecom' },
+    @{ T = 'carrier_pic_cd';           M = 'Carrier Pic Codes';            D = 'Carrier Pic Codes';              R = 'carrier-pic-codes'; G = 'Telecom' },
+    @{ T = 'vndr_type';                M = 'Vendor Type';                  D = 'Vendor Types';                   R = 'vendor-types'; G = 'Vendors' },
+    @{ T = 'bin';                      M = 'Bin';                          D = 'Bins';                           R = 'bins'; G = 'Inventory' },
+    @{ T = 'whse_bin';                 M = 'WareHouse Bin';                D = 'Warehouse Bin Locations';        R = 'warehouse-bins'; G = 'Inventory' },
+    @{ T = 'ship_carrier';             M = 'Ship Carrier Desc';            D = 'Shipping Carriers';              R = 'shipping-carriers'; G = 'Shipping' },
+    @{ T = 'ship_method';              M = 'Ship Method';                  D = 'Shipping Methods';               R = 'shipping-methods'; G = 'Shipping' },
+    @{ T = 'ship_to_location';         M = 'Ship to Location';             D = 'Ship To Locations';              R = 'ship-to-locations'; G = 'Shipping' },
+    @{ T = 'ship_via';                 M = 'Ship Via';                     D = 'Ship Via';                       R = 'ship-via'; G = 'Shipping' },
+    @{ T = 'country_ship_method';      M = 'Country Ship Method';          D = 'Country Shipping Methods';       R = 'country-shipping-methods'; G = 'Shipping' },
+    @{ T = 'country_shipping_req';     M = 'Country Shipping Requirement'; D = 'Country Shipping Requirements';  R = 'country-shipping-requirements'; G = 'Shipping' },
+    @{ T = 'compensation';             M = 'Compensation';                 D = 'Compensation Types';             R = 'compensation-types'; G = 'Payroll' },
+    @{ T = 'holiday';                  M = 'Holiday';                      D = 'Holidays';                       R = 'holidays'; G = 'Payroll' },
+    @{ T = 'payroll_schedule';         M = 'Payroll Schedule';             D = 'Payroll Schedules';              R = 'payroll-schedules'; G = 'Payroll' },
+    @{ T = 'sched_activity_type';      M = 'SchedActivityType';            D = 'Private Activity Types';         R = 'activity-types'; G = 'Scheduling' },
+    @{ T = 'version';                  M = 'Versions';                     D = 'Versions';                       R = 'versions'; G = 'Administration' },
+    @{ T = 'app_resource';             M = 'App Resource';                 D = 'Application Resources';          R = 'app-resources'; G = 'Administration' },
+    @{ T = 'email';                    M = 'Email';                        D = 'Application Email Format';       R = 'email-formats'; G = 'Administration' },
+    @{ T = 'prod_mkt_val_factor';      M = 'Product Market Value Factor';  D = 'Product Market Value Factor';    R = 'product-market-value-factors'; G = 'Products' },
+    @{ T = 'unit_cost_adj';            M = 'Unit Cost Adjustment';         D = 'Unit Cost Adjustment Codes';     R = 'unit-cost-adjustments'; G = 'Products' },
+    @{ T = 'cc_rpt_client_inv_levels'; M = 'Client Inventory Levels';      D = 'Client Inventory Levels Report'; R = 'automated-reports/client-inventory-levels'; G = 'AutomatedReports' },
+    @{ T = 'cc_rpt_code_off';          M = 'Code Off Report';              D = 'Code Off Report';                R = 'automated-reports/code-off'; G = 'AutomatedReports' },
+    @{ T = 'cc_rpt_open_labor';        M = 'Open Labor';                   D = 'Open Labor Report';              R = 'automated-reports/open-labor'; G = 'AutomatedReports' },
+    @{ T = 'cc_rpt_project_status';    M = 'Project Status';               D = 'Project Status Report';          R = 'automated-reports/project-status'; G = 'AutomatedReports' },
+    @{ T = 'cc_rpt_shipped';           M = 'Shipped';                      D = 'Shipped Report';                 R = 'automated-reports/shipped'; G = 'AutomatedReports' }
 )
 
 $classOverrides = @{ 'version' = 'AppVersion'; 'reason_cd' = 'ReasonCode' }
@@ -195,12 +198,12 @@ function Write-Code([string]$path, [string]$content) {
     [IO.File]::WriteAllText($path, $content, (New-Object Text.UTF8Encoding $false))
 }
 
-function Write-RequestClass([string]$path, [string]$className, $infos, [bool]$withRowVersion) {
+function Write-RequestClass([string]$path, [string]$className, $infos, [bool]$withRowVersion, [string]$module) {
     $usesPrecision = [bool]($infos | Where-Object { $_.DataType -in @('decimal', 'numeric') })
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.Append("using System.ComponentModel.DataAnnotations;$nl")
     if ($usesPrecision) { [void]$sb.Append("using Acuative.InsideEdge.Application.Common.Validation;$nl") }
-    [void]$sb.Append($nl + "namespace Acuative.InsideEdge.Application.Setup.Contracts;$nl$nl")
+    [void]$sb.Append($nl + "namespace Acuative.InsideEdge.Application.Setup.$module.Contracts;$nl$nl")
     [void]$sb.Append("public sealed class $className$nl{$nl")
     $first = $true
     foreach ($info in $infos) {
@@ -252,6 +255,13 @@ foreach ($table in $tables) {
     $routes[$table.R] = $true
 
     $class = if ($classOverrides.ContainsKey($name)) { $classOverrides[$name] } else { ConvertTo-Pascal $name }
+    $module = $table.G
+    if (-not $module) { throw "Table dbo.$name has no business module (G)." }
+    $domainDir = Join-Path $domainRoot $module
+    $configDir = Join-Path $persistenceRoot "$module\Configurations"
+    $contractsDir = Join-Path $applicationRoot "$module\Contracts"
+    $servicesDir = Join-Path $applicationRoot "$module\Services"
+    $endpointsDir = Join-Path $endpointsRoot $module
     $columns = $columnsByTable[$name] | Sort-Object { [int]$_.column_id }
     $keyColumns = @($keysByTable[$name] | Sort-Object { [int]$_.key_ordinal } | ForEach-Object { $_.column_name })
 
@@ -305,7 +315,7 @@ foreach ($table in $tables) {
     $interfaces = if ($hasActive) { 'SetupEntity, IHasActiveFlag' } else { 'SetupEntity' }
     $sb = New-Object System.Text.StringBuilder
     if ($hasActive) { [void]$sb.Append("using Acuative.InsideEdge.Domain.Common;$nl$nl") }
-    [void]$sb.Append("namespace Acuative.InsideEdge.Domain.Setup;$nl$nl")
+    [void]$sb.Append("namespace Acuative.InsideEdge.Domain.Setup.$module;$nl$nl")
     [void]$sb.Append("public sealed class $class : $interfaces$nl{$nl")
     foreach ($info in ($columnInfos | Where-Object { -not $_.Audit })) {
         if ($info.Property -eq 'ActiveInd') {
@@ -326,10 +336,10 @@ foreach ($table in $tables) {
 
     # ---------- EF Core configuration ----------
     $sb = New-Object System.Text.StringBuilder
-    [void]$sb.Append("using Acuative.InsideEdge.Domain.Setup;$nl")
+    [void]$sb.Append("using Acuative.InsideEdge.Domain.Setup.$module;$nl")
     [void]$sb.Append("using Microsoft.EntityFrameworkCore;$nl")
     [void]$sb.Append("using Microsoft.EntityFrameworkCore.Metadata.Builders;$nl$nl")
-    [void]$sb.Append("namespace Acuative.InsideEdge.Infrastructure.Persistence.Configurations.Setup;$nl$nl")
+    [void]$sb.Append("namespace Acuative.InsideEdge.Infrastructure.Persistence.Setup.$module.Configurations;$nl$nl")
     [void]$sb.Append("internal sealed class $($class)Configuration : IEntityTypeConfiguration<$class>$nl{$nl")
     [void]$sb.Append("    public void Configure(EntityTypeBuilder<$class> builder)$nl    {$nl")
     [void]$sb.Append("        builder.ToTable(""$name"", AppDbContext.LegacySchema, table =>$nl        {$nl")
@@ -372,7 +382,7 @@ foreach ($table in $tables) {
 
     # ---------- Response DTO ----------
     $sb = New-Object System.Text.StringBuilder
-    [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.Contracts;$nl$nl")
+    [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.$module.Contracts;$nl$nl")
     [void]$sb.Append("public sealed class $($class)Dto$nl{$nl")
     foreach ($info in $columnInfos) {
         $type = $info.Clr
@@ -386,21 +396,21 @@ foreach ($table in $tables) {
     Write-Code (Join-Path $contractsDir "$($class)Dto.cs") $sb.ToString()
 
     # ---------- Requests ----------
-    Write-RequestClass (Join-Path $contractsDir "Create$($class)Request.cs") "Create$($class)Request" $writable $false
-    Write-RequestClass (Join-Path $contractsDir "Update$($class)Request.cs") "Update$($class)Request" $writableNonKey $true
+    Write-RequestClass (Join-Path $contractsDir "Create$($class)Request.cs") "Create$($class)Request" $writable $false $module
+    Write-RequestClass (Join-Path $contractsDir "Update$($class)Request.cs") "Update$($class)Request" $writableNonKey $true $module
 
     # ---------- Menu constant ----------
     [void]$menuLines.Add("    public const string $class = ""$($table.M)"";")
 
     # ---------- Entity service (created once, never overwritten) ----------
     $genericTypes = "$class, $($class)Dto, Create$($class)Request, Update$($class)Request"
-    $serviceInterfaceFile = Join-Path $serviceInterfacesDir "I$($class)Service.cs"
+    $serviceInterfaceFile = Join-Path $servicesDir "I$($class)Service.cs"
     if (-not (Test-Path $serviceInterfaceFile)) {
         $sb = New-Object System.Text.StringBuilder
         [void]$sb.Append("using Acuative.InsideEdge.Application.Common.Services;$nl")
-        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.Contracts;$nl")
-        [void]$sb.Append("using Acuative.InsideEdge.Domain.Setup;$nl$nl")
-        [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.Services;$nl$nl")
+        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.$module.Contracts;$nl")
+        [void]$sb.Append("using Acuative.InsideEdge.Domain.Setup.$module;$nl$nl")
+        [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.$module.Services;$nl$nl")
         [void]$sb.Append("public interface I$($class)Service : IGenericService<$genericTypes>$nl")
         [void]$sb.Append("{$nl}$nl")
         Write-Code $serviceInterfaceFile $sb.ToString()
@@ -412,10 +422,10 @@ foreach ($table in $tables) {
         $sb = New-Object System.Text.StringBuilder
         [void]$sb.Append("using Acuative.InsideEdge.Application.Common.Services;$nl")
         [void]$sb.Append("using Acuative.InsideEdge.Application.Interfaces.Persistence;$nl")
-        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.Contracts;$nl")
-        [void]$sb.Append("using Acuative.InsideEdge.Domain.Setup;$nl")
+        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.$module.Contracts;$nl")
+        [void]$sb.Append("using Acuative.InsideEdge.Domain.Setup.$module;$nl")
         [void]$sb.Append("using FluentValidation;$nl$nl")
-        [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.Services.Setup;$nl$nl")
+        [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.$module.Services;$nl$nl")
         [void]$sb.Append("public sealed class $($class)Service($nl")
         [void]$sb.Append("    IUnitOfWork unitOfWork,$nl")
         [void]$sb.Append("    IReadRepository<$class> reader,$nl")
@@ -441,8 +451,8 @@ foreach ($table in $tables) {
 
         $sb = New-Object System.Text.StringBuilder
         [void]$sb.Append("using Acuative.InsideEdge.Application.Identity;$nl")
-        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.Contracts;$nl")
-        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.Services;$nl")
+        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.$module.Contracts;$nl")
+        [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.$module.Services;$nl")
         [void]$sb.Append("using Acuative.InsideEdge.Domain.Identity;$nl")
         [void]$sb.Append("using Acuative.InsideEdge.SharedKernel.Paging;$nl")
         [void]$sb.Append("using Acuative.InsideEdge.WebApi.Authorization;$nl")
@@ -450,7 +460,7 @@ foreach ($table in $tables) {
         [void]$sb.Append("using Acuative.InsideEdge.WebApi.Models;$nl")
         [void]$sb.Append("using Microsoft.AspNetCore.Http.HttpResults;$nl")
         if ($canDelete) { [void]$sb.Append("using Microsoft.AspNetCore.Mvc;$nl") }
-        [void]$sb.Append($nl + "namespace Acuative.InsideEdge.WebApi.Endpoints.Setup;$nl$nl")
+        [void]$sb.Append($nl + "namespace Acuative.InsideEdge.WebApi.Endpoints.Setup.$module;$nl$nl")
         [void]$sb.Append("internal sealed class $($class)Endpoints : IEndpointGroup$nl{$nl")
         [void]$sb.Append("    private const string GetName = ""Get$class"";$nl$nl")
         [void]$sb.Append("    public void Map(IEndpointRouteBuilder app)$nl    {$nl")

@@ -1,5 +1,5 @@
 using System.Globalization;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
+using Acuative.InsideEdge.Application.Setup.Administration.Persistence;
 
 namespace Acuative.InsideEdge.Application.Setup.Lookups;
 

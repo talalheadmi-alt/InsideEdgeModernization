@@ -1,5 +1,5 @@
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Products.Contracts;
+using Acuative.InsideEdge.Application.Setup.Products.Persistence;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
 

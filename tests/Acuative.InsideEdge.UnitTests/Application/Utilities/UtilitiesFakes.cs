@@ -2,9 +2,12 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Identity.Models;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Integrations;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Persistence;
+using Acuative.InsideEdge.Application.Setup.Sites.Contracts;
+using Acuative.InsideEdge.Application.Setup.Sites.Persistence;
 using Acuative.InsideEdge.Application.Utilities.Contracts;
+using Acuative.InsideEdge.Application.Utilities.Persistence;
 using Acuative.InsideEdge.Domain.Identity;
 
 namespace Acuative.InsideEdge.UnitTests.Application.Utilities;

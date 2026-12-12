@@ -1,7 +1,7 @@
 using System.Globalization;
 using Acuative.InsideEdge.Application.ScrollingReports.Contracts;
 using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Rows;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.ScrollingReports;
+using Acuative.InsideEdge.Infrastructure.Persistence.ScrollingReports.Queries;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;
 

@@ -4,7 +4,8 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Identity.Models;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.AutomatedReports.Contracts;
+using Acuative.InsideEdge.Application.Setup.AutomatedReports.Persistence;
 using Acuative.InsideEdge.Domain.Identity;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

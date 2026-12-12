@@ -1,7 +1,14 @@
 using System.Globalization;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Persistence;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
+using Acuative.InsideEdge.Application.Setup.Scheduling.Contracts;
+using Acuative.InsideEdge.Application.Setup.Shipping.Persistence;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Employees.Queries;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Inventory.Queries;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Labor.Queries;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Scheduling.Queries;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Shipping.Queries;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;
 

@@ -1,6 +1,6 @@
 using Acuative.InsideEdge.Application.Common.Services;
 using Acuative.InsideEdge.Application.Identity;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Sites.Contracts;
 using Acuative.InsideEdge.Application.Utilities.Contracts;
 using Acuative.InsideEdge.Application.Utilities.Services;
 using Acuative.InsideEdge.Domain.Identity;

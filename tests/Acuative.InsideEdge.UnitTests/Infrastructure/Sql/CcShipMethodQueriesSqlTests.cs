@@ -1,7 +1,9 @@
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Shipping.Contracts;
+using Acuative.InsideEdge.Application.Setup.Shipping.Persistence;
 using Acuative.InsideEdge.Infrastructure.Persistence;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Shipping.Queries;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Shipping.Repositories;
 using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;

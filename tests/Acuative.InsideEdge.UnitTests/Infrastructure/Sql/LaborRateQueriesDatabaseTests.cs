@@ -1,4 +1,4 @@
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Labor.Queries;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;
 

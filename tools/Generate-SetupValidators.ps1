@@ -1,9 +1,10 @@
 <#
 .SYNOPSIS
   Generates the FluentValidation validators of the setup requests from the validation attributes on their properties,
-  one file per table: src\Acuative.InsideEdge.Application\Setup\Validators\<Entity>Validators.cs holds
+  one file per table: src\Acuative.InsideEdge.Application\Setup\<Module>\Validators\<Entity>Validators.cs holds
   Create<Entity>RequestValidator and Update<Entity>RequestValidator, built from Create<Entity>Request.cs and
-  Update<Entity>Request.cs in Setup\Contracts (overwritten on every run).
+  Update<Entity>Request.cs in <Module>\Contracts (overwritten on every run). Requests listed in
+  $handWritten keep their hand-written validators.
   Generate-SetupCode.ps1 runs this script after it writes the contracts; run it on its own after editing a contract.
 
   Attribute                              Rule
@@ -27,8 +28,9 @@ $ErrorActionPreference = 'Stop'
 if (-not $SolutionRoot) { $SolutionRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path) }
 
 $applicationDir = Join-Path $SolutionRoot 'src\Acuative.InsideEdge.Application'
-$contractsDir = Join-Path $applicationDir 'Setup\Contracts'
-$validatorsDir = Join-Path $applicationDir 'Setup\Validators'
+$setupDir = Join-Path $applicationDir 'Setup'
+# Requests that implement a shared interface and are validated by hand-written rules (Inventory\WarehouseValidators.cs).
+$handWritten = @('Warehouse')
 $nl = "`r`n"
 $encoding = New-Object System.Text.UTF8Encoding $false
 
@@ -146,16 +148,27 @@ function Get-ValidatorClass([string]$path, [string]$request) {
     [pscustomobject]@{ Text = $sb.ToString(); UsesCustomRules = $usesCustomRules }
 }
 
-if (-not (Test-Path $contractsDir)) { throw "The contracts folder $contractsDir does not exist." }
-$entities = @(Get-ChildItem -Path $contractsDir -File |
-    Where-Object { $_.Name -cmatch '^(Create|Update)\w+Request\.cs$' } |
-    ForEach-Object { $_.Name -creplace '^(Create|Update)(\w+)Request\.cs$', '$2' } |
-    Sort-Object -Unique -CaseSensitive)
-if ($entities.Count -eq 0) { throw "There are no Create*Request.cs or Update*Request.cs files in $contractsDir." }
-if (-not (Test-Path $validatorsDir)) { New-Item -ItemType Directory -Path $validatorsDir | Out-Null }
+if (-not (Test-Path $setupDir)) { throw "The setup folder $setupDir does not exist." }
+# Create/Update requests of every business module (Setup\<Module>\Contracts\), keyed by entity.
+$requests = @(Get-ChildItem -Path $setupDir -Directory |
+    Where-Object { Test-Path (Join-Path $_.FullName 'Contracts') } |
+    ForEach-Object { Get-ChildItem -Path (Join-Path $_.FullName 'Contracts') -File } |
+    Where-Object { $_.Name -cmatch '^(Create|Update)\w+Request\.cs$' })
+$entities = @($requests |
+    ForEach-Object { [pscustomobject]@{ Entity = ($_.Name -creplace '^(Create|Update)(\w+)Request\.cs$', '$2'); Dir = $_.DirectoryName } } |
+    Where-Object { $handWritten -cnotcontains $_.Entity } |
+    Sort-Object Entity, Dir -Unique)
+if ($entities.Count -eq 0) { throw "There are no Create*Request.cs or Update*Request.cs files under $setupDir." }
+$duplicates = @($entities | Group-Object Entity | Where-Object { $_.Count -gt 1 })
+if ($duplicates.Count -gt 0) { throw "The requests of $($duplicates[0].Name) are in more than one module folder." }
 
 $written = 0
-foreach ($entity in $entities) {
+foreach ($item in $entities) {
+    $entity = $item.Entity
+    $contractsDir = $item.Dir
+    $moduleDir = Split-Path -Parent $contractsDir
+    $module = Split-Path -Leaf $moduleDir
+    $validatorsDir = Join-Path $moduleDir 'Validators'
     $classes = @()
     foreach ($kind in 'Create', 'Update') {
         $request = "$kind$($entity)Request"
@@ -166,13 +179,14 @@ foreach ($entity in $entities) {
 
     $sb = New-Object System.Text.StringBuilder
     if (@($classes | Where-Object { $_.UsesCustomRules }).Count -gt 0) { [void]$sb.Append("using Acuative.InsideEdge.Application.Common.Validation;$nl") }
-    [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.Contracts;$nl")
+    [void]$sb.Append("using Acuative.InsideEdge.Application.Setup.$module.Contracts;$nl")
     [void]$sb.Append("using FluentValidation;$nl$nl")
-    [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.Validators;$nl$nl")
+    [void]$sb.Append("namespace Acuative.InsideEdge.Application.Setup.$module.Validators;$nl$nl")
     [void]$sb.Append((@($classes | ForEach-Object { $_.Text }) -join $nl))
 
+    if (-not (Test-Path $validatorsDir)) { New-Item -ItemType Directory -Path $validatorsDir | Out-Null }
     [IO.File]::WriteAllText((Join-Path $validatorsDir "$($entity)Validators.cs"), $sb.ToString(), $encoding)
     $written++
 }
 
-"Generated $written setup validator files ($($written * 2) validators) in $validatorsDir."
+"Generated $written setup validator files ($($written * 2) validators) in the module folders under $setupDir."

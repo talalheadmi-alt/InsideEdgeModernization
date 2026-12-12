@@ -1,9 +1,9 @@
 using Acuative.InsideEdge.Application;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Identity;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
+using Acuative.InsideEdge.Application.Setup.Labor.Contracts;
+using Acuative.InsideEdge.Application.Setup.Labor.Persistence;
+using Acuative.InsideEdge.Application.Setup.Labor.Services;
 using Acuative.InsideEdge.Domain.Identity;
 using Acuative.InsideEdge.SharedKernel.Results;
 

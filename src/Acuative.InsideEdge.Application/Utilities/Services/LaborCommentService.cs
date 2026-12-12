@@ -5,6 +5,7 @@ using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Utilities.Contracts;
+using Acuative.InsideEdge.Application.Utilities.Persistence;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.Application.Utilities.Services;

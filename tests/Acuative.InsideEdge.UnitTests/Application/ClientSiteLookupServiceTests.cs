@@ -1,9 +1,10 @@
 using Acuative.InsideEdge.Application.Common.Exceptions;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Application.Setup.Sites.Contracts;
+using Acuative.InsideEdge.Application.Setup.Sites.Persistence;
+using Acuative.InsideEdge.Application.Setup.Sites.Services;
+using Acuative.InsideEdge.Domain.Setup.ReferenceCodes;
+using Acuative.InsideEdge.Domain.Setup.Sites;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
 

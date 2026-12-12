@@ -2,8 +2,9 @@ using System.Data;
 using Acuative.InsideEdge.Application.Interfaces.Integrations;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Utilities.Contracts;
+using Acuative.InsideEdge.Application.Utilities.Persistence;
 using Acuative.InsideEdge.Infrastructure.Persistence;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Utilities;
+using Acuative.InsideEdge.Infrastructure.Persistence.Utilities.Queries;
 using Microsoft.Extensions.Options;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;

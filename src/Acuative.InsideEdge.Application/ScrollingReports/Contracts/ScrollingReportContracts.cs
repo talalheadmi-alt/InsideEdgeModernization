@@ -1,4 +1,4 @@
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
 
 namespace Acuative.InsideEdge.Application.ScrollingReports.Contracts;
 

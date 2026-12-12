@@ -1,11 +1,11 @@
 using Acuative.InsideEdge.Application;
 using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Identity.Models;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
-using Acuative.InsideEdge.Application.Setup.Validators;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Services;
+using Acuative.InsideEdge.Application.Setup.Employees.Validators;
 using Acuative.InsideEdge.Domain.Identity;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Employees.Queries;
 using Acuative.InsideEdge.SharedKernel.Results;
 using Microsoft.Extensions.Logging.Abstractions;
 

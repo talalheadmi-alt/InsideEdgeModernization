@@ -1,7 +1,20 @@
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Clients.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Geography.Contracts;
 using Acuative.InsideEdge.Application.Setup.Lookups;
 using Acuative.InsideEdge.Application.Setup.Metadata;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Application.Setup.Products.Contracts;
+using Acuative.InsideEdge.Application.Setup.Shipping.Contracts;
+using Acuative.InsideEdge.Application.Setup.Vendors.Contracts;
+using Acuative.InsideEdge.Domain.Setup.Administration;
+using Acuative.InsideEdge.Domain.Setup.AutomatedReports;
+using Acuative.InsideEdge.Domain.Setup.Clients;
+using Acuative.InsideEdge.Domain.Setup.Employees;
+using Acuative.InsideEdge.Domain.Setup.Geography;
+using Acuative.InsideEdge.Domain.Setup.Inventory;
+using Acuative.InsideEdge.Domain.Setup.Shipping;
+using Acuative.InsideEdge.Domain.Setup.Telecom;
+using Acuative.InsideEdge.Domain.Setup.Vendors;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

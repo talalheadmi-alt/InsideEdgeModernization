@@ -1,4 +1,4 @@
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
+using Acuative.InsideEdge.Application.Setup.Administration.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
 using Acuative.InsideEdge.SharedKernel.Results;
 

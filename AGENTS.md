@@ -8,6 +8,14 @@ Rewrite of the legacy InsidEdge WinForms app. The legacy app keeps running again
 - `ui/portal/`: Angular 22 + Tailwind v4 portal. Its rules are in `ui/portal/AGENTS.md`.
 - `tools/`: PowerShell generators and helpers. `.kiro/specs/`: specs. `docs/`: plans and setup notes.
 
+## Backend layout
+Setup code is grouped by business module, with the same module names in every layer (Administration, AutomatedReports, Clients, Employees, Geography, Inventory, Labor, Payroll, Products, ReferenceCodes, Scheduling, Security, Shipping, Sites, Telecom, Vendors). Namespaces follow folders. `FolderStructureTests` enforces this.
+- Domain: `Domain/Setup/<Module>/` entities. `SetupEntity` stays in `Domain/Setup`.
+- Application: `Setup/<Module>/` holds `Contracts/` (DTOs, Create/Update requests, `<Feature>Contracts.cs`), `Services/` (services, their interfaces, rules), `Validators/`, `Persistence/` (the module's `I*Queries` / `I*Store` interfaces) and `<Screen>ScreenRegistration.cs` at the root. `ScrollingReports/` and `Utilities/` use the same sub-folders. `Setup/Catalog`, `Lookups`, `Metadata` and `Shared` serve every module. `Interfaces/Persistence` holds only generic plumbing (`IReadRepository`, `IUnitOfWork`, ...).
+- Infrastructure: `Persistence/Setup/<Module>/` holds `Configurations/` (EF), `Queries/` (`<Feature>Queries`: screen lookups, checks and writes behind an `I*Queries` / `I*Store`), `Repositories/` (`<Entity>ReadRepository`: the generic grid read of one table) and `<Screen>PersistenceRegistration.cs`. A read repository that only adds display names derives from `EnrichedReadRepository<TEntity, TRow>` and implements `EnrichAsync`. Legacy tables shared by many screens stay in `Persistence/Tables` and `Configurations/Tables`.
+- WebApi: `Endpoints/Setup/<Module>/`.
+- One class per file for services, queries and repositories. A new screen goes in an existing module unless none fits.
+
 ## Commands
 - API: `dotnet build Acuative.InsideEdge.slnx` · `dotnet test Acuative.InsideEdge.slnx`
 - Portal (from `ui/portal`): `npm start` · `npm run build` · `npm run test:ci`
@@ -24,7 +32,7 @@ Rewrite of the legacy InsidEdge WinForms app. The legacy app keeps running again
 - Match legacy InsidEdge behaviour: fields, captions, required rules, defaults, dropdown filters, messages, sort order.
 - Reuse existing code and patterns: read a sibling feature before adding one. Add no abstraction the task does not need.
 - Add or update xUnit tests (`tests/`) for changed API behaviour. Portal: don't add `*.spec.ts` files to the repository; write one only to check a change, run it, then delete it.
-- Generated code: `tools/Generate-SetupCode.ps1` regenerates setup entities, EF configurations, contracts and LegacyMenus on every run. `tools/Generate-SetupValidators.ps1` overwrites `Application/Setup/Validators`; rerun it after editing a contract instead of editing validators by hand. Read a script's `.SYNOPSIS` before touching its output.
+- Generated code: `tools/Generate-SetupCode.ps1` regenerates setup entities, EF configurations, contracts and LegacyMenus on every run. Each table's module is its `G` column there. `tools/Generate-SetupValidators.ps1` overwrites `Application/Setup/<Module>/Validators/<Entity>Validators.cs` (except hand-written ones it lists); rerun it after editing a contract instead of editing validators by hand. Read a script's `.SYNOPSIS` before touching its output.
 - Screen messages: add them to `tools/messages/<route>.txt` and run `tools/Add-ErrorMessages.ps1`. Never hand-edit `ErrorMessages.resx` or `ErrorMessages.Designer.cs` for them.
 
 ## Specs

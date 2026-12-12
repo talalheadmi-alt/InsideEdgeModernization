@@ -3,7 +3,8 @@ using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Caching;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Security.Contracts;
+using Acuative.InsideEdge.Application.Setup.Security.Persistence;
 using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

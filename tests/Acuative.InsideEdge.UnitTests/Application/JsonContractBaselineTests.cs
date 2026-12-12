@@ -1,5 +1,6 @@
 using System.Text.Json;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
+using Acuative.InsideEdge.Application.Setup.Vendors.Contracts;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
 

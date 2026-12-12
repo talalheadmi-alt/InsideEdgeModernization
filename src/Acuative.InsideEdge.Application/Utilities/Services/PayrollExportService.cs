@@ -2,8 +2,8 @@ using System.Globalization;
 using System.Text;
 using Acuative.InsideEdge.Application.Common.Resources;
 using Acuative.InsideEdge.Application.Common.Validation;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Utilities.Contracts;
+using Acuative.InsideEdge.Application.Utilities.Persistence;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.Application.Utilities.Services;

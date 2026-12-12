@@ -1,6 +1,6 @@
 using System.Xml.Linq;
 using Acuative.InsideEdge.Application.Interfaces.Integrations;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Utilities;
+using Acuative.InsideEdge.Infrastructure.Persistence.Utilities.Queries;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure;
 

@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using System.Reflection;
 using Acuative.InsideEdge.Application.Common.Resources;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
+using Acuative.InsideEdge.Application.Setup.Administration.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
 using Acuative.InsideEdge.Application.Setup.Lookups;
 using Acuative.InsideEdge.SharedKernel.Results;

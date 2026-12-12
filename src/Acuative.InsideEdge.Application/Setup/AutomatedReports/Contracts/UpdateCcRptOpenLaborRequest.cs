@@ -1,0 +1,36 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace Acuative.InsideEdge.Application.Setup.AutomatedReports.Contracts;
+
+public sealed class UpdateCcRptOpenLaborRequest
+{
+    [Required, StringLength(18)]
+    public string? ContractCd { get; set; }
+
+    [Required]
+    public int? ClientId { get; set; }
+
+    [Required, StringLength(1500)]
+    public string? ToEmail { get; set; }
+
+    [StringLength(250)]
+    public string? BccEmail { get; set; }
+
+    [Required, StringLength(1)]
+    public string? RptFreq { get; set; }
+
+    [Required, StringLength(15)]
+    public string? RptFormat { get; set; }
+
+    [Required]
+    public byte? OutputScheduledEmp { get; set; }
+
+    [StringLength(300)]
+    public string? Comments { get; set; }
+
+    [StringLength(1000)]
+    public string? XmlExportPath { get; set; }
+
+    [Required]
+    public byte[]? RowVersion { get; set; }
+}

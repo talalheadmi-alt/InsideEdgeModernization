@@ -1,6 +1,7 @@
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
+using Acuative.InsideEdge.Application.Setup.Administration.Contracts;
+using Acuative.InsideEdge.Application.Setup.Administration.Persistence;
+using Acuative.InsideEdge.Application.Setup.Administration.Services;
+
 namespace Acuative.InsideEdge.UnitTests.Application;
 
 /// <summary>Legacy XmlMaintenance: roots in file order, row checks of the saved root only, empty root removed.</summary>

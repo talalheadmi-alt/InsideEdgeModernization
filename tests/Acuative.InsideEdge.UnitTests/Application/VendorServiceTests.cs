@@ -1,12 +1,14 @@
 using Acuative.InsideEdge.Application;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Identity;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
-using Acuative.InsideEdge.Application.Setup.Validators;
+using Acuative.InsideEdge.Application.Setup.Shared;
+using Acuative.InsideEdge.Application.Setup.Vendors.Contracts;
+using Acuative.InsideEdge.Application.Setup.Vendors.Persistence;
+using Acuative.InsideEdge.Application.Setup.Vendors.Services;
+using Acuative.InsideEdge.Application.Setup.Vendors.Validators;
 using Acuative.InsideEdge.Domain.Identity;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Domain.Setup.Geography;
+using Acuative.InsideEdge.Domain.Setup.Vendors;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

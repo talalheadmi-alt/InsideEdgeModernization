@@ -1,7 +1,7 @@
 using System.Data;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Employees.Queries;
 using Dapper;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;

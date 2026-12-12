@@ -1,7 +1,7 @@
 using System.Globalization;
 using Acuative.InsideEdge.Application.Common.Exceptions;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Persistence;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
 

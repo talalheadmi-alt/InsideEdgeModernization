@@ -1,10 +1,10 @@
 using Acuative.InsideEdge.Application;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Identity;
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
-using Acuative.InsideEdge.Application.Setup.Validators;
+using Acuative.InsideEdge.Application.Setup.Sites.Contracts;
+using Acuative.InsideEdge.Application.Setup.Sites.Persistence;
+using Acuative.InsideEdge.Application.Setup.Sites.Services;
+using Acuative.InsideEdge.Application.Setup.Sites.Validators;
 using Acuative.InsideEdge.Domain.Identity;
 using Acuative.InsideEdge.SharedKernel.Results;
 

@@ -1,8 +1,14 @@
 using System.Globalization;
 using Acuative.InsideEdge.Application;
 using Acuative.InsideEdge.Application.Common.Validation;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Validators;
+using Acuative.InsideEdge.Application.Setup.Geography.Contracts;
+using Acuative.InsideEdge.Application.Setup.Geography.Validators;
+using Acuative.InsideEdge.Application.Setup.ReferenceCodes.Contracts;
+using Acuative.InsideEdge.Application.Setup.ReferenceCodes.Validators;
+using Acuative.InsideEdge.Application.Setup.Shipping.Contracts;
+using Acuative.InsideEdge.Application.Setup.Shipping.Validators;
+using Acuative.InsideEdge.Application.Setup.Telecom.Contracts;
+using Acuative.InsideEdge.Application.Setup.Telecom.Validators;
 using FluentValidation;
 using FluentValidation.Resources;
 using FluentValidation.Results;

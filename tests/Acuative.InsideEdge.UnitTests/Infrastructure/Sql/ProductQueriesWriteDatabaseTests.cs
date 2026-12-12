@@ -1,5 +1,5 @@
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Infrastructure.Persistence.Repositories.Setup;
+using Acuative.InsideEdge.Application.Setup.Products.Contracts;
+using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Products.Queries;
 
 namespace Acuative.InsideEdge.UnitTests.Infrastructure.Sql;
 

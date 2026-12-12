@@ -1,7 +1,7 @@
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Common.Resources;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
+using Acuative.InsideEdge.Application.Setup.Products.Contracts;
+using Acuative.InsideEdge.Application.Setup.Products.Services;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
 

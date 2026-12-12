@@ -1,5 +1,5 @@
-using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.ScrollingReports.Contracts;
+using Acuative.InsideEdge.Application.ScrollingReports.Persistence;
 
 namespace Acuative.InsideEdge.UnitTests.Application.ScrollingReports;
 

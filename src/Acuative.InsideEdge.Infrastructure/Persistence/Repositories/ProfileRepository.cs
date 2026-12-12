@@ -1,7 +1,9 @@
 using Acuative.InsideEdge.Application.Identity.Profile;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Domain.Common;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Domain.Setup.Administration;
+using Acuative.InsideEdge.Domain.Setup.Employees;
+using Acuative.InsideEdge.Domain.Setup.Geography;
 using Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 using Microsoft.EntityFrameworkCore;
 using EmployeePhone = Acuative.InsideEdge.Application.Identity.Profile.EmployeePhone;

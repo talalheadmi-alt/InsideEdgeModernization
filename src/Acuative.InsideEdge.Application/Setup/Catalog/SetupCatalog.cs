@@ -1,6 +1,33 @@
 using Acuative.InsideEdge.Application.Identity;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Administration.Contracts;
+using Acuative.InsideEdge.Application.Setup.AutomatedReports.Contracts;
+using Acuative.InsideEdge.Application.Setup.Clients.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Geography.Contracts;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
+using Acuative.InsideEdge.Application.Setup.Labor.Contracts;
+using Acuative.InsideEdge.Application.Setup.Payroll.Contracts;
+using Acuative.InsideEdge.Application.Setup.Products.Contracts;
+using Acuative.InsideEdge.Application.Setup.ReferenceCodes.Contracts;
+using Acuative.InsideEdge.Application.Setup.Scheduling.Contracts;
+using Acuative.InsideEdge.Application.Setup.Shipping.Contracts;
+using Acuative.InsideEdge.Application.Setup.Telecom.Contracts;
+using Acuative.InsideEdge.Application.Setup.Vendors.Contracts;
 using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Domain.Setup.Administration;
+using Acuative.InsideEdge.Domain.Setup.AutomatedReports;
+using Acuative.InsideEdge.Domain.Setup.Clients;
+using Acuative.InsideEdge.Domain.Setup.Employees;
+using Acuative.InsideEdge.Domain.Setup.Geography;
+using Acuative.InsideEdge.Domain.Setup.Inventory;
+using Acuative.InsideEdge.Domain.Setup.Labor;
+using Acuative.InsideEdge.Domain.Setup.Payroll;
+using Acuative.InsideEdge.Domain.Setup.Products;
+using Acuative.InsideEdge.Domain.Setup.ReferenceCodes;
+using Acuative.InsideEdge.Domain.Setup.Scheduling;
+using Acuative.InsideEdge.Domain.Setup.Shipping;
+using Acuative.InsideEdge.Domain.Setup.Telecom;
+using Acuative.InsideEdge.Domain.Setup.Vendors;
 
 namespace Acuative.InsideEdge.Application.Setup.Catalog;
 

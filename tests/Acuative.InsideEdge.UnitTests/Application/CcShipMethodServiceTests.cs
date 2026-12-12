@@ -1,10 +1,11 @@
 using Acuative.InsideEdge.Application;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Setup.Catalog;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
-using Acuative.InsideEdge.Application.Setup.Validators;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Application.Setup.Shipping.Contracts;
+using Acuative.InsideEdge.Application.Setup.Shipping.Persistence;
+using Acuative.InsideEdge.Application.Setup.Shipping.Services;
+using Acuative.InsideEdge.Application.Setup.Shipping.Validators;
+using Acuative.InsideEdge.Domain.Setup.Shipping;
 using Acuative.InsideEdge.SharedKernel.Paging;
 using Acuative.InsideEdge.SharedKernel.Results;
 

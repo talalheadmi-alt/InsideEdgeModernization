@@ -99,7 +99,7 @@ dedicated implementation).
 ### How it is built
 
 - `GenericService<TEntity, TDto, TCreate, TUpdate>` (Application) validates the request and runs the use case.
-  Create and update requests are checked by the FluentValidation validators in `Application/Setup/Validators`: one
+  Create and update requests are checked by the FluentValidation validators in `Application/Setup/<Module>/Validators`: one
   `<Entity>Validators.cs` per table with its `Create<Entity>RequestValidator` and `Update<Entity>RequestValidator`,
   generated from the attributes on the request contracts (`[Required]`, `[StringLength]`, `[DecimalPrecision]` and
   the Y/N `[RegularExpression]`). The attributes still drive the setup form schema and OpenAPI;

@@ -1,8 +1,8 @@
 using Acuative.InsideEdge.Application;
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
-using Acuative.InsideEdge.Application.Setup.Validators;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Application.Setup.Telecom.Contracts;
+using Acuative.InsideEdge.Application.Setup.Telecom.Services;
+using Acuative.InsideEdge.Application.Setup.Telecom.Validators;
+using Acuative.InsideEdge.Domain.Setup.Telecom;
 using Acuative.InsideEdge.SharedKernel.Results;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

@@ -1,7 +1,10 @@
 using System.Data;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Persistence;
+using Acuative.InsideEdge.Application.Setup.Scheduling.Contracts;
+using Acuative.InsideEdge.Application.Setup.Scheduling.Persistence;
 using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

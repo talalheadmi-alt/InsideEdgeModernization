@@ -4,9 +4,14 @@ using Acuative.InsideEdge.Application.Identity.Models;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Notifications;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
-using Acuative.InsideEdge.Application.Setup.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Contracts;
+using Acuative.InsideEdge.Application.Setup.Employees.Persistence;
+using Acuative.InsideEdge.Application.Setup.Inventory.Contracts;
+using Acuative.InsideEdge.Application.Setup.Inventory.Persistence;
 using Acuative.InsideEdge.Domain.Identity;
-using Acuative.InsideEdge.Domain.Setup;
+using Acuative.InsideEdge.Domain.Setup.Administration;
+using Acuative.InsideEdge.Domain.Setup.Employees;
+using Acuative.InsideEdge.Domain.Setup.Geography;
 using Acuative.InsideEdge.SharedKernel.Paging;
 
 namespace Acuative.InsideEdge.UnitTests.Application;

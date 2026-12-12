@@ -1,5 +1,5 @@
-using Acuative.InsideEdge.Application.Setup.Contracts;
-using Acuative.InsideEdge.Application.Setup.Services.Setup;
+using Acuative.InsideEdge.Application.Setup.Scheduling.Contracts;
+using Acuative.InsideEdge.Application.Setup.Scheduling.Services;
 
 namespace Acuative.InsideEdge.UnitTests.Application;
 
