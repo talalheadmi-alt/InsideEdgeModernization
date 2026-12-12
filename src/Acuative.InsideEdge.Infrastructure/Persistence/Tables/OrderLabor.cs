@@ -10,6 +10,7 @@ internal sealed class OrderLabor
     public string ServiceTypeCode { get; set; } = null!;
     public string OrderLaborTypeCode { get; set; } = null!;
     public string StatusCode { get; set; } = null!;
+    public DateTime EnteredDate { get; set; }
     public int? PreviousOlsTicketNumber { get; set; }
     public string? MobileStatusIndicator { get; set; }
     public byte[] RowVersion { get; set; } = null!;

@@ -1,4 +1,4 @@
-<Solution>
+﻿<Solution>
   <Folder Name="/src/">
     <Project Path="src/Acuative.InsideEdge.Application/Acuative.InsideEdge.Application.csproj" />
     <Project Path="src/Acuative.InsideEdge.Caching/Acuative.InsideEdge.Caching.csproj" />
@@ -12,6 +12,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Acuative.InsideEdge.IntegrationTests/Acuative.InsideEdge.IntegrationTests.csproj" />
+    <Project Path="tests/Acuative.InsideEdge.PerformanceTests/Acuative.InsideEdge.PerformanceTests.csproj" />
     <Project Path="tests/Acuative.InsideEdge.UnitTests/Acuative.InsideEdge.UnitTests.csproj" />
   </Folder>
 </Solution>

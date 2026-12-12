@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, computed } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnDestroy, OnInit, Output, computed } from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
   ApexAxisChartSeries,
@@ -20,12 +20,15 @@ import { DropdownItemComponent } from '../../../../../shared/components/ui/dropd
 import { DropdownComponent } from '../../../../../shared/components/ui/dropdown/dropdown.component';
 import { ButtonComponent } from '../../../../../shared/components/ui/button/button.component';
 import { injectBrandColors } from '../../../../../shared/utils/brand-colors';
+import { DashboardMonth } from '../../../models/dashboard.models';
 
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+/** Orders entered per month, the last 12 months (the current one last). */
 @Component({
   selector: 'app-monthly-sales-chart',
   host: { class: 'block' },
-  imports: [ButtonComponent, 
+  imports: [ButtonComponent,
     CommonModule,
     NgApexchartsModule,
     DropdownComponent,
@@ -36,18 +39,24 @@ import { injectBrandColors } from '../../../../../shared/utils/brand-colors';
 export class MonthlySalesChartComponent implements OnInit, OnDestroy {
   private themeSub?: Subscription;
   private readonly brand = injectBrandColors();
+  private labels: string[] = [];
+
+  /** Refresh in the card menu: reload the dashboard now. */
+  @Output() refresh = new EventEmitter<void>();
 
   constructor(
     private themeService: ThemeService,
     private cdr: ChangeDetectorRef,
   ) {}
 
-  public series: ApexAxisChartSeries = [
-    {
-      name: 'Sales',
-      data: [230, 310, 270, 390, 210, 170, 260, 270, 150, 80, 180, 120],
-    },
-  ];
+  @Input() set months(value: DashboardMonth[]) {
+    const months = value ?? [];
+    this.labels = months.map((m) => `${MONTH_NAMES[m.month - 1]} ${m.year}`);
+    this.series = [{ name: 'Orders', data: months.map((m) => m.count) }];
+    this.xaxis = { ...this.xaxis, categories: months.map((m) => MONTH_NAMES[m.month - 1]) };
+  }
+
+  public series: ApexAxisChartSeries = [{ name: 'Orders', data: [] }];
 
   public chart: ApexChart = {
     fontFamily: 'Outfit, sans-serif',
@@ -70,7 +79,7 @@ export class MonthlySalesChartComponent implements OnInit, OnDestroy {
 
   public dataLabels: ApexDataLabels = {
     enabled: true,
-    formatter: (val: number) => `${(val / 100).toFixed(1)}%`,
+    formatter: (val: number) => compact(val),
     offsetY: -20,
     style: {
       fontSize: '12px',
@@ -88,20 +97,7 @@ export class MonthlySalesChartComponent implements OnInit, OnDestroy {
   };
 
   public xaxis: ApexXAxis = {
-    categories: [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ],
+    categories: [],
     axisBorder: { show: false },
     axisTicks: { show: false },
     labels: {
@@ -116,9 +112,10 @@ export class MonthlySalesChartComponent implements OnInit, OnDestroy {
     show: false,
   };
 
+  // Headroom above the tallest bar for its label.
   public yaxis: ApexYAxis = {
-    max: 420,
     min: 0,
+    max: (max: number) => Math.max(10, Math.ceil(max * 1.2)),
     tickAmount: 4,
     labels: {
       show: false,
@@ -169,9 +166,10 @@ export class MonthlySalesChartComponent implements OnInit, OnDestroy {
   }));
 
   public tooltip: ApexTooltip = {
-    x: { show: false },
+    x: { show: true, formatter: (_val: number, opts?: { dataPointIndex: number }) => this.labels[opts?.dataPointIndex ?? -1] ?? '' },
     y: {
-      formatter: (val: number) => `${(val / 100).toFixed(1)}%`,
+      formatter: (val: number) => `${val.toLocaleString()} orders`,
+      title: { formatter: () => '' },
     },
   };
 
@@ -206,4 +204,9 @@ export class MonthlySalesChartComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.themeSub?.unsubscribe();
   }
+}
+
+/** "3,836", or "12.4k" from 10,000 up, so the labels fit above the bars. */
+function compact(value: number): string {
+  return value >= 10000 ? `${(value / 1000).toFixed(1)}k` : value.toLocaleString();
 }

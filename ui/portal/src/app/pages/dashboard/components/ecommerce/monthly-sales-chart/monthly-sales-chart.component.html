@@ -3,7 +3,7 @@
 >
   <div class="flex items-center justify-between">
     <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-      Monthly Sales
+      Monthly Orders
     </h3>
     <div class="relative inline-block">
       <button app-button variant="unstyled"
@@ -31,11 +31,8 @@
       </button>
 
       <app-dropdown [isOpen]="isOpen" (close)="closeDropdown()" className="w-40">
-        <app-dropdown-item (itemClick)="closeDropdown()">
-          View More
-        </app-dropdown-item>
-        <app-dropdown-item variant="destructive" (itemClick)="closeDropdown()">
-          Delete
+        <app-dropdown-item (itemClick)="closeDropdown(); refresh.emit()">
+          Refresh
         </app-dropdown-item>
       </app-dropdown>
     </div>

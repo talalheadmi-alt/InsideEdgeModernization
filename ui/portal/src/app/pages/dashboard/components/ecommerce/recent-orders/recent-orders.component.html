@@ -6,31 +6,9 @@
       <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
         Recent Orders
       </h3>
-    </div>
-
-    <div class="flex items-center gap-3">
-      <button app-button variant="outline">
-        <svg
-          class="stroke-current"
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M14.653 5.905a2.57 2.57 0 00-5.141 0m5.141 0a2.57 2.57 0 01-5.141 0m5.141 0h3.055m-8.196 0h-7.22m3.055 8.192a2.57 2.57 0 015.141 0m-5.141 0a2.57 2.57 0 005.141 0m-5.141 0H2.292m8.196 0h7.22"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        Filter
-      </button>
-      <button app-button variant="outline">
-        See all
-      </button>
+      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        The newest orders entered
+      </p>
     </div>
   </div>
 
@@ -39,13 +17,13 @@
       <thead app-table-header class="border-y border-gray-100 dark:border-gray-800">
         <tr app-table-row>
           <th app-table-cell class="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400">
-            Products
+            Order
           </th>
           <th app-table-cell class="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400">
-            Category
+            Client
           </th>
           <th app-table-cell class="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400">
-            Price
+            Entered
           </th>
           <th app-table-cell class="py-3 text-start text-xs font-medium text-gray-500 dark:text-gray-400">
             Status
@@ -53,39 +31,47 @@
         </tr>
       </thead>
       <tbody app-table-body class="divide-y divide-gray-100 dark:divide-gray-800">
-        @for (product of tableData; track product.id) {
+        @for (order of orders; track order.orderNumber) {
           <tr app-table-row>
             <td app-table-cell class="py-3">
               <div class="flex items-center gap-3">
-                <div class="h-12.5 w-12.5 overflow-hidden rounded-md">
-                  <img
-                    [src]="product.image"
-                    [alt]="product.name"
-                    class="h-12.5 w-12.5 object-cover"
-                    width="50"
-                    height="50"
-                  />
+                <div
+                  class="flex h-12.5 w-12.5 shrink-0 items-center justify-center rounded-md bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+                >
+                  <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M11.665 3.75621C11.8762 3.65064 12.1247 3.65064 12.3358 3.75621L18.7807 6.97856L12.3358 10.2009C12.1247 10.3065 11.8762 10.3065 11.665 10.2009L5.22014 6.97856L11.665 3.75621ZM4.29297 8.19203V16.0946C4.29297 16.3787 4.45347 16.6384 4.70757 16.7654L11.25 20.0366V11.6513C11.1631 11.6205 11.0777 11.5843 10.9942 11.5426L4.29297 8.19203ZM12.75 20.037L19.2933 16.7654C19.5474 16.6384 19.7079 16.3787 19.7079 16.0946V8.19202L13.0066 11.5426C12.9229 11.5844 12.8372 11.6208 12.75 11.6516V20.037ZM13.0066 2.41456C12.3732 2.09786 11.6277 2.09786 10.9942 2.41456L4.03676 5.89319C3.27449 6.27432 2.79297 7.05342 2.79297 7.90566V16.0946C2.79297 16.9469 3.27448 17.726 4.03676 18.1071L10.9942 21.5857C11.6277 21.9024 12.3732 21.9024 13.0066 21.5857L19.9641 18.1071C20.7264 17.726 21.2079 16.9469 21.2079 16.0946V7.90566C21.2079 7.05342 20.7264 6.27432 19.9641 5.89319L13.0066 2.41456Z"
+                    />
+                  </svg>
                 </div>
                 <div>
                   <p class="text-sm font-medium text-gray-800 dark:text-white/90">
-                    {{ product.name }}
+                    #{{ order.orderNumber }}
                   </p>
                   <span class="text-xs text-gray-500 dark:text-gray-400">
-                    {{ product.variants }}
+                    {{ place(order) }}
                   </span>
                 </div>
               </div>
             </td>
             <td app-table-cell class="py-3 text-sm text-gray-500 dark:text-gray-400">
-              {{ product.category }}
+              {{ order.clientName || '—' }}
+            </td>
+            <td app-table-cell class="py-3 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">
+              {{ formatDateTime(order.enteredDate) }}
             </td>
             <td app-table-cell class="py-3 text-sm text-gray-500 dark:text-gray-400">
-              {{ product.price }}
-            </td>
-            <td app-table-cell class="py-3 text-sm text-gray-500 dark:text-gray-400">
-              <app-badge size="sm" [color]="getBadgeColor(product.status)">
-                {{ product.status }}
+              <app-badge size="sm" [color]="getBadgeColor(order.statusCode)">
+                {{ order.status }}
               </app-badge>
+            </td>
+          </tr>
+        } @empty {
+          <tr app-table-row>
+            <td app-table-cell colspan="4" class="py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+              {{ loaded ? 'No orders yet.' : 'Loading…' }}
             </td>
           </tr>
         }

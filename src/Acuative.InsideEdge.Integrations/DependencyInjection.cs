@@ -19,7 +19,10 @@ public static class DependencyInjection
         // Tax engines, resolved by key: TaxEngines.Avalara / TaxEngines.EzTax
         services.AddOptions<AvalaraOptions>().BindConfiguration(AvalaraOptions.SectionName);
         services.AddHttpClient<AvalaraTaxCalculator>((sp, client) =>
-            SetBaseAddress(client, sp.GetRequiredService<IOptions<AvalaraOptions>>().Value.BaseUrl));
+        {
+            var avalara = sp.GetRequiredService<IOptions<AvalaraOptions>>().Value;
+            SetCarrierAddress(client, avalara.BaseUrl, avalara.TimeoutSeconds);
+        });
         services.AddKeyedTransient<ITaxCalculator>(TaxEngines.Avalara,
             (sp, _) => sp.GetRequiredService<AvalaraTaxCalculator>());
 

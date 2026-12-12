@@ -1,3 +1,4 @@
+﻿using System.ComponentModel;
 using Acuative.InsideEdge.Application.Identity.Menus;
 using Acuative.InsideEdge.Application.Interfaces.Caching;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
@@ -16,8 +17,8 @@ public sealed class MenuRepository(AppDbContext context, ICacheService cache) : 
 
     private static readonly string[] Tags = [CacheTag];
 
-    public Task<IReadOnlyList<MenuEntry>> GetAllAsync(CancellationToken ct = default) =>
-        cache.GetOrCreateAsync<IReadOnlyList<MenuEntry>>(CacheKey, LoadAsync, CacheDuration, Tags, ct);
+    public async Task<IReadOnlyList<MenuEntry>> GetAllAsync(CancellationToken ct = default) =>
+        (await cache.GetOrCreateAsync(CacheKey, async token => new MenuRows(await LoadAsync(token)), CacheDuration, Tags, ct)).Items;
 
     private async Task<IReadOnlyList<MenuEntry>> LoadAsync(CancellationToken ct)
     {
@@ -36,4 +37,8 @@ public sealed class MenuRepository(AppDbContext context, ICacheService cache) : 
                 string.Equals(m.DisplayInd?.Trim(), ActiveFlag.Yes, StringComparison.OrdinalIgnoreCase)))
             .ToList();
     }
+
+    /// <summary>Cache entry: immutable, so the cache reuses it instead of deserializing the menu on every read.</summary>
+    [ImmutableObject(true)]
+    private sealed record MenuRows(IReadOnlyList<MenuEntry> Items);
 }

@@ -1,4 +1,4 @@
-using Acuative.InsideEdge.Application.Common.Registration;
+﻿using Acuative.InsideEdge.Application.Common.Registration;
 using Acuative.InsideEdge.Application.Common.Validation;
 using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Identity.Menus;
@@ -18,6 +18,8 @@ using Acuative.InsideEdge.Application.Setup.Security.Services;
 using Acuative.InsideEdge.Application.Setup.Sites;
 using Acuative.InsideEdge.Application.Setup.Sites.Services;
 using Acuative.InsideEdge.Application.Setup.Vendors.Services;
+using Acuative.InsideEdge.Application.Dashboard;
+using Acuative.InsideEdge.Application.Invoicing;
 using Acuative.InsideEdge.Application.Utilities;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -71,6 +73,8 @@ public static class DependencyInjection
         services.AddShiftTemplateScreen();
         services.AddUtilitiesScreens();
         services.AddScrollingReportsScreens();
+        services.AddDashboardScreen();
+        services.AddInvoiceTaxScreen();
 
         return services;
     }

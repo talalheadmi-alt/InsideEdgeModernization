@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using System.Net;
 using System.Text;
 using System.Text.Encodings.Web;
@@ -65,18 +65,7 @@ internal sealed class LocalDatabase : IAsyncDisposable
 
     public static async Task<LocalDatabase> OpenAsync()
     {
-        var builder = new SqlConnectionStringBuilder(Environment.GetEnvironmentVariable(ConnectionVariable))
-        {
-            ApplicationName = "Acuative.InsideEdge parity tests",
-        };
-
-        if (!IsLocal(builder.DataSource))
-        {
-            throw new InvalidOperationException(
-                $"{ConnectionVariable} must name a SQL Server on this machine; '{builder.DataSource}' is refused so a test never reaches a shared database.");
-        }
-
-        var context = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(builder.ConnectionString).Options);
+        var context = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(ConnectionString(), sql => sql.UseCompatibilityLevel(new DatabaseOptions().CompatibilityLevel)).Options);
         var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
         return new LocalDatabase(context, transaction);
     }
@@ -116,6 +105,23 @@ internal sealed class LocalDatabase : IAsyncDisposable
         await _transaction.RollbackAsync();
         await _transaction.DisposeAsync();
         await _context.DisposeAsync();
+    }
+
+    /// <summary>The connection string of the local copy; a server that is not on this machine is refused.</summary>
+    public static string ConnectionString()
+    {
+        var builder = new SqlConnectionStringBuilder(Environment.GetEnvironmentVariable(ConnectionVariable))
+        {
+            ApplicationName = "Acuative.InsideEdge parity tests",
+        };
+
+        if (!IsLocal(builder.DataSource))
+        {
+            throw new InvalidOperationException(
+                $"{ConnectionVariable} must name a SQL Server on this machine; '{builder.DataSource}' is refused so a test never reaches a shared database.");
+        }
+
+        return builder.ConnectionString;
     }
 
     private static bool IsLocal(string dataSource)

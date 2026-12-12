@@ -1,6 +1,6 @@
 namespace Acuative.InsideEdge.Infrastructure.Persistence.Tables;
 
-/// <summary>dbo.orders: the order site and client columns the portal reads (read-only).</summary>
+/// <summary>dbo.orders: the order site, client, date and status columns the portal reads (read-only).</summary>
 internal sealed class Order
 {
     public int OrderNumber { get; set; }
@@ -12,5 +12,9 @@ internal sealed class Order
     public string SiteCountry { get; set; } = null!;
     public int? ClientId { get; set; }
     public string? ContractCode { get; set; }
+    public DateTime EnteredDate { get; set; }
+    public DateTime? CompletedDate { get; set; }
+    public string StatusCode { get; set; } = null!;
+    public string StatusTypeIndicator { get; set; } = null!;
     public byte[] RowVersion { get; set; } = null!;
 }

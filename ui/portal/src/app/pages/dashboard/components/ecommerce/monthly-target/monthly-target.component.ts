@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef, computed } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, OnDestroy, Output, ChangeDetectorRef, computed } from '@angular/core';
 import {
   ApexChart,
   ApexFill,
@@ -14,7 +14,9 @@ import { ThemeService } from '../../../../../core/services/theme.service';
 import { Subscription } from 'rxjs';
 import { ButtonComponent } from '../../../../../shared/components/ui/button/button.component';
 import { injectBrandColors } from '../../../../../shared/utils/brand-colors';
+import { DashboardClosure } from '../../../models/dashboard.models';
 
+/** Share of the orders entered this month that are closed, with this month's counts and today's orders. */
 @Component({
   selector: 'app-monthly-target',
   imports: [ButtonComponent, 
@@ -26,7 +28,27 @@ import { injectBrandColors } from '../../../../../shared/utils/brand-colors';
   templateUrl: './monthly-target.component.html',
 })
 export class MonthlyTargetComponent implements OnInit, OnDestroy {
-  public series: ApexNonAxisChartSeries = [75.55];
+  public series: ApexNonAxisChartSeries = [0];
+  public closure: DashboardClosure | null = null;
+
+  /** Refresh in the card menu: reload the dashboard now. */
+  @Output() refresh = new EventEmitter<void>();
+
+  @Input() set data(value: DashboardClosure | null) {
+    this.closure = value;
+    this.series = [value && value.entered > 0 ? Math.round((value.closed / value.entered) * 1000) / 10 : 0];
+  }
+
+  get message(): string {
+    const c = this.closure;
+    if (!c) return 'Loading this month’s orders…';
+    if (c.entered === 0) return 'No orders have been entered this month yet.';
+    return `${c.closed.toLocaleString()} of the ${c.entered.toLocaleString()} orders entered this month are closed; ${c.open.toLocaleString()} are still open.`;
+  }
+
+  count(value: number | undefined): string {
+    return value == null ? '—' : value.toLocaleString();
+  }
 
   public chart: ApexChart = {
     fontFamily: 'Outfit, sans-serif',

@@ -1,3 +1,4 @@
+using Acuative.InsideEdge.Application.Interfaces.Persistence;
 using Acuative.InsideEdge.Application.Utilities;
 using Acuative.InsideEdge.Application.Utilities.Services;
 using Microsoft.Extensions.Options;
@@ -11,19 +12,18 @@ namespace Acuative.InsideEdge.Worker.Jobs;
 /// </summary>
 public sealed class ShipmentTrackingJob(
     IServiceScopeFactory scopeFactory,
-    IOptions<ShipmentTrackingOptions> options,
+    IDistributedLock jobLock,
+    TimeProvider time,
+    IOptionsMonitor<ShipmentTrackingOptions> options,
     ILogger<ShipmentTrackingJob> logger)
-    : PeriodicJob(scopeFactory, logger)
+    : PeriodicJob(scopeFactory, jobLock, time, logger)
 {
-    protected override TimeSpan Interval => TimeSpan.FromMinutes(Math.Max(1, options.Value.AutomaticIntervalMinutes));
+    protected override TimeSpan Interval { get; } = TimeSpan.FromMinutes(Math.Max(1, options.CurrentValue.AutomaticIntervalMinutes));
+
+    protected override bool Enabled => options.CurrentValue.AutomaticEnabled;
 
     protected override async Task RunOnceAsync(IServiceProvider services, CancellationToken ct)
     {
-        if (!options.Value.AutomaticEnabled)
-        {
-            return;
-        }
-
         var tracking = services.GetRequiredService<IShipmentTrackingService>();
         foreach (var carrier in new[] { ShipmentTrackingService.FedEx, ShipmentTrackingService.Ups })
         {

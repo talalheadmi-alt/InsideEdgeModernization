@@ -3,10 +3,10 @@
     <div class="flex justify-between">
       <div>
         <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">
-          Monthly Target
+          Monthly Closure
         </h3>
         <p class="mt-1 text-sm font-normal text-gray-500 dark:text-gray-400">
-          Target you’ve set for each month
+          Orders entered this month that are closed
         </p>
       </div>
       <div class="relative inline-block">
@@ -35,11 +35,8 @@
         </button>
 
         <app-dropdown [isOpen]="isOpen" (close)="closeDropdown()" className="w-40">
-          <app-dropdown-item (itemClick)="closeDropdown()">
-            View More
-          </app-dropdown-item>
-          <app-dropdown-item variant="destructive" (itemClick)="closeDropdown()">
-            Delete
+          <app-dropdown-item (itemClick)="closeDropdown(); refresh.emit()">
+            Refresh
           </app-dropdown-item>
         </app-dropdown>
       </div>
@@ -58,14 +55,16 @@
             [colors]="colors()"
           />
         </div>
-        <span
-          class="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-600 dark:bg-green-500/15 dark:text-green-500"
-        >
-          +10%
-        </span>
+        @if (closure) {
+          <span
+            class="absolute bottom-2.5 start-1/2 -translate-x-1/2 rounded-full bg-warning-50 px-3 py-1 text-xs font-medium text-warning-600 rtl:translate-x-1/2 dark:bg-warning-500/15 dark:text-warning-500"
+          >
+            {{ count(closure.open) }} open
+          </span>
+        }
       </div>
       <p class="mx-auto mt-4.5 w-full max-w-95 text-center text-sm text-gray-500 sm:text-base dark:text-gray-400">
-        You earn $3287 today, it's higher than last month. Keep up your good work!
+        {{ message }}
       </p>
     </div>
   </div>
@@ -73,53 +72,19 @@
   <div class="flex items-center justify-center gap-5 px-6 py-3 sm:gap-8 sm:py-5">
     <div>
       <p class="mb-1 text-center text-xs text-gray-500 sm:text-sm dark:text-gray-400">
-        Target
+        Entered
       </p>
-      <p
-        class="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90"
-      >
-        $20K
-        <svg
-          class="text-red-500 fill-current"
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            d="M5.315 10.376c.137.153.336.25.558.25h.001a.748.748 0 00.531-.22l3-2.998a.75.75 0 10-1.06-1.06l-1.722 1.72V1.875a.75.75 0 10-1.5 0v6.19L3.405 6.346a.75.75 0 00-1.06 1.061l2.97 2.968z"
-            fill="currentColor"
-          />
-        </svg>
+      <p class="text-center text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90">
+        {{ count(closure?.entered) }}
       </p>
     </div>
     <div class="h-7 w-px bg-gray-200 dark:bg-gray-800"></div>
     <div>
       <p class="mb-1 text-center text-xs text-gray-500 sm:text-sm dark:text-gray-400">
-        Revenue
+        Closed
       </p>
-      <p
-        class="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90"
-      >
-        $70K
-        <svg
-          class="text-green-500 fill-current"
-          width="13"
-          height="12"
-          viewBox="0 0 13 12"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            d="M6.065 1.624a.748.748 0 01.558-.25h.001c.192 0 .384.073.531.22l3 2.998a.75.75 0 11-1.06 1.06l-1.722-1.72v6.193a.75.75 0 01-1.5 0v-6.19L4.155 5.654a.75.75 0 01-1.06-1.061l2.97-2.968z"
-            fill="currentColor"
-          />
-        </svg>
+      <p class="text-center text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90">
+        {{ count(closure?.closed) }}
       </p>
     </div>
     <div class="h-7 w-px bg-gray-200 dark:bg-gray-800"></div>
@@ -127,25 +92,8 @@
       <p class="mb-1 text-center text-xs text-gray-500 sm:text-sm dark:text-gray-400">
         Today
       </p>
-      <p
-        class="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90"
-      >
-        $30K
-        <svg
-          class="text-green-500 fill-current"
-          width="13"
-          height="12"
-          viewBox="0 0 13 12"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            d="M6.065 1.624a.748.748 0 01.558-.25h.001c.192 0 .384.073.531.22l3 2.998a.75.75 0 11-1.06 1.06l-1.722-1.72v6.193a.75.75 0 01-1.5 0v-6.19L4.155 5.654a.75.75 0 01-1.06-1.061l2.97-2.968z"
-            fill="currentColor"
-          />
-        </svg>
+      <p class="text-center text-base font-semibold text-gray-800 sm:text-lg dark:text-white/90">
+        {{ count(closure?.enteredToday) }}
       </p>
     </div>
   </div>

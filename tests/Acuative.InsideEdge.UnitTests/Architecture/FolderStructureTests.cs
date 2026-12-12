@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace Acuative.InsideEdge.UnitTests.Architecture;
 
@@ -64,7 +64,9 @@ public sealed class FolderStructureTests
     {
         var areas = ApplicationModules()
             .Append(Path.Combine(Src, "Acuative.InsideEdge.Application", "ScrollingReports"))
-            .Append(Path.Combine(Src, "Acuative.InsideEdge.Application", "Utilities"));
+            .Append(Path.Combine(Src, "Acuative.InsideEdge.Application", "Utilities"))
+            .Append(Path.Combine(Src, "Acuative.InsideEdge.Application", "Dashboard"))
+            .Append(Path.Combine(Src, "Acuative.InsideEdge.Application", "Invoicing"));
 
         var wrong = Misplaced(areas, ApplicationKind);
 
@@ -77,7 +79,9 @@ public sealed class FolderStructureTests
         var persistence = Path.Combine(Src, "Acuative.InsideEdge.Infrastructure", "Persistence");
         var areas = Directory.GetDirectories(Path.Combine(persistence, "Setup"))
             .Append(Path.Combine(persistence, "ScrollingReports"))
-            .Append(Path.Combine(persistence, "Utilities"));
+            .Append(Path.Combine(persistence, "Utilities"))
+            .Append(Path.Combine(persistence, "Dashboard"))
+            .Append(Path.Combine(persistence, "Invoicing"));
 
         var wrong = Misplaced(areas, InfrastructureKind);
 

@@ -108,6 +108,8 @@ GET /api/country-shipping-requirements
 GET /api/country-shipping-requirements/{:int}
 GET /api/credit-card-types
 GET /api/credit-card-types/{}
+GET /api/dashboard
+GET /api/dashboard/activity
 GET /api/departments
 GET /api/departments/{}
 GET /api/email-formats

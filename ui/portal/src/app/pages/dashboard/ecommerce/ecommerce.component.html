@@ -1,23 +1,84 @@
-<div class="grid grid-cols-12 gap-4 md:gap-6 xl:pb-6">
-  <div class="col-span-12 flex flex-col gap-4 md:gap-6 xl:col-span-7">
-    <app-ecommerce-metrics class="block" />
-
-    <app-monthly-sales-chart class="block" />
+@if (forbidden()) {
+  <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">Dashboard</h3>
+    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+      You do not have permission to view the dashboard. Ask an administrator to grant View on "Dashboard" to your role.
+    </p>
+  </div>
+} @else {
+  <div class="mb-4 flex flex-wrap items-center justify-end gap-3 md:mb-6">
+    <span class="text-sm text-gray-500 dark:text-gray-400">
+      @if (updatedAt(); as at) {
+        Updated {{ at }} · refreshes every 30 seconds
+      } @else {
+        Loading…
+      }
+    </span>
+    <button app-button variant="outline" size="sm" type="button" (click)="refresh()">
+      <svg class="size-4 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M10 3.5a6.5 6.5 0 00-5.77 3.5H6.5a.75.75 0 010 1.5h-4A.75.75 0 011.75 7.75v-4a.75.75 0 011.5 0v1.9A8 8 0 0118 10a.75.75 0 01-1.5 0A6.5 6.5 0 0010 3.5zM2.75 9.25A.75.75 0 013.5 10a6.5 6.5 0 0012.27 3H13.5a.75.75 0 010-1.5h4a.75.75 0 01.75.75v4a.75.75 0 01-1.5 0v-1.9A8 8 0 012 10a.75.75 0 01.75-.75z"
+        />
+      </svg>
+      Refresh
+    </button>
   </div>
 
-  <div class="col-span-12 xl:col-span-5">
-    <app-monthly-target class="block h-full" />
-  </div>
+  @if (error(); as message) {
+    <app-alert class="mb-4 block md:mb-6" variant="error" title="Dashboard" [message]="message" />
+  }
 
-  <div class="col-span-12">
-    <app-statistics-chart class="block" />
-  </div>
+  @if (nothingToShow()) {
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        You may not view any of the dashboard figures. They need View on Client Profile, Order Entry or Sites; ask an
+        administrator to grant the ones you need.
+      </p>
+    </div>
+  }
 
-  <div class="col-span-12 xl:col-span-5">
-    <app-demographic-card class="block h-full" />
-  </div>
+  <!-- Each card needs View on its screen; a missing card lets its neighbour take the whole row. -->
+  <div class="grid grid-cols-12 gap-4 md:gap-6 xl:pb-6">
+    @if (showClients() || showOrders()) {
+      <div class="col-span-12 flex flex-col gap-4 md:gap-6" [class]="showOrders() ? 'xl:col-span-7' : ''">
+        <app-ecommerce-metrics
+          class="block"
+          [clients]="summary()?.clients ?? null"
+          [orders]="summary()?.orders ?? null"
+          [showClients]="showClients()"
+          [showOrders]="showOrders()"
+        />
 
-  <div class="col-span-12 xl:col-span-7">
-    <app-recent-orders class="block" />
+        @if (showOrders()) {
+          <app-monthly-sales-chart class="block" [months]="summary()?.monthlyOrders ?? []" (refresh)="refresh()" />
+        }
+      </div>
+    }
+
+    @if (showOrders()) {
+      <div class="col-span-12 xl:col-span-5">
+        <app-monthly-target class="block h-full" [data]="summary()?.closure ?? null" (refresh)="refresh()" />
+      </div>
+    }
+
+    @if (showActivity()) {
+      <div class="col-span-12">
+        <app-statistics-chart class="block" [activity]="activity()" (rangeChange)="changeRange($event)" />
+      </div>
+    }
+
+    @if (showSites()) {
+      <div class="col-span-12" [class]="showOrders() ? 'xl:col-span-5' : ''">
+        <app-demographic-card class="block h-full" [sites]="summary()?.sites ?? null" (refresh)="refresh()" />
+      </div>
+    }
+
+    @if (showOrders()) {
+      <div class="col-span-12" [class]="showSites() ? 'xl:col-span-7' : ''">
+        <app-recent-orders class="block" [orders]="summary()?.recentOrders ?? []" [loaded]="summary() !== null" />
+      </div>
+    }
   </div>
-</div>
+}

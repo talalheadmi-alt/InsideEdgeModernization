@@ -31,12 +31,19 @@ export interface VectorMapMarker {
   coords: [number, number];
 }
 
+/** The hover tooltip jsvectormap passes to its tooltip events; text() with no argument reads the current text. */
+export interface VectorMapTooltip {
+  text(value?: string): string | void;
+}
+
 export interface VectorMapOptions {
   map: VectorMapName;
   markers?: VectorMapMarker[];
   regionStyle?: Record<string, unknown>;
   markerStyle?: Record<string, unknown>;
   selectedRegions?: string[];
+  /** Runs before a region's tooltip shows; the tooltip already holds the region name. */
+  onRegionTooltipShow?: (event: Event, tooltip: VectorMapTooltip, code: string) => void;
 }
 
 /** Creates a jsvectormap instance with the same behaviour as the Next.js `VectorMap` props. */

@@ -14,9 +14,9 @@ try
     builder.Services.AddApplication();
     builder.Services.AddInfrastructure(builder.Configuration);
 
+    // Legacy runs invoice tax on demand from Approve Invoice (not on a timer), and has no B2B status pusher (partners
+    // pull their status rows), so the Worker has only the scheduled shipment tracking.
     builder.Services.AddHostedService<ShipmentTrackingJob>();
-    builder.Services.AddHostedService<InvoiceTaxJob>();
-    builder.Services.AddHostedService<B2BStatusPushJob>();
 
     await builder.Build().RunAsync();
     return 0;

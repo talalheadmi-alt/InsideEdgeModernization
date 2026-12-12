@@ -20,6 +20,10 @@ internal sealed class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.Property(e => e.SiteCountry).HasColumnName("site_country").HasColumnType("char(3)").HasMaxLength(3).IsUnicode(false).IsFixedLength().IsRequired();
         builder.Property(e => e.ClientId).HasColumnName("client_id").HasColumnType("int");
         builder.Property(e => e.ContractCode).HasColumnName("contract_cd").HasColumnType("varchar(18)").HasMaxLength(18).IsUnicode(false);
+        builder.Property(e => e.EnteredDate).HasColumnName("entered_dt").HasColumnType("datetime");
+        builder.Property(e => e.CompletedDate).HasColumnName("completed_dt").HasColumnType("datetime");
+        builder.Property(e => e.StatusCode).HasColumnName("status_cd").HasColumnType("char(3)").HasMaxLength(3).IsUnicode(false).IsFixedLength().IsRequired();
+        builder.Property(e => e.StatusTypeIndicator).HasColumnName("status_type_ind").HasColumnType("char(5)").HasMaxLength(5).IsUnicode(false).IsFixedLength().IsRequired();
         builder.Property(e => e.RowVersion).HasColumnName("curr_timestamp").IsRowVersion();
     }
 }

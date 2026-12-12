@@ -1050,6 +1050,7 @@ table dbo.order_labor
   column client_id | int | NULL
   column contract_cd | varchar(18) | NULL
   column curr_timestamp | rowversion | NOT NULL
+  column entered_dt | datetime | NOT NULL
   column mobile_status_ind | char(1) | NULL
   column ols_tkt_num | int | NOT NULL | PK 1
   column order_labor_type_cd | char(3) | NOT NULL
@@ -1177,8 +1178,10 @@ table dbo.order_product
   column whse_id | int | NOT NULL
 table dbo.orders
   column client_id | int | NULL
+  column completed_dt | datetime | NULL
   column contract_cd | varchar(18) | NULL
   column curr_timestamp | rowversion | NOT NULL
+  column entered_dt | datetime | NOT NULL
   column order_num | int | NOT NULL | PK 1
   column site_addr_1 | varchar(100) | NOT NULL
   column site_city | varchar(35) | NOT NULL
@@ -1186,6 +1189,8 @@ table dbo.orders
   column site_name | varchar(50) | NOT NULL
   column site_state | char(3) | NULL
   column site_zip | char(9) | NOT NULL
+  column status_cd | char(3) | NOT NULL
+  column status_type_ind | char(5) | NOT NULL
 table dbo.package
   column active_ind | char(1) | NOT NULL
   column comments | varchar(255) | NULL

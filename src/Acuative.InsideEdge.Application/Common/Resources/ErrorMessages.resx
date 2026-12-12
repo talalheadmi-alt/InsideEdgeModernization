@@ -1226,4 +1226,8 @@
     <value>The data has been updated by other user.Please reload the data.</value>
     <comment>Legacy message 20001 (usp_releasedprodttkt_u_order_product raises 50010 when a ticket is no longer released)</comment>
   </data>
+  <data name="DashboardOrdersForbidden" xml:space="preserve">
+    <value>You do not have permission to view order figures. Ask an administrator to grant View on Order Entry.</value>
+    <comment>Dashboard ticket activity chart without View on Order Entry</comment>
+  </data>
 </root>

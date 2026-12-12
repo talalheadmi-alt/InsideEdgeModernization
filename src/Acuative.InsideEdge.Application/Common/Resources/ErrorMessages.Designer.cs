@@ -133,6 +133,15 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You do not have permission to view order figures. Ask an administrator to grant View on Order Entry..
+        /// </summary>
+        public static string DashboardOrdersForbidden {
+            get {
+                return ResourceManager.GetString("DashboardOrdersForbidden", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use at most {IntegerDigits} digits before and {Scale} after the decimal point..
         /// </summary>
         public static string DecimalPrecisionValidator {

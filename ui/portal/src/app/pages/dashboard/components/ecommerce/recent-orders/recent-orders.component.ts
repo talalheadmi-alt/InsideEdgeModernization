@@ -1,76 +1,31 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { BadgeComponent } from '../../../../../shared/components/ui/badge/badge.component';
-import { ButtonComponent } from '../../../../../shared/components/ui/button/button.component';
 import { TABLE_IMPORTS } from '../../../../../shared/components/ui/table';
+import { formatDateTime } from '../../../../../shared/utils/format';
+import { DashboardRecentOrder } from '../../../models/dashboard.models';
 
-interface Product {
-  id: number;
-  name: string;
-  variants: string;
-  category: string;
-  price: string;
-  image: string;
-  status: 'Delivered' | 'Pending' | 'Canceled';
-}
-
+/** The newest orders (by order number) with their site, client, entry time and status. */
 @Component({
   selector: 'app-recent-orders',
-  imports: [...TABLE_IMPORTS, CommonModule, BadgeComponent, ButtonComponent],
+  imports: [...TABLE_IMPORTS, CommonModule, BadgeComponent],
   templateUrl: './recent-orders.component.html',
 })
 export class RecentOrdersComponent {
-  tableData: Product[] = [
-    {
-      id: 1,
-      name: 'MacBook Pro 13”',
-      variants: '2 Variants',
-      category: 'Laptop',
-      price: '$2399.00',
-      status: 'Delivered',
-      image: '/images/product/product-01.jpg',
-    },
-    {
-      id: 2,
-      name: 'Apple Watch Ultra',
-      variants: '1 Variant',
-      category: 'Watch',
-      price: '$879.00',
-      status: 'Pending',
-      image: '/images/product/product-02.jpg',
-    },
-    {
-      id: 3,
-      name: 'iPhone 15 Pro Max',
-      variants: '2 Variants',
-      category: 'SmartPhone',
-      price: '$1869.00',
-      status: 'Delivered',
-      image: '/images/product/product-03.jpg',
-    },
-    {
-      id: 4,
-      name: 'iPad Pro 3rd Gen',
-      variants: '2 Variants',
-      category: 'Electronics',
-      price: '$1699.00',
-      status: 'Canceled',
-      image: '/images/product/product-04.jpg',
-    },
-    {
-      id: 5,
-      name: 'AirPods Pro 2nd Gen',
-      variants: '1 Variant',
-      category: 'Accessories',
-      price: '$240.00',
-      status: 'Delivered',
-      image: '/images/product/product-05.jpg',
-    },
-  ];
+  @Input() orders: DashboardRecentOrder[] = [];
+  @Input() loaded = false;
 
-  getBadgeColor(status: string): 'success' | 'warning' | 'error' {
-    if (status === 'Delivered') return 'success';
-    if (status === 'Pending') return 'warning';
-    return 'error';
+  readonly formatDateTime = formatDateTime;
+
+  place(order: DashboardRecentOrder): string {
+    return [order.siteName, [order.city, order.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+  }
+
+  /** Legacy order statuses: C closed, O open, X cancelled. */
+  getBadgeColor(statusCode: string): 'success' | 'warning' | 'error' | 'light' {
+    if (statusCode === 'C') return 'success';
+    if (statusCode === 'O') return 'warning';
+    if (statusCode === 'X') return 'error';
+    return 'light';
   }
 }

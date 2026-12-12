@@ -1,7 +1,13 @@
+﻿using System.ComponentModel;
 using Acuative.InsideEdge.Domain.Identity;
 
 namespace Acuative.InsideEdge.Application.Identity.Models;
 
+/// <summary>
+/// The permissions of one employee. Immutable, so the cache hands out the same instance instead of deserializing a copy
+/// (hundreds of operations) on every authorized request.
+/// </summary>
+[ImmutableObject(true)]
 public sealed record UserPermissions(IReadOnlyList<MenuPermission> Menus, IReadOnlyList<OperationPermission> Operations)
 {
     public static UserPermissions Empty { get; } = new([], []);

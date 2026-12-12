@@ -24,6 +24,7 @@ public sealed class LogoutAllTests
             passwordGenerator: null!,
             emailSender: null!,
             currentUser: new FakeCurrentUser(employeeId),
+            cache: null!,
             options: Options.Create(new LoginOptions()),
             timeProvider: TimeProvider.System,
             logger: NullLogger<AuthService>.Instance);

@@ -1,7 +1,9 @@
+﻿using System.ComponentModel;
 using System.Globalization;
 using Acuative.InsideEdge.Application.Common.Exceptions;
 using Acuative.InsideEdge.Application.Common.Validation;
 using Acuative.InsideEdge.Application.Identity.Models;
+using Acuative.InsideEdge.Application.Interfaces.Caching;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Notifications;
 using Acuative.InsideEdge.Application.Interfaces.Persistence;
@@ -23,10 +25,17 @@ public sealed class AuthService(
     IPasswordGenerator passwordGenerator,
     IEmailSender emailSender,
     ICurrentUser currentUser,
+    ICacheService cache,
     IOptions<LoginOptions> options,
     TimeProvider timeProvider,
     ILogger<AuthService> logger) : IAuthService
 {
+    /// <summary>
+    /// How long the previous login shown for /api/me is kept. Legacy reads it once at sign-in; without the cache every
+    /// call sorts all of the employee's emp_login_activity rows (thousands for frequent users).
+    /// </summary>
+    public static readonly TimeSpan PreviousLoginCacheDuration = TimeSpan.FromMinutes(5);
+
     private readonly LoginOptions _options = options.Value;
 
     private IGenericRepository<RefreshToken> RefreshTokens => unitOfWork.Repository<RefreshToken>();
@@ -277,7 +286,11 @@ public sealed class AuthService(
         }
 
         var userPermissions = await permissions.GetAsync(employeeId, ct);
-        var previousLogin = await accounts.GetPreviousLoginAsync(employeeId, ct);
+        var previousLogin = (await cache.GetOrCreateAsync(
+            PreviousLoginCacheKey(employeeId),
+            async token => new CachedPreviousLogin(await accounts.GetPreviousLoginAsync(employeeId, token)),
+            PreviousLoginCacheDuration,
+            ct: ct)).Entry;
         var user = ToUser(account, currentUser.AuthenticationMode ?? AuthenticationMode.InsidEdge, passwordChangeRequired: false);
 
         return new CurrentUserResponse(user, previousLogin?.LoggedInAt, previousLogin?.IpAddress, userPermissions.Menus, userPermissions.Operations);
@@ -366,6 +379,7 @@ public sealed class AuthService(
         EmployeeAccount account, AuthenticationMode mode, PasswordStatus? status, ClientInfo client, CancellationToken ct)
     {
         await accounts.AddLoginActivityAsync(LoginActivity.LoginSucceeded(account.EmployeeId, client.IpAddress), ct);
+        await cache.RemoveAsync(PreviousLoginCacheKey(account.EmployeeId), ct);
 
         var changeRequired = status?.State == PasswordState.ChangeRequired;
         logger.LogInformation("Employee {EmployeeId} signed in ({Mode}).", account.EmployeeId, mode);
@@ -451,5 +465,11 @@ public sealed class AuthService(
         return value.Length is > 0 and <= 50 ? value : null;
     }
 
+    public static string PreviousLoginCacheKey(int employeeId) => "previous-login:" + employeeId.ToString(CultureInfo.InvariantCulture);
+
     private DateTime UtcNow => timeProvider.GetUtcNow().UtcDateTime;
+
+    /// <summary>Cache entry: also holds "no previous login", so a first-time user is not looked up on every call.</summary>
+    [ImmutableObject(true)]
+    private sealed record CachedPreviousLogin(LoginHistoryEntry? Entry);
 }

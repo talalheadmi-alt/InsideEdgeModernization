@@ -1,21 +1,22 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { DropdownItemComponent } from '../../../../../shared/components/ui/dropdown/dropdown-item/dropdown-item.component';
 import { DropdownComponent } from '../../../../../shared/components/ui/dropdown/dropdown.component';
 import { CountryMapComponent } from '../country-map/country-map.component';
 import { ButtonComponent } from '../../../../../shared/components/ui/button/button.component';
+import { DashboardSites } from '../../../models/dashboard.models';
 
-interface DemographicCountry {
+interface SiteCountryRow {
+  code: string;
   name: string;
-  customers: string;
+  sites: string;
   percentage: string;
-  img: string;
-  alt: string;
 }
 
+/** Active sites per country: the top five, highlighted on the world map, with their share of all active sites. */
 @Component({
   selector: 'app-demographic-card',
-  imports: [ButtonComponent, 
+  imports: [ButtonComponent,
     CommonModule,
     CountryMapComponent,
     DropdownComponent,
@@ -25,6 +26,26 @@ interface DemographicCountry {
 })
 export class DemographicCardComponent {
   isOpen = false;
+  countries: SiteCountryRow[] = [];
+  regions: string[] = [];
+  siteCounts: Record<string, number> = {};
+  total = '—';
+
+  /** Refresh in the card menu: reload the dashboard now. */
+  @Output() refresh = new EventEmitter<void>();
+
+  @Input() set sites(value: DashboardSites | null) {
+    const total = value?.total ?? 0;
+    this.total = value ? total.toLocaleString() : '—';
+    this.regions = (value?.countries ?? []).map((c) => c.code);
+    this.siteCounts = Object.fromEntries((value?.countries ?? []).map((c) => [c.code.trim().toUpperCase(), c.sites]));
+    this.countries = (value?.countries ?? []).map((c) => ({
+      code: c.code,
+      name: c.name,
+      sites: `${c.sites.toLocaleString()} ${c.sites === 1 ? 'Site' : 'Sites'}`,
+      percentage: total > 0 ? `${((c.sites / total) * 100).toFixed(2)}%` : '0.00%',
+    }));
+  }
 
   toggleDropdown() {
     this.isOpen = !this.isOpen;
@@ -33,28 +54,4 @@ export class DemographicCardComponent {
   closeDropdown() {
     this.isOpen = false;
   }
-
-  countries: DemographicCountry[] = [
-    {
-      img: '/images/flag/usa.png',
-      alt: 'USA',
-      name: 'USA',
-      customers: '2,379 Customers',
-      percentage: '40.99%',
-    },
-    {
-      img: '/images/flag/france.png',
-      alt: 'France',
-      name: 'France',
-      customers: '589 Customers',
-      percentage: '59.01%',
-    },
-    {
-      img: '/images/flag/yemen.png',
-      alt: 'Yemen',
-      name: 'Yemen',
-      customers: '412 Customers',
-      percentage: '32.40%',
-    },
-  ];
 }

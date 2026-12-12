@@ -1,4 +1,4 @@
-using Acuative.InsideEdge.Application.Common.Registration;
+﻿using Acuative.InsideEdge.Application.Common.Registration;
 using Acuative.InsideEdge.Application.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Identity;
 using Acuative.InsideEdge.Application.Interfaces.Notifications;
@@ -22,6 +22,8 @@ using Acuative.InsideEdge.Infrastructure.Persistence.Dapper;
 using Acuative.InsideEdge.Infrastructure.Persistence.Interceptors;
 using Acuative.InsideEdge.Infrastructure.Persistence.Metadata;
 using Acuative.InsideEdge.Infrastructure.Persistence.Repositories;
+using Acuative.InsideEdge.Infrastructure.Persistence.Dashboard;
+using Acuative.InsideEdge.Infrastructure.Persistence.Invoicing;
 using Acuative.InsideEdge.Infrastructure.Persistence.ScrollingReports;
 using Acuative.InsideEdge.Infrastructure.Persistence.Setup.AutomatedReports.Queries;
 using Acuative.InsideEdge.Infrastructure.Persistence.Setup.Employees;
@@ -99,6 +101,7 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString, sql =>
             {
                 sql.CommandTimeout(database.CommandTimeoutSeconds);
+                sql.UseCompatibilityLevel(database.CompatibilityLevel);
                 sql.ExecutionStrategy(dependencies => new TransactionAwareRetryingExecutionStrategy(dependencies, database.MaxRetryCount));
                 sql.MigrationsHistoryTable("__EFMigrationsHistory", AppDbContext.AuthSchema);
             });
@@ -114,6 +117,7 @@ public static class DependencyInjection
                 return await context.Database.CanConnectAsync(timeout.Token);
             });
 
+        services.AddSingleton<IDistributedLock, SqlDistributedLock>();
         services.AddScoped<IDapperContext, DapperContext>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
@@ -154,6 +158,8 @@ public static class DependencyInjection
         services.AddShiftTemplatePersistence();
         services.AddUtilitiesPersistence();
         services.AddScrollingReportsPersistence();
+        services.AddDashboardPersistence();
+        services.AddInvoicingPersistence();
     }
 
     private static void AddIdentity(IServiceCollection services)

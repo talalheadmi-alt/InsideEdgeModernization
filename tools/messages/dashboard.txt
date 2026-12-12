@@ -1,0 +1,2 @@
+# Home dashboard (portal start page; no legacy screen).
+DashboardOrdersForbidden|You do not have permission to view order figures. Ask an administrator to grant View on Order Entry.|Dashboard ticket activity chart without View on Order Entry

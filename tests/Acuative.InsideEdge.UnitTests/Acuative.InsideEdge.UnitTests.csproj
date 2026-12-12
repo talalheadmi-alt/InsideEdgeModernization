@@ -29,6 +29,7 @@
     <ProjectReference Include="..\..\src\Acuative.InsideEdge.Domain\Acuative.InsideEdge.Domain.csproj" />
     <ProjectReference Include="..\..\src\Acuative.InsideEdge.Infrastructure\Acuative.InsideEdge.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Acuative.InsideEdge.Integrations\Acuative.InsideEdge.Integrations.csproj" />
+    <ProjectReference Include="..\..\src\Acuative.InsideEdge.Worker\Acuative.InsideEdge.Worker.csproj" />
   </ItemGroup>
 
 </Project>

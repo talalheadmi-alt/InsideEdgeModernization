@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -30,7 +30,7 @@ internal sealed class RecordingDapperContext(IEnumerable<object?>? results = nul
     /// An AppDbContext on the same connection: the LINQ queries of a query class are recorded as the SQL that EF sends,
     /// in order with its Dapper commands, and take their results from the same list.
     /// </summary>
-    public AppDbContext CreateContext() => new(new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(_connection).Options);
+    public AppDbContext CreateContext() => new(new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(_connection, sql => sql.UseCompatibilityLevel(new DatabaseOptions().CompatibilityLevel)).Options);
 
     public async Task<IReadOnlyList<T>> QueryAsync<T>(string sql, object? param = null, CommandType commandType = CommandType.Text, CancellationToken ct = default) =>
         (await _connection.QueryAsync<T>(Command(sql, param, commandType, ct))).AsList();

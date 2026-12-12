@@ -122,6 +122,7 @@ public static class SetupCatalog
     /// are the employee phone numbers, skill assignment and login activity screens; "BusinessData Maintenance" edits the
     /// business data XML file (no database table). The Utilities menu screens are under "utilities/" (Dispatch
     /// Scheduling Utility has no web screen yet) and the Scrolling Reports menu screens under "scrolling-reports/".
+    /// "Dashboard" is the permission-only (hidden) menu of the portal home page, at the root route.
     /// </summary>
     public static IReadOnlyDictionary<string, string> Screens { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
@@ -155,6 +156,7 @@ public static class SetupCatalog
         [LegacyMenus.OpenStagingTickets] = "scrolling-reports/open-staging-tickets",
         [LegacyMenus.PendingCabinetAssemblies] = "scrolling-reports/pending-cabinet-assemblies",
         [LegacyMenus.ReleasedProductTickets] = "scrolling-reports/released-product-tickets",
+        [LegacyMenus.Dashboard] = string.Empty,
     };
 
     private static readonly Dictionary<string, SetupTableDefinition> ByRoute =
