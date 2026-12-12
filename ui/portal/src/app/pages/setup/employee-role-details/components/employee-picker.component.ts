@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, EventEmitter, Input, Output, computed, inject, signal } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, DestroyRef, EventEmitter, Input, Output, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
@@ -40,7 +40,7 @@ export type PickerMode = 'id' | 'name';
             data-testid="picker-id"
           />
         </div>
-        <button app-button size="sm" type="button" (click)="pickId()" [disabled]="disabled" data-testid="picker-find">Find</button>
+        <button app-button size="lg" type="button" (click)="pickId()" [disabled]="disabled" data-testid="picker-find">Find</button>
       } @else {
         <div class="sm:col-span-2">
           <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400" [for]="inputId + '-name'">Emp Name (last name)</label>

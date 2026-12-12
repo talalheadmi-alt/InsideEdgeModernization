@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
 import { SelectFieldComponent, SelectFieldOption } from '../../../shared/components/ui/select/select-field.component';
 import { SpinnerComponent } from '../../../shared/components/ui/spinner/spinner.component';
@@ -29,7 +29,7 @@ import { ScrollingWarehouse } from './scrolling-report.models';
           data-testid="warehouse"
         />
       </div>
-      <button app-button size="sm" type="submit" [disabled]="loading" data-testid="retrieve">
+      <button app-button size="lg" type="submit" [disabled]="loading" data-testid="retrieve">
         @if (loading) {
           <app-spinner size="sm" label="Loading" />
         }

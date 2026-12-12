@@ -1,4 +1,4 @@
-<app-dialog-shell [title]="title" [description]="subtitle" (closeRequest)="close()">
+﻿<app-dialog-shell [title]="title" [description]="subtitle" (closeRequest)="close()">
   <div class="space-y-5">
     <form class="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end" (submit)="$event.preventDefault(); ok()" aria-label="Filter">
       <div>
@@ -24,7 +24,7 @@
           data-testid="unassigned-value"
         />
       </div>
-      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="unassigned-ok">Ok</button>
+      <button app-button size="lg" type="submit" [disabled]="loading()" data-testid="unassigned-ok">Ok</button>
     </form>
 
     @if (error()) {
@@ -34,9 +34,9 @@
     <section aria-label="Unassigned Zipcodes" class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600 dark:text-gray-400">
         <p data-testid="unassigned-total">
-          Total Records: {{ result()?.totalCount ?? 0 }} · Total Pages: {{ result()?.totalPages ?? 0 }}
+          Total Records: {{ result()?.totalCount ?? 0 }} Â· Total Pages: {{ result()?.totalPages ?? 0 }}
           @if (pendingCount()) {
-            · To assign: {{ pendingCount() }}
+            Â· To assign: {{ pendingCount() }}
           }
         </p>
         @if (loading()) {

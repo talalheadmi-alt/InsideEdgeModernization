@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap")
+﻿@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap")
 layer(base);
 
 @import "tailwindcss";
@@ -251,7 +251,7 @@ layer(base);
 }
 
 @utility menu-section-title {
-  @apply flex w-full items-center justify-between rounded-md px-3 py-1.5 text-[11px] font-semibold tracking-wider text-gray-400 uppercase transition-colors hover:text-gray-700 dark:text-gray-500 dark:hover:text-gray-300;
+  @apply flex w-full items-center justify-between rounded-md px-3 py-1.5 text-[11px] font-semibold tracking-wider text-gray-400 uppercase transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200;
 }
 
 @utility menu-item-arrow {
@@ -1367,7 +1367,7 @@ pre code,
   box-shadow: none !important;
 }
 
-/* Map Two — specific vector map overrides */
+/* Map Two â€” specific vector map overrides */
 #mapTwo .jvectormap-container {
   @apply bg-transparent!;
 }

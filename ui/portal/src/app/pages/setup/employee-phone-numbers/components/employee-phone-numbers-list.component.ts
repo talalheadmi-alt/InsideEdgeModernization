@@ -1,16 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subject, catchError, debounceTime, distinctUntilChanged, filter, finalize, map, of, switchMap } from 'rxjs';
+import { Subject, catchError, debounceTime, distinctUntilChanged, finalize, map, of, switchMap } from 'rxjs';
 import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
 import { MenuPermissionService } from '../../../../core/navigation/menu-permission.service';
 import { NavigationService } from '../../../../core/navigation/navigation.service';
-import { ConfirmDialogService } from '../../../../core/services/confirm-dialog.service';
 import { DialogService } from '../../../../core/services/dialog.service';
-import { ToastService } from '../../../../core/services/toast.service';
 import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
 import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
-import { DataTableCellDirective, DataTableColumn, DataTableComponent } from '../../../../shared/components/ui/data-table/data-table.component';
+import { DataTableColumn, DataTableComponent } from '../../../../shared/components/ui/data-table/data-table.component';
 import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
 import { PaginationComponent } from '../../../../shared/components/ui/pagination/pagination.component';
 import { RowActionItem, RowActionsMenuComponent } from '../../../../shared/components/ui/row-actions-menu/row-actions-menu.component';
@@ -18,12 +16,11 @@ import { SelectFieldComponent } from '../../../../shared/components/ui/select/se
 import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
 import { SwitchComponent } from '../../../../shared/components/ui/switch/switch.component';
 import { PAGE_SIZE_OPTIONS } from '../../state/setup-list-state';
-import { EmployeePhoneDialogMode, EmployeePhoneFormDialogComponent, EmployeePhoneFormDialogData, EmployeePhoneFormDialogResult } from './employee-phone-form-dialog.component';
+import { EmployeePhonesDialogComponent, EmployeePhonesDialogData } from './employee-phones-dialog.component';
 import { EmployeePhoneNumbersApiService } from '../services/employee-phone-numbers-api.service';
 import {
   CarrierLookup,
   EMPLOYEE_PHONE_MENU,
-  EmployeePhone,
   EmployeePhoneEmployee,
   EmployeeSearchMode,
   EmployeeSearchResult,
@@ -32,7 +29,7 @@ import {
   PhoneTypeLookup,
   RegionLookup,
 } from '../models/employee-phone-numbers.models';
-import { CONFIRM_DELETE_MESSAGE, ENTER_EMPLOYEE_ID_MESSAGE, formatPhone } from '../rules/employee-phone-numbers.rules';
+import { ENTER_EMPLOYEE_ID_MESSAGE } from '../rules/employee-phone-numbers.rules';
 
 /** The legacy "All" entries of the Emp Type and Zone lists. */
 export const ALL_OPTION = '';
@@ -52,27 +49,18 @@ export const EMPLOYEE_COLUMNS: DataTableColumn[] = [
   { key: 'activeIndicator', label: 'Active', kind: 'flag' },
 ];
 
-export const PHONE_COLUMNS: DataTableColumn[] = [
-  { key: 'typeDescription', label: 'Phone Type' },
-  { key: 'number', label: 'Phone#' },
-  { key: 'extension', label: 'Phone Ext' },
-  { key: 'carrierName', label: 'Carrier' },
-  { key: 'priority', label: 'Priority', kind: 'integer' },
-];
-
 const PAGE_SIZE = 25;
 
 /**
  * Maintain > Employees > Employee Phone Numbers (legacy EmpPhone): search an employee (by id, by last name, or all
- * employees of a type and zone), then add, edit and delete its phone numbers. Phone numbers are shown in the phone mask
- * of the employee's country. Read-only without the Update permission.
+ * employees of a type and zone), then open an employee's phone numbers in a popup to add, edit and delete them.
+ * Read-only without the Update permission.
  */
 @Component({
   selector: 'app-employee-phone-numbers-list',
   imports: [
     AlertComponent,
     ButtonComponent,
-    DataTableCellDirective,
     DataTableComponent,
     InputDirective,
     PageBreadcrumbComponent,
@@ -89,8 +77,6 @@ const PAGE_SIZE = 25;
 export class EmployeePhoneNumbersListComponent {
   private readonly api = inject(EmployeePhoneNumbersApiService);
   private readonly dialogs = inject(DialogService);
-  private readonly confirmations = inject(ConfirmDialogService);
-  private readonly toasts = inject(ToastService);
   private readonly navigation = inject(NavigationService);
   private readonly permissions = inject(MenuPermissionService);
   private readonly destroyRef = inject(DestroyRef);
@@ -98,7 +84,6 @@ export class EmployeePhoneNumbersListComponent {
 
   readonly title = 'Employee Phone Numbers';
   readonly employeeColumns = EMPLOYEE_COLUMNS;
-  readonly phoneColumns = PHONE_COLUMNS;
   readonly pageSizeOptions = PAGE_SIZE_OPTIONS;
   readonly modeOptions: { value: EmployeeSearchMode; label: string }[] = [
     { value: 'id', label: 'Employee Id' },
@@ -121,16 +106,13 @@ export class EmployeePhoneNumbersListComponent {
   readonly employees = signal<PagedEmployees | null>(null);
   readonly pageSize = signal(PAGE_SIZE);
   readonly loading = signal(false);
-  readonly selected = signal<EmployeePhoneEmployee | null>(null);
-  readonly phones = signal<EmployeePhone[]>([]);
-  readonly phonesLoading = signal(false);
+  /** The employee whose phone numbers were opened last (highlighted in the grid). */
+  readonly selected = signal<number | null>(null);
   readonly error = signal<string | null>(null);
-  readonly phonesError = signal<string | null>(null);
   readonly canUpdate = signal(false);
 
   readonly trail = computed<BreadcrumbItem[]>(() => this.navigation.trailFor('employee-phone-numbers'));
   readonly employeeRows = computed(() => (this.employees()?.items ?? []) as unknown as Record<string, unknown>[]);
-  readonly phoneRows = computed(() => this.phones() as unknown as Record<string, unknown>[]);
   readonly employeeTypeOptions = computed(() => [{ value: ALL_OPTION, label: '<ALL>' }, ...this.employeeTypes().map((t) => ({ value: t.code, label: `${t.code} - ${t.description}` }))]);
   readonly regionOptions = computed(() => [{ value: ALL_OPTION, label: '<ALL>' }, ...this.regions().map((r) => ({ value: String(r.region), label: r.description }))]);
   readonly matchOptions = computed(() =>
@@ -138,8 +120,7 @@ export class EmployeePhoneNumbersListComponent {
   );
   readonly allMode = computed(() => this.mode() === 'all');
   readonly employeeKey = (row: Record<string, unknown>): string => String(row['employeeId']);
-  readonly phoneKey = (row: Record<string, unknown>): string => String(row['phoneId']);
-  readonly employeeRowClass = (row: Record<string, unknown>): string => (row['employeeId'] === this.selected()?.employeeId ? 'bg-brand-50/60 dark:bg-brand-500/10' : '');
+  readonly employeeRowClass = (row: Record<string, unknown>): string => (row['employeeId'] === this.selected() ? 'bg-brand-50/60 dark:bg-brand-500/10' : '');
 
   constructor() {
     this.permissions
@@ -243,8 +224,8 @@ export class EmployeePhoneNumbersListComponent {
         next: (result) => {
           this.employees.set(result);
           this.selected.set(null);
-          this.phones.set([]);
-          if (mode !== 'all' && result.items.length) this.selectEmployee(result.items[0]);
+          // Legacy: a search by id or last name goes straight to that employee's phone numbers.
+          if (mode !== 'all' && result.items.length) this.openPhones(result.items[0]);
         },
         error: (error: unknown) => this.error.set(problemMessage(toApiProblem(error), 'The employees could not be loaded.')),
       });
@@ -268,113 +249,25 @@ export class EmployeePhoneNumbersListComponent {
   onEmployeeAction(id: string, row: Record<string, unknown>): void {
     if (id !== 'open') return;
     const employee = this.employees()?.items.find((e) => e.employeeId === row['employeeId']);
-    if (employee) this.selectEmployee(employee);
+    if (employee) this.openPhones(employee);
   }
 
   employeeActions(): RowActionItem[] {
     return [{ id: 'open', label: 'Phone numbers', icon: 'view', testId: 'employee-open' }];
   }
 
-  selectEmployee(employee: EmployeePhoneEmployee): void {
-    this.selected.set(employee);
-    this.loadPhones(employee.employeeId);
-  }
-
-  loadPhones(employeeId: number): void {
-    this.phonesLoading.set(true);
-    this.phonesError.set(null);
-    this.api
-      .phones(employeeId)
-      .pipe(
-        finalize(() => this.phonesLoading.set(false)),
-        takeUntilDestroyed(this.destroyRef),
-      )
-      .subscribe({
-        next: (result) => {
-          this.selected.set(result.employee);
-          this.phones.set(result.phones);
-        },
-        error: (error: unknown) => this.phonesError.set(problemMessage(toApiProblem(error), 'The phone numbers could not be loaded.')),
-      });
-  }
-
-  /** The number as the mask of the employee's country shows it. */
-  numberText(value: unknown): string {
-    return formatPhone(String(value ?? ''), this.selected()?.phoneMask);
-  }
-
-  phoneActions(): RowActionItem[] {
-    return this.canUpdate()
-      ? [
-          { id: 'open', label: 'Edit', icon: 'edit', testId: 'phone-edit' },
-          { id: 'delete', label: 'Delete', icon: 'delete', tone: 'danger', testId: 'phone-delete' },
-        ]
-      : [{ id: 'open', label: 'View', icon: 'view', testId: 'phone-view' }];
-  }
-
-  onPhoneAction(id: string, row: Record<string, unknown>): void {
-    const phone = this.phones().find((p) => p.phoneId === row['phoneId']);
-    if (!phone) return;
-    if (id === 'open') this.openForm(this.canUpdate() ? 'edit' : 'view', phone);
-    if (id === 'delete' && this.canUpdate()) this.deletePhone(phone);
-  }
-
-  addPhone(): void {
-    if (this.canUpdate() && this.selected()) this.openForm('create');
-  }
-
-  private openForm(mode: EmployeePhoneDialogMode, phone?: EmployeePhone): void {
-    const employee = this.selected();
-    if (!employee) return;
-    this.dialogs
-      .open<EmployeePhoneFormDialogResult, EmployeePhoneFormDialogData>(EmployeePhoneFormDialogComponent, {
-        data: {
-          mode,
-          employee,
-          phone,
-          phoneTypes: this.phoneTypes(),
-          carriers: this.carriers(),
-          otherTypeCodes: this.phones()
-            .filter((p) => p.phoneId !== phone?.phoneId)
-            .map((p) => p.typeCode),
-        },
-        size: 'md',
-        ariaLabel: mode === 'create' ? 'Add Phone Number' : mode === 'edit' ? 'Edit Phone Number' : 'View Phone Number',
-        disableClose: mode !== 'view',
-      })
-      .closed.pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((result) => {
-        if (result) this.loadPhones(employee.employeeId);
-      });
-  }
-
-  private deletePhone(phone: EmployeePhone): void {
-    const employee = this.selected();
-    if (!employee) return;
-    this.confirmations
-      .confirm({ title: 'Confirm Delete', message: CONFIRM_DELETE_MESSAGE, confirmLabel: 'Delete', tone: 'danger' })
-      .pipe(
-        filter(Boolean),
-        switchMap(() => this.api.delete(employee.employeeId, phone.phoneId)),
-        takeUntilDestroyed(this.destroyRef),
-      )
-      .subscribe({
-        next: () => {
-          this.toasts.success('Successfully saved changes.');
-          this.loadPhones(employee.employeeId);
-        },
-        error: (error: unknown) => {
-          const problem = toApiProblem(error);
-          this.toasts.error(problemMessage(problem, 'The phone number could not be deleted.'));
-          this.loadPhones(employee.employeeId);
-        },
-      });
+  /** Opens the employee's phone numbers in a popup, like the other screens' row views. */
+  openPhones(employee: EmployeePhoneEmployee): void {
+    this.selected.set(employee.employeeId);
+    this.dialogs.open<void, EmployeePhonesDialogData>(EmployeePhonesDialogComponent, {
+      data: { employee, canUpdate: this.canUpdate(), phoneTypes: this.phoneTypes(), carriers: this.carriers() },
+      size: 'xl',
+      ariaLabel: 'Employee Phone Numbers',
+    });
   }
 
   private clearResults(): void {
     this.employees.set(null);
     this.selected.set(null);
-    this.phones.set([]);
-    this.phonesError.set(null);
   }
 }

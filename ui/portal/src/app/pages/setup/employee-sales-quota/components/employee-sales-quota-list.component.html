@@ -1,4 +1,4 @@
-<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+﻿<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
 <div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
   <form class="grid grid-cols-1 gap-4 sm:grid-cols-[12rem_1fr] lg:grid-cols-[12rem_minmax(0,28rem)_auto] lg:items-end" (submit)="$event.preventDefault(); find()">
     <div>
@@ -23,7 +23,7 @@
           data-testid="employee-id"
         />
       </div>
-      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="find">
+      <button app-button size="lg" type="submit" className="sm:justify-self-start" [disabled]="loading()" data-testid="find">
         @if (loading()) {
           <app-spinner size="sm" label="Loading" />
         }

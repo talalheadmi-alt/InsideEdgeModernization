@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, forkJoin } from 'rxjs';
 import { problemMessage, toApiProblem } from '../../../../core/http/api-problem';
@@ -9,6 +9,7 @@ import { ToastService } from '../../../../core/services/toast.service';
 import { BreadcrumbItem, PageBreadcrumbComponent } from '../../../../shared/components/common/page-breadcrumb/page-breadcrumb.component';
 import { AlertComponent } from '../../../../shared/components/ui/alert/alert.component';
 import { ButtonComponent } from '../../../../shared/components/ui/button/button.component';
+import { InputDirective } from '../../../../shared/components/ui/input/input.directive';
 import { SelectFieldComponent } from '../../../../shared/components/ui/select/select-field.component';
 import { SpinnerComponent } from '../../../../shared/components/ui/spinner/spinner.component';
 import {
@@ -43,7 +44,7 @@ export function firstRowError(rows: BusinessDataRow[]): string | null {
  */
 @Component({
   selector: 'app-business-data-list',
-  imports: [AlertComponent, ButtonComponent, PageBreadcrumbComponent, SelectFieldComponent, SpinnerComponent],
+  imports: [AlertComponent, ButtonComponent, InputDirective, PageBreadcrumbComponent, SelectFieldComponent, SpinnerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block xl:flex xl:min-h-0 xl:flex-1 xl:flex-col' },
   templateUrl: './business-data-list.component.html',

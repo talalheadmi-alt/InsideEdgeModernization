@@ -1,4 +1,4 @@
-<app-dialog-shell
+﻿<app-dialog-shell
   [title]="title()"
   description="Find a client, then pick one of its contracts. A contract has one Rate/Min and Hrs per hour of each day (Sunday to Saturday and Holiday)."
   (closeRequest)="close()"
@@ -20,7 +20,7 @@
             (keydown.enter)="$event.preventDefault(); findClients()"
             data-testid="labor-rates-client-search"
           />
-          <button app-button variant="outline" type="button" (click)="findClients()" [disabled]="searchingClients() || !clientSearch().trim()" data-testid="labor-rates-find-client">
+          <button app-button variant="outline" size="lg" type="button" (click)="findClients()" [disabled]="searchingClients() || !clientSearch().trim()" data-testid="labor-rates-find-client">
             @if (searchingClients()) {
               <app-spinner size="sm" label="Searching" />
             }
@@ -210,7 +210,7 @@
                 data-testid="labor-rates-copy-client"
               />
             </div>
-            <button app-button type="button" (click)="copy()" [disabled]="saving()" data-testid="labor-rates-copy-run">
+            <button app-button size="lg" type="button" (click)="copy()" [disabled]="saving()" data-testid="labor-rates-copy-run">
               @if (saving()) {
                 <app-spinner size="sm" label="Copying" />
               }

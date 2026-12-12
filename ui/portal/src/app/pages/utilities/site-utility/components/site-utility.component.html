@@ -1,4 +1,4 @@
-<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+﻿<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
 <div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
   <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
     <fieldset class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -116,7 +116,7 @@
             <label for="site-add-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Site ID</label>
             <input app-input id="site-add-id" type="text" inputmode="numeric" maxlength="9" className="w-32 text-end" [value]="addSiteText()" (input)="onAddSiteInput($event)" data-testid="add-site-id" />
           </div>
-          <button app-button variant="outline" size="sm" type="button" [disabled]="!addSiteText()" (click)="addSite()" data-testid="add-site">Add Site</button>
+          <button app-button variant="outline" size="lg" type="button" [disabled]="!addSiteText()" (click)="addSite()" data-testid="add-site">Add Site</button>
         </div>
         <button app-button size="sm" type="button" [disabled]="!changedCount() || saving()" (click)="save()" data-testid="save">
           @if (saving()) {
