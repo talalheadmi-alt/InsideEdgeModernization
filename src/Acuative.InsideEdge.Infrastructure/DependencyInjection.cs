@@ -129,6 +129,7 @@ public static class DependencyInjection
         services.AddTruckPersistence();
         services.AddZipCodeAssignmentPersistence();
         services.AddShiftTemplatePersistence();
+        services.AddUtilitiesPersistence();
     }
 
     private static void AddIdentity(IServiceCollection services)

@@ -1126,4 +1126,96 @@
     <value>Enter a number of 0 or more.</value>
     <comment>Generic grids remove "-" from numeric and price columns.</comment>
   </data>
+  <data name="UtilityEnterValue" xml:space="preserve">
+    <value>Please Enter {0}.</value>
+    <comment>Legacy message 111 (#1 = field caption)</comment>
+  </data>
+  <data name="UtilitySelectValue" xml:space="preserve">
+    <value>Please Select {0}.</value>
+    <comment>Legacy message 8030 (#1 = what to select)</comment>
+  </data>
+  <data name="UtilitySelectOption" xml:space="preserve">
+    <value>Please select {0}</value>
+    <comment>Legacy message 760 (#1 = what to select)</comment>
+  </data>
+  <data name="UtilityInvoicesExported" xml:space="preserve">
+    <value>Invoices Exported Successfully</value>
+    <comment>Legacy UtilExportInvoices btnGo_Click</comment>
+  </data>
+  <data name="UtilityLaborCommentsTooLong" xml:space="preserve">
+    <value>Comment cannot be longer than {0} characters.</value>
+    <comment>Not in legacy: the legacy text box had MaxLength 3000 (usp_UpdateOrderLaborComment @comment varchar(3000))</comment>
+  </data>
+  <data name="UtilityLaborCommentTypeInvalid" xml:space="preserve">
+    <value>Select a valid Comment Type.</value>
+    <comment>Not in legacy: the legacy combo offered only Problem (LAB-PROB) and Dispatch (LAB-DIS)</comment>
+  </data>
+  <data name="UtilityPayrollNoData" xml:space="preserve">
+    <value>There is no data to export.</value>
+    <comment>Legacy PayrollExport ExportData</comment>
+  </data>
+  <data name="UtilityCommissionSelectEmployee" xml:space="preserve">
+    <value>Please Select Employee.</value>
+    <comment>Legacy message 4501</comment>
+  </data>
+  <data name="UtilityCommissionSelectPeriod" xml:space="preserve">
+    <value>Please select the Period Year/Month.</value>
+    <comment>Legacy message 4502</comment>
+  </data>
+  <data name="UtilityCommissionNotEligible" xml:space="preserve">
+    <value>This employee is not eligible for sales commission.</value>
+    <comment>Legacy message 4503</comment>
+  </data>
+  <data name="UtilityCommissionInvalidEmployee" xml:space="preserve">
+    <value>Please enter a Valid Employee.</value>
+    <comment>Legacy message 4515</comment>
+  </data>
+  <data name="UtilityCommissionInvalidYear" xml:space="preserve">
+    <value>Sales Commission cannot be recalculated for Period Years less than {0}</value>
+    <comment>Legacy message 4522</comment>
+  </data>
+  <data name="UtilityCommissionNoOpenPeriod" xml:space="preserve">
+    <value>There is no open period.</value>
+    <comment>Not in legacy: the legacy Run did nothing when the period table had no open period</comment>
+  </data>
+  <data name="UtilitySiteStoreNumberUnique" xml:space="preserve">
+    <value>Store Num must be unique.</value>
+    <comment>Legacy SiteUtility rvSiteList_CellValidating (store_num)</comment>
+  </data>
+  <data name="UtilitySiteCodeUnique" xml:space="preserve">
+    <value>Site Code must be unique.</value>
+    <comment>Legacy SiteUtility rvSiteList_CellValidating (cust_site_cd)</comment>
+  </data>
+  <data name="UtilitySiteLocked" xml:space="preserve">
+    <value>Site {0} is locked. You do not have permission to edit locked sites.</value>
+    <comment>Not in legacy text: the legacy grid disabled the cells of locked sites without the Sites / Edit Locked Sites permission</comment>
+  </data>
+  <data name="UtilitySiteCannotBeAdded" xml:space="preserve">
+    <value>Site {0} is not an active site or already belongs to a client.</value>
+    <comment>Not in legacy text: the legacy Enter Site ID dialog kept OK disabled (CanAddSiteToSiteClient)</comment>
+  </data>
+  <data name="UtilitySiteNotInClient" xml:space="preserve">
+    <value>Site {0} does not belong to this client.</value>
+    <comment>Not in legacy: the legacy grid only held the client's sites</comment>
+  </data>
+  <data name="UtilityTrackingNotConfigured" xml:space="preserve">
+    <value>Carrier tracking is not configured on this server.</value>
+    <comment>Not in legacy: the FedEx/UPS tracking integrations are not implemented yet</comment>
+  </data>
+  <data name="UtilityTrackingInvalidRange" xml:space="preserve">
+    <value>To date should be greater than from date.</value>
+    <comment>Legacy Acuative.Shipment.TrackService ShipmentTracking Retrieve</comment>
+  </data>
+  <data name="UtilityTrackingFromDateRequired" xml:space="preserve">
+    <value>Select from date.</value>
+    <comment>Legacy Acuative.Shipment.TrackService ShipmentTracking Retrieve</comment>
+  </data>
+  <data name="UtilityTrackingNoneSelected" xml:space="preserve">
+    <value>Please Select Tracking Numbers. Delivered and Error Status will not be tracked.</value>
+    <comment>Legacy Acuative.Shipment.TrackService ShipmentTracking btnUpdateTracking_Click</comment>
+  </data>
+  <data name="UtilityTrackingCarrierUnavailable" xml:space="preserve">
+    <value>{0} tracking did not answer. Try again later.</value>
+    <comment>Not in legacy text: the legacy grid showed the exception message with status PROGRAM_ERROR</comment>
+  </data>
 </root>

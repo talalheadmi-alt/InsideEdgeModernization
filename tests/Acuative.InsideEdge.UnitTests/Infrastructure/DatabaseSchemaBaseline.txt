@@ -103,6 +103,15 @@ table dbo.carrier_pic_cd
   column last_update_userid | int | NOT NULL
   column pic_cd | char(7) | NOT NULL | PK 2
   column pic_cd_desc | varchar(25) | NULL
+table dbo.cc_billing_service
+  column client_id | int | NOT NULL | PK 1
+  column contract_cd | varchar(18) | NOT NULL | PK 2
+  column curr_timestamp | rowversion | NOT NULL
+  column invoice_option | smallint | NOT NULL | PK 3
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column reportable_ind | char(1) | NOT NULL
+  column service_type_cd | char(3) | NOT NULL | PK 4
 table dbo.cc_labor_rates
   column client_id | int | NOT NULL | PK 3
   column contract_cd | varchar(18) | NOT NULL | PK 4
@@ -707,6 +716,28 @@ table dbo.emp_phone_type
   column emp_phone_type_desc | varchar(20) | NOT NULL
   column last_update_dt | datetime | NOT NULL
   column last_update_userid | int | NOT NULL
+table dbo.emp_quota_comp
+  column adjustment_comments | varchar(255) | NULL
+  column comm_locked_ind | char(1) | NULL
+  column commission_earned | decimal(10,2) | NOT NULL
+  column contract_revenue | decimal(15,2) | NOT NULL
+  column contract_revenue_adj | decimal(10,2) | NOT NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column emp_id | int | NOT NULL | PK 3
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column period_mo | decimal(2,0) | NOT NULL | PK 1
+  column period_yr | decimal(4,0) | NOT NULL | PK 2
+  column print_dt | smalldatetime | NULL
+  column print_ind | char(1) | NOT NULL
+  column prod_cost | decimal(15,2) | NOT NULL
+  column prod_quota_value | decimal(15,2) | NOT NULL
+  column prod_quota_value_adj | decimal(10,2) | NOT NULL
+  column prod_revenue | decimal(15,2) | NOT NULL
+  column service_revenue | decimal(15,2) | NOT NULL
+  column service_revenue_adj | decimal(10,2) | NOT NULL
+  column smartnet_cost | decimal(15,2) | NOT NULL
+  column smartnet_revenue | decimal(15,2) | NOT NULL
 table dbo.emp_quota_percentages
   column curr_timestamp | rowversion | NOT NULL
   column dollar_per_percentage_point | decimal(10,2) | NOT NULL | PK 3
@@ -1015,6 +1046,33 @@ table dbo.operation
   column menu_id | smallint | NULL
   column oper_id | int | NOT NULL | PK 1
   column oper_name | varchar(50) | NOT NULL
+table dbo.order_labor
+  column client_id | int | NULL
+  column contract_cd | varchar(18) | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column mobile_status_ind | char(1) | NULL
+  column ols_tkt_num | int | NOT NULL | PK 1
+  column order_labor_type_cd | char(3) | NOT NULL
+  column order_num | int | NOT NULL
+  column prev_ols_tkt_num | int | NULL
+  column service_type_cd | char(3) | NOT NULL
+  column status_cd | char(3) | NOT NULL
+table dbo.order_labor_comments
+  column comment_dt | datetime | NOT NULL | PK 3
+  column comment_type_cd | char(16) | NOT NULL | PK 2
+  column comments | varchar(3000) | NOT NULL
+  column completed_by | int | NULL
+  column completed_dt | datetime | NULL
+  column curr_timestamp | rowversion | NOT NULL
+  column entered_dt | datetime2 | NOT NULL
+  column labor_cd | varchar(24) | NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column ols_tkt_num | int | NOT NULL | PK 1
+  column order_labor_type_cd | char(3) | NULL
+  column work_dt | smalldatetime | NULL
+  column work_hrs | decimal(5,2) | NOT NULL
+  column workflow_status_cd | char(3) | NULL
 table dbo.order_labor_type
   column active_ind | char(1) | NOT NULL
   column curr_timestamp | rowversion | NOT NULL
@@ -1100,6 +1158,14 @@ table dbo.order_product
   column total_weight | decimal(8,2) | NULL
   column wf_ready_ind | char(1) | NULL
   column whse_id | int | NOT NULL
+table dbo.orders
+  column curr_timestamp | rowversion | NOT NULL
+  column order_num | int | NOT NULL | PK 1
+  column site_addr_1 | varchar(100) | NOT NULL
+  column site_city | varchar(35) | NOT NULL
+  column site_name | varchar(50) | NOT NULL
+  column site_state | char(3) | NULL
+  column site_zip | char(9) | NOT NULL
 table dbo.package
   column active_ind | char(1) | NOT NULL
   column comments | varchar(255) | NULL
@@ -1339,6 +1405,13 @@ table dbo.purchase_order
   column vndr_comments | varchar(1000) | NULL
   column vndr_id | int | NULL
   column whse_id | int | NULL
+table dbo.quota_prod_margin_pct
+  column curr_timestamp | rowversion | NOT NULL
+  column last_update_dt | datetime | NOT NULL
+  column last_update_userid | int | NOT NULL
+  column margin_ind | int | NOT NULL | PK 1
+  column margin_pct | decimal(10,2) | NOT NULL
+  column quota_retirement_pct | decimal(10,2) | NOT NULL
 table dbo.reason_cd
   column active_ind | char(1) | NOT NULL
   column client_id | int | NULL

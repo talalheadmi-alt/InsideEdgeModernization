@@ -1,0 +1,48 @@
+## search: FedEx by dates
+StoredProcedure: dbo.usp_track_get_ticket_airbills
+  carrierCode Input VarChar size=30 precision=0 scale=0 = "FED"
+  clientId Input Int size=0 precision=0 scale=0 = Int32 0
+  contractCd Input VarChar size=30 precision=0 scale=0 = "0"
+  frmdt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-05-01T00:00:00.0000000 Unspecified
+  isAuto Input Char size=1 precision=0 scale=0 = "N"
+  ops_tkt_num Input Int size=0 precision=0 scale=0 = Int32 0
+  todt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-05-31T00:00:00.0000000 Unspecified
+=> completes
+
+## search: one ticket
+StoredProcedure: dbo.usp_track_get_ticket_airbills
+  carrierCode Input VarChar size=30 precision=0 scale=0 = ""
+  clientId Input Int size=0 precision=0 scale=0 = Int32 0
+  contractCd Input VarChar size=30 precision=0 scale=0 = "0"
+  frmdt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-05-01T00:00:00.0000000 Unspecified
+  isAuto Input Char size=1 precision=0 scale=0 = "N"
+  ops_tkt_num Input Int size=0 precision=0 scale=0 = Int32 7001
+  todt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-05-31T00:00:00.0000000 Unspecified
+=> completes
+
+## search: automatic UPS for a client
+StoredProcedure: dbo.usp_track_get_ticket_airbills
+  carrierCode Input VarChar size=30 precision=0 scale=0 = "UPS"
+  clientId Input Int size=0 precision=0 scale=0 = Int32 15
+  contractCd Input VarChar size=30 precision=0 scale=0 = "C-15"
+  frmdt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-05-01T00:00:00.0000000 Unspecified
+  isAuto Input Char size=1 precision=0 scale=0 = "Y"
+  ops_tkt_num Input Int size=0 precision=0 scale=0 = Int32 0
+  todt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-05-31T00:00:00.0000000 Unspecified
+=> completes
+
+## save: FedEx
+StoredProcedure: dbo.usp_track_insert
+  error_message Output VarChar size=1000 precision=0 scale=0 = DBNull
+  user_id Input Int size=0 precision=0 scale=0 = Int32 11005
+  xml Input Xml size=4000 precision=0 scale=0 = "<TrackReply><TransactionDetail><CustomerTransactionId>7001</CustomerTransactionId></TransactionDetail><CompletedTrackDetails><TrackDetails><Notification><Severity>SUCCESS</Severity><Message>Request was successfully processed.</Message></Notification><TrackingNumber>794600000001</TrackingNumber><CarrierCode>FDXE</CarrierCode><DeliverySignatureName>J.SMITH</DeliverySignatureName></TrackDetails></CompletedTrackDetails></TrackReply>"
+=> completes
+
+## save: UPS error
+StoredProcedure: dbo.usp_track_insert_ups
+  error_message Output VarChar size=1000 precision=0 scale=0 = DBNull
+  ops_tkt_num Input Int size=0 precision=0 scale=0 = Int32 7002
+  tracking_num Input VarChar size=50 precision=0 scale=0 = "1Z999"
+  user_id Input Int size=0 precision=0 scale=0 = Int32 11005
+  xml Input Xml size=4000 precision=0 scale=0 = "<Errors><ErrorDetail><PrimaryErrorCode><Code>151018</Code><Description>Invalid tracking number</Description></PrimaryErrorCode></ErrorDetail></Errors>"
+=> completes

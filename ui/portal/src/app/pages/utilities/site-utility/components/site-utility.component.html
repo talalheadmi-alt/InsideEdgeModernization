@@ -1,0 +1,130 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
+    <fieldset class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <legend class="mb-2 text-sm font-semibold text-gray-800 dark:text-white/90">Client</legend>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Cherwell Client <span class="text-error-500" aria-hidden="true">*</span></p>
+        <app-select-field [options]="clientOptions()" [value]="selectedUid()" ariaLabel="Cherwell Client" placeholder="Select a client" (valueChange)="selectClient($event)" />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Client ID:</p>
+        <p class="py-2.5 text-sm text-gray-800 dark:text-white/90" data-testid="client-id">{{ client()?.clientId ?? '' }}</p>
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Client UID:</p>
+        <div class="flex items-center gap-2">
+          <p class="py-2.5 text-sm break-all text-gray-800 dark:text-white/90" data-testid="client-uid">{{ client()?.clientUid ?? '' }}</p>
+          @if (client()) {
+            <button app-button variant="outline" size="sm" type="button" (click)="copyUid()" data-testid="copy-uid">Copy UID</button>
+          }
+        </div>
+      </div>
+    </fieldset>
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      @if (data()) {
+        <a app-button variant="outline" size="sm" routerLink="/setup/client-site-lookups" data-testid="client-site-lookups">Client Site Lookups</a>
+      }
+      <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+      <button app-button size="sm" type="submit" [disabled]="!client() || loading()" data-testid="retrieve">
+        @if (loading()) {
+          <app-spinner size="sm" label="Loading" />
+        }
+        Retrieve
+      </button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="site-error" />
+  }
+
+  @if (data()) {
+    <section aria-label="Sites" class="space-y-3">
+      <p class="text-sm text-gray-600 dark:text-gray-400" data-testid="rows-status">{{ rows().length }} sites, {{ changedCount() }} changed</p>
+      <div class="custom-scrollbar max-h-[60vh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <table class="min-w-max text-sm">
+          <thead class="sticky top-0 z-10 bg-gray-50 dark:bg-gray-900">
+            <tr>
+              @for (column of columns; track column.key) {
+                <th scope="col" class="border-b border-gray-200 px-3 py-2 text-start font-medium whitespace-nowrap text-gray-600 dark:border-gray-800 dark:text-gray-400">{{ column.label }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track rowKey(row); let index = $index) {
+              <tr class="border-b border-gray-100 dark:border-gray-800" [class.bg-brand-25]="row.newSiteClient" [attr.data-testid]="'site-' + row.siteId">
+                @for (column of columns; track column.key) {
+                  <td class="px-2 py-1 align-middle whitespace-nowrap text-gray-800 dark:text-white/90">
+                    @if (isReadOnly(row, column)) {
+                      <span class="px-1">{{ display(row, column) }}</span>
+                    } @else {
+                      @switch (column.editor) {
+                        @case ('text') {
+                          <input
+                            app-input
+                            type="text"
+                            className="h-8 min-w-32 py-1"
+                            [attr.maxlength]="column.maxLength ?? null"
+                            [attr.aria-label]="column.label + ' of site ' + row.siteId"
+                            [value]="textOf(row, column)"
+                            (change)="onText(index, column, $event)"
+                          />
+                        }
+                        @case ('number') {
+                          <input
+                            app-input
+                            type="text"
+                            inputmode="decimal"
+                            className="h-8 w-28 py-1 text-end"
+                            [attr.aria-label]="column.label + ' of site ' + row.siteId"
+                            [value]="textOf(row, column)"
+                            (change)="onNumber(index, column, $event)"
+                          />
+                        }
+                        @case ('yesNo') {
+                          <app-select-field class="block w-24" [options]="yesNoOptions" [value]="textOf(row, column) || undefined" [ariaLabel]="column.label + ' of site ' + row.siteId" (valueChange)="onChoice(index, column, $event)" />
+                        }
+                        @case ('status') {
+                          <app-select-field class="block w-44" [options]="statusOptions()" [value]="textOf(row, column) || undefined" [ariaLabel]="column.label + ' of site ' + row.siteId" (valueChange)="onChoice(index, column, $event)" />
+                        }
+                        @case ('siteType') {
+                          <app-select-field class="block w-44" [options]="siteTypeOptions()" [value]="textOf(row, column) || undefined" [ariaLabel]="column.label + ' of site ' + row.siteId" (valueChange)="onChoice(index, column, $event)" />
+                        }
+                        @case ('boolean') {
+                          <input type="checkbox" class="size-4" [attr.aria-label]="column.label + ' of site ' + row.siteId" [checked]="row[column.key] === true" (change)="onBoolean(index, column, $event)" />
+                        }
+                      }
+                    }
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="columns.length" class="px-3 py-8 text-center text-gray-500 dark:text-gray-400">No sites found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    @if (canUpdate()) {
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="flex items-end gap-2">
+          <div>
+            <label for="site-add-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Site ID</label>
+            <input app-input id="site-add-id" type="text" inputmode="numeric" maxlength="9" className="w-32 text-end" [value]="addSiteText()" (input)="onAddSiteInput($event)" data-testid="add-site-id" />
+          </div>
+          <button app-button variant="outline" size="sm" type="button" [disabled]="!addSiteText()" (click)="addSite()" data-testid="add-site">Add Site</button>
+        </div>
+        <button app-button size="sm" type="button" [disabled]="!changedCount() || saving()" (click)="save()" data-testid="save">
+          @if (saving()) {
+            <app-spinner size="sm" label="Saving" />
+          }
+          Save
+        </button>
+      </div>
+    }
+  }
+</div>

@@ -29,4 +29,11 @@ export const MENU_SCREENS: Readonly<Record<string, string>> = {
   trucks: '/setup/trucks',
   'technician area assignment': '/setup/zip-code-assignment',
   empshifttemplate: '/setup/shift-templates',
+  utilsalescommission: '/setup/utilities/sales-commission',
+  changepassword: '/setup/utilities/change-password',
+  utilexportinvoices: '/setup/utilities/export-invoices',
+  updatelaborcomments: '/setup/utilities/labor-comments',
+  payrollexport: '/setup/utilities/payroll-export',
+  shipmenttracking: '/setup/utilities/shipment-tracking',
+  siteutility: '/setup/utilities/site-utility',
 };

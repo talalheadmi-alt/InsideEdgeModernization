@@ -1,0 +1,24 @@
+# Utilities menu (legacy menu 183). Texts are the legacy app_error_msg rows (number in the comment) or the legacy form's own MessageBox text.
+UtilityEnterValue|Please Enter {0}.|Legacy message 111 (#1 = field caption)
+UtilitySelectValue|Please Select {0}.|Legacy message 8030 (#1 = what to select)
+UtilitySelectOption|Please select {0}|Legacy message 760 (#1 = what to select)
+UtilityInvoicesExported|Invoices Exported Successfully|Legacy UtilExportInvoices btnGo_Click
+UtilityLaborCommentsTooLong|Comment cannot be longer than {0} characters.|Not in legacy: the legacy text box had MaxLength 3000 (usp_UpdateOrderLaborComment @comment varchar(3000))
+UtilityLaborCommentTypeInvalid|Select a valid Comment Type.|Not in legacy: the legacy combo offered only Problem (LAB-PROB) and Dispatch (LAB-DIS)
+UtilityPayrollNoData|There is no data to export.|Legacy PayrollExport ExportData
+UtilityCommissionSelectEmployee|Please Select Employee.|Legacy message 4501
+UtilityCommissionSelectPeriod|Please select the Period Year/Month.|Legacy message 4502
+UtilityCommissionNotEligible|This employee is not eligible for sales commission.|Legacy message 4503
+UtilityCommissionInvalidEmployee|Please enter a Valid Employee.|Legacy message 4515
+UtilityCommissionInvalidYear|Sales Commission cannot be recalculated for Period Years less than {0}|Legacy message 4522
+UtilityCommissionNoOpenPeriod|There is no open period.|Not in legacy: the legacy Run did nothing when the period table had no open period
+UtilitySiteStoreNumberUnique|Store Num must be unique.|Legacy SiteUtility rvSiteList_CellValidating (store_num)
+UtilitySiteCodeUnique|Site Code must be unique.|Legacy SiteUtility rvSiteList_CellValidating (cust_site_cd)
+UtilitySiteLocked|Site {0} is locked. You do not have permission to edit locked sites.|Not in legacy text: the legacy grid disabled the cells of locked sites without the Sites / Edit Locked Sites permission
+UtilitySiteCannotBeAdded|Site {0} is not an active site or already belongs to a client.|Not in legacy text: the legacy Enter Site ID dialog kept OK disabled (CanAddSiteToSiteClient)
+UtilitySiteNotInClient|Site {0} does not belong to this client.|Not in legacy: the legacy grid only held the client's sites
+UtilityTrackingNotConfigured|Carrier tracking is not configured on this server.|Not in legacy: the FedEx/UPS credentials (Integrations:FedEx, Integrations:Ups) are not set on this server
+UtilityTrackingInvalidRange|To date should be greater than from date.|Legacy Acuative.Shipment.TrackService ShipmentTracking Retrieve
+UtilityTrackingFromDateRequired|Select from date.|Legacy Acuative.Shipment.TrackService ShipmentTracking Retrieve
+UtilityTrackingNoneSelected|Please Select Tracking Numbers. Delivered and Error Status will not be tracked.|Legacy Acuative.Shipment.TrackService ShipmentTracking btnUpdateTracking_Click
+UtilityTrackingCarrierUnavailable|{0} tracking did not answer. Try again later.|Not in legacy text: the legacy grid showed the exception message with status PROGRAM_ERROR

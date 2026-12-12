@@ -10,8 +10,10 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { safeReturnUrl } from '../../core/auth/auth.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 const SLIDE_COUNT = 3;
 const SLIDE_INTERVAL_MS = 7500;
@@ -34,6 +36,7 @@ export class LandingComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly themeService = inject(ThemeService);
   private readonly browserWindow = this.document.defaultView;
   private timerId: number | undefined;
 
@@ -43,6 +46,8 @@ export class LandingComponent {
   readonly reducedMotion = signal(this.browserWindow?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false);
   readonly motionPaused = signal(this.reducedMotion());
   readonly motionButtonLabel = computed(() => (this.motionPaused() ? 'Play page motion' : 'Pause page motion'));
+  readonly isDarkMode = toSignal(this.themeService.isDarkMode$, { initialValue: this.themeService.isDarkMode() });
+  readonly themeButtonLabel = computed(() => (this.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'));
   readonly signInQueryParams: { returnUrl: string } | null;
 
   constructor() {
@@ -75,6 +80,10 @@ export class LandingComponent {
 
   nextSlide(): void {
     this.activeSlide.update((current) => (current + 1) % SLIDE_COUNT);
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
   }
 
   toggleMotion(): void {

@@ -1,0 +1,90 @@
+## employee
+0: SELECT TOP(1) [e].[emp_id] AS [EmployeeId], [e].[emp_last_name] AS [LastName], [e].[emp_first_name] AS [FirstName], [e0].[emp_type_cd] AS [EmployeeTypeCode], [e].[comm_payable_ind] AS [CommissionPayableIndicator] FROM [dbo].[employee] AS [e] INNER JOIN [dbo].[emp_emp_type] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE [e].[emp_id] = @employeeId
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## first open period
+0: SELECT TOP(1) [p].[period_yr] AS [PeriodYr], [p].[period_mo] AS [PeriodMo] FROM [dbo].[period] AS [p] WHERE [p].[closed_ind] = 'N' ORDER BY [p].[period_yr], [p].[period_mo]
+=> completes
+
+## summaries: every employee
+StoredProcedure: dbo.usp_sales_commission_2013
+  emp_id Input Decimal size=0 precision=0 scale=0 = Decimal 0
+  from_month Input Int size=0 precision=0 scale=0 = Int32 6
+  parm Input Char size=1 precision=0 scale=0 = "S"
+  to_month Input Int size=0 precision=0 scale=0 = Int32 6
+  year Input Int size=0 precision=0 scale=0 = Int32 2026
+=> completes
+
+## summaries: one employee
+StoredProcedure: dbo.usp_sales_commission_2013
+  emp_id Input Decimal size=0 precision=0 scale=0 = Decimal 15
+  from_month Input Int size=0 precision=0 scale=0 = Int32 6
+  parm Input Char size=1 precision=0 scale=0 = "S"
+  to_month Input Int size=0 precision=0 scale=0 = Int32 6
+  year Input Int size=0 precision=0 scale=0 = Int32 2026
+=> completes
+
+## quota amount
+0: SELECT TOP(1) [e].[quota_amt] FROM [dbo].[emp_quota_setup] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[effective_dt] <= @effectiveDate ORDER BY [e].[effective_dt] DESC
+  @effectiveDate Input DateTime size=0 precision=0 scale=0 = DateTime 2026-06-01T00:00:00.0000000 Unspecified
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## earned before
+0: SELECT COALESCE(SUM([e].[commission_earned]), 0.0) FROM [dbo].[emp_quota_comp] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[period_yr] = @p AND [e].[period_mo] < @p2
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Decimal size=0 precision=4 scale=0 = Decimal 2026
+  @p2 Input Decimal size=0 precision=2 scale=0 = Decimal 6
+0: SELECT COALESCE(SUM([e].[prod_quota_value] + [e].[service_revenue] + [e].[contract_revenue]), 0.0) FROM [dbo].[emp_quota_comp] AS [e] WHERE [e].[emp_id] = @employeeId AND [e].[period_yr] = @p AND [e].[period_mo] < @p2
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+  @p Input Decimal size=0 precision=4 scale=0 = Decimal 2026
+  @p2 Input Decimal size=0 precision=2 scale=0 = Decimal 6
+=> completes
+
+## credits
+StoredProcedure: dbo.usp_SalesCommission_getTotalCredits
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 15
+  month Input Decimal size=0 precision=0 scale=0 = Decimal 6
+  year Input Decimal size=0 precision=0 scale=0 = Decimal 2026
+=> completes
+
+## product margin retirement
+0: SELECT TOP(1) [q].[margin_pct] AS [MarginPercent], [q].[quota_retirement_pct] AS [QuotaRetirementPercent] FROM [dbo].[quota_prod_margin_pct] AS [q] ORDER BY [q].[margin_pct]
+0: SELECT TOP(1) [q].[margin_pct] AS [MarginPercent], [q].[quota_retirement_pct] AS [QuotaRetirementPercent] FROM [dbo].[quota_prod_margin_pct] AS [q] ORDER BY [q].[margin_pct] DESC
+0: SELECT TOP(1) [q].[quota_retirement_pct] FROM [dbo].[quota_prod_margin_pct] AS [q] WHERE [q].[margin_pct] = @margin
+  @margin Input Decimal size=0 precision=10 scale=2 = Decimal 0.25
+=> completes
+
+## product margin retirement: no margins
+0: SELECT TOP(1) [q].[margin_pct] AS [MarginPercent], [q].[quota_retirement_pct] AS [QuotaRetirementPercent] FROM [dbo].[quota_prod_margin_pct] AS [q] ORDER BY [q].[margin_pct]
+=> completes
+
+## quota percentages
+0: SELECT [e].[min_pct_value], [e].[max_pct_value], [e].[dollar_per_percentage_point] FROM [dbo].[emp_quota_percentages] AS [e] INNER JOIN [dbo].[employee] AS [e0] ON [e].[emp_id] = [e0].[emp_id] WHERE [e].[emp_id] = @employeeId ORDER BY [e].[emp_id], [e].[min_pct_value], [e].[max_pct_value]
+  @employeeId Input Int size=0 precision=0 scale=0 = Int32 15
+=> completes
+
+## save
+StoredProcedure: dbo.usp_sales_commission_save
+  commission Input Decimal size=0 precision=0 scale=0 = Decimal 1450.5
+  contract_rev Input Decimal size=0 precision=0 scale=0 = Decimal 5000
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 15
+  month Input Decimal size=0 precision=0 scale=0 = Decimal 6
+  prod_cost Input Decimal size=0 precision=0 scale=0 = Decimal 90000
+  prod_quota Input Decimal size=0 precision=0 scale=0 = Decimal 100000
+  prod_rev Input Decimal size=0 precision=0 scale=0 = Decimal 120000
+  smartnet_cost Input Decimal size=0 precision=0 scale=0 = Decimal 2000
+  smartnet_rev Input Decimal size=0 precision=0 scale=0 = Decimal 3000
+  srv_rev Input Decimal size=0 precision=0 scale=0 = Decimal 25000
+  user Input Int size=0 precision=0 scale=0 = Int32 99
+  year Input Decimal size=0 precision=0 scale=0 = Decimal 2026
+=> completes
+
+## commission
+StoredProcedure: dbo.usp_SalesCommission_GetCommission
+  emp_id Input Int size=0 precision=0 scale=0 = Int32 15
+  end_period_mo Input Decimal size=0 precision=0 scale=0 = Decimal 6
+  period_yr Input Decimal size=0 precision=0 scale=0 = Decimal 2026
+  start_period_mo Input Decimal size=0 precision=0 scale=0 = Decimal 1
+=> completes

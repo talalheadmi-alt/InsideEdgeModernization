@@ -1,0 +1,46 @@
+## sites
+0: SELECT [s].[site_id], [s].[active_ind], [s].[ca_condition], [s].[chw_sync], [s].[client_id], [s].[client_uid], [s].[condition_update_dt], [s].[contract_cd], [s].[created_dt], [s].[cust_site_cd], [s].[dispatch_zone], [s].[entered_by], [s].[filter_group], [s].[full_address], [s].[geocode_comments], [s].[geocode_source], [s].[health_map], [s].[incident_emails], [s].[last_update_dt], [s].[last_update_userid], [s].[latitude], [s].[location_cd], [s].[longitude], [s].[nickname], [s].[noi_enabled], [s].[notes], [s].[curr_timestamp], [s].[site_addr_1], [s].[site_addr_2], [s].[site_business_id], [s].[site_city], [s].[site_country], [s].[site_locked_ind], [s].[site_name], [s].[site_phone_ext], [s].[site_phone_num], [s].[site_state], [s].[site_type_cd], [s].[site_zip], [s].[status_cd], [s].[status_dt], [s].[status_type_ind], [s].[store_num], [s].[use_incident_emails_for_noi], [s].[zone], [s0].[client_uid], [s0].[site_id], [s0].[active_ind], [s0].[ca_location_cd], [s0].[chw_sync], [s0].[cust_site_cd], [s0].[incident_emails], [s0].[last_update_dt], [s0].[last_update_userid], [s0].[noi_enabled], [s0].[curr_timestamp], [s0].[site_local_dt], [s0].[store_num], [s0].[use_incident_emails_for_noi], [e].[emp_id], [e].[active_ind], [e].[emp_addr_1], [e].[emp_addr_2], [e].[emp_city], [e].[comments], [e].[comm_payable_ind], [e].[company], [e].[consultant_ind], [e].[emp_country], [e].[created_dt], [e].[dept_id], [e].[dispatch_zone], [e].[emp_email_addr], [e].[emp_360_valid_ind], [e].[emp_employment_type_cd], [e].[emp_first_name], [e].[gps_source_cd], [e].[hire_dt], [e].[emp_lan_id], [e].[emp_last_name], [e].[last_update_dt], [e].[last_update_userid], [e].[office_cd], [e].[payroll_email_addr], [e].[payroll_id_num], [e].[reports_to], [e].[curr_timestamp], [e].[ship_to_hold_loc_ind], [e].[emp_state], [e].[term_dt], [e].[emp_title_cd], [e].[truck_id], [e].[emp_zip], [e].[zone], [e0].[emp_id], [e0].[active_ind], [e0].[emp_addr_1], [e0].[emp_addr_2], [e0].[emp_city], [e0].[comments], [e0].[comm_payable_ind], [e0].[company], [e0].[consultant_ind], [e0].[emp_country], [e0].[created_dt], [e0].[dept_id], [e0].[dispatch_zone], [e0].[emp_email_addr], [e0].[emp_360_valid_ind], [e0].[emp_employment_type_cd], [e0].[emp_first_name], [e0].[gps_source_cd], [e0].[hire_dt], [e0].[emp_lan_id], [e0].[emp_last_name], [e0].[last_update_dt], [e0].[last_update_userid], [e0].[office_cd], [e0].[payroll_email_addr], [e0].[payroll_id_num], [e0].[reports_to], [e0].[curr_timestamp], [e0].[ship_to_hold_loc_ind], [e0].[emp_state], [e0].[term_dt], [e0].[emp_title_cd], [e0].[truck_id], [e0].[emp_zip], [e0].[zone] FROM [dbo].[site] AS [s] INNER JOIN [dbo].[site_client] AS [s0] ON [s].[site_id] = [s0].[site_id] LEFT JOIN [dbo].[employee] AS [e] ON [s].[entered_by] = [e].[emp_id] LEFT JOIN [dbo].[employee] AS [e0] ON [s].[last_update_userid] = [e0].[emp_id] WHERE [s0].[client_uid] = @clientUid AND [s].[active_ind] = 'Y' ORDER BY [s].[site_name], [s].[cust_site_cd]
+  @clientUid Input VarChar size=40 precision=0 scale=0 = "C-15"
+=> completes
+
+## site to add
+0: SELECT TOP(1) [s].[site_id], [s].[active_ind], [s].[ca_condition], [s].[chw_sync], [s].[client_id], [s].[client_uid], [s].[condition_update_dt], [s].[contract_cd], [s].[created_dt], [s].[cust_site_cd], [s].[dispatch_zone], [s].[entered_by], [s].[filter_group], [s].[full_address], [s].[geocode_comments], [s].[geocode_source], [s].[health_map], [s].[incident_emails], [s].[last_update_dt], [s].[last_update_userid], [s].[latitude], [s].[location_cd], [s].[longitude], [s].[nickname], [s].[noi_enabled], [s].[notes], [s].[curr_timestamp], [s].[site_addr_1], [s].[site_addr_2], [s].[site_business_id], [s].[site_city], [s].[site_country], [s].[site_locked_ind], [s].[site_name], [s].[site_phone_ext], [s].[site_phone_num], [s].[site_state], [s].[site_type_cd], [s].[site_zip], [s].[status_cd], [s].[status_dt], [s].[status_type_ind], [s].[store_num], [s].[use_incident_emails_for_noi], [s].[zone], [e].[emp_id], [e].[active_ind], [e].[emp_addr_1], [e].[emp_addr_2], [e].[emp_city], [e].[comments], [e].[comm_payable_ind], [e].[company], [e].[consultant_ind], [e].[emp_country], [e].[created_dt], [e].[dept_id], [e].[dispatch_zone], [e].[emp_email_addr], [e].[emp_360_valid_ind], [e].[emp_employment_type_cd], [e].[emp_first_name], [e].[gps_source_cd], [e].[hire_dt], [e].[emp_lan_id], [e].[emp_last_name], [e].[last_update_dt], [e].[last_update_userid], [e].[office_cd], [e].[payroll_email_addr], [e].[payroll_id_num], [e].[reports_to], [e].[curr_timestamp], [e].[ship_to_hold_loc_ind], [e].[emp_state], [e].[term_dt], [e].[emp_title_cd], [e].[truck_id], [e].[emp_zip], [e].[zone], [e0].[emp_id], [e0].[active_ind], [e0].[emp_addr_1], [e0].[emp_addr_2], [e0].[emp_city], [e0].[comments], [e0].[comm_payable_ind], [e0].[company], [e0].[consultant_ind], [e0].[emp_country], [e0].[created_dt], [e0].[dept_id], [e0].[dispatch_zone], [e0].[emp_email_addr], [e0].[emp_360_valid_ind], [e0].[emp_employment_type_cd], [e0].[emp_first_name], [e0].[gps_source_cd], [e0].[hire_dt], [e0].[emp_lan_id], [e0].[emp_last_name], [e0].[last_update_dt], [e0].[last_update_userid], [e0].[office_cd], [e0].[payroll_email_addr], [e0].[payroll_id_num], [e0].[reports_to], [e0].[curr_timestamp], [e0].[ship_to_hold_loc_ind], [e0].[emp_state], [e0].[term_dt], [e0].[emp_title_cd], [e0].[truck_id], [e0].[emp_zip], [e0].[zone] FROM [dbo].[site] AS [s] LEFT JOIN [dbo].[employee] AS [e] ON [s].[entered_by] = [e].[emp_id] LEFT JOIN [dbo].[employee] AS [e0] ON [s].[last_update_userid] = [e0].[emp_id] WHERE [s].[site_id] = @siteId AND [s].[active_ind] = 'Y'
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 501
+=> completes
+
+## can add
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[site] AS [s] WHERE [s].[site_id] = @siteId AND [s].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 501
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[site_client] AS [s] WHERE [s].[site_id] = @siteId) THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 501
+=> completes
+
+## can add: inactive site
+0: SELECT CASE WHEN EXISTS (SELECT 1 FROM [dbo].[site] AS [s] WHERE [s].[site_id] = @siteId AND [s].[active_ind] = 'Y') THEN CAST(1 AS bit) ELSE CAST(0 AS bit) END
+  @siteId Input Int size=0 precision=0 scale=0 = Int32 501
+=> completes
+
+## client site ids
+0: SELECT [s].[site_id] FROM [dbo].[site_client] AS [s] WHERE [s].[client_uid] = @clientUid
+  @clientUid Input VarChar size=40 precision=0 scale=0 = "C-15"
+=> completes
+
+## locked site ids
+0: SELECT [s].[site_id] FROM [dbo].[site] AS [s] WHERE [s].[site_id] IN (@siteIds1, @siteIds2) AND [s].[site_locked_ind] = 'Y'
+  @siteIds1 Input Int size=0 precision=0 scale=0 = Int32 501
+  @siteIds2 Input Int size=0 precision=0 scale=0 = Int32 502
+=> completes
+
+## zones
+0: SELECT [z].[zone] AS [ZoneId], [z].[zone_desc] AS [ZoneDesc] FROM [dbo].[zone] AS [z] ORDER BY [z].[zone_desc]
+=> completes
+
+## countries
+0: SELECT [c].[country] AS [CountryCode], [c].[country_name] AS [CountryName] FROM [dbo].[country] AS [c] ORDER BY [c].[country_name]
+=> completes
+
+## save
+StoredProcedure: dbo.usp_i_u_site_siteclient
+  XMLString Input Xml size=4000 precision=0 scale=0 = "<ArrayOfSite><Site><site_id>501</site_id><site_name>Main &amp; Co &lt;HQ&gt;</site_name><site_addr_1>1 Main St</site_addr_1><site_city>Dallas</site_city><site_state>TX</site_state><site_zip>75201</site_zip><site_country>USA</site_country><store_num>S-12</store_num><zone>3</zone><dispatch_zone>4</dispatch_zone><nickname>HQ</nickname><siteUpdated>false</siteUpdated><siteClientUpdated>false</siteClientUpdated><newSiteClient>false</newSiteClient></Site></ArrayOfSite>"
+  empId Input Int size=0 precision=0 scale=0 = Int32 99
+=> completes

@@ -1,0 +1,100 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div>
+        <label for="labor-client-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Client ID <span class="text-error-500" aria-hidden="true">*</span></label>
+        <input
+          app-input
+          id="labor-client-id"
+          type="text"
+          inputmode="numeric"
+          maxlength="9"
+          className="text-end"
+          [value]="clientIdText()"
+          (input)="onClientIdInput($event)"
+          (blur)="loadServiceTypes()"
+          data-testid="client-id"
+        />
+      </div>
+      <div>
+        <label for="labor-contract" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Contract Cd <span class="text-error-500" aria-hidden="true">*</span></label>
+        <input app-input id="labor-contract" type="text" maxlength="18" [value]="contractCode()" (input)="onContractInput($event)" (blur)="loadServiceTypes()" data-testid="contract-code" />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Service Type</p>
+        <app-select-field [options]="serviceTypeOptions()" [value]="serviceTypeCode()" ariaLabel="Service Type" (valueChange)="setServiceType($event)" />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Status</p>
+        <app-select-field [options]="statusOptions()" [value]="statusCode()" ariaLabel="Status" (valueChange)="setStatus($event)" />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Comment Type</p>
+        <app-select-field [options]="commentTypeOptions()" [value]="commentTypeCode()" ariaLabel="Comment Type" (valueChange)="setCommentType($event)" />
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+      <button app-button size="sm" type="submit" [disabled]="loading()" data-testid="retrieve">
+        @if (loading()) {
+          <app-spinner size="sm" label="Loading" />
+        }
+        Retrieve
+      </button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="labor-error" />
+  }
+  @if (notice()) {
+    <app-alert variant="success" [message]="notice()!" data-testid="labor-notice" />
+  }
+
+  <section aria-label="Labor Tickets" class="space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90">Labor Tickets</h2>
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+        <input type="checkbox" class="size-4" [checked]="allSelected()" [disabled]="!tickets().length" (change)="toggleAll($event)" data-testid="select-all" />
+        Select all
+      </label>
+    </div>
+    <app-data-table [exportTitle]="title" [columns]="columns" [rows]="rows()" [loading]="loading()" [rowKey]="rowKey" emptyText="No rows found.">
+      <ng-template appDataTableCell="selected" let-row="row">
+        <input
+          type="checkbox"
+          class="size-4"
+          [attr.aria-label]="'Select ticket ' + row['ticketNumber']"
+          [checked]="isSelected(row['ticketNumber'])"
+          (change)="toggle($any(row['ticketNumber']), $event)"
+        />
+      </ng-template>
+    </app-data-table>
+    <p class="text-sm text-gray-600 dark:text-gray-400" data-testid="rows-status">{{ statusText() }}</p>
+  </section>
+
+  @if (canUpdate()) {
+    <div class="space-y-2">
+      <label for="labor-comment" class="block text-sm font-medium text-gray-700 dark:text-gray-400">Replace Comment with:</label>
+      <textarea
+        app-textarea
+        id="labor-comment"
+        rows="4"
+        [attr.maxlength]="commentMaxLength"
+        [disabled]="!tickets().length"
+        [value]="comment()"
+        (input)="onCommentInput($event)"
+        data-testid="comment"
+      ></textarea>
+      <div class="flex justify-end">
+        <button app-button size="sm" type="button" [disabled]="!canSave()" (click)="save()" data-testid="save">
+          @if (saving()) {
+            <app-spinner size="sm" label="Saving" />
+          }
+          Save
+        </button>
+      </div>
+    </div>
+  }
+</div>

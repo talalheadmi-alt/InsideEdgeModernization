@@ -93,7 +93,8 @@ public static class SetupCatalog
     /// menu_name, with the route the menu API returns for them. "ClientSiteInfo" edits client_site_status and
     /// client_site_type of one Cherwell client at a time; "EmpPhone", "Employee Skill Assignment" and "EmpLoginActivity"
     /// are the employee phone numbers, skill assignment and login activity screens; "BusinessData Maintenance" edits the
-    /// business data XML file (no database table).
+    /// business data XML file (no database table). The Utilities menu screens are under "utilities/" (Dispatch
+    /// Scheduling Utility has no web screen yet).
     /// </summary>
     public static IReadOnlyDictionary<string, string> Screens { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
@@ -116,6 +117,13 @@ public static class SetupCatalog
         [LegacyMenus.Truck] = "trucks",
         [LegacyMenus.ZipCodeAssignment] = "zip-code-assignment",
         [LegacyMenus.EmployeeShiftTemplate] = "shift-templates",
+        [LegacyMenus.UtilityChangePassword] = "utilities/change-password",
+        [LegacyMenus.UtilityExportInvoices] = "utilities/export-invoices",
+        [LegacyMenus.UtilityLaborComments] = "utilities/labor-comments",
+        [LegacyMenus.UtilityPayrollExport] = "utilities/payroll-export",
+        [LegacyMenus.UtilitySalesCommission] = "utilities/sales-commission",
+        [LegacyMenus.UtilityShipmentTracking] = "utilities/shipment-tracking",
+        [LegacyMenus.UtilitySiteUtility] = "utilities/site-utility",
     };
 
     private static readonly Dictionary<string, SetupTableDefinition> ByRoute =

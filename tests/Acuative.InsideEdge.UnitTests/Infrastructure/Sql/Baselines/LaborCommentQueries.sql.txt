@@ -1,0 +1,35 @@
+## statuses
+0: SELECT [s].[status_cd] AS [StatusCd], [s].[status_desc] AS [StatusDesc] FROM [dbo].[status] AS [s] WHERE [s].[status_type_ind] = 'L' AND [s].[active_ind] = 'Y' AND [s].[status_cd] <> 'C' AND [s].[status_cd] <> 'X' ORDER BY [s].[status_cd]
+=> completes
+
+## service types
+0: SELECT [s].[service_type_cd] AS [ServiceTypeCd], [s].[service_type_desc] AS [ServiceTypeDesc] FROM [dbo].[cc_billing_service] AS [c] INNER JOIN [dbo].[service_type] AS [s] ON [c].[service_type_cd] = [s].[service_type_cd] WHERE [c].[client_id] = @clientId AND [c].[contract_cd] = @contractCode AND [s].[tkt_type_ind] = 'L' AND [s].[active_ind] = 'Y'
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 15
+  @contractCode Input VarChar size=18 precision=0 scale=0 = "C-15"
+=> completes
+
+## tickets: all service types, all statuses
+0: SELECT [o].[ols_tkt_num] AS [OlsTicketNumber], [o].[order_num] AS [OrderNumber], [o].[service_type_cd] AS [ServiceTypeCode], [s1].[service_type_desc] AS [ServiceTypeDesc], [o].[status_cd] AS [StatusCode], [s0].[status_desc] AS [StatusDesc], [o].[order_labor_type_cd] AS [OrderLaborTypeCode], [o1].[comments] AS [Comments], [o1].[curr_timestamp] AS [RowVersion], [o2].[site_name] AS [SiteName], [o2].[site_addr_1] AS [SiteAddress1], [o2].[site_city] AS [SiteCity], [o2].[site_state] AS [SiteState], [o2].[site_zip] AS [SiteZip] FROM [dbo].[order_labor] AS [o] LEFT JOIN (SELECT [o0].[ols_tkt_num], [o0].[comments], [o0].[curr_timestamp] FROM [dbo].[order_labor_comments] AS [o0] WHERE [o0].[comment_type_cd] = @commentTypeCode) AS [o1] ON [o].[ols_tkt_num] = [o1].[ols_tkt_num] INNER JOIN (SELECT [s].[status_cd], [s].[status_desc] FROM [dbo].[status] AS [s] WHERE [s].[status_type_ind] = 'L') AS [s0] ON [o].[status_cd] = [s0].[status_cd] INNER JOIN [dbo].[service_type] AS [s1] ON [o].[service_type_cd] = [s1].[service_type_cd] INNER JOIN [dbo].[orders] AS [o2] ON [o].[order_num] = [o2].[order_num] WHERE [o].[client_id] = @clientId AND [o].[contract_cd] = @contractCode AND [o].[status_cd] <> 'C' AND [o].[status_cd] <> 'X' AND [o].[mobile_status_ind] IS NULL AND [o].[prev_ols_tkt_num] IS NULL
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 15
+  @commentTypeCode Input VarChar size=16 precision=0 scale=0 = "CUSTOMER"
+  @contractCode Input VarChar size=18 precision=0 scale=0 = "C-15"
+=> completes
+
+## tickets: one service type and status
+0: SELECT [o].[ols_tkt_num] AS [OlsTicketNumber], [o].[order_num] AS [OrderNumber], [o].[service_type_cd] AS [ServiceTypeCode], [s1].[service_type_desc] AS [ServiceTypeDesc], [o].[status_cd] AS [StatusCode], [s0].[status_desc] AS [StatusDesc], [o].[order_labor_type_cd] AS [OrderLaborTypeCode], [o1].[comments] AS [Comments], [o1].[curr_timestamp] AS [RowVersion], [o2].[site_name] AS [SiteName], [o2].[site_addr_1] AS [SiteAddress1], [o2].[site_city] AS [SiteCity], [o2].[site_state] AS [SiteState], [o2].[site_zip] AS [SiteZip] FROM [dbo].[order_labor] AS [o] LEFT JOIN (SELECT [o0].[ols_tkt_num], [o0].[comments], [o0].[curr_timestamp] FROM [dbo].[order_labor_comments] AS [o0] WHERE [o0].[comment_type_cd] = @commentTypeCode) AS [o1] ON [o].[ols_tkt_num] = [o1].[ols_tkt_num] INNER JOIN (SELECT [s].[status_cd], [s].[status_desc] FROM [dbo].[status] AS [s] WHERE [s].[status_type_ind] = 'L') AS [s0] ON [o].[status_cd] = [s0].[status_cd] INNER JOIN [dbo].[service_type] AS [s1] ON [o].[service_type_cd] = [s1].[service_type_cd] INNER JOIN [dbo].[orders] AS [o2] ON [o].[order_num] = [o2].[order_num] WHERE [o].[client_id] = @clientId AND [o].[contract_cd] = @contractCode AND [o].[service_type_cd] = @serviceTypeCode AND [o].[status_cd] = @statusCode AND [o].[status_cd] <> 'C' AND [o].[status_cd] <> 'X' AND [o].[mobile_status_ind] IS NULL AND [o].[prev_ols_tkt_num] IS NULL
+  @clientId Input Int size=0 precision=0 scale=0 = Int32 15
+  @commentTypeCode Input VarChar size=16 precision=0 scale=0 = "INTERNAL"
+  @contractCode Input VarChar size=18 precision=0 scale=0 = "C-15"
+  @serviceTypeCode Input Char size=3 precision=0 scale=0 = "INS"
+  @statusCode Input Char size=3 precision=0 scale=0 = "OPN"
+=> completes
+
+## comment update
+StoredProcedure: dbo.usp_UpdateOrderLaborComment
+  comment Input VarChar size=3000 precision=0 scale=0 = "Replaced the switch."
+  comment_type_cd Input Char size=16 precision=0 scale=0 = "CUSTOMER"
+  curr_timestamp Input VarBinary size=8 precision=0 scale=0 = 0x0000000000010203
+  failed Output Int size=0 precision=0 scale=0 = Int32 0
+  last_update_userid Input Int size=0 precision=0 scale=0 = Int32 99
+  tkt_num Input Int size=0 precision=0 scale=0 = Int32 7001
+=> completes

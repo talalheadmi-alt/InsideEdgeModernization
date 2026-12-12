@@ -2095,6 +2095,213 @@ namespace Acuative.InsideEdge.Application.Common.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please enter a Valid Employee..
+        /// </summary>
+        public static string UtilityCommissionInvalidEmployee {
+            get {
+                return ResourceManager.GetString("UtilityCommissionInvalidEmployee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sales Commission cannot be recalculated for Period Years less than {0}.
+        /// </summary>
+        public static string UtilityCommissionInvalidYear {
+            get {
+                return ResourceManager.GetString("UtilityCommissionInvalidYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no open period..
+        /// </summary>
+        public static string UtilityCommissionNoOpenPeriod {
+            get {
+                return ResourceManager.GetString("UtilityCommissionNoOpenPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This employee is not eligible for sales commission..
+        /// </summary>
+        public static string UtilityCommissionNotEligible {
+            get {
+                return ResourceManager.GetString("UtilityCommissionNotEligible", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please Select Employee..
+        /// </summary>
+        public static string UtilityCommissionSelectEmployee {
+            get {
+                return ResourceManager.GetString("UtilityCommissionSelectEmployee", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please select the Period Year/Month..
+        /// </summary>
+        public static string UtilityCommissionSelectPeriod {
+            get {
+                return ResourceManager.GetString("UtilityCommissionSelectPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please Enter {0}..
+        /// </summary>
+        public static string UtilityEnterValue {
+            get {
+                return ResourceManager.GetString("UtilityEnterValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invoices Exported Successfully.
+        /// </summary>
+        public static string UtilityInvoicesExported {
+            get {
+                return ResourceManager.GetString("UtilityInvoicesExported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comment cannot be longer than {0} characters..
+        /// </summary>
+        public static string UtilityLaborCommentsTooLong {
+            get {
+                return ResourceManager.GetString("UtilityLaborCommentsTooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a valid Comment Type..
+        /// </summary>
+        public static string UtilityLaborCommentTypeInvalid {
+            get {
+                return ResourceManager.GetString("UtilityLaborCommentTypeInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is no data to export..
+        /// </summary>
+        public static string UtilityPayrollNoData {
+            get {
+                return ResourceManager.GetString("UtilityPayrollNoData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please select {0}.
+        /// </summary>
+        public static string UtilitySelectOption {
+            get {
+                return ResourceManager.GetString("UtilitySelectOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please Select {0}..
+        /// </summary>
+        public static string UtilitySelectValue {
+            get {
+                return ResourceManager.GetString("UtilitySelectValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Site {0} is not an active site or already belongs to a client..
+        /// </summary>
+        public static string UtilitySiteCannotBeAdded {
+            get {
+                return ResourceManager.GetString("UtilitySiteCannotBeAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Site Code must be unique..
+        /// </summary>
+        public static string UtilitySiteCodeUnique {
+            get {
+                return ResourceManager.GetString("UtilitySiteCodeUnique", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Site {0} is locked. You do not have permission to edit locked sites..
+        /// </summary>
+        public static string UtilitySiteLocked {
+            get {
+                return ResourceManager.GetString("UtilitySiteLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Site {0} does not belong to this client..
+        /// </summary>
+        public static string UtilitySiteNotInClient {
+            get {
+                return ResourceManager.GetString("UtilitySiteNotInClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Store Num must be unique..
+        /// </summary>
+        public static string UtilitySiteStoreNumberUnique {
+            get {
+                return ResourceManager.GetString("UtilitySiteStoreNumberUnique", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} tracking did not answer. Try again later..
+        /// </summary>
+        public static string UtilityTrackingCarrierUnavailable {
+            get {
+                return ResourceManager.GetString("UtilityTrackingCarrierUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select from date..
+        /// </summary>
+        public static string UtilityTrackingFromDateRequired {
+            get {
+                return ResourceManager.GetString("UtilityTrackingFromDateRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To date should be greater than from date..
+        /// </summary>
+        public static string UtilityTrackingInvalidRange {
+            get {
+                return ResourceManager.GetString("UtilityTrackingInvalidRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please Select Tracking Numbers. Delivered and Error Status will not be tracked..
+        /// </summary>
+        public static string UtilityTrackingNoneSelected {
+            get {
+                return ResourceManager.GetString("UtilityTrackingNoneSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Carrier tracking is not configured on this server..
+        /// </summary>
+        public static string UtilityTrackingNotConfigured {
+            get {
+                return ResourceManager.GetString("UtilityTrackingNotConfigured", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to One or more fields are invalid..
         /// </summary>
         public static string ValidationFailed {

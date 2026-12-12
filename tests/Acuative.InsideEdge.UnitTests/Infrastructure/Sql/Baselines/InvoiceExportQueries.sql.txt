@@ -1,0 +1,11 @@
+## export new invoices
+StoredProcedure: dbo.usp_util_gl_export_gl_data
+  ExportAll Input Char size=1 precision=0 scale=0 = "N"
+StoredProcedure: dbo.usp_util_gl_export_notifications
+=> completes
+
+## export all invoices
+StoredProcedure: dbo.usp_util_gl_export_gl_data
+  ExportAll Input Char size=1 precision=0 scale=0 = "Y"
+StoredProcedure: dbo.usp_util_gl_export_notifications
+=> completes

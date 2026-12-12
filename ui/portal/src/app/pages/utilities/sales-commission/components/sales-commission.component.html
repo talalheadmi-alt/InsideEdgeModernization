@@ -1,0 +1,81 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="space-y-4" (submit)="$event.preventDefault(); run()">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Search By</p>
+        <app-select-field [options]="modeOptions" [value]="mode()" [disabled]="ownOnly()" ariaLabel="Search By" (valueChange)="setMode($event)" />
+      </div>
+      @switch (mode()) {
+        @case ('id') {
+          <div>
+            <label for="commission-employee-id" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee ID <span class="text-error-500" aria-hidden="true">*</span></label>
+            <input
+              app-input
+              id="commission-employee-id"
+              type="text"
+              inputmode="numeric"
+              maxlength="9"
+              className="text-end"
+              [disabled]="ownOnly()"
+              [value]="employeeIdText()"
+              (input)="onEmployeeIdInput($event)"
+              (blur)="lookUpEmployee()"
+              data-testid="employee-id"
+            />
+          </div>
+        }
+        @case ('lastName') {
+          <div class="sm:col-span-2">
+            <label for="commission-last-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Employee Last Name <span class="text-error-500" aria-hidden="true">*</span></label>
+            <input app-input id="commission-last-name" type="search" autocomplete="off" [value]="lastNameText()" (input)="onLastNameInput($event)" data-testid="employee-last-name" />
+            @if (matchOptions().length) {
+              <app-select-field class="mt-2" [options]="matchOptions()" [value]="employeeIdText() || undefined" ariaLabel="Matching employees" placeholder="Select an employee" (valueChange)="pickMatch($event)" />
+            }
+            <label class="mt-2 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <input type="checkbox" class="size-4" [checked]="includeInactive()" (change)="toggleInactive($event)" data-testid="include-inactive" />
+              Include Inactive Employees
+            </label>
+          </div>
+        }
+      }
+      <div>
+        <label for="commission-year" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Year <span class="text-error-500" aria-hidden="true">*</span></label>
+        <input app-input id="commission-year" type="text" inputmode="numeric" maxlength="4" className="text-end" [value]="yearText()" (input)="onYearInput($event)" data-testid="year" />
+      </div>
+      <div>
+        <p class="mb-1.5 text-sm font-medium text-gray-700 dark:text-gray-400">Month <span class="text-error-500" aria-hidden="true">*</span></p>
+        <app-select-field [options]="monthOptions" [value]="month()" ariaLabel="Month" placeholder="Select a month" (valueChange)="setMonth($event)" />
+      </div>
+    </div>
+
+    @if (employee(); as selected) {
+      <p class="text-sm text-gray-700 dark:text-gray-300" data-testid="employee-name">{{ selected.name }} <span class="text-gray-500 dark:text-gray-400">{{ selected.employeeTypeCode }}</span></p>
+    }
+
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+      <button app-button size="sm" type="submit" [disabled]="running()" data-testid="run">
+        @if (running()) {
+          <app-spinner size="sm" label="Running" />
+        }
+        Run Commission
+      </button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="commission-error" />
+  }
+  @if (notice()) {
+    <app-alert variant="success" [message]="notice()!" data-testid="commission-notice" />
+  }
+  @if (skipped().length) {
+    <app-alert variant="warning" [message]="quotaMissing(skipped())" data-testid="commission-skipped" />
+  }
+
+  <section aria-label="Calculated Sales Commission" class="space-y-3">
+    <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90">Calculated Sales Commission</h2>
+    <app-data-table [exportTitle]="title" [columns]="columns" [rows]="tableRows()" [loading]="running()" [rowKey]="rowKey" emptyText="No rows found." />
+  </section>
+</div>

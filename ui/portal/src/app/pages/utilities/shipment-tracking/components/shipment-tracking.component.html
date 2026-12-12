@@ -1,0 +1,78 @@
+<app-page-breadcrumb class="shrink-0" [pageTitle]="title" [trail]="trail()" />
+<div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 dark:border-gray-800 dark:bg-gray-900">
+  <form class="space-y-4" (submit)="$event.preventDefault(); retrieve()">
+    <fieldset class="flex flex-wrap items-center gap-6">
+      <legend class="sr-only">Carrier</legend>
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+        <input type="radio" name="tracking-carrier" class="size-4" [checked]="carrier() === 'FED'" (change)="setCarrier('FED')" data-testid="carrier-fedex" />
+        FedEx
+      </label>
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+        <input type="radio" name="tracking-carrier" class="size-4" [checked]="carrier() === 'UPS'" (change)="setCarrier('UPS')" data-testid="carrier-ups" />
+        UPS
+      </label>
+    </fieldset>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div>
+        <label for="tracking-from" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">From Ship Date: <span class="text-error-500" aria-hidden="true">*</span></label>
+        <app-date-input inputId="tracking-from" [ngModel]="fromDate()" (ngModelChange)="onDate('fromDate', $event)" data-testid="from-date" />
+      </div>
+      <div>
+        <label for="tracking-to" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">To Ship Date:</label>
+        <app-date-input inputId="tracking-to" [ngModel]="toDate()" (ngModelChange)="onDate('toDate', $event)" data-testid="to-date" />
+      </div>
+      <div>
+        <label for="tracking-ticket" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Product Ticket #:</label>
+        <input app-input id="tracking-ticket" type="text" inputmode="numeric" maxlength="9" className="text-end" [value]="ticketText()" (input)="onNumber('ticketText', $event)" data-testid="ticket" />
+      </div>
+      <div>
+        <label for="tracking-client" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Client Id:</label>
+        <input app-input id="tracking-client" type="text" inputmode="numeric" maxlength="9" className="text-end" [value]="clientText()" (input)="onNumber('clientText', $event)" data-testid="client" />
+      </div>
+      <div>
+        <label for="tracking-contract" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">Contract Cd:</label>
+        <input app-input id="tracking-contract" type="text" maxlength="18" [value]="contractCode()" (input)="onText('contractCode', $event)" data-testid="contract" />
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <button app-button variant="outline" size="sm" type="button" (click)="reset()" data-testid="reset">Reset</button>
+      <button app-button size="sm" type="submit" [disabled]="loading() || updating()" data-testid="retrieve">
+        @if (loading()) {
+          <app-spinner size="sm" label="Loading" />
+        }
+        Retrieve
+      </button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <app-alert variant="error" [message]="error()!" data-testid="tracking-error" />
+  }
+  @if (notice()) {
+    <app-alert variant="success" [message]="notice()!" data-testid="tracking-notice" />
+  }
+
+  <section [attr.aria-label]="heading()" class="space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-sm font-semibold text-gray-800 dark:text-white/90" data-testid="tracking-heading">{{ heading() }}</h2>
+      <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+        <input type="checkbox" class="size-4" [checked]="allSelected()" [disabled]="!rows().length" (change)="toggleAll($event)" data-testid="select-all" />
+        Select all
+      </label>
+    </div>
+    <app-data-table [exportTitle]="title" [columns]="columns" [rows]="tableRows()" [loading]="loading() || updating()" [rowKey]="rowKey" emptyText="No rows found.">
+      <ng-template appDataTableCell="selected" let-row="row">
+        <input type="checkbox" class="size-4" [attr.aria-label]="'Select tracking number ' + row['trackingNumber']" [checked]="isSelected(row)" (change)="toggle(row, $event)" />
+      </ng-template>
+    </app-data-table>
+  </section>
+
+  <div class="flex justify-end">
+    <button app-button size="sm" type="button" [disabled]="!rows().length || updating() || loading()" (click)="updateTracking()" data-testid="update-tracking">
+      @if (updating()) {
+        <app-spinner size="sm" label="Tracking" />
+      }
+      Update Tracking
+    </button>
+  </div>
+</div>

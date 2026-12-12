@@ -1,0 +1,18 @@
+## periods: every year
+0: SELECT [p].[start_dt], [p].[end_dt], [p].[closed_ind], [p].[last_update_dt], [p].[last_update_userid], [p].[pay_dt], [p].[payroll_num], [p].[curr_timestamp], [p].[w2_year] FROM [dbo].[payroll_schedule] AS [p] ORDER BY [p].[pay_dt] DESC
+=> completes
+
+## periods: one year
+0: SELECT [p].[start_dt], [p].[end_dt], [p].[closed_ind], [p].[last_update_dt], [p].[last_update_userid], [p].[pay_dt], [p].[payroll_num], [p].[curr_timestamp], [p].[w2_year] FROM [dbo].[payroll_schedule] AS [p] WHERE [p].[w2_year] = @w2Year ORDER BY [p].[pay_dt] DESC
+  @w2Year Input SmallInt size=0 precision=0 scale=0 = Int32 2026
+=> completes
+
+## locked
+StoredProcedure: dbo.usp_vs_payroll_export
+  payroll_dt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-06-12T00:00:00.0000000 Unspecified
+=> completes
+
+## not locked
+StoredProcedure: dbo.usp_vs_payroll_export_not_locked
+  payroll_dt Input DateTime size=0 precision=0 scale=0 = DateTime 2026-06-12T00:00:00.0000000 Unspecified
+=> completes

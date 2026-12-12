@@ -7,6 +7,7 @@ using Acuative.InsideEdge.Integrations.FieldNation;
 using Acuative.InsideEdge.Integrations.Qas;
 using Acuative.InsideEdge.Integrations.Ups;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
 namespace Acuative.InsideEdge.Integrations;
@@ -26,15 +27,25 @@ public static class DependencyInjection
         services.AddKeyedTransient<ITaxCalculator, EzTaxCalculator>(TaxEngines.EzTax);
 
         // Carriers, resolved by key: Carriers.FedEx / Carriers.Ups
+        // OAuth tokens are cached per carrier (singletons); the trackers are typed clients.
+        services.TryAddSingleton(TimeProvider.System);
         services.AddOptions<FedExOptions>().BindConfiguration(FedExOptions.SectionName);
+        services.AddSingleton<FedExTokenProvider>();
         services.AddHttpClient<FedExShipmentTracker>((sp, client) =>
-            SetBaseAddress(client, sp.GetRequiredService<IOptions<FedExOptions>>().Value.BaseUrl));
+        {
+            var fedEx = sp.GetRequiredService<IOptions<FedExOptions>>().Value;
+            SetCarrierAddress(client, fedEx.BaseUrl, fedEx.TimeoutSeconds);
+        });
         services.AddKeyedTransient<IShipmentTracker>(Carriers.FedEx,
             (sp, _) => sp.GetRequiredService<FedExShipmentTracker>());
 
         services.AddOptions<UpsOptions>().BindConfiguration(UpsOptions.SectionName);
+        services.AddSingleton<UpsTokenProvider>();
         services.AddHttpClient<UpsShipmentTracker>((sp, client) =>
-            SetBaseAddress(client, sp.GetRequiredService<IOptions<UpsOptions>>().Value.BaseUrl));
+        {
+            var ups = sp.GetRequiredService<IOptions<UpsOptions>>().Value;
+            SetCarrierAddress(client, ups.BaseUrl, ups.TimeoutSeconds);
+        });
         services.AddKeyedTransient<IShipmentTracker>(Carriers.Ups,
             (sp, _) => sp.GetRequiredService<UpsShipmentTracker>());
 
@@ -51,7 +62,7 @@ public static class DependencyInjection
         services.AddOptions<B2BOptions>().BindConfiguration(B2BOptions.SectionName);
         services.AddScoped<IB2BGateway, B2BGateway>();
 
-        // TODO: OAuth token handlers (FedEx, UPS, FieldNation) and
+        // TODO: OAuth token handler (FieldNation) and
         // Microsoft.Extensions.Http.Resilience (.AddStandardResilienceHandler()) on each HttpClient.
 
         return services;
@@ -60,5 +71,16 @@ public static class DependencyInjection
     private static void SetBaseAddress(HttpClient client, string baseUrl)
     {
         if (!string.IsNullOrWhiteSpace(baseUrl)) client.BaseAddress = new Uri(baseUrl);
+    }
+
+    /// <summary>The carrier root (with a trailing slash, so relative API paths keep any base path) and the call timeout.</summary>
+    private static void SetCarrierAddress(HttpClient client, string baseUrl, int timeoutSeconds)
+    {
+        if (Uri.TryCreate(baseUrl?.Trim(), UriKind.Absolute, out var root))
+        {
+            client.BaseAddress = root.AbsoluteUri.EndsWith('/') ? root : new Uri(root.AbsoluteUri + "/");
+        }
+
+        client.Timeout = TimeSpan.FromSeconds(Math.Clamp(timeoutSeconds, 5, 300));
     }
 }
