@@ -14,6 +14,10 @@
     <!-- app header start -->
     <app-header class="block shrink-0"/>
     <!-- app header end -->
+    @if (customize.isTopNav()) {
+      <!-- Top Nav layout: horizontal menu on desktop; below xl the sidebar drawer stays the menu. -->
+      <app-top-nav class="hidden shrink-0 xl:block" />
+    }
     <div class="xl:min-h-0 xl:flex-1 xl:overflow-y-auto">
       <div
         #pageContainer

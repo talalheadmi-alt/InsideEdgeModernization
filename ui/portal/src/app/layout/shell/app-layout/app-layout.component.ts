@@ -5,6 +5,7 @@ import { AppSidebarComponent } from '../app-sidebar/app-sidebar.component';
 import { BackdropComponent } from '../backdrop/backdrop.component';
 import { RouterModule } from '@angular/router';
 import { AppHeaderComponent } from '../app-header/app-header.component';
+import { AppTopNavComponent } from '../app-top-nav/app-top-nav.component';
 import { DialogService } from '../../../core/services/dialog.service';
 import { CustomizeService } from '../../../core/services/customize.service';
 import { CustomizePanelComponent } from '../../header/customize-panel/customize-panel.component';
@@ -21,6 +22,7 @@ const PAGE_FADE_IN_TIMING: KeyframeAnimationOptions = { duration: 200, easing: '
     AppHeaderComponent,
     AppSidebarComponent,
     BackdropComponent,
+    AppTopNavComponent,
     CustomizePanelComponent
   ],
   templateUrl: './app-layout.component.html',

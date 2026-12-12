@@ -1,0 +1,144 @@
+<nav
+  aria-label="Main"
+  class="relative z-40 border-b border-gray-200 bg-white px-6 dark:border-gray-800 dark:bg-gray-950"
+  data-testid="top-nav"
+>
+  <ul class="flex min-h-12 flex-wrap items-center gap-1 py-1.5">
+    @for (link of fixedLinks; track link.path) {
+      <li>
+        <a
+          [routerLink]="link.path"
+          class="group inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/40"
+          [ngClass]="isActive(link.path) ? 'menu-item-active' : 'menu-item-inactive'"
+          [attr.aria-current]="isActive(link.path) ? 'page' : null"
+        >
+          <span
+            class="menu-item-icon-size flex shrink-0"
+            [ngClass]="isActive(link.path) ? 'menu-item-icon-active' : 'menu-item-icon-inactive'"
+            [innerHTML]="link.icon | safeHtml"
+          ></span>
+          {{ link.name }}
+        </a>
+      </li>
+    }
+
+    @switch (navigation.status()) {
+      @case ('loading') {
+        <li class="px-3 text-sm text-gray-500 dark:text-gray-400">Loading the menu...</li>
+      }
+      @case ('error') {
+        <li class="px-3 text-sm text-gray-500 dark:text-gray-400">
+          The menu could not be loaded.
+          <button app-button variant="link" type="button" (click)="retry()">Try again</button>
+        </li>
+      }
+      @default {
+        @for (node of navigation.items(); track node.id) {
+          <li class="relative">
+            @if (node.children.length) {
+              <button
+                app-button
+                variant="unstyled"
+                type="button"
+                (click)="toggle(node, $event)"
+                [attr.aria-expanded]="openId() === node.id"
+                [attr.data-folder]="node.label"
+                class="dropdown-toggle group inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/40"
+                [ngClass]="
+                  containsActive(node) || openId() === node.id
+                    ? 'menu-item-parent-active bg-gray-100 dark:bg-white/[0.06]'
+                    : 'menu-item-inactive'
+                "
+              >
+                <span
+                  class="menu-item-icon-size flex shrink-0"
+                  [ngClass]="containsActive(node) ? 'menu-item-icon-active' : 'menu-item-icon-inactive'"
+                  [innerHTML]="iconFor(node) | safeHtml"
+                ></span>
+                {{ node.label }}
+                <svg
+                  class="size-4 shrink-0 text-gray-400 transition-transform duration-200 dark:text-gray-500"
+                  [class.rotate-180]="openId() === node.id"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <app-dropdown
+                [isOpen]="openId() === node.id"
+                (close)="close()"
+                [className]="(alignEnd() ? 'end-0' : 'start-0') + ' min-w-64 max-w-sm p-2'"
+              >
+                <ul class="custom-scrollbar flex max-h-[70vh] flex-col gap-0.5 overflow-y-auto">
+                  @for (child of node.children; track child.id) {
+                    <ng-container [ngTemplateOutlet]="itemTpl" [ngTemplateOutletContext]="{ $implicit: child }" />
+                  }
+                </ul>
+              </app-dropdown>
+            } @else {
+              <a
+                [routerLink]="node.url"
+                class="group inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/40"
+                [ngClass]="isActive(node.url) ? 'menu-item-active' : 'menu-item-inactive'"
+                [attr.aria-current]="isActive(node.url) ? 'page' : null"
+                [attr.data-link]="node.url"
+              >
+                <span
+                  class="menu-item-icon-size flex shrink-0"
+                  [ngClass]="isActive(node.url) ? 'menu-item-icon-active' : 'menu-item-icon-inactive'"
+                  [innerHTML]="iconFor(node) | safeHtml"
+                ></span>
+                {{ node.label }}
+              </a>
+            }
+          </li>
+        }
+      }
+    }
+  </ul>
+</nav>
+
+<!-- Inside a dropdown: screens as links, sub-folders as a caption with their screens below. -->
+<ng-template #itemTpl let-node>
+  <li>
+    @if (node.children.length) {
+      <p
+        class="flex items-center gap-2 px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase"
+        [ngClass]="containsActive(node) ? 'text-brand-600 dark:text-brand-400' : 'text-gray-400 dark:text-gray-500'"
+      >
+        {{ node.label }}
+      </p>
+      <ul class="ms-3.5 flex flex-col gap-0.5 border-s border-gray-200 ps-1.5 dark:border-gray-800">
+        @for (child of node.children; track child.id) {
+          <ng-container [ngTemplateOutlet]="itemTpl" [ngTemplateOutletContext]="{ $implicit: child }" />
+        }
+      </ul>
+    } @else {
+      <a
+        [routerLink]="node.url"
+        (click)="close()"
+        class="group menu-dropdown-item"
+        [ngClass]="isActive(node.url) ? 'menu-dropdown-item-active' : 'menu-dropdown-item-inactive'"
+        [attr.aria-current]="isActive(node.url) ? 'page' : null"
+        [attr.data-link]="node.url"
+      >
+        <span
+          class="flex shrink-0 text-base transition-colors duration-150"
+          [ngClass]="
+            isActive(node.url)
+              ? 'text-brand-600 dark:text-brand-400'
+              : 'text-gray-400 group-hover:text-gray-700 dark:text-gray-500 dark:group-hover:text-gray-200'
+          "
+          [innerHTML]="iconFor(node) | safeHtml"
+        ></span>
+        <span class="min-w-0 break-words">{{ node.label }}</span>
+      </a>
+    }
+  </li>
+</ng-template>

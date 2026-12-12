@@ -12,7 +12,8 @@
         aria-label="Toggle Sidebar"
         class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
         [ngClass]="{
-          'bg-gray-100 text-gray-900 dark:bg-white/5 dark:text-white': isMobileOpen$ | async
+          'bg-gray-100 text-gray-900 dark:bg-white/5 dark:text-white': isMobileOpen$ | async,
+          'xl:hidden': customize.isTopNav()
         }"
       >
         @if (isMobileOpen$ | async) {
@@ -35,6 +36,11 @@
         <img class="dark:hidden" src="/images/logo/acuative-logo.webp" alt="Acuative" width="122" height="32" />
         <img class="hidden dark:block" src="/images/logo/acuative-logo-dark.webp" alt="Acuative" width="124" height="32" />
       </a>
+
+      <!-- Top Nav (desktop): divider between the logo and the search, as in Apex -->
+      @if (customize.isTopNav()) {
+        <span class="hidden h-6 w-px bg-gray-200 xl:block dark:bg-gray-800" aria-hidden="true"></span>
+      }
 
       <!-- Dots button (Mobile) -->
       <button app-button variant="unstyled"
